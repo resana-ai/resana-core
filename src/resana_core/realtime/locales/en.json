@@ -1,0 +1,6 @@
+{
+  "consent": {
+    "ai_processing": "An AI assistant talks with you or takes notes in this conversation. Your voice is turned into text and summarised for the employer. The AI decides nothing; a person makes every decision.",
+    "recording": "This conversation is recorded and kept for up to {days} days."
+  }
+}
