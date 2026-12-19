@@ -1,0 +1,286 @@
+"""Plain names of the events products publish, for people. The manifest decides which exist; an
+event without a name here is shown by its type."""
+
+from typing import Final
+
+LABELS: Final[dict[str, tuple[str, str]]] = {
+    "webhook.test": ("Webhook test", "آزمایش وب‌هوک"),
+    "delivery.test": ("Connection test", "آزمایش اتصال"),
+    "job.published": ("Job published", "انتشار آگهی شغلی"),
+    "job.closed": ("Job closed", "بسته شدن آگهی"),
+    "job.updated": ("Job updated", "ویرایش آگهی"),
+    "application.created": ("Application submitted", "ثبت درخواست همکاری"),
+    "application.received": ("Application received", "دریافت درخواست همکاری"),
+    "application.withdrawn": ("Application withdrawn", "انصراف از درخواست همکاری"),
+    "application.status_changed": ("Application status changed", "تغییر وضعیت درخواست"),
+    "application.stage_changed": ("Application moved to another stage", "تغییر مرحلهٔ درخواست"),
+    "hire.recorded": ("Hire recorded", "ثبت استخدام"),
+    "hire.started": ("Hiring started", "شروع استخدام"),
+    "hire.completed": ("Hiring completed", "پایان استخدام"),
+    "handoff.created": ("Sent to another product", "فرستادن به محصول دیگر"),
+    "approval.requested": ("Approval requested", "درخواست تأیید"),
+    "approval.decided": ("Approval decision recorded", "ثبت تصمیم دربارهٔ تأیید"),
+    "agent.run_completed": ("Assistant finished its work", "پایان کار دستیار"),
+    "ai.budget_exceeded": ("AI usage limit reached", "پر شدن سقف مصرف هوش مصنوعی"),
+    "connection.failed": ("Connection failed", "خطای اتصال"),
+    "message.failed": ("Message delivery failed", "ارسال ناموفق پیام"),
+    "calendar.changed": ("Calendar changed", "تغییر تقویم"),
+    "document.parsed": ("Document processed", "پردازش سند"),
+    "invoice.paid": ("Invoice paid", "پرداخت صورت‌حساب"),
+    "messenger.update_dead_lettered": (
+        "Messenger update needs review",
+        "پیامی که نرسید و بررسی می‌خواهد",
+    ),
+    "talent.imported": ("Candidate profile imported", "افزودن پروفایل کاندید"),
+    "shortlist.ready": ("Shortlist ready", "آماده شدن فهرست منتخب"),
+    "campaign.replied": ("Campaign reply received", "دریافت پاسخ به کمپین"),
+    "pool.stage_changed": ("Candidate moved within a pool", "تغییر مرحلهٔ کاندید در بانک استعداد"),
+    "interview.booked": ("Interview booked", "رزرو مصاحبه"),
+    "interview.scheduled": ("Interview scheduled", "تعیین زمان مصاحبه"),
+    "candidate.hired": ("Candidate hired", "استخدام کاندید"),
+    "candidate.started": ("Candidate started work", "شروع کار همکار جدید"),
+    "candidate.status_changed": ("Candidate status changed", "تغییر وضعیت کاندید"),
+    "candidate.merged": ("Candidate records merged", "یکی کردن پروفایل‌های تکراری کاندید"),
+    "candidate.deleted": ("Candidate record deleted", "حذف پروفایل کاندید"),
+    "agent_action.decided": ("Decision on assistant’s work", "تصمیم دربارهٔ کار دستیار"),
+    "voice_screening.requested": ("Voice screening requested", "درخواست ارزیابی صوتی"),
+    "offer.sent": ("Offer sent", "ارسال پیشنهاد شغلی"),
+    "offer.accepted": ("Offer accepted", "پذیرش پیشنهاد شغلی"),
+    "referral.submitted": ("Referral submitted", "ثبت معرفی کاندید"),
+    "referral.status_changed": ("Referral status changed", "تغییر وضعیت معرفی"),
+    "reward.approved": ("Reward approved", "تأیید پاداش"),
+    "reward.paid": ("Reward paid", "پرداخت پاداش"),
+    "payroll_batch.exported": ("Payroll batch exported", "دریافت فایل حقوق و دستمزد"),
+    "contract.signed": ("Contract signed", "امضای قرارداد"),
+    "task.assigned": ("Task assigned", "سپردن کار به یک نفر"),
+    "onboarding.completed": ("Onboarding completed", "پایان برنامهٔ ورود همکار"),
+    "probation.ended": ("Probation ended", "پایان دورهٔ آزمایشی"),
+    "new_hire.withdrawn": ("New hire withdrew", "انصراف همکار جدید"),
+    "practice.completed": ("Practice completed", "پایان تمرین"),
+    "session.completed": ("Session completed", "پایان جلسه"),
+    "report.ready": ("Report ready", "آماده شدن گزارش"),
+    "invitation.status_changed": ("Invitation status changed", "تغییر وضعیت دعوت‌نامه"),
+    "check.completed": ("Check completed", "پایان بررسی سوابق"),
+    "reference.completed": ("Reference check completed", "پاسخ معرف به استعلام"),
+    "request.status_changed": ("Request status changed", "تغییر وضعیت درخواست"),
+    "credential.issued": ("Credential issued", "صدور گواهی"),
+    "credential.revoked": ("Credential revoked", "لغو اعتبار گواهی"),
+    "booking.created": ("New booking", "رزرو جدید"),
+    "booking.rescheduled": ("Booking rescheduled", "تغییر زمان رزرو"),
+    "booking.cancelled": ("Booking cancelled", "لغو رزرو"),
+    "booking.completed": ("Booking completed", "پایان جلسهٔ رزروشده"),
+    "booking.no_show": ("No-show recorded", "ثبت غیبت در جلسه"),
+    "scheduling_link.expired": ("Scheduling link expired", "پایان مهلت لینک رزرو"),
+    "attempt.completed": ("Assessment completed", "پایان آزمون"),
+    "attempt.scored": ("Assessment scored", "ثبت نمرهٔ آزمون"),
+    "badge.issued": ("Badge awarded", "دادن نشان"),
+    "badge.revoked": ("Badge revoked", "لغو اعتبار نشان"),
+    "salary.submitted": ("Salary submitted", "ثبت اطلاعات حقوق"),
+    "review.published": ("Review published", "انتشار نظر"),
+    "review.removed": ("Review removed", "حذف نظر"),
+    "benchmark.updated": ("Market comparison updated", "به‌روز شدن مقایسه با حقوق بازار"),
+    "product.installed": ("Product installed", "فعال کردن محصول"),
+    "job.indexed": ("Job indexed", "ثبت آگهی در جست‌وجو"),
+    "alert.matched": ("Job alert matched", "آگهی مطابق هشدار"),
+    "application.prepared": ("Application prepared", "آماده شدن درخواست"),
+    "application.submitted": ("Application sent", "ارسال درخواست"),
+    "report.sent": ("Report sent", "ارسال گزارش"),
+    "goal.readiness_reached": ("Goal reached", "رسیدن به هدف"),
+    "milestone.completed": ("Milestone completed", "پایان یک قدم"),
+    "roadmap.created": ("Roadmap created", "ساخت نقشهٔ راه"),
+    "case.created": ("Case opened", "ثبت پرونده"),
+    "case.deleted": ("Case deleted", "حذف پرونده"),
+    "question.answered": ("Question answered", "پاسخ به پرسش"),
+    "session.booked": ("Session booked", "رزرو جلسه"),
+    "session.cancelled": ("Session cancelled", "لغو جلسه"),
+    "session.no_show": ("Session missed", "غیبت در جلسه"),
+    "page.published": ("Page published", "انتشار صفحه"),
+    "page.unpublished": ("Page unpublished", "توقف انتشار صفحه"),
+    "resume.created": ("Resume created", "ساخت رزومه"),
+    "resume.exported": ("Resume exported", "دریافت فایل رزومه"),
+    "review.completed": ("Review completed", "پایان بررسی"),
+}
+
+PRODUCTS: Final[dict[str, str]] = {
+    "core": "رسانا",
+    "vaght": "وقت",
+    "shafaf": "شفاف",
+    "ahanroba": "آهنربا",
+    "pazira": "پذیرا",
+    "moaref": "معرف",
+    "kadr": "کادر",
+    "sohbat": "صحبت",
+    "tavan": "توان",
+    "tik": "تیک",
+    "niroo": "نیرو",
+    "fori": "فوری",
+    "tajrobe": "تجربه",
+    "jooya": "جویا",
+    "separ": "سپر",
+    "masir": "مسیر",
+    "jaryan": "جریان",
+    "vitrin": "ویترین",
+}
+
+
+# What a row of the change log says. The keys are the actions Core records (audit.record).
+ACTIONS: Final[dict[str, tuple[str, str]]] = {
+    "access.changed": ("Role access changed", "تغییر دسترسی نقش‌ها"),
+    "agent.autonomy_changed": ("Assistant permissions changed", "تغییر اجازه‌های دستیار"),
+    "ai.limits_changed": ("AI limits changed", "تغییر سقف هوش مصنوعی"),
+    "automation.created": ("Automation created", "ایجاد گردش خودکار"),
+    "automation.changed": ("Automation changed", "تغییر گردش خودکار"),
+    "automation.paused": ("Automation paused", "توقف گردش خودکار"),
+    "automation.resumed": ("Automation resumed", "ازسرگیری گردش خودکار"),
+    "automation.deleted": ("Automation deleted", "حذف گردش خودکار"),
+    "automation.transferred": ("Automation transferred", "انتقال گردش خودکار"),
+    "webhook.retry_queued": ("Webhook retry queued", "ارسال دوبارهٔ وب‌هوک در صف"),
+    "ai_guide.saved": ("AI guide saved", "ذخیرهٔ راهنمای هوش مصنوعی"),
+    "application.invitation.cover": (
+        "Temporary cover assigned for invitation follow-up",
+        "تعیین جانشین موقت برای پیگیری دعوت‌نامه",
+    ),
+    "application.stage": ("Application moved to another stage", "تغییر مرحلهٔ درخواست"),
+    "approval.approved": ("Request of an agent approved", "تأیید درخواست دستیار"),
+    "approval.rejected": ("Request of an agent refused", "رد درخواست دستیار"),
+    "chat.application_approved": ("Application approved in chat", "تأیید درخواست در پیام‌رسان"),
+    "chat.application_rejected": ("Application refused in chat", "رد درخواست در پیام‌رسان"),
+    "chat.button_pressed": ("Button pressed in chat", "فشردن دکمه در پیام‌رسان"),
+    "connection.created": ("Service connected", "اتصال سرویس"),
+    "connection.revoked": ("Service disconnected", "قطع اتصال سرویس"),
+    "delivery.retried": ("Message sent again", "ارسال دوبارهٔ پیام"),
+    "dsr.blocked": ("Erasure held back", "توقف حذف داده"),
+    "dsr.cancelled": ("Erasure cancelled", "لغو حذف داده"),
+    "dsr.scheduled": ("Erasure planned", "زمان‌بندی حذف داده"),
+    "files.purged": ("Files erased", "پاک شدن فایل‌ها"),
+    "hiring.channel.published": ("Job posted to a channel", "انتشار شغل در کانال"),
+    "hiring.pipeline.updated": ("Hiring plan changed", "تغییر برنامهٔ استخدام"),
+    "job.edited": ("Job edited", "ویرایش آگهی شغلی"),
+    "job.status": ("Job status changed", "تغییر وضعیت آگهی"),
+    "jobs.closed": ("Jobs closed", "بسته شدن آگهی‌ها"),
+    "member.invited": ("Colleague invited", "دعوت همکار"),
+    "member.joined": ("Colleague joined", "پیوستن همکار"),
+    "audit.exported": ("Activity report downloaded", "دریافت گزارش رویدادها"),
+    "member.list_exported": ("Member list downloaded", "دریافت فهرست اعضا"),
+    "member.product_roles_changed": ("Roles in products changed", "تغییر نقش در محصولات"),
+    "member.removed": ("Colleague removed", "حذف همکار"),
+    "member.role_changed": ("Role changed", "تغییر نقش همکار"),
+    "messenger.hook_pinged": ("Messenger connection checked", "بررسی اتصال پیام‌رسان"),
+    "org.closed": ("Organization closed", "بستن سازمان"),
+    "org.created": ("Organization created", "ساخت سازمان"),
+    "org.updated": ("Organization details changed", "تغییر مشخصات سازمان"),
+    "org.verification_decided": ("Company check decided", "نتیجهٔ بررسی شرکت"),
+    "org.verification_requested": ("Company check requested", "درخواست بررسی شرکت"),
+    "product.installed": ("Product added", "افزودن محصول"),
+    "product.uninstalled": ("Product removed", "برداشتن محصول"),
+    "realtime.consent.recorded": ("Consent to record given", "ثبت رضایت ضبط"),
+    "realtime.join_link.issued": ("Meeting link made", "ساخت لینک جلسه"),
+    "realtime.participant.added": ("Person added to a meeting", "افزودن فرد به جلسه"),
+    "realtime.recording.deleted": ("Recording deleted", "حذف ضبط جلسه"),
+    "realtime.recording.started": ("Recording started", "شروع ضبط جلسه"),
+    "realtime.recording.stopped": ("Recording stopped", "پایان ضبط جلسه"),
+    "realtime.session.created": ("Meeting room opened", "باز شدن اتاق جلسه"),
+    "realtime.session.end_requested": ("End of meeting requested", "درخواست پایان جلسه"),
+    "realtime.session.ended": ("Meeting ended", "پایان جلسه"),
+    "realtime.token.issued": ("Entry to a meeting given", "صدور اجازهٔ ورود به جلسه"),
+    "realtime.transcript.read": ("Transcript read", "خواندن متن جلسه"),
+    "realtime.transcript.received": ("Transcript received", "دریافت متن جلسه"),
+    "sandbox.created": ("Safe workspace opened", "ساخت محیط امن اجرا"),
+    "sandbox.exec": ("Command run in a safe workspace", "اجرای دستور در محیط امن"),
+    "setup.exported": ("Settings downloaded", "دریافت فایل تنظیمات"),
+    "setup.imported": ("Settings brought in", "وارد کردن تنظیمات از فایل"),
+    "subscription.changed": ("Plan changed", "تغییر پلن"),
+    "user.erased": ("Account erased", "حذف حساب"),
+    "user.identity_linked": ("Sign-in method added", "افزودن روش ورود"),
+    "user.identity_unlinked": ("Sign-in method removed", "حذف روش ورود"),
+    "webhook.created": ("Webhook added", "ساخت وب‌هوک"),
+    "webhook.deleted": ("Webhook deleted", "حذف وب‌هوک"),
+    "webhook.secret_rotated": ("Signing key renewed", "عوض شدن کلید امضا"),
+    "webhook.updated": ("Webhook changed", "تغییر وب‌هوک"),
+}
+
+# The steps of the ready-made workflows, in the words of a person.
+TOOLS: Final[dict[str, tuple[str, str]]] = {
+    "ahanroba.list_pools": ("Read the talent pools", "خواندن بانک‌های استعداد"),
+    "core.change_member_role": ("Propose a role change", "پیشنهاد تغییر نقش همکار"),
+    "core.hiring_overview": ("Look over open hiring", "مرور وضعیت استخدام"),
+    "core.invite_member": (
+        "Review and invite a teammate by email",
+        "بررسی و ارسال دعوت‌نامهٔ همکار با ایمیل",
+    ),
+    "core.list_members": ("Review team roles", "بررسی نقش اعضای تیم"),
+    "core.list_products": ("See which products are in use", "دیدن محصولات فعال"),
+    "core.market_research": ("Research the job market", "بررسی بازار کار"),
+    "core.my_work": ("Review my work and meetings", "مرور کارها و جلسه‌های من"),
+    "core.search_jobs": ("Search jobs", "جست‌وجوی شغل‌ها"),
+    "fori.get_branch_funnel": ("Count applicants of a branch", "شمارش متقاضی‌های شعبه"),
+    "fori.list_branches": ("List the branches", "فهرست شعبه‌ها"),
+    "jaryan.list_saved_jobs": ("See saved jobs", "دیدن فرصت‌های شغلی ذخیره‌شده"),
+    "jaryan.list_tracked_applications": ("Track applications", "پیگیری درخواست‌های همکاری"),
+    "jaryan.search_jobs": ("Search open positions", "جست‌وجوی فرصت‌های شغلی"),
+    "jooya.list_jooya_applications": ("Review my applications", "بررسی درخواست‌های همکاری من"),
+    "jooya.list_jooya_opportunities": ("Review my matches", "بررسی فرصت‌های متناسب با من"),
+    "jooya.create_rule": ("Add an exclusion rule", "ساخت قانون برای کنار گذاشتن آگهی‌ها"),
+    "jooya.delete_rule": ("Remove an exclusion rule", "حذف قانون کنار گذاشتن آگهی‌ها"),
+    "jooya.list_rules": ("Review my exclusion rules", "مرور قوانین کنار گذاشتن آگهی‌ها"),
+    "kadr.list_jobs": ("List the open jobs", "فهرست شغل‌های باز"),
+    "masir.get_next_steps": ("See my next learning steps", "دیدن گام‌های بعدی یادگیری من"),
+    "masir.list_my_library": ("Open my learning library", "دیدن کتابخانهٔ آموزشی من"),
+    "moaref.list_referable_jobs": ("Find jobs open to referral", "پیدا کردن شغل برای معرفی"),
+    "niroo.get_hire_summary": ("Read the summary of a hire", "خواندن خلاصهٔ یک استخدام"),
+    "niroo.list_hires": ("List recent hires", "فهرست استخدام‌های اخیر"),
+    "pazira.draft_onboarding_plan": ("Draft an onboarding plan", "پیش‌نویس برنامهٔ ورود همکار"),
+    "pazira.get_first_week_plan": ("Read the first week’s plan", "خواندن برنامهٔ هفتهٔ اول"),
+    "pazira.get_onboarding_status": ("See how onboarding goes", "دیدن پیشرفت ورود همکار"),
+    "separ.ask_labor_law": ("Look up a labour question", "بررسی پرسش دربارهٔ قانون کار"),
+    "separ.list_my_cases": ("Review my cases", "مرور پرونده‌های من"),
+    "shafaf.get_salary_benchmark": ("Compare pay with the market", "مقایسهٔ حقوق با بازار"),
+    "sohbat.list_interviews": ("List the interviews", "فهرست مصاحبه‌ها"),
+    "tajrobe.book_session": ("Book a mentoring session", "رزرو جلسهٔ راهنمایی"),
+    "tajrobe.find_mentors": ("Find a mentor", "جست‌وجوی راهنما"),
+    "tajrobe.get_mentor_slots": ("See available times", "دیدن وقت‌های آزاد راهنما"),
+    "tajrobe.list_my_sessions": ("Review my mentoring sessions", "مرور جلسه‌های راهنمایی من"),
+    "tajrobe.search_records": ("Search mentoring records", "جست‌وجوی سوابق راهنمایی"),
+    "tavan.list_assessments": ("List the assessments", "فهرست آزمون‌ها"),
+    "tik.list_verification_packages": ("See the kinds of checks", "دیدن بسته‌های بررسی سوابق"),
+    "vaght.list_bookings": ("List the booked times", "فهرست وقت‌های رزروشده"),
+    "vitrin.list_resumes": ("Review my résumés", "مرور رزومه‌های من"),
+    "vitrin.list_career_facts": ("Review my career facts", "بررسی سوابق شغلی من"),
+    "vitrin.add_career_fact": ("Propose a career fact", "پیشنهاد ثبت سابقهٔ شغلی"),
+    "vitrin.create_resume": ("Create a résumé", "ساخت رزومه"),
+    "vitrin.import_resume_text": ("Request a résumé import", "درخواست ورود متن رزومه"),
+}
+
+
+def tool_label(tool: str, locale: str) -> str:
+    if tool in TOOLS:
+        return TOOLS[tool][1 if locale == "fa" else 0]
+    return tool.split(".", 1)[-1].replace("_", " ").capitalize()
+
+
+def action_label(action: str, locale: str) -> str:
+    """A row of the change log in words. What has no words yet keeps its own name, readable."""
+    fa = locale == "fa"
+    if action in ACTIONS:
+        return ACTIONS[action][1 if fa else 0]
+    if action.startswith("agent."):  # an agent used a tool: agent.<product>.<tool>
+        return f"{'کار دستیار: ' if fa else 'Agent: '}{tool_label(action[6:], locale)}"
+    if ".mcp." in action:
+        return f"{'ابزار: ' if fa else 'Tool: '}{tool_label(action.split('.mcp.')[-1], locale)}"
+    tail = action.split(".", 1)[-1]
+    if action in LABELS or tail in LABELS:
+        return event_label(action if tail in LABELS else f"core.{action}", locale)
+    return action.replace(".", " ").replace("_", " ").capitalize()
+
+
+def event_label(event: str, locale: str) -> str:
+    key = event.split(".", 1)[-1]
+    if key in LABELS:
+        return LABELS[key][1 if locale == "fa" else 0]
+    return key.replace(".", " ").replace("_", " ").capitalize()
+
+
+def product_label(product: str, locale: str) -> str:
+    if locale == "fa":
+        return PRODUCTS.get(product, product)
+    return "Resana Core" if product == "core" else product.capitalize()
