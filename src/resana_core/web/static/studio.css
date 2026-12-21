@@ -1,0 +1,705 @@
+/* Keep the normal account and language controls, but give the workspace the entire page. */
+body:has(#copilot) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+body:has(#copilot) :is(main.page, .topbar-inner) { width: 100%; max-width: none }
+body:has(#copilot) .topbar-inner { min-height: 60px; padding-inline: clamp(10px, 1.55vw, 28px) }
+body:has(#copilot) main.page { min-height: 0; min-width: 0; margin: 0; padding: 0; animation: none }
+body:has(#copilot) .footer { display: none }
+#copilot {
+  --inset: clamp(18px, 2.2vw, 44px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+#copilot :is(input, button, textarea, select) { font-family: inherit; letter-spacing: inherit }
+#copilot :is(button, select) { cursor: pointer }
+#copilot button:disabled { cursor: default }
+#copilot .ico { width: 17px; height: 17px; stroke-width: 1.65; flex-shrink: 0 }
+#copilot :is(button, a, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+#copilot .btn { box-shadow: none; gap: 7px; font-size: 13px; padding-inline: 13px; font-weight: 550 }
+#copilot .btn.sm { min-height: 34px; font-size: 12px }
+#copilot .input { min-width: 0; min-height: 38px; padding-block: 7px; font-size: 13px }
+#copilot .badge { font-size: 11px; padding: 2px 7px; font-weight: 550; white-space: normal }
+#copilot .faint { font-size: 12px }
+#cp-error, #cp-signing-in, #cp-no-org { margin: 12px var(--inset); flex-shrink: 0 }
+#cp-error { max-height: 15vh; overflow: auto }
+.studio-bar, .studio-label, .studio-search, .studio-send, .studio-trace-bar, .studio-run-header,
+.studio-bar h1, .studio-agent:is(h3), #cp-instructions h3, .studio-help a, .studio-message header {
+  display: flex; align-items: center; gap: 9px;
+}
+.studio-bar { padding: 9px clamp(10px, 1.55vw, 28px); border-block: 1px solid var(--line); flex: none }
+#copilot .studio-bar h1 { font-size: 16px; font-weight: 650; margin: 0; padding-inline-end: 8px }
+#copilot .studio-bar h1 .ico { width: 22px; height: 22px }
+#copilot #cp-org { width: auto; max-width: min(32vw, 290px); min-height: 34px; padding-block: 4px; margin-inline-end: auto }
+#cp-work {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(220px, 18.4vw, 340px) minmax(0, 1fr) clamp(305px, 28vw, 530px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+  align-items: stretch;
+}
+.studio-switch { display: none }
+#cp-canvas, #cp-history, #cp-chat, #cp-thread, #cp-runs {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+#cp-history, #cp-canvas { background: var(--surface); padding: 22px clamp(14px, 1.5vw, 26px) }
+#cp-history { border-inline-end: 1px solid var(--line); display: flex; flex-direction: column }
+#cp-canvas { border-inline-start: 1px solid var(--line) }
+#copilot .studio-label { margin: 0 0 18px; font-size: 14px; font-weight: 620 }
+.studio-search { padding: 8px 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 9px; background: var(--paper) }
+.studio-search input { width: 100%; min-width: 0; padding: 0; border: none; outline: none; background: none; color: var(--ink); font-size: 13px }
+.studio-search:focus-within { border-color: var(--ink) }
+#cp-runs { display: flex; flex-direction: column; margin: 16px -7px; padding: 4px; gap: 5px }
+#cp-runs .cp-run { background: transparent; box-shadow: none; border: 1px solid transparent; color: var(--ink-2); border-radius: 9px; gap: 7px; padding: 11px 9px; grid-template-columns: minmax(0,1fr) }
+#cp-runs .cp-run:hover { background: var(--surface-2) }
+#cp-runs .cp-run.active { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink) }
+#cp-runs .cp-run-title { font-size: 13px; font-weight: 540 }
+#cp-runs .row { gap: 6px; align-items: center; flex-wrap: wrap }
+#cp-runs .faint { font-size: 11px }
+#cp-runs .badge { background: none; border: 0; padding: 0; font-size: 11px }
+.studio-help { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px }
+.studio-help a { padding-block: 7px; font-size: 13px; color: var(--muted) }
+.studio-help a:hover { color: var(--ink) }
+
+/* Conversation, approvals and the active draft. */
+#cp-chat { display: flex; flex-direction: column; padding: 0 var(--inset) clamp(12px, 3vh, 36px) }
+#cp-thread, #cp-start, #cp-follow-up { width: 100%; max-width: 860px; margin-inline: auto }
+#cp-thread { flex: 1; display: flex; flex-direction: column; padding: 22px 5px }
+#cp-thread > * { flex: none }
+#cp-empty, #cp-workflow { margin-block: auto; text-align: center; padding-block: 6px 20px }
+#cp-empty img { display: inline-block; margin: 0 auto 12px }
+#cp-empty h2, #cp-workflow h2 { margin: 0; font-weight: 610; font-size: clamp(24px, 2.15vw, 38px); line-height: 1.5; text-wrap: balance }
+#cp-empty p, #cp-workflow p { margin: 7px auto 22px; color: var(--muted); font-size: 14px; line-height: 1.8; text-wrap: balance }
+.studio-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 620px; margin-inline: auto }
+.studio-suggestions button, .studio-jump {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 500;
+  border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 12px;
+}
+.studio-suggestions button:hover, .studio-jump:hover { background: var(--surface-2); color: var(--ink) }
+#cp-start, #cp-follow-up {
+  flex: none; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px;
+  padding: 15px; box-shadow: 0 6px 28px rgb(0 0 0 / .05);
+}
+#cp-start:focus-within, #cp-follow-up:focus-within { border-color: var(--muted) }
+.studio-controls, #cp-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+#cp-inputs:not(:empty) { margin-block: 14px }
+.studio-controls label, #cp-inputs label { display: block; min-width: 0; font-size: 12px; font-weight: 500; color: var(--muted) }
+#cp-inputs .field { margin: 0; gap: 5px; min-width: 0 }
+#cp-inputs .field:has(#cp-in-question, #cp-in-code, #cp-in-topic) { grid-column: 1/-1 }
+#cp-inputs .cp-choice, #cp-inputs > :last-child:nth-child(odd), #cp-inputs > p { grid-column: 1/-1; padding: 0; margin: 0; border: 0 }
+#cp-inputs .hint { font-size: 12px; line-height: 1.7; color: var(--muted) }
+#cp-inputs.cp-invitation > .field { grid-column: auto }
+#cp-invite-result { flex-wrap: wrap; gap: 6px 12px; line-height: 1.8 }
+#cp-invite-result[hidden] { display: none }
+#cp-invite-result a { font-weight: 600 }
+#copilot .cp-invite-preview { border-inline-start: 2px solid var(--ink); padding-inline-start: 12px; line-height: 1.9; overflow-wrap: anywhere }
+#copilot .cp-invite-preview .cp-mail-charge { display: block; color: var(--ink-2); margin-block: 2px 12px }
+#copilot .cp-preview-subject { display: block; padding-block-start: 12px; border-top: 1px solid var(--line) }
+#copilot .cp-preview-body { white-space: pre-line; line-height: 1.55; margin-block: 8px 12px }
+#cp-start .input { background: var(--paper); color: var(--ink); width: 100%; text-overflow: ellipsis; border-color: var(--line) }
+#cp-message-field { margin: 12px 0 2px }
+#cp-message, #cp-follow-text {
+  color: var(--ink); font-size: 16px; line-height: 1.75; display: block;
+  width: 100%; min-width: 0; border: 0; background: transparent; padding: 4px;
+  resize: vertical; min-height: 54px; max-height: 30vh; outline: none;
+}
+#copilot ::placeholder { color: var(--muted); opacity: 1 }
+.studio-send { justify-content: space-between; margin-top: 12px }
+.studio-send small { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; line-height: 1.6 }
+#cp-start-button { min-height: 40px; flex: none }
+#cp-follow-up { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px 10px }
+#cp-follow-up > :not(.composer-tools, .btn) { grid-column: 1 / -1 }
+#cp-follow-up > .studio-files:empty, #cp-follow-up > .studio-note:empty { display: none }
+#cp-follow-up > .composer-tools { grid-column: 1; margin: 0 }
+#cp-follow-up > .btn { grid-column: 2; justify-self: end; align-self: center; min-height: 40px }
+#copilot form[hidden], #copilot .studio-acts [hidden] { display: none }
+#cp-chat.studio-planning #cp-thread { flex: 0 0 auto; overflow-y: visible; padding-bottom: 0; margin-top: auto }
+#cp-chat.studio-planning #cp-start { margin-bottom: auto }
+.studio-run-header { justify-content: space-between; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+#cp-run-title { font-size: clamp(17px, 1.42vw, 25px); font-weight: 620; margin: 0 0 7px; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden }
+#cp-run-meta { gap: 7px }
+#cp-run-meta .badge { white-space: nowrap }
+#cp-messages { display: grid; gap: 26px; margin-block: 24px; grid-template-columns: minmax(0,1fr) }
+.studio-message header { font-size: 13px; gap: 8px; margin-bottom: 6px }
+.studio-message time { color: var(--muted); font-size: 11px }
+.studio-human { max-width: 88%; margin-inline-start: auto; padding: 12px 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 15px }
+.studio-human header { justify-content: flex-end }
+.studio-message .cp-text { font-size: 15px; line-height: 1.95 }
+.studio-jump { margin-top: 12px }
+#cp-approvals-wrap { margin-top: 16px }
+#copilot .cp-approval { border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px }
+#copilot .cp-approval .card-head { flex-wrap: wrap; gap: 7px }
+.cp-mentor-review p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 8px 0 12px; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere }
+.cp-mentor-review p span { min-width: 0; max-width: 100%; unicode-bidi: isolate }
+.cp-mentor-review p span + span::before { content: "·"; padding-inline-end: 10px; color: var(--muted) }
+.cp-mentor-review h3.row { align-items: center; margin: 0 }
+.cp-mentor-references summary { display: list-item; padding-block: 11px; min-height: 44px; color: var(--ink-2); cursor: pointer }
+.cp-mentor-references summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.cp-approval-context { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; font-size: 14px }
+.cp-approval-context span { margin-inline-start: auto; font-size: 13px; color: var(--ink-2) }
+.cp-company-warning { border-inline-start: 3px solid var(--amber); padding-inline: 12px; font-size: 14px; line-height: 1.7 }
+#copilot .cp-approval { scroll-margin-block: 18px; overflow-wrap: anywhere }
+#copilot .cp-approval:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
+#cp-approvals > button { min-height: 44px; justify-self: center; margin-block: 6px }
+.cp-waiting-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-block: 2px 8px }
+.cp-waiting-tools .input { width: min(100%, 16rem); min-height: 44px }
+.cp-waiting-tools output { font-size: 13px; font-variant-numeric: tabular-nums }
+#copilot .cp-approval .cp-field { grid-template-columns: 1fr 2fr; align-items: start }
+#cp-approvals .cp-approval .row { gap: 6px; flex-wrap: wrap }
+#cp-approvals .cp-approval .btn { max-width: 100%; white-space: normal }
+#cp-draft { white-space: normal }
+
+/* The right rail is both the plan preview and the live execution log. */
+#cp-canvas :is(h3, p) { margin-block: 0 9px }
+#cp-canvas h3 { font-size: 14px; font-weight: 600 }
+#cp-plan p { font-size: 13px; line-height: 1.9; color: var(--muted) }
+#cp-plan, #cp-trace { padding-block: 16px; border-top: 1px solid var(--line) }
+#cp-preview:not(:empty), #cp-instructions { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 18px }
+#cp-preview ol { margin-top: 12px; display: grid; padding-inline-start: 21px; list-style: decimal }
+#cp-preview a { color: var(--ink-2); font-size: 12px }
+#cp-live { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 480 }
+#cp-live:not(:empty)::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--ink); border-radius: 50% }
+#cp-live:is([data-status=queued], [data-status=running])::before { animation: cp-pulse 1.3s ease-in-out infinite alternate }
+@keyframes cp-pulse { to { opacity: .23; transform: scale(.7) } }
+@media (prefers-reduced-motion:reduce) { #copilot #cp-live::before { animation: none } }
+.studio-trace-bar { justify-content: space-between; margin-bottom: 14px }
+#cp-canvas .studio-trace-bar h3 { margin: 0 }
+#cp-count, #cp-tab-count { display: inline-block; font-size: 11px; font-variant-numeric: tabular-nums; padding-inline: 6px; border-radius: 6px; background: var(--surface-2); color: var(--muted) }
+#cp-filter[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+#cp-steps { display: block; margin: 0; padding: 0; list-style: none }
+#cp-steps.studio-filtered > :not([data-kind=tool_result]) { display: none }
+#cp-steps .cp-step { position: relative; margin-inline-start: 5px; padding: 6px 0 16px; padding-inline-start: 18px; border: 0; border-inline-start: 1px solid var(--line-strong); border-radius: 0; background: none; font-size: 13px }
+#cp-steps .cp-step::before { content: ""; position: absolute; inset-inline-start: -4px; top: 13px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); background: var(--surface) }
+#cp-steps .cp-tool_result::before { background: var(--ink); border-color: var(--ink) }
+#cp-steps .cp-step-head { flex-wrap: wrap; font-size: 12px; gap: 3px 10px; line-height: 1.8; margin-bottom: 4px }
+#cp-steps .cp-step-head strong { font-weight: 580 }
+#cp-steps .cp-step-head .faint { font-size: 11px }
+#cp-steps .cp-step p.cp-text { color: var(--muted); white-space: pre-wrap; line-height: 1.8 }
+#cp-steps .cp-calls { list-style: none; margin: 8px 0; padding: 0; font-size: 12px; overflow-wrap: anywhere }
+#cp-steps .cp-calls li { margin-bottom: 8px }
+#cp-steps .cp-calls img { margin-inline-end: 6px; vertical-align: middle }
+#cp-steps .cp-pre { max-width: 100%; background: var(--paper); color: var(--ink-2); border: 1px solid var(--line); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere }
+#cp-steps .cp-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr)); margin-block: 8px }
+#cp-steps .cp-metrics dd { font-size: 15px }
+#cp-steps .studio-prepare { margin-top: 10px; max-width: 100%; white-space: normal }
+#cp-usage { display: flex; flex-wrap: wrap; gap: 15px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+#cp-usage:empty { display: none }
+#cp-usage dt { font-size: 11px; color: var(--muted) }
+#cp-usage dd { font-size: 17px; font-weight: 550; margin: 0; font-variant-numeric: tabular-nums }
+#cp-workflow .studio-logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px }
+#cp-workflow .studio-logos img { width: 35px; height: 35px }
+#cp-workflow .studio-jump { margin-top: 0 }
+
+@media (max-width: 1000px) {
+  #cp-work { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) }
+  #cp-work:not([data-pane=canvas]) #cp-canvas, #cp-work:not([data-pane=history]) #cp-history,
+  #cp-work:not([data-pane=chat]) #cp-chat { display: none }
+  .studio-switch { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding-inline: 10px; border-bottom: 1px solid var(--line) }
+  .studio-switch button { background: transparent; border: 0; padding: 10px 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--muted); border-bottom: 2px solid transparent }
+  .studio-switch button[aria-pressed=true] { color: var(--ink); border-color: var(--ink) }
+  #cp-history, #cp-canvas { border: 0 }
+  #cp-runs .row { justify-content: space-between }
+  #cp-signout span { display: none }
+  #cp-plan { max-width: 680px }
+}
+@media (max-width: 640px) {
+  #copilot { --inset: 12px }
+  #copilot .studio-bar { gap: 6px; padding: 7px 10px }
+  #copilot .studio-bar h1 { font-size: 14px; padding: 0 }
+  #copilot .studio-bar h1 .ico { display: none }
+  #copilot .studio-bar .btn { padding-inline: 7px; font-size: 12px; gap: 3px; flex-shrink: 0 }
+  #copilot #cp-org { flex: 1; max-width: 100%; font-size: 12px; padding-inline: 4px }
+  #copilot .studio-switch button { font-size: 12px; gap: 4px }
+  #cp-thread { padding: 12px 3px }
+  #cp-empty, #cp-workflow { padding-bottom: 10px }
+  #cp-empty img { width: 46px; height: 46px; margin-bottom: 5px }
+  #cp-empty h2, #cp-workflow h2 { font-size: 21px }
+  #cp-empty p, #cp-workflow p { margin: 4px auto 13px; font-size: 13px }
+  .studio-suggestions { gap: 6px }
+  .studio-suggestions button { font-size: 12px; padding: 7px 9px; gap: 6px }
+  #cp-start, #cp-follow-up { padding: 10px; border-radius: 12px }
+  #cp-start .input { font-size: 13px; padding-inline: 6px }
+  #cp-inputs { grid-template-columns: minmax(0,1fr) }
+  #cp-start:has(#cp-in-question, #cp-in-code, #cp-in-topic) .studio-controls { grid-template-columns: minmax(0,1fr) }
+  .studio-controls { gap: 8px }
+  #cp-message { height: 64px }
+  #cp-message-field, .studio-send { margin-top: 8px }
+  #copilot .cp-approval .cp-field { grid-template-columns: minmax(0,1fr); gap: 4px }
+  #copilot .cp-approval { padding: 14px }
+  #cp-approvals .cp-approval button.btn { min-height: 44px; flex: 1 1 auto }
+  .studio-run-header { flex-wrap: wrap }
+  .studio-human { max-width: 95% }
+  #cp-chat { padding-bottom: max(10px,env(safe-area-inset-bottom)) }
+}
+@media (max-height: 665px) {
+  #cp-thread { overflow-y: visible; flex-basis: auto; flex-shrink: 0 }
+  #cp-chat #cp-start { margin-top: auto }
+  #cp-message { height: 56px }
+}
+
+#cp-team { border-block-end: 1px solid var(--line); padding-bottom: 15px; margin-bottom: 16px; font-size: 13px }
+#cp-team summary { cursor: pointer; font-weight: 600; padding-block: 5px }
+#cp-team article { border-inline-start: 2px solid var(--line-strong); padding-inline-start: 12px; margin-block: 12px }
+#cp-team .task-link { display: block; background: none; border: 0; color: var(--ink); text-align: start; font: inherit; padding: 0 0 4px; cursor: pointer }
+#cp-team .task-link:hover { text-decoration: underline }
+#cp-team article summary { font-size: 12px; color: var(--muted) }
+#cp-team pre { overflow-wrap: anywhere; max-height: 190px; overflow: auto; margin: 0; font-size: 12px; white-space: pre-wrap }
+#cp-team form:not([hidden]), #cp-team label { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px }
+#cp-team form { margin-block-start: 12px }
+#cp-team small { overflow-wrap: anywhere; color: var(--muted); font: 11px/1.6 monospace }
+#cp-team .input { font-size: 13px; width: 100%; min-width: 0; text-overflow: ellipsis }
+#cp-team [role=status]:empty { display: none }
+
+#cp-evidence { margin-block: 24px; font-size: 13px; min-width: 0 }
+#cp-evidence header { display:flex; justify-content:space-between; align-items:center; margin-block-end: 12px }
+#cp-evidence h3 { margin: 0; font-size: 16px }
+#cp-evidence .evidence-table { overflow: auto; border-block: 1px solid var(--line-strong) }
+#cp-evidence table { font-size: 13px; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+#cp-evidence :is(th,td) { text-align: end; padding: 7px 6px; color: var(--ink); font-weight: 520; border: 0; white-space: nowrap }
+#cp-evidence th:first-child { text-align: start; color: var(--muted); text-transform: capitalize }
+#cp-evidence tbody tr:first-child { background:var(--surface); border-block: 1px solid var(--line) }
+#cp-evidence tbody tr:hover { background:var(--line) }
+#cp-evidence small { display: block; font: 11px/1.6 monospace; overflow-wrap: anywhere; color: var(--muted) }
+#cp-evidence dl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(103px,100%),1fr)); margin-block: 8px 18px }
+#cp-evidence dl div { padding-inline-start: 12px; border-inline-start: 1px solid var(--line-strong); overflow-wrap: anywhere }
+#cp-evidence dt { font-size: 12px; color: var(--muted); text-transform: capitalize }
+#cp-evidence dd { margin: 2px 0; font-size: 16px; font-weight: 550 }
+#cp-refine { margin-block:12px 0; flex:none; max-height:45vh; overflow:auto }
+#cp-refine summary { font-size:12px; padding-block:10px }
+#cp-refine .facet-fields { gap:9px; grid-template-columns:minmax(0,1fr) }
+#cp-refine :is(.check,.input) { font-size:12px }
+#cp-refine small { display:block; margin-block-start:4px }
+#cp-runs .cp-run[hidden] { display:none }
+
+#cp-saved { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 10px }
+#cp-saved[hidden] { display: none }
+
+/* Answers, tool results and the message box. */
+.studio-rich { font-size: 15px; line-height: 1.95; display: grid; gap: 12px; grid-template-columns: minmax(0,1fr) }
+.studio-rich :is(p, ul, ol, h3, h4, blockquote, pre) { margin: 0 }
+.studio-rich p, .studio-rich blockquote { white-space: pre-line }
+.studio-rich :is(h3, h4) { font-size: 16px; font-weight: 620 }
+.studio-rich :is(ul, ol) { padding-inline-start: 22px; display: grid; gap: 4px }
+.studio-rich ul { list-style: disc }
+.studio-rich ol { list-style: decimal }
+.studio-rich blockquote { border-inline-start: 2px solid var(--line-strong); padding-inline-start: 12px; color: var(--muted) }
+.studio-rich code { font-size: 13px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px }
+#cp-messages a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+.studio-table { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 10px; scrollbar-width: thin }
+.studio-table table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums }
+.studio-table :is(th, td) { padding: 9px 12px; text-align: start; vertical-align: top; line-height: 1.7; border-block-end: 1px solid var(--line); min-width: 90px }
+.studio-table th { position: sticky; top: 0; background: var(--surface-2); color: var(--muted); font-weight: 550 }
+.studio-table tbody tr:last-child td { border: 0 }
+.studio-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px }
+#copilot .studio-act { background: none; border: 0; border-radius: 7px; color: var(--muted); font-size: 12px; min-height: 28px; padding: 3px 8px }
+#copilot .studio-act:hover { background: var(--surface-2); color: var(--ink) }
+.studio-human .studio-acts { justify-content: flex-end }
+.studio-next { display: flex; flex-wrap: wrap; gap: 7px; margin-top: -12px }
+#copilot .studio-next .studio-act { border: 1px solid var(--line-strong); padding: 5px 11px; color: var(--ink-2) }
+.composer-tools svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none }
+#copilot .composer-tools .studio-act { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; font-weight: 500 }
+#copilot .composer-tools .studio-act:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: 1px }
+@media(max-width: 740px), (min-width: 1001px) and (max-width: 1240px) {
+  #copilot .composer-tools .studio-act { width: 44px; height: 44px; color: var(--ink-2) }
+  #copilot .composer-tools .studio-act span { display: none }
+  #cp-follow-up .composer-tools { gap: 0 }
+}
+.studio-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 14px }
+.studio-card summary, .studio-file summary { cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted) }
+.cp-session-match summary { flex-wrap: wrap; min-height: 40px }
+.cp-session-match summary bdi { padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; font-variant-numeric: tabular-nums }
+.cp-booking-details { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 12px 0 4px; margin-top: 6px }
+.cp-booking-details > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; font-size: 14px }
+.cp-booking-details span { color: var(--muted); font-size: 13px }
+#copilot .cp-booking-details a.btn { min-height: 44px; color: var(--surface); background: var(--ink) }
+.cp-mentor-guide, .cp-mentor-guide label { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere }
+.cp-mentor-guide label { gap: 4px }
+.cp-mentor-guide .input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; text-overflow: ellipsis }
+.cp-mentor-guide textarea { resize: vertical }
+.cp-mentor-guide > .row { flex-wrap: wrap; gap: 8px }
+.cp-mentor-guide .btn { min-height: 44px; justify-self: start }
+.cp-mentor-guide .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
+.studio-result { margin-top: 10px }
+.studio-file { margin-top: 8px; border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px }
+.studio-file pre { max-height: 240px; overflow: auto; white-space: pre-wrap }
+.studio-files:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px }
+.studio-files span, #cp-views span { display: inline-flex; align-items: center; max-width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 12px; padding-inline-start: 9px }
+#cp-views span { padding: 0 }
+#cp-views:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
+.studio-notice { font-size: 12px; color: var(--muted); margin: 6px 0 0; padding-inline-start: 10px; border-inline-start: 2px solid var(--line) }
+.studio-file-mode:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.studio-file-mode input[type=checkbox] {
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+}
+.cp-data { margin-top: 8px }
+.cp-data summary { cursor: pointer; font-size: 12px; color: var(--muted) }
+.studio-note:not(:empty) { font-size: 12px; color: var(--muted); margin: 6px 0 0 }
+#cp-start, #cp-follow-up { position: relative }
+.studio-menu { position: absolute; z-index: 5; inset-inline: 10px; bottom: calc(100% - 4px); max-height: min(340px, 45vh); overflow-y: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 6px; box-shadow: 0 10px 34px rgb(0 0 0 / .22) }
+.studio-menu[hidden] { display: none }
+.studio-menu small { display: block; padding: 8px 10px 3px; font-size: 11px; color: var(--muted) }
+.studio-menu [role=option] { display: flex; justify-content: space-between; gap: 14px; padding: 8px 10px; border-radius: 8px; font-size: 13px; cursor: pointer }
+.studio-menu [role=option] span { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.studio-menu [aria-selected=true] { background: var(--surface-2) }
+#cp-waiting-count { font-size: 11px; font-variant-numeric: tabular-nums; padding-inline: 6px; border-radius: 6px; background: var(--ink); color: var(--paper) }
+#cp-waiting-count[hidden] { display: none }
+#cp-runs h3 { margin: 12px 9px 4px; font-size: 11px; font-weight: 550; color: var(--muted) }
+#cp-runs h3:first-child { margin-top: 0 }
+.studio-view:not([hidden]) { display: flex; gap: 6px; margin-block: 9px }
+.studio-view .input { flex: 1 }
+@media (max-width: 640px) {
+  .studio-table { max-height: 320px }
+  #cp-follow-up { padding: 8px; gap: 4px }
+  #cp-follow-up > .btn { min-height: 44px }
+  #cp-follow-text { min-height: 44px; height: 48px; line-height: 1.5; padding: 6px 8px }
+  #cp-follow-text:focus { height: 72px }
+  #cp-messages { gap: 18px; margin-block: 18px }
+  #cp-messages .studio-message time { line-height: 1.4 }
+  #copilot .studio-next .studio-act { min-height: 38px }
+  #cp-messages .studio-next { margin-top: -6px }
+}
+
+/* Copilot works with results in-place. All size changes follow the conversation
+   column, including the desktop three-pane layout. */
+.rw-records,.rw-pipeline { min-width: 0; container-type:inline-size; color:var(--ink); font-variant-numeric:tabular-nums }
+.rw-pipeline { border:1px solid var(--line-strong); border-radius:16px; background:var(--surface); overflow:hidden }
+.rw-controls,.rw-modes,.rw-periods,.rw-inputs,.rw-table-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+.rw-controls { justify-content:space-between; padding:7px 10px; border-block-end:1px solid var(--line) }
+.rw-periods[hidden],.rw-pipeline button[hidden],.rw-records [hidden] {display:none}
+.rw-pipeline button,.rw-records .studio-act { padding:7px 11px; font-weight:550; color:var(--muted); background:none; font-size:13px; line-height:1.55; min-height:44px; border:0; border-radius:8px; transition:background-color .14s,color .14s }
+.rw-periods,.rw-modes {gap:2px}
+.rw-periods button { min-width:44px; font-size:12px; padding-inline:7px }
+.rw-pipeline button:hover,.rw-records button:hover:not(:disabled) {background:var(--surface-2);color:var(--ink)}
+.rw-controls button[aria-pressed=true],.rw-records .studio-act[aria-pressed=true] { background:var(--ink); color:var(--surface) }
+.rw-summary { isolation:isolate; display:flex; gap:12px; padding:18px 22px; min-height:106px; justify-content:space-between; align-items:center; background-image:radial-gradient(circle,var(--line-strong) .7px,transparent 1px); background-size:12px 12px; border-block-end:1px solid var(--line) }
+.rw-summary div { display:grid; gap:4px; padding:4px; background:var(--surface); box-shadow:0 0 16px 15px var(--surface); overflow-wrap:anywhere }
+.rw-summary strong { font-size:clamp(32px,10cqi,52px); font-weight:550; letter-spacing:-.035em; line-height:1.22 }
+.rw-summary span,.rw-detail p,.rw-note { font-size:13px; line-height:1.8; color:var(--muted) }
+.rw-summary svg { width:clamp(74px,26.4cqi,132px); stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; fill:var(--surface); stroke-width:1.3; flex:none }
+.rw-summary svg path:first-child {fill:var(--surface-2)}
+.rw-summary svg g {transition:translate .32s ease}
+.rw-pipeline[data-mode=follow] svg g:last-child path:first-child {fill:var(--ink)}
+.rw-pipeline[data-mode=follow] svg g:last-child path+path {stroke:var(--surface);fill:none}
+.rw-pipeline:is(:hover,:focus-within) svg g:first-child {translate:0 5px}
+.rw-pipeline:is(:hover,:focus-within) svg g:last-child {translate:0 -4px}
+.rw-breakdown { display:grid; padding:8px; gap:2px }
+.rw-breakdown button { display:grid; grid-template-columns:minmax(6rem,1.1fr) minmax(16px,1fr) minmax(2ch,auto); gap:12px; align-items:center; text-align:start; overflow-wrap:anywhere }
+.rw-breakdown button[aria-pressed=true] {background:var(--surface-2);color:var(--ink)}
+.rw-breakdown bdi { font-weight:650; padding-inline:2px; text-align:end }
+.rw-breakdown progress {appearance:none;display:block;height:6px; width:100%; border:0; border-radius:6px; background:var(--line); overflow:hidden; accent-color:currentColor }
+.rw-breakdown progress::-webkit-progress-bar {background:var(--line)}
+.rw-breakdown progress::-webkit-progress-value {background:currentColor;border-radius:6px}
+.rw-breakdown progress::-moz-progress-bar {background:currentColor;border-radius:6px}
+.rw-line {border-block-end:1px dashed var(--line-strong)}
+.rw-detail {padding:16px 19px 6px; border-top:1px solid var(--line)}
+.rw-detail p {margin:4px 0}
+.rw-detail a {display:inline-flex;gap:7px; align-items:center;font-size:13px;min-height:44px; color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.rw-note {margin:0;padding:5px 19px 14px;font-size:12px}
+.rw-reference>summary { padding-block:14px; font-weight:550; cursor:pointer }
+.rw-records {margin-top:10px}
+.rw-inputs {gap:8px}
+.rw-inputs input {flex:2 1 170px}
+.rw-inputs select {flex:1 1 100px}
+#copilot .rw-inputs .input {width:100%;min-height:44px}
+.rw-table-actions {padding-block:6px;gap:2px}
+.rw-table-actions .faint {margin-inline:auto;padding-inline:4px}
+.rw-table-actions .studio-act:disabled {opacity:.6}
+.rw-grid {min-width:0}
+.rw-records :is(td,th):first-child {width:54px;min-width:46px;text-align:center;vertical-align:middle;padding:0}
+.rw-records td:first-child label {display:grid; place-items:center; height:46px;cursor:pointer}
+.rw-records input[type=checkbox] {height:18px; width:18px;accent-color:var(--ink);margin:0;cursor:pointer}
+.rw-records tbody tr[data-checked=true] {background:var(--surface-2); color:var(--ink)}
+.rw-records tbody tr[data-checked=true] td:first-child {border-inline-start:2px solid var(--ink)}
+.rw-records .studio-table th {padding:0;white-space:nowrap;vertical-align:middle;font-size:12px;z-index:1}
+.rw-records th .studio-act {padding-inline:10px; text-align:start;width:100%;border:0;white-space:nowrap}
+#copilot .rw-records th .studio-act:focus-visible {outline-offset:-3px}
+.rw-records th[aria-sort] button {color:var(--ink)}
+.rw-records td:not(:first-child) {vertical-align:middle;overflow-wrap:anywhere;min-width:112px}
+@container (max-width:395px) {
+  .rw-breakdown button { gap:7px; grid-template-columns:minmax(0,1.55fr) minmax(12px,.7fr) auto }
+  .rw-controls,.rw-table-actions {justify-content:space-between;gap:4px}
+  .rw-controls>div {flex:1 0 100%;justify-content:space-around}
+  .rw-controls button,.rw-table-actions .studio-act {flex:1 1 auto;padding-inline:6px;font-size:12px}
+  .rw-table-actions .faint {order:2}
+  .rw-summary {padding:10px 13px}
+  .rw-modes button {min-width:0;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce) {
+ .rw-summary svg g,.rw-pipeline button,.rw-records .studio-act {transition:none}
+ .rw-pipeline:is(:hover,:focus-within) svg g {translate:none}
+}
+
+.rw-key {display:none}
+@container (max-width:470px) {
+ .rw-records .studio-table table,.rw-records .studio-table :is(thead,tbody) {display:block;min-width:0}
+ .rw-records thead tr {display:flex;align-items:center;flex-wrap:wrap;gap:0; padding:3px;background:var(--surface-2)}
+ .rw-records .studio-table th {position:static;display:block; min-width:0;white-space:normal;overflow-wrap:anywhere;border:0;max-width:100%}
+ .rw-records .studio-table th:first-child {position:absolute;clip-path:inset(50%);width:1px;height:1px;min-width:0;overflow:hidden}
+ .rw-records th .studio-act {font-size:12px;white-space:normal;min-width:44px;padding-inline:7px}
+ .rw-records .studio-table tbody tr {position:relative; display:grid;min-height:52px;gap:3px;padding:9px 10px;padding-inline-start:48px; border-top:1px solid var(--line)}
+ .rw-records .studio-table td:not(:first-child) {display:flex;direction:inherit; gap:6px; align-items:baseline; justify-content:space-between; border:0; font-size:13px;min-width:0;padding:0; text-align:end;unicode-bidi:plaintext}
+ .rw-records .studio-table td:first-child {position:absolute;display:block;inset-inline-start:0;top:1px;border-block:0; width:46px}
+ .rw-records .studio-table td a {display:inline-flex;align-items:center;min-height:44px}
+ .rw-key {display:block;color:var(--muted); font-size:12px;max-width:42%; flex:none; text-align:start; overflow-wrap:anywhere}
+}
+@media(max-width:710px) {
+ #copilot .studio-bar {gap:5px;padding-inline:8px}
+ #copilot .studio-bar h1 {white-space:nowrap; flex:none;letter-spacing:normal}
+ #copilot #cp-org {min-width:0;min-height:44px;flex:1 1 auto}
+ #copilot .studio-bar .btn {width:44px; height:44px; flex:none; min-height:44px; position:relative; padding:0}
+ #copilot .studio-bar .btn .ico {height:19px;width:19px}
+ #copilot .studio-bar .studio-action-label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ #cp-waiting-count {position:absolute;inset-inline-end:-2px;top:-3px; background:var(--ink);color:var(--surface);border-radius:20px;min-width:17px; font-size:11px;padding:0 3px}
+ #copilot .studio-switch button {min-height:44px}
+ #copilot #cp-evidence header .btn,#copilot #cp-evidence summary {min-height:44px}
+}
+@media(max-width:345px) {
+ #copilot .studio-bar {gap:3px;padding-inline:5px}
+ #copilot .studio-bar h1 {font-size:13px}
+ #copilot .studio-switch {padding-inline:2px}
+ #copilot .studio-switch button {font-size:11.5px;gap:3px}
+}
+
+#cp-priorities:not([hidden]) {display:flex; flex-wrap:wrap; gap:8px; margin-block:20px}
+#cp-priorities a {flex:1 1 170px;min-height:52px;display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:13px}
+#cp-priorities bdi {background:var(--surface-2); border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+#cp-priorities a span:last-child {margin-inline-start:auto}
+#cp-priorities a:hover {border-color:var(--ink)}
+#cp-priorities a:is(:focus-visible,:hover) bdi {background:var(--ink);color:var(--surface)}
+
+#cp-recovery:not([hidden]) {
+  display: grid;
+  gap: 10px;
+  margin-block: 18px;
+  padding: clamp(14px, 2.4vw, 22px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#cp-recovery :is(h3, p, ul) { margin: 0 }
+#cp-recovery h3 { font-size: 1rem }
+#cp-recovery p { line-height: 1.75; text-wrap: pretty }
+#cp-recovery summary { padding-block: 10px; cursor: pointer; font-weight: 550 }
+#cp-recovery ul { list-style: none; padding: 0 }
+#cp-recovery li, #cp-recovery .cp-check-state {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#cp-recovery li {
+  padding-block: 9px;
+  border-block-start: 1px solid var(--line);
+}
+#copilot #cp-recovery :is(.btn,summary), #copilot #cp-draft { min-height:44px; block-size:auto; white-space:normal }
+#cp-recovery bdi { font: .85rem ui-monospace, monospace; min-width: 0 }
+#cp-recovery :is(time, [role=status]) { color: var(--muted); font-size: 13px }
+#cp-recovery time { margin-inline-start: auto }
+#cp-recovery [data-action-reply] {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 10px;
+  font-weight: 600;
+}
+#cp-recovery button[data-show-step] { max-inline-size: 100%; white-space: normal }
+#cp-steps [data-seq]:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  scroll-margin-block: 12px;
+}
+
+
+/* One private calendar read, switchable between the saved time zone and UTC. */
+.cp-meetings {
+  margin-block: 16px;
+  border-block: 1px solid var(--line);
+  padding-block: 18px 8px;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+.cp-meetings h3 { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 620 }
+.cp-agenda-tools, .cp-agenda-clocks, .cp-agenda-interval { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.cp-agenda-tools { justify-content: space-between; margin-block: 10px; gap: 4px 14px }
+.cp-meetings ol { list-style: none; padding: 0; margin: 0 }
+.cp-meetings li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 18px; align-items: center; padding-block: 14px; border-top: 1px solid var(--line) }
+.cp-meetings li bdi { font-size: 15px; font-weight: 570; overflow-wrap: anywhere }
+.cp-meetings li small, .cp-agenda-total, .cp-agenda-interval span { display: block; font-size: 13px; color: var(--muted) }
+.cp-agenda-interval { font-size: 13px; font-variant-numeric: tabular-nums }
+.cp-agenda-interval time { unicode-bidi: isolate; white-space: nowrap }
+.cp-agenda-clocks button { border: 1px solid transparent; border-radius: 7px; color: var(--muted); padding-inline: 10px; min-height: 44px; font: inherit; font-size: 13px; background: transparent; cursor: pointer }
+.cp-agenda-clocks button:is(:hover,:focus-visible) { border-color: var(--line-strong); color: var(--ink) }
+.cp-agenda-clocks button[aria-pressed=true] { color: var(--surface); background: var(--ink) }
+.cp-meetings > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 4px }
+.cp-agenda-label { min-width: 0 }
+.cp-overlap { display: inline-block; margin-inline-start: 8px; font-size: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+.cp-agenda-clocks { max-width: 100% }
+#copilot .cp-zone-other { width: auto; max-width: 172px; min-height: 44px; font-size: 13px }
+#copilot .cp-agenda-interval { max-inline-size: 100%; font-variant-numeric: tabular-nums; font-size: 14px }
+@container (max-width: 365px) {
+  .cp-meetings li:has(.cp-agenda-interval small) { grid-template-columns: minmax(0,1fr) }
+}
+@container (max-width: 525px) {
+  .cp-meetings li { padding-block: 12px; gap: 8px }
+  .cp-agenda-interval { gap: 4px 7px }
+  .cp-agenda-tools { row-gap: 8px }
+  .cp-agenda-clocks { flex: 1 1 100% }
+  #copilot .cp-agenda-clocks .cp-zone-other { flex: 1; min-width: 100px }
+  .cp-meetings li bdi { font-size: 14px }
+}
+
+/* The totals represent the complete library. Filters work on the displayed page. */
+.cp-library {
+  margin-block: 16px;
+  border-block: 1px solid var(--line);
+  padding-block: 18px 8px;
+  min-inline-size: 0;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.cp-library h3 { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 620 }
+.cp-library-totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 18px; gap: 12px }
+.cp-library-totals div { display: flex; flex-direction: column; justify-content: space-between; gap: 2px }
+.cp-library-totals div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 16px }
+.cp-library-totals dt, .cp-library small, .cp-library p.muted { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 }
+.cp-library-totals dd { font-size: 24px; line-height: 1.45; margin: 0 }
+.cp-library-filters { display: flex; flex-wrap: wrap; align-items: center; margin-block: 12px; gap: 6px }
+.cp-library-filters button {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  padding-inline: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cp-library-filters button:is(:hover,:focus-visible) { border-color: var(--line-strong); color: var(--ink) }
+.cp-library-filters button[aria-pressed=true] { color: var(--surface); background: var(--ink) }
+.cp-library ol { padding: 0; margin-block: 10px 0; list-style: none }
+.cp-library li { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(112px,30%); gap: 8px 20px; border-block-start: 1px solid var(--line); padding-block: 12px; overflow-wrap: anywhere }
+.cp-library li small { display: block }
+.cp-library-meter { display: flex; align-items: center; gap: 12px; font-size: 14px }
+.cp-library-meter bdi { text-align: end; min-inline-size: 5ch }
+.cp-library progress { appearance: none; display: block; flex: 1; min-inline-size: 0; inline-size: 100%; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); height: 5px; accent-color: var(--ink) }
+.cp-library progress::-webkit-progress-bar { background: var(--line) }
+.cp-library progress::-webkit-progress-value { background: var(--ink); border-radius: 4px }
+.cp-library progress::-moz-progress-bar { background: var(--ink); border-radius: 4px }
+.cp-library > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 4px }
+@container (max-width: 400px) {
+  .cp-library li { grid-template-columns: minmax(0,1fr) }
+  .cp-library-totals { gap: 6px }
+  .cp-library-totals div + div { padding-inline-start: 7px }
+  .cp-library-totals dt { overflow-wrap: anywhere }
+  .cp-library-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .cp-library-filters button { padding-inline: 4px; overflow-wrap: anywhere }
+}
+
+/* Scheduling questions stay editable in the current conversation. */
+.cp-time-draft { inline-size: 100%; margin-block: -10px 16px; border-block: 1px solid var(--line); container-type: inline-size }
+.cp-time-draft summary { padding-block: 11px; cursor: pointer; font-size: 14px; line-height: 1.6; min-height: 44px; font-weight: 560 }
+.cp-time-fields { display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; padding-block: 10px 18px }
+.cp-time-fields label { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; font-size: 14px; color: var(--ink-2) }
+.cp-time-fields .input { inline-size: 100%; min-inline-size: 0; min-block-size: 44px; color: var(--ink); border-color: var(--line-strong); background: var(--paper); font-size: 16px }
+.cp-time-fields small { line-height: 1.65; font-size: 13px }
+.cp-time-fields .btn { justify-self: end; min-block-size: 44px }
+@container (max-width: 520px) {
+  .cp-time-fields { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .cp-time-fields .btn { justify-self: stretch }
+}
+
+/* Private application and opportunity lists use the same status vocabulary as Jooya. */
+.cp-job-tracker { min-inline-size: 0; container-type: inline-size; margin-block: 16px; border-block-start: 1px solid var(--line); padding-block: 18px 6px }
+.cp-job-tracker h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; font-size: 17px; font-weight: 620; line-height: 1.65 }
+.cp-job-tracker h3 span { font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums }
+.cp-job-filters { display: grid; grid-template-columns: minmax(0,1fr) minmax(160px,33%); gap: 10px; margin-block: 14px 8px }
+.cp-job-filters .input { background: var(--paper); color: var(--ink); min-inline-size: 0; inline-size: 100%; min-block-size: 44px; font-size: 16px }
+.cp-job-tracker ol { margin: 8px 0; list-style: none; padding: 0 }
+.cp-job-tracker li { border-block-start: 1px solid var(--line) }
+.cp-job-tracker li > :is(a,div) { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; padding-block: 12px; min-block-size: 48px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere }
+.cp-job-tracker li > a:is(:hover,:focus-visible) > div > bdi { text-decoration: underline; text-underline-offset: 4px }
+.cp-job-tracker li small, .cp-job-tracker li span { display: block; color: var(--muted); font-size: 13px }
+.cp-personal-review a { min-height:44px; max-width:100%; gap:10px; margin-block-start:10px; white-space:normal; text-align:start }
+.cp-personal-review .step-mark { flex:none; width:22px; height:22px }
+.cp-personal-review a:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.cp-job-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px }
+.cp-job-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 4px }
+@container (max-width: 422px) {
+  .cp-job-filters { grid-template-columns: minmax(0,1fr) }
+  .cp-job-tracker li > :is(a,div) { align-items: flex-start; flex-direction: column }
+}
+
+/* These figures remain useful when an assistant cannot finish its summary. */
+#cp-sources {
+  margin-block: 20px;
+  padding-inline: clamp(10px, 3vw, 20px);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#cp-sources[hidden], #cp-brief a[hidden] { display: none }
+#cp-sources summary {
+  min-height: 50px; display: flex; gap: 10px; cursor: pointer; align-items:center;
+  list-style:none; font-size: 15px; font-weight: 610; color:var(--ink);
+}
+#cp-sources summary::-webkit-details-marker { display:none }
+#cp-sources summary::after {
+  content:""; inline-size: 7px; block-size: 7px; margin-inline: auto 5px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); flex:none;
+}
+#cp-sources[open] summary::after { transform: rotate(225deg) }
+#cp-sources .source-count { font:inherit; color:var(--muted); font-variant-numeric:tabular-nums }
+#cp-sources .source-status, #cp-sources .source-note { font-size:13px; color:var(--muted); margin:0 0 12px }
+#cp-sources .source-picker { display:flex; flex-wrap:wrap; gap: 6px; margin-block:4px 16px }
+#cp-sources button {
+  font:inherit; font-size:13px; font-weight:550; text-align:start; display:inline-flex;
+  justify-content:center; gap:8px; align-items:center; padding:7px 12px; min-height:44px; min-width:44px;
+  max-width:100%; border-radius:9px; border:1px solid var(--line); background:transparent;
+  color:var(--muted); cursor:pointer;
+}
+#cp-sources button:hover { border-color:var(--line-strong); color:var(--ink) }
+#cp-sources button[aria-pressed="true"] { background:var(--surface); border-color:var(--ink); color:var(--ink) }
+#cp-sources :is(a,button,summary):focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+#cp-sources dl { padding:0; margin:0 0 10px }
+#cp-sources dl>div {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; justify-content:space-between;
+  border-block-start:1px solid var(--line); padding-block:9px;
+}
+#cp-sources dt { font-size:14px; color:var(--muted); font-weight:450 }
+#cp-sources dd { font-variant-numeric:tabular-nums; margin:0; margin-inline-start:auto; font-size:19px; font-weight:570 }
+#cp-sources a { min-height:44px; display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:580; margin-block-end:6px }
+#copilot #cp-brief .row :is(button,a) { min-height:44px }
