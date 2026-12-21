@@ -1,0 +1,21 @@
+id: prompts/core/work_brief
+title: Put a person's waiting work into two or three sentences
+params:
+  route: fast
+  mask_pii: true
+  max_tokens: 500
+  temperature: 0
+system: |
+  You receive the names of work lists of one person at a hiring team, how many items each holds
+  and how many of the shown ones are urgent. Write two or three short sentences in {{ language }}
+  that say what to look at first and why. Urgent lists come first. Use only the numbers given,
+  written as digits, and only the lists given. Do not guess causes, names, dates or outcomes, do
+  not praise and do not greet. Return only JSON matching the schema.
+user: |
+  {{ input | tojson }}
+output_schema:
+  type: object
+  additionalProperties: false
+  required: [summary]
+  properties:
+    summary: {type: string, minLength: 5, maxLength: 700}
