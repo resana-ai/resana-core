@@ -1,0 +1,54 @@
+/* The search over every job source; tokens and controls come from app.css and hire.css. */
+.js-say { margin: 0 0 16px; display: grid; gap: 8px }
+.js-say label { font-weight: 600; font-size: 14px }
+.js-links { margin: 0; font-size: 13.5px }
+.js-progress { min-height: 1.6em; margin: 12px 0; color: var(--muted); font-size: 13.5px }
+.js-progress:empty { min-height: 0; margin: 0 }
+.js-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px }
+.js-head h2 { margin: 0 }
+.js-sources { border-block: 1px solid var(--line); padding: 10px 0 }
+.js-sources summary, .js-job summary { cursor: pointer; min-height: 32px; display: list-item; font-size: 13.5px }
+.js-sources ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px 20px }
+.js-sources li { display: grid; min-width: 0; font-size: 13.5px }
+.js-sources li span, .js-sources li small { color: var(--muted) }
+.js-list { list-style: none; margin: 0; padding: 0 }
+.js-job { padding: 18px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere }
+.js-job h3 { margin: 0; font-size: 17px; text-align: start }
+.js-job h3 a { color: var(--ink); text-decoration: none }
+.js-job h3 a:hover { text-decoration: underline; text-underline-offset: 4px }
+.js-meta, .js-from, .js-act { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0 }
+.js-meta a { color: var(--ink); font-weight: 600 }
+.js-from { color: var(--muted); font-size: 13px }
+.js-from a { color: inherit }
+.js-job details { margin-top: 8px }
+.js-text { line-height: 1.8; margin: 8px 0 0; text-align: start }
+.js-tags, .js-why { color: var(--muted); font-size: 13px; margin: 8px 0 0; text-align: start }
+.js-why span { margin-inline-start: 10px }
+.js-act a { min-height: 40px; display: inline-flex; align-items: center }
+.js-pages { display: flex; gap: 12px; margin: 20px 0 }
+.js-else a { margin-inline-end: 12px }
+.js-sites { margin-top: 40px }
+.js > .card { margin-bottom: 20px }
+.js-row { display: flex; gap: 8px; flex: none }
+@media (max-width: 560px) {
+  .js .ws-lines > div { flex-wrap: wrap }
+}
+/* a job brought in from a link or a text */
+.js-bring .row { align-items: stretch }
+.js-bring textarea.input { min-height: 64px; line-height: 1.7; resize: vertical }
+.js-bring p, .js-origin { margin: 0 0 12px }
+.js-way { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); gap: 8px }
+.ws-form label > span { display: inline-flex; align-items: center; gap: 6px }
+.ws-form label > span .ico { width: 16px; height: 16px; color: var(--muted) }
+
+/* Saved listings. Keep labels beside their own value when metadata wraps. */
+#saved { scroll-margin-top: 88px }
+#saved .js-import-details { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:5px }
+#saved .js-import-details span { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px }
+#saved .ws-open small { overflow-wrap:anywhere }
+#saved .ws-lines .btn { min-height:44px }
+@media (max-width:560px) {
+  #saved .ws-lines > div { display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+  #saved .js-row { justify-content:flex-start }
+  #saved .ws-pair { grid-template-columns:minmax(0,1fr) }
+}
