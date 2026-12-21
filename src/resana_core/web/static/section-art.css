@@ -1,0 +1,83 @@
+/* Isometric scenes (static/iso.js, built from scripts/iso) in public, workspace and account headers. */
+.with-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);gap:clamp(16px,3vw,50px);align-items:center;min-width:0}
+.with-art>div:first-child{min-width:0}
+.with-art :is(h1,h2){overflow-wrap:anywhere}
+.with-art .panel-head,.with-art .queue-heading{display:flex;align-items:flex-start;flex-direction:column;gap:16px}
+.with-art .row{flex-wrap:wrap}
+.with-art .section-sub{margin-block:10px 4px}
+.manual-intro.with-art{grid-template-columns:minmax(0,1fr) minmax(0,49%)}
+.art-map{margin:0;width:min(110%,calc(100% + 2.5rem),calc(100vw - 1.25rem));min-width:0;max-width:737px;justify-self:center;text-align:start;color:var(--ink)}
+:root,.auth-art,.board-hero{--art-ink:#fff;--art-paper:#101010;--art-depth:#595959;--art-tint:#2f2f2f;--art-accent:#dcdcdc}
+[data-theme=light]{--art-ink:#090909;--art-paper:#fff;--art-depth:#929292;--art-tint:#d9d9d9;--art-accent:#252525}
+.iso-scene { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.iso-scene[data-turning] { cursor: grabbing; }
+.iso-scene path { stroke: var(--art-ink); stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.iso-scene :is(.iso-left, .iso-right, .iso-up) { stroke: none; }
+.iso-scene .iso-cap.iso-paper { fill: var(--art-paper); }
+.iso-scene :is(.iso-left, .iso-up).iso-paper { fill: var(--art-tint); }
+.iso-scene .iso-right.iso-paper { fill: var(--art-depth); }
+.iso-scene .iso-cap.iso-tint { fill: var(--art-tint); }
+.iso-scene :is(.iso-left, .iso-up).iso-tint { fill: color-mix(in srgb, var(--art-tint), var(--art-depth) 45%); }
+.iso-scene .iso-right.iso-tint { fill: var(--art-depth); }
+.iso-scene .iso-cap.iso-depth { fill: var(--art-depth); }
+.iso-scene :is(.iso-left, .iso-right, .iso-up).iso-depth { fill: color-mix(in srgb, var(--art-depth), var(--art-paper) 35%); }
+.iso-scene :is(.iso-cap, .iso-left, .iso-right, .iso-up).iso-accent { fill: var(--art-accent); }
+.iso-scene .iso-right.iso-accent { fill: color-mix(in srgb, var(--art-accent), var(--art-depth) 45%); }
+.iso-scene .iso-left.iso-accent { fill: color-mix(in srgb, var(--art-accent), var(--art-depth) 20%); }
+.iso-scene .iso-mark { stroke-width: 1; }
+.iso-scene .iso-bold { stroke-width: 2.2; }
+.iso-scene .iso-dash { stroke-dasharray: 1.5 4.5; opacity: .5; }
+.iso-scene .iso-fill-paper { fill: var(--art-paper); }
+.iso-scene .iso-fill-tint { fill: var(--art-tint); }
+.iso-scene .iso-fill-depth { fill: var(--art-depth); }
+.iso-scene .iso-fill-accent { fill: var(--art-accent); }
+.iso-scene .iso-fill-ink { fill: var(--art-ink); }
+.iso-scene .iso-when-on { visibility: hidden; }
+.iso-scene .iso-piece[data-on] .iso-when-on { visibility: visible; }
+.iso-scene .iso-piece[data-key] { cursor: pointer; }
+.iso-scene .iso-piece[data-key][data-on] .iso-cap { fill: var(--art-accent); }
+.iso-scene .iso-piece[data-key][data-on] .iso-mark { stroke: var(--art-paper); }
+.iso-scene .iso-piece[data-near] :is(.iso-edge, .iso-cap) { stroke-width: 1.7; }
+.iso-scene .iso-piece[data-key]:hover .iso-cap { fill: color-mix(in srgb, var(--art-accent), var(--art-tint) 45%); }
+a .iso-scene,.auth-art .iso-scene{cursor:pointer}
+@media(forced-colors:active){.iso-scene path{stroke:CanvasText}}
+.art-sheet{position:relative;isolation:isolate;container-type:inline-size;direction:ltr}
+.art-key{position:absolute;min-width:44px;min-height:44px;justify-content:center;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:.42em;padding:4px 10px 4px 4px;border:1px solid var(--line-strong);border-radius:100px;background:var(--paper);color:var(--ink);font-size:clamp(11px,2.5cqw,14px);font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none}
+html[dir=rtl] .art-key{direction:rtl;padding:4px 4px 4px 10px}
+.art-sheet:not(:has([data-live])) .art-key{position:static;transform:none;margin:4px}
+.art-key i{font:400 1.13em/1 system-ui;display:grid;place-items:center;width:1.5em;height:1.5em;border:1px solid var(--line-strong);border-radius:100%;flex:none}
+.art-key:is(.hot,:hover,:focus-visible){border-color:var(--ink)}
+.art-key:is(.hot,:hover,:focus-visible) i{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.art-key:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.art-map>.art-sheet :is(.art-key,.art-zoom){scroll-margin-block-start:100px}
+.art-zoom{position:absolute;bottom:0;right:0;display:inline-flex;align-items:center;justify-content:center;color:inherit;background:transparent;cursor:pointer;border:1px solid var(--line-strong);border-radius:7px;width:44px;height:44px;padding:10px}
+.art-sheet:not([data-zoom-ready]) .art-zoom{display:none}
+.art-sheet:not(:has(svg[data-live])){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;direction:inherit}
+.art-sheet:not(:has(svg[data-live])) .art-key{max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:0}
+@media (scripting:none){.art-sheet .iso-scene{display:none}}
+.art-zoom:hover{border-color:currentColor}
+.art-zoom svg:last-child,dialog[open] .art-zoom svg:first-child{display:none}
+dialog[open] .art-zoom svg:last-child{display:block}
+.art-map dialog{background:var(--paper);color:var(--ink);padding:min(4vw,42px);width:min(100vw,120vh,1250px);max-width:100vw;max-height:100dvh;margin:auto;border:1px solid var(--line);border-radius:16px}
+.art-map dialog::backdrop{background:#000d}
+body:has(.art-map dialog[open]){overflow:hidden}
+.art-map dialog .art-key{font-size:clamp(12px,2vw,17px)}
+/* Keep headings, filters and form destinations clear of the sticky top bar too. */
+.art-destination,:is(.manual-body li,.shell section,.shell div):target,
+:where(main:has([data-art])) :target{scroll-margin-block-start:100px}
+.manual-body li:target{outline:1px solid var(--line-strong);outline-offset:6px;border-radius:6px}
+@media(max-width:850px){
+ .with-art,.manual-intro.with-art{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ .art-map{max-width:500px}
+ .art-sheet{margin-block:6px}
+}
+
+/* Signs of headings and the device beside a page's title (scripts/iso/core.ts). */
+.signed { display: flex; align-items: center; gap: 10px; }
+.section-sign { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(160deg, var(--surface-2, var(--surface)), var(--surface)); color: var(--ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07); transition: transform .18s ease-out; }
+.section-sign svg { width: 16px; height: 16px; stroke-width: 1.75; }
+.card:hover > .signed .section-sign, .signed:hover .section-sign { transform: translateY(-1px) rotate(-4deg); }
+.with-device { display: flex; align-items: center; gap: 14px; }
+.title-device { flex: none; width: 136px; height: auto; margin: -14px 0 -10px; }
+@media (max-width: 640px) { .title-device { display: none; } }
+@media (prefers-reduced-motion: reduce) { .section-sign { transition: none; transform: none !important; } }
