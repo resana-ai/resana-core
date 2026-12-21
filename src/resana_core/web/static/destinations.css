@@ -1,0 +1,140 @@
+.destinations {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.destinations [hidden] { display: none !important }
+.destinations :is(section, details) { min-width: 0; scroll-margin-top: 94px }
+.destinations > section + section { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line) }
+.destinations :is(h1, h2, h3, p, form) { margin: 0 }
+.destinations h2 { display: flex; align-items: center; gap: 9px; font-size: clamp(17px, 2vw, 21px); font-weight: 610 }
+.destinations h3 { color: var(--ink); font-size: 14px; line-height: 1.55; font-weight: 570 }
+.destinations p { font-size: 13.5px; line-height: 1.9; color: var(--muted); margin-top: 6px }
+.destinations :is(h2, .dest-line) + p { max-width: 74ch }
+.destinations .section-sub { font-size: 15px }
+.destinations small, .destinations code { color: var(--muted); font-size: 12px }
+.destinations code { unicode-bidi: isolate; font-family: ui-monospace, SFMono-Regular, Consolas, monospace }
+.destinations .ico { width: 18px; height: 18px; flex: none }
+.destinations :is(button, select, summary, input, a):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
+.destinations a { text-decoration-color: var(--line-strong); text-underline-offset: 4px }
+.destinations a:hover { text-decoration-color: currentColor }
+.destinations .dest-return, .dest-index a, .dest-actions button, .dest-empty, .dest-note,
+.dest-line, .dest-state, .destinations summary, .dest-tools, .dest-bulk, .dest-toggle,
+.dest-actions, .dest-options label, .dest-find, .dest-footer {
+  display: flex; align-items: center; gap: 9px;
+}
+.destinations .dest-return { width: fit-content; font-size: 13px; color: var(--muted); margin-bottom: 12px; text-decoration: none }
+.destinations .dest-return:hover { color: var(--ink) }
+.dest-index { display: flex; flex-wrap: wrap; gap: 0 24px; border-block: 1px solid var(--line) }
+.dest-index a { padding-block: 12px; text-decoration: none; color: var(--ink-2); font-size: 13px; font-weight: 540 }
+.dest-index a:hover { color: var(--ink); box-shadow: inset 0 -2px currentColor }
+.dest-index b { font-size: 12px; font-weight: 470; color: var(--muted) }
+.destinations .dest-note { align-items: flex-start; margin: 10px 0 18px; font-size: 13px }
+.dest-note .ico { margin-block-start: 3px }
+.destinations .dest-empty {
+  flex-wrap: wrap; padding: 22px; border: 1px dashed var(--line-strong); border-radius: var(--radius);
+  font-size: 13px; color: var(--muted); margin-top: 16px;
+}
+.dest-empty a { color: var(--ink); margin-inline-start: auto }
+.dest-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 12px }
+.dest-card:target { border-color: var(--muted) }
+.destinations summary { list-style: none; cursor: pointer; border-radius: var(--radius); min-height: 44px; padding: 15px 18px; gap: 13px }
+.destinations summary::-webkit-details-marker { display: none }
+.destinations summary:hover { background: var(--surface-2) }
+.dest-label, .dest-when { min-width: 0; display: grid; gap: 2px; line-height: 1.55 }
+.dest-label { flex: 1 }
+.dest-label strong { font-weight: 570 }
+.dest-state { font-size: 12px; gap: 5px; line-height: 1.65; justify-self: start; color: var(--muted) }
+.dest-state .ico { width: 14px; height: 14px }
+.dest-state:is([data-state=enabled],[data-state=sent]) { color: var(--ink); font-weight: 580 }
+.dest-state[data-state=failed] { border: 1px dashed var(--muted); color: var(--ink); padding: 2px 8px; border-radius: 6px }
+.dest-chevron {
+  width: 7px; height: 7px; border-bottom: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg);
+  color: var(--muted); margin: 0 3px 4px; flex: none;
+}
+.destinations details[open] > summary .dest-chevron { transform: rotate(-135deg); margin-block: 4px 0 }
+.dest-logo, .dest-symbol { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; flex: none }
+.dest-logo { background: white; border: 1px solid #e2e2e2 }
+.dest-symbol { color: var(--muted); border: 1px solid var(--line-strong) }
+.dest-body { padding: 0 18px 16px; border-top: 1px solid var(--line) }
+.dest-tools { margin: 16px 0; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted) }
+.dest-find { min-height: 42px; padding: 0 11px; border: 1px solid var(--line-strong); background: var(--paper); border-radius: 9px; flex: 1 1 215px; min-width: 0 }
+.dest-find input[type=search] {
+  min-width: 0; flex: 1; width: 100%; border: 0; font: inherit; font-size: 13px; padding: 5px 0;
+  background: transparent; outline: none; color: var(--ink); box-shadow: none;
+}
+.dest-find input::placeholder { color: var(--faint); opacity: 1 }
+.dest-find:focus-within { border-color: var(--ink); box-shadow: var(--ring) }
+.dest-tools select.input { width: auto; flex: 0 1 auto; min-height: 42px; padding-block: 6px; font-size: 13px; cursor: pointer; color: var(--ink) }
+.dest-groups { border-top: 1px solid var(--line) }
+.dest-groups details { border-bottom: 1px solid var(--line) }
+.dest-groups summary { padding: 8px 5px; font-size: 14px; gap: 10px }
+.dest-groups summary b { flex: 1; font-weight: 540 }
+.dest-groups summary img { flex: none; object-fit: contain }
+.dest-bulk { margin: 0 4px 6px; flex-wrap: wrap; gap: 0 18px }
+.dest-bulk button { background: none; border: none; color: var(--muted); font: inherit; font-size: 12px; min-height: 34px; padding: 0; cursor: pointer }
+.dest-bulk button:hover, .dest-bulk button:focus-visible { text-decoration: underline; text-underline-offset: 4px; color: var(--ink) }
+.dest-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 3px 8px; margin-bottom: 12px }
+.dest-options label { min-height: 38px; cursor: pointer; padding: 6px; border-radius: 7px }
+.dest-options label:hover { background: var(--surface-2) }
+.dest-trigger { display: grid; gap: 2px; min-width: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2) }
+.dest-trigger code { font-size: 11.5px; text-align: match-parent }
+.dest-options input:checked + .dest-trigger > span { color: var(--ink); font-weight: 580 }
+.destinations input[type=checkbox] { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; flex: none; cursor: pointer }
+.dest-toggle { font-size: 13px; color: var(--ink); cursor: pointer; min-height: 34px }
+.dest-actions { padding-top: 16px; flex-wrap: wrap }
+.dest-actions .btn { justify-content: center; border-radius: 8px; gap: 7px; font-size: 13px; min-height: 40px }
+.dest-actions [value=test] { margin-inline-start: auto }
+.destinations .dest-hint { margin-top: 12px; font-size: 12px }
+.destinations .dest-hint[data-changed] { color: var(--ink) }
+.destinations [aria-busy=true] .dest-actions { pointer-events: none; opacity: .65 }
+
+.dest-line { justify-content: space-between; flex-wrap: wrap }
+.dest-line a { font-size: 13px }
+.dest-history { padding: 0; list-style: none; margin: 0; max-height: 440px; overflow-y: auto }
+.dest-history li {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(84px, auto) minmax(148px, auto);
+  font-size: 13px; gap: 16px; padding: 12px 3px; border-top: 1px solid var(--line);
+}
+.dest-when { text-align: end; font-size: 12px }
+.dest-directory { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); gap: 10px }
+.dest-directory article {
+  display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: 1fr auto;
+  align-items: start; gap: 12px; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+}
+.dest-directory article:focus-within { border-color: var(--muted) }
+.dest-directory article[data-configured=true] { border-color: var(--line-strong) }
+.dest-footer {
+  padding-top: 10px; grid-column: 1/-1; flex-wrap: wrap; justify-content: space-between;
+  color: var(--muted); font-size: 12px; border-top: 1px solid var(--line);
+}
+.dest-footer a { color: var(--ink); padding-block: 3px }
+
+@media (max-width: 640px) {
+  .destinations { gap: 16px }
+  .dest-index { display: grid; gap: 0 }
+  .dest-index a { min-height: 42px; padding-block: 5px }
+  .dest-index a + a { border-top: 1px solid var(--line) }
+  .dest-index b { margin-inline-start: auto }
+  .destinations > section + section { margin-top: 7px; padding-top: 14px }
+  .destinations .dest-empty { padding: 16px }
+  .dest-card > summary { gap: 8px; padding: 12px }
+  .dest-body { padding: 0 12px 12px }
+  .dest-tools { gap: 8px 12px; margin-block: 12px; justify-content: space-between }
+  .dest-find { flex-basis: 100% }
+  .dest-find input[type=search] { font-size: 16px }
+  .dest-actions .btn { flex: 1 1 auto }
+  .dest-actions [value=save] { flex-basis: 100% }
+  .dest-options label { min-height: 43px }
+  .dest-history li { grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px }
+  .dest-when { grid-column: 1/-1; display: flex; justify-content: space-between; color: var(--muted); flex-wrap: wrap }
+  .dest-history .dest-state { align-self: start }
+}
+@media (max-width: 390px) {
+  .dest-card > summary .dest-symbol { display: none }
+  .dest-card > summary .dest-logo { width: 30px; height: 30px }
+  .dest-card > summary .dest-state { font-size: 11px }
+}
