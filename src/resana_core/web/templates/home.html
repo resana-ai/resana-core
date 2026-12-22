@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sign %}
+{% set marks = {"approvals":"check","meetings":"date","followups":"chat","applicants":"inbox","agents":"bot","automations":"bolt","notices":"bell","applications":"send"} %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'میز کار' if fa else 'My work' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/workspace.css">
+<div class="stack">
+<header class="row spread">
+  <div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ t.datetime(now, user.timezone) }}{% if org %} · <bdi>{{ org.name_en if not fa and org.name_en else org.name }}</bdi>{% endif %}</p></div>
+  <div class="row">
+    {% if orgs|length > 1 %}<form method="get"><select class="input" name="org" data-autosubmit aria-label="{{'سازمان' if fa else 'Organization'}}">{% for o in orgs %}<option value="{{o.id}}" {{'selected' if o.id==org.id}}>{{o.name_en if not fa and o.name_en else o.name}}</option>{% endfor %}</select></form>{% endif %}
+    {% if org %}<a class="btn secondary" href="/home/brief?org={{org.id}}">{{icon('page')}}{{'خلاصهٔ کار' if fa else 'Work brief'}}</a>{% endif %}
+  </div>
+</header>
+{{ alerts(notice=notice) }}
+<form class="ws-find" method="get" action="/search" role="search">{% if org %}<input type="hidden" name="org" value="{{org.id}}">{% endif %}
+  <input class="input" type="search" name="q" minlength="2" maxlength="80" required aria-label="{{'جست‌وجو در سازمان' if fa else 'Search the organization'}}" placeholder="{{'نام آگهی، متقاضی، همکار، دستیار…' if fa else 'A job, applicant, colleague or assistant'}}">
+  <button class="btn secondary" type="submit" data-keep>{{icon('search')}}{{'جست‌وجو' if fa else 'Search'}}</button></form>
+{% if first %}
+<section class="card" aria-labelledby="first-title"><h2 id="first-title" class="signed">{{sign('bolt')}}{{'اول این‌ها' if fa else 'First'}}</h2>
+  <ul class="ws-first">{% for i in first %}<li><a href="{{i.link}}"><strong dir="auto">{{i.title}}</strong><small>{{i.card_title}}{% if i.at %} · {{t.datetime(i.at, user.timezone)}}{% endif %}</small></a></li>{% endfor %}</ul></section>
+{% endif %}
+{% if latest and latest.summary %}
+<section class="card"><h2 class="signed">{{sign('page')}}{{'آخرین خلاصه' if fa else 'Latest brief'}}</h2><p class="ws-text" dir="auto">{{latest.summary}}</p>
+<p class="faint">{{'نوشتهٔ هوش مصنوعی از روی عددها' if fa else 'Written by AI from the numbers'}} · {{t.datetime(latest.created_at, user.timezone)}} · <a href="/home/brief?id={{latest.id}}">{{'جزئیات' if fa else 'Details'}}</a></p></section>
+{% endif %}
+<div class="ws-cards">
+{% for c in cards %}
+<section class="card" id="card-{{c.id}}"><h2 class="signed">{{sign(marks.get(c.id, 'grid'))}}<span>{{c.title}}</span>{% if c.count %}<b>{{t.num(c.count)}}</b>{% endif %}</h2>
+  {% if c['items'] %}<ul>{% for i in c['items'] %}<li><a href="{{i.link}}"><span dir="auto">{{i.title}}</span><small>{{i.note}}{{' · ' if i.note and i.at}}{{t.datetime(i.at, user.timezone) if i.at}}</small></a></li>{% endfor %}</ul>
+  {% if c.link %}<a class="btn sm secondary mt" href="{{c.link}}">{{'همه' if fa else 'All'}}</a>{% endif %}
+  {% else %}{% set step = steps.get(c.id) %}<p class="faint">{{step.text if step else ('الان چیزی منتظر شما نیست.' if fa else 'Nothing is waiting here.')}}</p>
+  {% if step %}<a class="btn sm secondary mt" href="{{step.link}}">{{icon(step.icon)}}{{step.label}}</a>{% endif %}{% endif %}
+</section>
+{% else %}<div class="card empty"><p>{{'همهٔ بخش‌ها پنهان شده‌اند. از پایین صفحه آن‌ها را برگردانید.' if fa else 'Every section is hidden. Bring them back below.'}}</p></div>
+{% endfor %}
+</div>
+{% if not org %}
+<div class="card"><h2 class="signed">{{sign('building')}}{{'سازمان خودتان را بسازید' if fa else 'Set up your organization'}}</h2><p class="section-sub">{{'برای مدیریت استخدام یک سازمان بسازید یا دعوت همکارتان را بپذیرید. جلسه‌ها، اعلان‌ها و درخواست‌های شغلی شما همین‌جا می‌مانند.' if fa else 'Create one to manage hiring, or accept a colleague’s invitation. Your meetings, notices and job applications stay here.'}}</p><a class="btn" href="/orgs/new">{{icon("add")}}{{'ساخت سازمان' if fa else 'Create organization'}}</a></div>
+{% else %}
+<details class="facet" id="layout"><summary>{{'چیدمان این صفحه' if fa else 'Arrange this page'}}</summary>
+<form method="post" action="/home/layout" class="ws-form">{{csrf_field(csrf)}}<input type="hidden" name="org" value="{{org.id}}">
+  <div class="ws-order">{% for name in order %}<div><label class="check"><input type="checkbox" name="card" value="{{name}}" {{'checked' if name in shown}}><span>{{everything[name]}}</span></label>
+    <select class="input" name="place_{{name}}" aria-label="{{'جای' if fa else 'Position of'}} {{everything[name]}}">{% for n in range(1, order|length + 1) %}<option value="{{n}}" {{'selected' if n==loop.index and n==order.index(name)+1}}>{{t.num(n)}}</option>{% endfor %}</select></div>{% endfor %}</div>
+  <div class="row"><button class="btn" name="do" value="save" type="submit" data-keep>{{t('common.save')}}</button><button class="btn secondary" name="do" value="reset" data-keep>{{'چیدمان اول' if fa else 'Usual layout'}}</button></div>
+</form></details>
+{% endif %}
+</div>
+{% endblock %}
