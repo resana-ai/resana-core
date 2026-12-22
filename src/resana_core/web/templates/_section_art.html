@@ -1,0 +1,15 @@
+{% from "_macros.html" import icon %}
+
+{# Three devices on one floor, each with its link. static/iso.js draws them; without scripts the links stay. #}
+{% macro artwork(items, t) -%}
+<figure class="art-map" data-art>
+ <div class="art-sheet" role="group" aria-label="{{t('suite.scene')}}">
+  <svg class="iso-scene" viewBox="0 0 480 372" aria-hidden="true" data-iso="{% for key,label,href in items %}{{key}} {% endfor %}"></svg>
+  {% for key,label,href in items %}
+  <a class="art-key" data-device="{{key}}" data-pin="{{key}}" href="{{href}}"><i aria-hidden="true">+</i>{{label}}</a>
+  {% endfor %}
+  <button type="button" class="art-zoom" aria-label="{{t('desk.expand')}}" title="{{t('desk.expand')}}" data-open="{{t('desk.expand')}}" data-close="{{t('desk.reduce')}}">{{icon('expand')}}{{icon('close')}}</button>
+ </div>
+ <dialog aria-label="{{t('suite.scene')}}"></dialog>
+</figure>
+{%- endmacro %}

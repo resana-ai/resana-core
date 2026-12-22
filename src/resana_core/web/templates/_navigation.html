@@ -1,0 +1,110 @@
+{% from "_macros.html" import icon %}
+{% set fa=lang=='fa' %}
+{% set ref='/static/reference/index.html?lang='~lang %}
+{% macro heading(label, mark) %}<summary>{{icon(mark)}}{{label}}<svg viewBox="0 0 24 24" class="ico turn" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>{% endmacro %}
+<a href="/products" class="{{ 'active' if path.endswith('/products') }}">{{icon("grid")}}{{'محصولات' if fa else 'Products'}}</a>
+<details class="features" name="top-section" id="hiring-menu">
+ {{heading('استخدام' if fa else 'Hiring', 'team')}}
+ <div class="feature-menu">
+  <div>
+   <a class="feature-cap" href="{{ref}}&amp;section=handbook">{{'جذب و ارزیابی' if fa else 'Recruit & assess'}} ↗</a>
+   {% for slug,label,mark in [('publish','hire.new','case'),('screening','hire.screen','page'),('pipeline','plan.title','kanban'),('checklist','plan.steps','list')] %}
+   <a href="{{ref}}&amp;section=handbook&amp;item={{slug}}">{{icon(mark)}}{{t(label)}}</a>
+   {% endfor %}
+   <a href="/discover">{{icon("search")}}{{t('nav.discover')}}</a>
+  </div>
+  <div>
+   <a class="feature-cap" href="/products#workflow">{{'مسیر متقاضی' if fa else 'Candidate journey'}} ↗</a>
+   {% for slug,label,mark in [('invitations','menu.invites','link'),('followups','menu.follow','inbox'),('handoff','menu.onboard','user')] %}
+   <a href="{{ref}}&amp;section=handbook&amp;item={{slug}}">{{icon(mark)}}{{t(label)}}</a>
+   {% endfor %}
+  </div>
+ </div>
+</details>
+<details class="features" name="top-section" id="career-menu">
+ {{heading('مسیر شغلی' if fa else 'Career', 'target')}}
+ <div class="feature-menu">
+  <div>
+   <a class="feature-cap" href="/products#talent">{{t('suite.talent')}} ↗</a>
+   {% for slug in ['jaryan','vitrin','jooya','masir','tajrobe','separ'] %}
+   <a href="/products/{{slug}}"><img width="22" height="22" alt="" src="/static/img/{{slug}}-icon.svg">{{t('suite.'~slug)}}</a>
+   {% endfor %}
+  </div>
+  <div>
+   <a class="feature-cap" href="/jobs">{{'فرصت‌ها' if fa else 'Openings'}} ↗</a>
+   <a href="/jobs">{{icon("case")}}{{t('nav.jobs')}}</a>
+   <a href="/discover">{{icon("search")}}{{t('nav.discover')}}</a>
+   <a href="/account/applications">{{icon("history")}}{{t("nav.my_applications")}}</a>
+  </div>
+ </div>
+</details>
+<details class="features" name="top-section" id="agent-menu">
+ {{heading('کارهای دستیار' if fa else 'Agent tasks', 'flow')}}
+ <div class="feature-menu agent-tasks">
+  {% for label, href, tasks in [
+   ('استخدام' if fa else 'Hiring', ref~'&section=handbook&item=checks', [
+    ('pipeline_snapshot','Review the pipeline','مرور استخدام','kanban'),
+    ('market_comparison','Compare job posts','مقایسهٔ آگهی‌ها','search'),
+    ('interview_kit','Prepare an interview','طراحی مصاحبه','date'),
+    ('my_meetings','My next meetings','جلسه‌های پیش رو','date'),
+    ('offer_checks','Review an offer','بررسی پیشنهاد','list'),
+    ('first_week','Plan the first week','برنامهٔ هفتهٔ اول','team')]),
+   ('مسیر شغلی' if fa else 'Career', '/products#talent', [
+    ('job_search','Find openings','پیدا کردن شغل','case'),
+    ('vitrin_resumes','Review my résumés','مرور رزومه‌ها','page'),
+    ('jooya_applications','Track my applications','پیگیری درخواست‌ها','inbox'),
+    ('offer_review','Compare an offer','مقایسهٔ پیشنهاد','list'),
+    ('career_plan','Plan my learning','برنامهٔ یادگیری','target'),
+    ('masir_library','My reading progress','پیشرفت مطالعه','book')])
+  ] %}
+  <div>
+   <a class="feature-cap" href="{{href}}">{{label}} <span aria-hidden="true">↗</span></a>
+   {% for slug,en,local,mark in tasks %}
+   {% if header_copilot %}
+   <a href="{{header_copilot}}&amp;playbook={{slug}}" data-workflow="{{slug}}">{{icon(mark)}}{{local if fa else en}}</a>
+   {% else %}
+   <a href="{{ref}}&amp;section=workflows&amp;item={{slug}}">{{icon(mark)}}{{local if fa else en}}</a>
+   {% endif %}
+   {% endfor %}
+  </div>
+  {% endfor %}
+  <section class="agent-guide">
+    <a href="{{ref}}&amp;section=workflows">{{icon('book')}}{{'راهنمای همهٔ کارها' if fa else 'All workflow guides'}}</a>
+    {% if header_copilot %}<small>{{'پیش از اجرا، مراحل را بررسی کنید.' if fa else 'Review each step before you start.'}}</small>{% endif %}
+  </section>
+ </div>
+</details>
+<details class="features" name="top-section" id="connect-menu">
+ {{heading('اتصال‌ها' if fa else 'Integrations', 'plug')}}
+ <div class="feature-menu">
+  <div>
+   <a class="feature-cap" href="/products#connections">{{t("menu.message")}} ↗</a>
+   {% for slug,label,mark in [('broadcast','menu.channel','telegram'),('bot','menu.bot','bale')] %}
+   <a href="{{ref}}&amp;section=handbook&amp;item={{slug}}"><img width="22" height="22" alt="" src="/static/img/integrations/{{mark}}.svg">{{t(label)}}</a>
+   {% endfor %}
+   <a href="{{ref}}&amp;section=handbook&amp;item=notice">{{icon("bell")}}{{t("account.notifications")}}</a>
+   {% if role and org and org.id %}<a href="/orgs/{{org.id}}/destinations">{{icon("send")}}{{'اعلان‌های تیم' if fa else 'Team notifications'}}</a>{% else %}<a href="{{ref}}&amp;section=handbook&amp;item=destinations">{{icon("send")}}{{'اعلان‌های تیم' if fa else 'Team notifications'}}</a>{% endif %}
+   <a href="/account/notifications">{{icon("inbox")}}{{t("notify.inbox")}}</a>
+  </div>
+  <div>
+   <a class="feature-cap" href="/products/vaght">{{t("menu.scheduling")}} ↗</a>
+   {% for slug,label,mark in [('calendar-conflicts','Google Calendar','google-calendar'),('google-meet','Google Meet','google-meet'),('managed-zoom','Zoom','zoom'),('jitsi-meet','Jitsi Meet','jitsi'),('existing-video-links','Microsoft Teams','teams')] %}
+   <a href="/static/reference/index.html?product=vaght&amp;lang={{lang}}&amp;section=handbook&amp;item={{slug}}"><img width="21" height="21" alt="" src="/static/img/integrations/{{mark}}.svg">{{label}}</a>
+   {% endfor %}
+  </div>
+ </div>
+</details>
+<details class="features" name="top-section" id="doc-menu">
+ {{heading('مستندات' if fa else 'Docs', 'book')}}
+ <div class="feature-menu narrow">
+  <div>
+   <a class="feature-cap" href="/guide">{{icon("page")}}{{t("guide.nav")}} ↗</a>
+   {% for section,en,local,mark in [('handbook','Feature guides','راهنمای امکانات','list'),('api','API reference','راهنمای API','grid'),('tools','Agent tools','ابزارهای دستیار','ai'),('events','Events and webhooks','رویدادها و وب‌هوک‌ها','link'),('scopes','Access scopes','دسترسی‌ها','lock')] %}
+   <a href="{{ref}}&amp;section={{section}}">{{icon(mark)}}{{local if fa else en}}</a>
+   {% endfor %}
+  </div>
+ </div>
+</details>
+<a href="/jobs" class="{{ 'active' if path.startswith('/jobs') }}">{{icon("case")}}{{t("nav.jobs")}}</a>
+{% if user %}<a href="/home" class="{{ 'active' if path.startswith('/home') }}">{{icon('home')}}{{'میز کار' if fa else 'My work'}}</a>{% endif %}
+{% if user and user.is_staff %}<a href="/admin" class="{{ 'active' if path.startswith('/admin') }}">{{icon('shield')}}{{t('nav.admin')}}</a>{% endif %}
