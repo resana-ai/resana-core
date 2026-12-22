@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import icon %}
+{% from "_mini.html" import model %}
+{% set solo={'ahanroba':'ahanroba_pools','moaref':'moaref_roles','kadr':'kadr_roles','fori':'fori_branches','niroo':'niroo_hires','pazira':'first_week','vaght':'vaght_calendar','sohbat':'sohbat_interviews','tavan':'tavan_library','tik':'tik_packages','shafaf':'shafaf_salary','jaryan':'jaryan_saved','vitrin':'vitrin_resumes','separ':'separ_cases','jooya':'jooya_applications','masir':'masir_next','tajrobe':'tajrobe_sessions'} %}
+{% set header_workflow=solo.get(product) %}
+{% set heading=current.name_fa if current and lang=='fa' else current.name_en if current else t('guide.title') %}
+{% block title %}{{heading}} · {{t('guide.nav')}}{% endblock %}
+{% macro entry(key,short=false) %}
+{% if key in catalog %}{% set p=catalog[key] %}
+<a href="/products/{{key}}" {% if product==key %}aria-current="page"{% endif %} data-guide="{{key}} {{p.name_fa}} {{p.name_en}} {{t('suite.'~key)}}">
+<img width="26" height="26" alt="" src="/static/img/{{key}}-icon.svg">
+<span><b>{{p.name_fa if lang=='fa' else p.name_en}}</b>{% if not short %}<small>{{t('suite.'~key)}}</small>{% endif %}</span>{% if not short %}<span aria-hidden="true">↗</span>{% endif %}</a>
+{% endif %}
+{% endmacro %}
+{% block content %}
+<div class="manual">
+<aside class="manual-menu">
+ <label for="guide-filter">{{icon('search')}}<input id="guide-filter" aria-keyshortcuts="/" aria-controls="guide-matches" aria-describedby="guide-keyboard" autocomplete="off" dir="auto" placeholder="{{t('guide.search')}}" aria-label="{{t('guide.search')}}" type="search"><kbd>/</kbd></label>
+ <a href="/guide" class="manual-start" {{'aria-current=page' if not product}}>{{icon('page')}} {{t('guide.nav')}}</a>
+ <span id="guide-keyboard" class="sr-only">{{ 'با کلیدهای بالا و پایین بین راهنماها حرکت کنید. برای باز کردن تنها نتیجه، کلید ورود را بزنید.' if lang=='fa' else 'Use the arrow keys to move through guides. Press Enter to open a single match.' }}</span>
+ <span id="guide-count" class="guide-count" role="status" aria-live="polite" aria-atomic="true"></span>
+ <div id="guide-matches" class="guide-folders">
+ {% for name,group in groups %}<details open><summary>{{t('suite.' ~ name)}}<span class="plus"></span></summary>
+ {% for key in group %}{{entry(key,true)}}{% endfor %}</details>{% endfor %}
+ </div>
+ <p hidden id="guide-missing" role="status">{{t('guide.missing')}}</p>
+ <a class="manual-start" href="/static/reference/index.html?product={{product or 'core'}}&amp;lang={{lang}}&amp;section=handbook">{{icon("page")}} {{'راهنمای امکانات' if lang=='fa' else 'Feature guides'}}</a>
+ <a class="manual-start" href="/static/reference/index.html?product={{product or 'core'}}&amp;lang={{lang}}&amp;section=workflows">{{icon("ai")}} {{t("nav.copilot")}}</a>
+ <a class="manual-start" href="/static/reference/index.html?product={{product or 'core'}}&amp;lang={{lang}}">{{icon('link')}} {{t('footer.api')}}</a>
+</aside>
+<section class="manual-body">
+<header class="manual-intro with-art">
+<div>
+ <div class="bread">{{icon('page')}} <a href="/guide">{{ t('guide.nav') }}</a> {% if current %}<span>/</span> {% for name,group in groups if product in group %}{{ t('suite.' ~ name) }}{% endfor %}{% endif %}</div>
+ <h1>{{heading}}</h1>
+ <p>{{(current.summary.get(lang) or t('suite.'~product)) if current else t('guide.body')}}</p>
+ <div class="row">
+{% if not directory_only %} {% if current and current.app_url and current.app_url.startswith('https://') %}<a class="btn flow" href="{{current.app_url}}">{{t('common.open')}} ↗</a>{% endif %}{% endif %}
+{% if not directory_only %} <a class="btn" href="{{'/account' if user else '/signup'}}">{{t('suite.choose') if user else t('auth.create_account')}}</a>{% endif %}
+ <a class="btn secondary" href="/static/reference/index.html?product={{product or 'core'}}&amp;lang={{lang}}">{{icon("page")}} {{t("footer.api")}}</a>
+ <a href="/products{% if product %}#{{product}}{% endif %}" class="btn secondary">{{icon('grid')}} {{t('guide.all')}}</a>
+ </div>
+</div>
+{% from "_section_art.html" import artwork %}
+{% set drawings={
+ 'kadr':['board', 'cardfile', 'approval'], 'niroo':['broadcast', 'agent', 'interview'],
+ 'fori':['campus', 'booking', 'contract'], 'pazira':['contract', 'workflow', 'certificate'],
+ 'ahanroba':['radar', 'identity', 'mail'], 'moaref':['network', 'people', 'reward'],
+ 'sohbat':['microphone', 'interview', 'waveform'], 'vaght':['availability', 'calendar', 'booking'],
+ 'tavan':['journal', 'terminal', 'certificate'], 'tik':['identity', 'scanner', 'shield'],
+ 'shafaf':['receipt', 'calculator', 'compare'],
+ 'jaryan':['radar', 'inbox', 'workflow'], 'vitrin':['cardfile', 'controls', 'gallery'],
+ 'separ':['contract', 'compare', 'balance'], 'jooya':['agent', 'approval', 'mail'],
+ 'masir':['goal', 'learning', 'report'], 'tajrobe':['people', 'booking', 'journal']
+} %}
+{% if current %}{% set devices=drawings[product] %}
+{{artwork([(devices[0],t.num(1)~' · '~('شروع' if lang=='fa' else 'Start'),'#step-1'),
+           (devices[1],t.num(2)~' · '~('انجام' if lang=='fa' else 'Work'),'#step-2'),
+           (devices[2],t.num(3)~' · '~('مرور' if lang=='fa' else 'Review'),'#step-3')],t)}}
+{% else %}
+{{artwork([('agent',t("nav.copilot"),'/static/reference/index.html?section=workflows&lang='~lang if directory_only else '/copilot'),('cardfile',t('suite.hire'),'#hire-guides'),('calendar',t('suite.shared'),'#shared-guides')],t)}}
+{% endif %}
+</header>
+{% set manual_base='/static/reference/guide-' ~ (product or 'core') ~ '.html?lang=' ~ lang ~ '#' %}
+<nav class="manual-routes" aria-label="{{'فصل‌های راهنما' if lang=='fa' else 'Documentation chapters'}}">
+{% for route, glyph, en, fa in [
+ ('features','book','All features','همهٔ امکانات'),
+ ('ai','bot','AI assistant','دستیار هوشمند'),
+ ('tools','flow','Workflows and MCP','گردش کار و MCP'),
+ ('access','shield','Permissions','دسترسی‌ها'),
+ ('connections','plug','Integrations','اتصال‌ها'),
+ ('docker','layers','Docker Compose','نصب با داکر'),
+ ('kubernetes','grid','Kubernetes and Helm','کوبرنتیز و هلم'),
+ ('ansible','tune','Ansible releases','انتشار با انسیبل')] %}
+ <a href="{{manual_base}}{{route}}">{{icon(glyph)}}<span>{{fa if lang=='fa' else en}}</span>{{icon('expand')}}</a>
+{% endfor %}
+</nav>
+{% if not current %}
+{% for name,group in groups %}
+<section class="atlas" id="{{name}}-guides">
+ <div class="row spread"><h2>{{t('suite.' ~ name)}}</h2><button class="atlas-toggle" aria-pressed="false" type="button">{{icon('grid')}} {{t('guide.compact')}}</button></div>
+ <div class="atlas-rail">
+ {% for key in group if key in catalog %}<a data-hint="{{ t('guide.'~key~'1') }}" href="/products/{{key}}">{{model(key)}}<b>{{catalog[key].name_fa if lang=='fa' else catalog[key].name_en}}</b><small>{{t('suite.'~key)}}</small></a>{% endfor %}
+ </div>
+ <div class="atlas-hint">{{t('guide.'~group[0]~'1')}}</div>
+</section>
+{% endfor %}
+{% if not directory_only %}<div class="market-strip"><h2 class="signed">{{sign('book')}}{{t('guide.more')}}</h2><a href="/jobs">{{t('nav.jobs')}}</a><a href="/discover">{{t('nav.discover')}}</a><a href="/copilot">{{t('nav.copilot')}}</a></div>{% endif %}
+{% else %}
+<div class="guide-article">
+<article><h2>{{t('suite.'~product)}}</h2><ol>
+{% for n in range(1,4) %}<li id="step-{{n}}"><b>{{t.num(n)}}</b><span>{{t('guide.'~product~n)}}</span></li>{% endfor %}
+</ol>
+{% set playbooks={'ahanroba':'channel_review','moaref':'channel_review','kadr':'channel_review','fori':'staffing','niroo':'staffing','pazira':'onboarding_preview','vaght':'interview_kit','sohbat':'interview_kit','tavan':'interview_kit','tik':'offer_checks','shafaf':'offer_checks','jaryan':'job_search','vitrin':'job_search','separ':'offer_review','jooya':'job_search','masir':'career_plan','tajrobe':'career_plan'} %}
+{% if header_copilot %}<div class="row"><a class="btn secondary" href="{{header_copilot}}&amp;playbook={{header_workflow}}">{{icon('ai')}} {{t('guide.task')}}</a>{% endif %}
+{% if header_copilot %}<a class="btn secondary" href="{{header_copilot}}&amp;playbook={{playbooks[product]}}">{{icon('link')}} {{t('guide.related')}}</a></div>{% endif %}
+</article>
+<aside class="guide-related"><h2 class="signed">{{sign('link')}}{{t('guide.related')}}</h2>
+{% for key in related %}{{entry(key)}}{% endfor %}
+<details open><summary>{{t('guide.independent')}}</summary><p>{{t('guide.dependencies')}}</p></details>
+{% if header_copilot %}
+{% if product == 'masir' %}
+<details open><summary>{{ 'پیشرفت مطالعه' if lang=='fa' else 'My reading progress' }}</summary>
+ <p>{{ 'آمار کتابخانه و حداکثر ۲۰ کتاب و دوره‌ای را که اخیراً تغییر داده‌اید ببینید. وضعیت مطالعه را فیلتر کنید و با باز کردن کتابخانه، مطالعه را ادامه دهید. یادداشت‌ها و پیوندهای شخصی به گفتگو منتقل نمی‌شوند. این گزارش خصوصی بدون استفاده از مدل ساخته می‌شود.' if lang=='fa' else 'See totals across your library and filter your 20 most recently updated books and courses. Open the library to continue reading. This private report uses no AI model and keeps notes and personal links out of the conversation.' }}</p>
+ <a href="{{header_copilot}}&amp;playbook=masir_library">{{icon('book')}} {{ 'مرور پیشرفت مطالعه' if lang=='fa' else 'Review my progress' }}</a>
+</details>
+{% endif %}
+<details><summary>{{ 'جلسه‌های پیش رو' if lang=='fa' else 'My next meetings' }}</summary>
+ <p>{{ 'تقویم شرکت انتخابی را برای هفت روز آینده بررسی کنید. دستیار پنج جلسهٔ اول را نشان می‌دهد. برای مقایسهٔ زمان حساب با ساعت هماهنگ جهانی، دکمهٔ UTC را بزنید. فقط شما به این گزارش دسترسی دارید.' if lang=='fa' else 'See your first five meetings for the next seven days at the selected company. Choose UTC to compare times with your account clock. Only you can open this report.' }}</p>
+ <a href="{{header_copilot}}&amp;playbook=my_meetings">{{icon('date')}} {{ 'مرور جلسه‌ها' if lang=='fa' else 'Review meetings' }}</a>
+</details>
+<details><summary>{{ 'بررسی فایل در دستیار' if lang=='fa' else 'Review a file in Copilot' }}</summary>
+ <p>{{ 'در یک گفت‌وگو تا سه فایل متنی، ورد یا پی‌دی‌اف پیوست کنید. برای بررسی مستقل، گزینهٔ «برای این پیام بدون ابزار پاسخ بده» را روشن بگذارید. متن به مدل می‌رسد و در تاریخچهٔ گفت‌وگو می‌ماند. پیش از ارسال، اطلاعات محرمانه را حذف کنید.' if lang=='fa' else 'In a chat, attach up to three text, DOCX or PDF files. Leave “Answer without tools for this message” selected for a separate review. The model receives the text and the chat keeps a copy. Remove sensitive details before sending.' }}</p>
+ <a href="{{header_copilot}}">{{icon('ai')}} {{t('nav.copilot')}}</a>
+</details>
+{% endif %}
+<details><summary>{{t('guide.access')}}</summary><p>{{t('guide.permissions')}}</p>{% if not directory_only %}<a href="/account/apps">{{t('account.apps')}}</a>{% endif %}</details>
+</aside></div>
+{% endif %}
+</section>
+</div>
+{% endblock %}
