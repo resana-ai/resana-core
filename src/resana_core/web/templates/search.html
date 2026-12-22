@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_macros.html" import alerts, icon, status_badge %}
+{% set fa = lang == 'fa' %}
+{% set groups = {'jobs':('Jobs','آگهی‌ها'),'candidates':('Candidates','متقاضی‌ها'),'people':('Colleagues','همکاران'),'runs':('My agent runs','گفت‌وگوهای من با دستیار'),'automations':('Automations','خودکارسازی‌ها'),'agents':('Our assistants','دستیارهای سازمان'),'prompts':('Prompts','دستورهای آماده')} %}
+{% set heading = 'جست‌وجو' if fa else 'Search' %}
+{% block title %}{{heading}}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/workspace.css">
+<script src="/static/workspace-search.js" defer></script>
+<div class="stack">
+<header><h1 class="section-title">{{heading}}</h1><p class="section-sub">{{'در میان اطلاعات در دسترس خود در سازمان و محصولات متصل جست‌وجو کنید.' if fa else 'Search the records you can access in your organization and connected products.'}}</p></header>
+{% if org %}
+{% macro query(scope, page=1) -%}
+?{{ {'q':q,'org':org.id,'kind':scope,'lang':lang,'page':page}|urlencode }}{% if since %}&amp;since={{since|urlencode}}{% endif %}{% if until %}&amp;until={{until|urlencode}}{% endif %}
+{%- endmacro %}
+<form class="ws-form ws-search" method="get" role="search">
+  <input type="hidden" name="lang" value="{{lang}}">
+  <div class="ws-find"><input class="input" type="search" name="q" value="{{q}}" minlength="2" maxlength="80" required {% if not q %}autofocus{% endif %} aria-label="{{heading}}" dir="auto"><button class="btn" type="submit" data-keep>{{icon('search')}}{{heading}}</button></div>
+  <div class="ws-pair">{% if orgs|length>1 %}<label>{{'سازمان' if fa else 'Organization'}}<select class="input" name="org">{% for o in orgs %}<option value="{{o.id}}" {{'selected' if o.id==org.id}}>{{o.name}}</option>{% endfor %}</select></label>{% else %}<input type="hidden" name="org" value="{{org.id}}">{% endif %}
+  <label>{{'محدودهٔ جست‌وجو' if fa else 'Search in'}}<select class="input" name="kind"><option value="">{{'همه' if fa else 'All'}}</option>{% for key,names in groups.items() %}<option value="{{key}}" {{'selected' if key==kind}}>{{names[1 if fa else 0]}}</option>{% endfor %}<option value="products" {{'selected' if kind=='products'}}>{{'محصول‌ها' if fa else 'Products'}}</option>
+    {% if searchable %}<optgroup label="{{'محصول‌های متصل' if fa else 'Connected products'}}">
+    {% for key in searchable %}<option value="product:{{key}}" {{'selected' if kind=='product:'~key}}>{{products[key].name[lang]}}</option>{% endfor %}
+    </optgroup>{% endif %}
+  </select></label></div>
+  <div class="ws-pair ws-days">
+    <label>{{'تاریخ ایجاد از' if fa else 'Created from'}}<input class="input" type="date" name="since" value="{{since}}" aria-describedby="date-scope"></label>
+    <label>{{'تا پایان روز' if fa else 'Through'}}<input class="input" type="date" name="until" value="{{until}}" aria-describedby="date-scope"></label>
+  </div>
+  <p class="faint" id="date-scope">{{'بازهٔ زمانی فقط برای داده‌های هستهٔ رسانا است. برای همکاران، تاریخ عضویت ملاک است.' if fa else 'Date filters apply to Core records only. For colleagues, dates refer to joining the organization.'}} <bdi dir="ltr">{{zone}}</bdi></p>
+  {% if kind or q or since or until %}<div class="row"><a class="btn secondary sm" href="?{{ {'org':org.id,'lang':lang}|urlencode }}">{{icon('close')}}{{'پاک کردن جست‌وجو' if fa else 'Clear search'}}</a>
+    {% if since or until %}<a class="btn secondary sm" href="?{{ {'q':q,'org':org.id,'lang':lang,'kind':kind}|urlencode }}">{{icon('clock')}}{{'حذف بازهٔ زمانی' if fa else 'Remove dates'}}</a>{% endif %}
+    {% if kind and q %}<a class="btn secondary sm" href="{{query('')}}">{{icon('layers')}}{{('همهٔ داده‌های هسته' if fa else 'All Core records') if since or until else ('جست‌وجو در همه' if fa else 'Search everywhere')}}</a>{% endif %}
+  </div>{% endif %}
+</form>
+{{alerts(error=error)}}
+{% if found or records %}
+{% if (found and found.groups) or (records and records.found) %}
+<div class="ws-result-grid">
+{% for key,rows in (found.groups.items() if found else []) %}{% set total = found.totals[key] %}<section class="card"><h2>{{groups[key][1 if fa else 0]}} <span class="badge">{{t.num(total)}}</span></h2><div class="ws-lines">{% for r in rows %}<div><a class="ws-open" data-result="core:{{key}}:{{r.id}}" href="{{r.link}}"><strong dir="auto">{{r.title}}</strong><small class="faint" dir="auto">{{r.note}}{% if r.day %}{% if r.note %} · {% endif %}<time datetime="{{r.created_on}}">{{r.day}}</time>{% endif %}</small></a>{% if r.role %}<span class="badge">{{t('roles.'~r.role)}}</span>{% elif r.status and t.has('status.'~r.status) %}{{status_badge(r.status,t)}}{% endif %}</div>{% endfor %}</div>
+{% if not kind and total > rows|length %}<p><a href="{{query(key)}}">{{'دیدن همه' if fa else 'See all'}}</a></p>{% endif %}</section>{% endfor %}
+{% if found and found.pages > 1 %}<nav class="row" aria-label="{{'صفحه‌ها' if fa else 'Pages'}}">{% if found.page > 1 %}<a class="btn sm secondary" href="{{query(kind,found.page-1)}}">{{t('queue.prev')}}</a>{% endif %}<span class="faint">{{t.num(found.page)}} / {{t.num(found.pages)}}</span>{% if found.page < found.pages %}<a class="btn sm secondary" href="{{query(kind,found.page+1)}}">{{t('queue.more')}}</a>{% endif %}</nav>{% endif %}
+{% set record_labels = {
+  'fori:branch': ('Branch', 'شعبه'), 'niroo:hire': ('Hiring project', 'پروژهٔ استخدام'),
+  'moaref:referral_job': ('Referral opening', 'فرصت معرفی'), 'kadr:job': ('Job', 'موقعیت شغلی'),
+  'ahanroba:mission': ('Sourcing mission', 'مأموریت جذب'), 'pazira:onboarding': ('Onboarding', 'ورود به شرکت'),
+  'tik:verification_request': ('Verification request', 'درخواست استعلام'),
+  'tavan:assessment': ('Assessment', 'ارزیابی'), 'tavan:test': ('Test', 'آزمون'),
+  'shafaf:company': ('Company', 'شرکت'), 'shafaf:role': ('Role', 'عنوان شغلی'),
+  'vaght:booking': ('Booking', 'رزرو'), 'vaght:event_type': ('Meeting type', 'نوع جلسه'),
+  'sohbat:interview': ('Interview', 'مصاحبه'), 'sohbat:kit': ('Interview kit', 'بستهٔ مصاحبه'),
+  'masir:goal': ('Learning goal', 'هدف یادگیری'), 'jaryan:application': ('Application', 'درخواست همکاری'),
+  'jooya:opportunity': ('Opportunity', 'فرصت شغلی'),
+  'separ:case': ('Case', 'پرونده'), 'separ:lawyer': ('Lawyer', 'وکیل'),
+  'tajrobe:session': ('Session', 'جلسه'), 'tajrobe:question': ('Question', 'پرسش'),
+  'tajrobe:mentor': ('Mentor', 'منتور'), 'vitrin:resume': ('Résumé', 'رزومه')
+} %}
+{% if records %}{% for p in records.found %}<section class="card" data-product="{{p.product}}"><h2>{{p.name[lang]}} <span class="badge">{{t.num(p.total)}}</span></h2>
+{% if p.total > p['items']|length %}<p class="faint">{{('نمایش ' ~ t.num(p['items']|length) ~ ' نتیجه از ' ~ t.num(p.total) ~ '؛ برای محدود کردن نتایج واژه‌ای اضافه کنید.') if fa else ('Showing ' ~ t.num(p['items']|length) ~ ' of ' ~ t.num(p.total) ~ '. Add a word to narrow the results.')}}</p>{% endif %}
+<div class="ws-lines">{% for r in p['items'] %}
+{% set label = record_labels.get(p.product ~ ':' ~ r.kind) %}
+<div><a class="ws-open" data-result="product:{{p.product}}:{{r.kind}}:{{r.id or r.link}}" href="{{r.link}}">
+<strong dir="auto">{{r.title}}</strong>
+{% if label or r.note %}<small class="faint">
+{% if label %}<span class="badge" data-record-kind="{{r.kind}}">{{label[1 if fa else 0]}}</span>{% endif %}
+{% if r.note %}<bdi dir="auto">{{r.note}}</bdi>{% endif %}
+</small>{% endif %}
+</a></div>{% endfor %}</div></section>{% endfor %}{% endif %}
+</div>
+{% endif %}
+{% if not (found and found.groups) and not (records and records.found) %}<div class="card empty"><p>{{'چیزی پیدا نشد.' if fa else 'Nothing found.'}}</p><p class="faint">{{'کلمهٔ کوتاه‌تری بنویسید یا «همه» را انتخاب کنید.' if fa else 'Try a shorter word, or choose all kinds.'}}</p><p class="faint">{{'جست‌وجوشده:' if fa else 'Searched:'}} {% for s in (found.searched if found else []) %}{{groups[s][1 if fa else 0]}}{{'، ' if fa else ', '}}{% endfor %}{% for s in (records.searched if records else []) %}{{products[s].name[lang]}}{{('، ' if fa else ', ') if not loop.last}}{% endfor %}</p></div>{% endif %}
+{% if records and records.silent %}<p class="alert warn">{{icon('alert')}} {{'این محصول‌ها پاسخ ندادند و جست‌وجو در آن‌ها انجام نشد:' if fa else 'These products did not answer, so they were not searched:'}} {% for s in records.silent %}{{products[s].name[lang]}}{{('، ' if fa else ', ') if not loop.last}}{% endfor %}</p>{% endif %}
+{% if records and records.without %}<p class="faint">{{'از اینجا جست‌وجو نمی‌شوند:' if fa else 'Not searched from here:'}} {% for s in records.without %}{{products[s].name[lang]}}{{('، ' if fa else ', ') if not loop.last}}{% endfor %}</p>{% endif %}
+{% endif %}
+{% else %}<div class="card empty"><p>{{'برای جست‌وجو باید عضو یک سازمان باشید.' if fa else 'Join an organization to search it.'}}</p><a class="btn" href="/orgs/new">{{'ساخت سازمان' if fa else 'Create organization'}}</a></div>{% endif %}
+</div>
+{% endblock %}
