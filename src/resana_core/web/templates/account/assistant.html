@@ -1,0 +1,44 @@
+{% extends "account/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% from "_section_art.html" import artwork %}
+{% set fa = lang == 'fa' %}
+{% block title %}{{ 'دستیار من' if fa else 'My assistant' }}{% endblock %}
+{% set names = {
+ 'observe': ('فقط می‌خواند', 'هیچ چیز را تغییر نمی‌دهد و نمی‌فرستد.') if fa else ('Only reads', 'It changes and sends nothing.'),
+ 'suggest': ('برای هر تغییر می‌پرسد', 'هر تغییر و هر پیام پیش از انجام از شما پرسیده می‌شود.') if fa else ('Asks before every change', 'Each change and each message waits for your yes.'),
+ 'act_with_approval': ('تغییر می‌دهد، پیش از فرستادن می‌پرسد', 'کارهای داخلی را انجام می‌دهد؛ هرچه به کس دیگری برسد منتظر تأیید شماست.') if fa else ('Changes things, asks before it sends', 'It does inside work itself. Whatever reaches somebody else waits for your yes.'),
+ 'autonomous_within_limits': ('تا سقف روزانه خودش می‌فرستد', 'تا سقفی که پایین‌تر می‌نویسید بدون پرسیدن پیام می‌فرستد.') if fa else ('Sends by itself, up to a daily limit', 'It sends without asking, up to the limit you write below.')
+} %}
+{% macro rule(scope, current, title, lead) %}
+<form class="card ws-form" method="post" action="/account/assistant/limits">{{ csrf_field(csrf) }}<input type="hidden" name="org" value="{{ org.id }}"><input type="hidden" name="scope" value="{{ scope }}">
+<h2>{{ icon('shield') }} {{ title }}</h2><p class="section-sub">{{ lead }}</p>
+<fieldset><legend class="signed">{{sign('tune')}}{{ 'دستیارها تا کجا اجازه دارند' if fa else 'How much assistants may do' }}</legend>
+{% for m in modes %}<label class="check"><input type="radio" name="mode" value="{{ m }}" {{ 'checked' if m == (current.mode or default) }}><span><strong>{{ names[m][0] }}</strong>{% if m == default %} <span class="badge">{{ 'پیش‌فرض' if fa else 'Default' }}</span>{% endif %}<small class="faint">{{ names[m][1] }}</small></span></label>{% endfor %}</fieldset>
+<details class="facet" {{ 'open' if current.set }}><summary>{{ 'سقف روزانه' if fa else 'Daily limits' }}</summary><div class="ws-pair">
+<label>{{ 'تغییر در روز' if fa else 'Changes a day' }}<input class="input" name="write_per_day" type="number" min="0" max="{{ most }}" required value="{{ current.caps.write_per_day }}"></label>
+<label>{{ 'پیام و کار بیرون از سازمان در روز' if fa else 'Messages and outside work a day' }}<input class="input" name="outward_per_day" type="number" min="0" max="{{ most }}" required value="{{ current.caps.outward_per_day }}"></label></div>
+<p class="faint">{{ 'پس از رسیدن به سقف، دستیار برای هر کار می‌پرسد.' if fa else 'Once a limit is reached, the assistant asks each time.' }}</p></details>
+<div class="row"><button class="btn" type="submit">{{ t('common.save') }}</button></div></form>
+{% endmacro %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+<div class="with-art"><div><h1 class="section-title">{{ 'دستیار من' if fa else 'My assistant' }}</h1><p class="section-sub">{{ 'ببینید دستیارها چه چیزی از شما یادشان مانده و تعیین کنید تا کجا اجازه دارند.' if fa else 'See what assistants remember about you, and set how much they may do.' }}</p></div>
+{{ artwork([
+  ('journal', 'یادداشت‌ها' if fa else 'Notes', '#notes'),
+  ('controls', 'اجازه‌ها' if fa else 'Limits', '#limits'),
+  ('talk', 'گفت‌وگو' if fa else 'Chat', '/copilot')
+], t) }}</div>
+{{ alerts(error=error, notice=notice) }}
+{% if not org %}<section class="card"><h2 class="signed">{{sign('building')}}{{ 'هنوز عضو سازمانی نیستید' if fa else 'You are not in an organization yet' }}</h2><p class="section-sub">{{ 'دستیارها داخل یک سازمان کار می‌کنند.' if fa else 'Assistants work inside an organization.' }}</p><a class="btn" href="/orgs/new">{{ t('org.create') }}</a></section>{% else %}
+{% if mine|length > 1 %}<nav class="queue-filters" aria-label="{{ 'سازمان' if fa else 'Organization' }}">{% for o, _ in mine %}<a href="?org={{ o.id }}" dir="auto" {{ 'aria-current=page' if o.id == org.id }}>{{ o.name }}</a>{% endfor %}</nav>{% endif %}
+<section class="card" id="notes"><h2>{{ icon('ai') }} {{ 'چیزهایی که دستیارها از شما یادشان مانده' if fa else 'What assistants remember about you' }}</h2><p class="section-sub">{{ 'فقط در کار شما با «' ~ org.name ~ '» استفاده می‌شود. همکارانتان این‌ها را نمی‌بینند.' if fa else 'Used only in your work with ' ~ org.name ~ '. Your colleagues do not see it.' }}</p>
+<div class="ws-lines">{% for n in notes %}<div><span><strong dir="auto">{{ n.key }}</strong><small dir="auto">{{ n.value }}</small><small class="faint">{{ t.date(n.updated_at) }}{% if n.agent != '*' %} · <bdi>{{ n.agent }}</bdi>{% endif %}</small></span><form method="post" action="/account/assistant/notes/{{ n.id }}/forget" data-confirm="{{ 'این یادداشت پاک شود؟' if fa else 'Forget this note?' }}">{{ csrf_field(csrf) }}<button class="btn sm secondary">{{ 'پاک کن' if fa else 'Forget' }}</button></form></div>{% else %}<p class="faint">{{ 'هنوز چیزی یادشان نمانده است.' if fa else 'Nothing yet.' }}</p>{% endfor %}</div>
+<form class="ws-form mt" method="post" action="/account/assistant/notes">{{ csrf_field(csrf) }}<input type="hidden" name="org" value="{{ org.id }}"><div class="ws-pair"><label>{{ 'عنوان' if fa else 'Title' }}<input class="input" name="key" dir="auto" maxlength="200" required value="{{ typed.key }}" placeholder="{{ 'مثلاً زمان جلسه' if fa else 'For example: meeting times' }}"></label><label>{{ 'چه چیزی بدانند' if fa else 'What they should know' }}<input class="input" name="value" dir="auto" maxlength="2000" required value="{{ typed.value }}" placeholder="{{ 'صبح‌ها جلسه نمی‌گذارم' if fa else 'I take no meetings in the morning' }}"></label></div><p class="faint">{{ 'رمز، اطلاعات سلامت یا اطلاعات دیگران را ننویسید؛ هوش مصنوعی این متن را می‌خواند.' if fa else 'No passwords, health details or details about others: the AI reads this text.' }}</p><div class="row"><button class="btn secondary">{{ 'یادت بماند' if fa else 'Remember' }}</button></div></form></section>
+<div id="limits" class="stack">
+<p class="alert info" role="status"><span class="dot"></span><span>{{ 'الان برای شما: ' if fa else 'For you right now: ' }}<strong>{{ names[holds.mode][0] }}</strong>. {{ 'کارهای حساس، مثل پول، قرارداد و حذف، همیشه از یک نفر پرسیده می‌شود.' if fa else 'Sensitive work, such as money, contracts and deletion, always waits for a person.' }}</span></p>
+{{ rule('me', own, 'برای من' if fa else 'For me', ('این قاعده فقط برای کارهایی است که دستیارها به نام شما می‌کنند' ~ ('. هیچ‌کس نمی‌تواند از قاعدهٔ سازمان بیشتر اجازه دهد.' if company.set else '.')) if fa else ('For what agents do in your name' ~ ('. The company’s rule is the upper limit.' if company.set else '.'))) }}
+{% if manager %}{{ rule('org', company, ('برای همه در ' if fa else 'For everyone in ') ~ org.name, 'هیچ عضوی نمی‌تواند برای خودش بیشتر از این اجازه دهد.' if fa else 'No member can allow more than this for themselves.') }}{% endif %}
+<p class="faint">{{ 'برای بیشتر کردن اجازه‌ها باید همین تازگی وارد حساب شده باشید. اگر قبول نشد، خارج شوید و دوباره وارد شوید.' if fa else 'To allow more you need to have signed in recently. If it is refused, sign out and in again.' }}</p></div>
+{% endif %}
+{% endblock %}
