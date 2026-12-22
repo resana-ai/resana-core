@@ -1,0 +1,10 @@
+ <figure class="scene-figure">
+ <div class="model">{% include "_studio.html" %}
+ {% for id in ['ahanroba','kadr','vaght','pazira'] %}
+ <a href="/products/{{id}}" data-marker="{{id}}" data-pin="{{id}}" class="callout" aria-label="{{t('suite.'~id)}} · {{t('guide.nav')}}"><span class="callout-text">{{t('tour.'~id)}}</span><span class="plus"></span></a>
+ {% endfor %}
+ </div>
+ <figcaption>{{icon('pointer')}} <span>{{t('tour.hint')}}</span>
+ <button type="button" class="scene-expand" aria-label="{{t('desk.expand')}}" data-expand="{{t('desk.expand')}}" data-close="{{t('desk.reduce')}}" aria-expanded="false">{{icon('expand')}}{{icon('close')}}</button>
+ </figcaption>
+</figure>
