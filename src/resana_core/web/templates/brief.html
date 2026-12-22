@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% from "_workspace.html" import day_picks with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'خلاصهٔ کار' if fa else 'Work brief' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/workspace.css">
+<div class="stack">
+<header class="row spread"><div><h1 class="section-title">{{heading}}</h1><p class="section-sub">{{'هر چه منتظر شماست، در یک صفحه و سر ساعتی که خودتان می‌گویید.' if fa else 'What waits for you, on one page, at the hours you choose.'}}</p></div>
+<form method="post" action="/home/brief">{{csrf_field(csrf)}}<input type="hidden" name="org" value="{{org.id}}"><button class="btn" name="do" value="now" data-keep>{{icon('ai')}}{{'همین حالا آماده کن' if fa else 'Prepare one now'}}</button></form></header>
+{{ alerts(error=error, notice=notice) }}
+{% if brief %}
+<article class="card"><p class="faint">{{t.datetime(brief.created_at, user.timezone)}}</p>
+  {% if brief.summary %}<p class="ws-text" dir="auto">{{brief.summary}}</p><p class="faint">{{'هوش مصنوعی این متن را از روی همین عددها نوشته است.' if fa else 'AI wrote this text from the numbers below.'}} <bdi>{{brief.model}}</bdi></p>{% endif %}
+  {% set ns = namespace(any=false) %}
+  <div class="ws-cards mt">{% for s in brief.facts if s.count %}{% set ns.any=true %}<section><h2><span>{{s.title}}</span><b>{{t.num(s.count)}}</b></h2><ul>{% for i in s['items'] %}<li><a href="{{i.link}}"><span dir="auto">{{i.title}}</span><small>{{i.note}}{% if i.at %} · {{t.datetime(i.at|fromiso, user.timezone)}}{% endif %}</small></a></li>{% endfor %}</ul></section>{% endfor %}</div>
+  {% if not ns.any %}<p>{{t('notify.brief_clear')}}</p>{% endif %}
+</article>
+{% else %}<div class="card empty"><p>{{'هنوز خلاصه‌ای ندارید. یکی را همین حالا آماده کنید یا زمان دریافتش را پایین تعیین کنید.' if fa else 'No brief yet. Prepare one now, or choose below when it should arrive.'}}</p></div>{% endif %}
+<form class="card ws-form" method="post" action="/home/brief" id="plan">{{csrf_field(csrf)}}<input type="hidden" name="org" value="{{org.id}}">
+  <div><h2 class="signed">{{sign('clock')}}{{'هر روز یا هر هفته' if fa else 'Every day or week'}}</h2>{% if plan.next_at %}<p class="faint">{{'زمان بعدی:' if fa else 'Next:'}} {{t.datetime(plan.next_at|fromiso, user.timezone)}}</p>{% endif %}</div>
+  <label class="check"><input type="checkbox" name="enabled" {{'checked' if plan.enabled}}><span>{{'خلاصه را در این زمان‌ها آماده کن' if fa else 'Prepare a brief at these times'}}</span></label>
+  {{day_picks(days, plan.schedule.days)}}
+  <div class="ws-pair"><label>{{'ساعت' if fa else 'Time'}} ({{user.timezone}})<input class="input" type="time" name="at" value="{{plan.schedule.at}}" required></label></div>
+  <fieldset><legend class="signed">{{sign('layers')}}{{'بخش‌ها' if fa else 'Sections'}}</legend><div class="ws-checks">{% for key,title in sections.items() %}<label class="check"><input type="checkbox" name="section" value="{{key}}" {{'checked' if plan.sections is none or key in plan.sections}}><span>{{title}}</span></label>{% endfor %}</div></fieldset>
+  <fieldset><legend class="signed">{{sign('send')}}{{'ارسال' if fa else 'Delivery'}}</legend>
+  <label class="check"><input type="checkbox" name="email" {{'checked' if plan.email}}><span>{{'با ایمیل هم بفرست' if fa else 'Also send it by e-mail'}}<br><small class="faint">{{'همیشه در اعلان‌های رسانا هم می‌آید.' if fa else 'It always shows in your Resana notifications too.'}}</small></span></label>
+  <label class="check"><input type="checkbox" name="use_ai" {{'checked' if plan.use_ai}}><span>{{'هوش مصنوعی آن را در چند جمله بنویسد' if fa else 'Let AI write it in a few sentences'}}<br><small class="faint">{{'فقط نام بخش‌ها و عددها به هوش مصنوعی داده می‌شود، نه نام افراد.' if fa else 'The AI gets only section names and numbers, never people’s names.'}}{% if not has_model %} {{'هوش مصنوعی هنوز فعال نیست؛ فعلاً فقط عددها را می‌بینید.' if fa else 'AI is not on yet, so you see only the numbers for now.'}}{% endif %}</small></span></label></fieldset>
+  <button class="btn" type="submit" name="do" value="save" data-keep>{{t('common.save')}}</button>
+</form>
+{% if history|length > 1 %}<section class="card"><h2 class="signed">{{sign('history')}}{{'خلاصه‌های قبلی' if fa else 'Earlier briefs'}}</h2><div class="ws-lines">{% for b in history %}<div><a class="ws-open" href="?id={{b.id}}"><strong>{{t.datetime(b.created_at, user.timezone)}}</strong></a><span class="faint">{{t.num(b.facts|sum(attribute='count'))}} {{'مورد' if fa else 'items'}}</span></div>{% endfor %}</div></section>{% endif %}
+</div>
+{% endblock %}

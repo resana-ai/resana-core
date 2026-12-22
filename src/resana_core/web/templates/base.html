@@ -1,0 +1,77 @@
+{% from "_macros.html" import theme, avatar, logo, langswitch, csrf_field %}
+{% from "_macros.html" import icon %}
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script src="/static/theme.js"></script>
+<meta name="theme-color" content="#090909">
+<title>{% block title %}{{ brand }}{% endblock %} · {{ brand }}</title>
+<link rel="icon" href="/static/img/resana-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/hire.css">
+<link rel="stylesheet" href="/static/section-art.css">
+<link rel="stylesheet" href="/static/parts.css">
+<script src="/static/iso.js" defer></script>
+<script src="/static/section-art.js" defer></script>
+<script src="/static/app.js" defer></script>
+<script src="/static/when.js" defer></script>
+<script src="/static/signs.js" defer></script>
+</head>
+<body data-upload-most="{{ upload_most }}"
+  {% if user and org|default(none) and org.id|default(none) and role|default(none) %}
+    data-workspace-access="/orgs/{{org.id|urlencode}}/access"
+    data-page-user="{{user.id}}" data-page-role="{{role}}"
+    data-return-title="{{t('errors.back_to_work')}}"
+  {% endif %}>
+<div class="flow-bar"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="{{ brand }}">{{ logo(lang) }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav" aria-label="{{t('nav.main')}}"><svg viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="topnav" class="topnav" aria-label="{{ t('nav.main') }}">
+      {% if directory_only %}
+      <a href="/products?lang={{lang}}">{{t('nav.products')}}</a>
+      <a href="/static/reference/index.html?product=core&amp;section=workflows&amp;lang={{lang}}">{{t("nav.copilot")}}</a>
+      <a href="/static/reference/index.html?product=core&amp;lang={{lang}}">{{t("footer.api")}}</a>
+      {% else %}      {% include "_navigation.html" %}{% endif %}
+    </nav>
+    <span class="spacer"></span>
+    {% if header_copilot %}
+    <a class="header-copilot" data-header-copilot
+       href="{{header_copilot}}{% if header_workflow|default('') %}&amp;playbook={{header_workflow}}{% endif %}"
+       aria-label="{{t('nav.copilot')}}" title="{{t('nav.copilot')}}">
+      {{icon("ai")}}<span>{{t("nav.copilot")}}</span>
+    </a>
+    {% endif %}
+    {{ theme(t) }} {{ langswitch(lang, lang_fa, lang_en) }}
+    {% if user %}
+    <details class="menu">
+      <summary aria-label="{{ t('nav.account_menu') }}">{{ avatar(user.id, user.name) }}</summary>
+      <div class="menu-panel">
+        <div class="menu-head"><strong>{{ user.name }}</strong><span class="faint ltr">{{ user.email }}</span></div>
+        <a href="/home">{{ icon('home') }}{{ 'میز کار من' if lang == 'fa' else 'My work' }}</a>
+        <a href="/search">{{ icon('search') }}{{ 'جست‌وجو' if lang == 'fa' else 'Search' }}</a>
+        <a href="/account">{{ icon('user') }}{{ t('nav.profile') }}</a>
+        <a href="/account/applications">{{ icon('case') }}{{ t('nav.my_applications') }}</a>
+        <a href="/account/notifications">{{icon("bell")}}{{ t("account.notifications") }}</a>
+        <a href="/account/security">{{ icon('lock') }}{{ t('nav.security') }}</a>
+        <form method="post" action="/signout">{{ csrf_field(csrf) }}<button type="submit">{{ icon('exit') }}{{ t('nav.signout') }}</button></form>
+      </div>
+    </details>
+    {% elif directory_only %}
+    <a class="btn sm secondary" href="/guide?lang={{lang}}">{{ t('guide.nav') }}</a>
+    {% else %}
+    <a class="btn sm secondary" href="/signin?next={{ path|urlencode }}">{{ t('nav.signin') }}</a>
+    {% endif %}
+  </div>
+</header>
+<main class="page fade-in">
+{% if directory_only %}<p role="status" class="muted">{{"فعلاً فقط معرفی محصولات و راهنماها باز است. ثبت‌نام و فرستادن درخواست هنوز شروع نشده است." if lang=="fa" else "Product guides are open. Registration and applications are closed while setup is in progress."}}</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="footer"><div class="footer-inner"><span>{{ t('footer.tagline', brand=brand) }}</span><span>{% if not directory_only %}<a href="/jobs">{{ t('nav.jobs') }}</a> · {% endif %}<a href="/guide">{{t('guide.nav')}}</a> · <a href="/docs">{{ t('footer.api') }}</a></span></div></footer>
+</body>
+</html>
