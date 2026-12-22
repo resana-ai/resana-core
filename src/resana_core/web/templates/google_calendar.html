@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf_field, icon %}
+{% block title %}{{t('gcal.title')}}{% endblock %}
+{% block content %}
+<section class="calendar-grant card stack">
+ <div class="row"><span class="service-pair"><img width="29" height="29" src="/static/img/integrations/google-calendar.svg" alt=""><img width="29" height="29" src="/static/img/integrations/google-meet.svg" alt=""></span><div><small class="muted">{{org.name}} · {{t('suite.vaght')}}</small>
+ <h1 class="section-title">{{t('gcal.title')}}</h1></div></div>
+ <p>{{t('gcal.busy')}}</p>
+ {% if writing %}<p>{{t('gcal.write')}}</p>{% else %}<p>{{t('gcal.read')}}</p>{% endif %}
+ <p class="hint">{{t('gcal.exit')}}</p>
+ <form method="post" class="row spread">{{csrf_field(csrf)}}
+  <button class="btn" type="submit">{{icon('link')}} {{t('gcal.continue')}}</button>
+  <a class="btn secondary" href="{{back}}">{{t('gcal.back')}}</a>
+ </form>
+</section>
+{% endblock %}
