@@ -1,0 +1,64 @@
+{% extends "account/layout.html" %}
+{% from "_mini.html" import model %}
+{% from "_macros.html" import alerts, csrf_field, status_badge %}
+{% block title %}{{ t('account.applications') }}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div><h1 class="section-title">{{ t('account.applications') }}</h1><p class="section-sub">{{ t('market.my_lead') }}</p></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('radar', 'جست‌وجو' if lang=='fa' else 'Find jobs', '/jobs'),
+  ('cardfile', 'رزومه' if lang=='fa' else 'Résumé', '/account/resume'),
+  ('inbox', 'اعلان‌ها' if lang=='fa' else 'Inbox', '/account/notifications')
+], t)}}
+</div>
+{{ alerts(notice=notice,error=t("hire.phone_error") if invalid_phone else None) }}
+{% if rows %}
+{% for app, job, org in rows %}
+<div class="card">
+  <div class="card-head">
+    <div><h2><a href="/jobs/{{ job.id }}">{{ job.title_en if lang == 'en' and job.title_en else job.title }}</a></h2><p>{{ org.name_en if lang == 'en' and org.name_en else org.name }} · {{ t('market.applied_on', when=t.date(app.created_at)) }}</p></div>
+    {{ status_badge(app.status, t) }}
+  </div>
+  {% if app.status not in ('withdrawn', 'rejected') %}
+  {% set current = steps.index(app.status) if app.status in steps else 0 %}
+  <div class="steps">{% for step in steps %}<div class="step {{ 'done' if loop.index0 < current }} {{ 'now' if loop.index0 == current }}">{{ t('status.' ~ step) }}</div>{% endfor %}</div>
+  {% endif %}
+  {% if app.step %}<p class="alert info">{% if app.step.kind=='interview' %}{% if app.step.state=='cancelled' %}{{'مصاحبه لغو شد.' if lang=='fa' else 'The interview was cancelled.'}}{% else %}{{'زمان تازهٔ مصاحبه' if lang=='fa' and app.step.state=='rescheduled' else 'زمان مصاحبه' if lang=='fa' else 'New interview time' if app.step.state=='rescheduled' else 'Interview'}}{% if app.step.starts_at %}: {{t.datetime(app.step.starts_at|fromiso,user.timezone)}}{% endif %}{% endif %}{% else %}{{'پیشنهاد کار برای شما فرستاده شد' if lang=='fa' else 'You have an offer'}}{% if app.step.respond_by %} · {{'مهلت پاسخ' if lang=='fa' else 'answer by'}} {{t.datetime(app.step.respond_by|fromiso,user.timezone)}}{% endif %}{% endif %}</p>{% endif %}
+  {% for task in invitations.get(app.id,[]) %}
+  <section class="invite-set mt" id="next-{{task.id}}">
+    <div class="invite-line">
+     <img width="38" height="38" src="/static/img/{{task.product}}-icon.svg" alt="">
+     <div class="grow"><strong>{{t("next."~task.product)}}</strong>
+     <div>{{t("next.until")}} {{t.datetime(task.expires_at,user.timezone)}}</div></div>
+     {% if task.product in invite_origins %}
+     <form action="/account/applications/{{app.id}}/invitations/{{task.id}}" method="post" target="_blank" rel="noopener noreferrer">{{csrf_field(csrf)}}<button type="submit" class="btn sm" name="action" value="open">{{t('next.open')}} ↗</button></form>
+     {% endif %}
+    </div>
+    <p>{{t("next.explain")}}</p>
+    <form class="row" action="/account/applications/{{app.id}}/invitations/{{task.id}}" method="post">
+     {{csrf_field(csrf)}}
+     {% for answer in ['done','help','decline'] %}<button class="btn sm {{'secondary' if task.reply!=answer}}" type="submit" name="action" value="{{answer}}" aria-pressed="{{'true' if task.reply==answer else 'false'}}">{{t("next.say_"~answer)}}</button>{% endfor %}
+    </form>
+    {% if task.reply %}<span role="status">{{t('next.saved')}} · {{t.datetime(task.replied_at,user.timezone)}}</span>{% endif %}
+  </section>
+  {% endfor %}
+  <div class="timeline mt">{% for item in app.timeline|reverse %}<span>{{ t('status.' ~ item.status) }} · {{ t.datetime(item.at|fromiso, user.timezone) }}</span>{% endfor %}</div>
+  {% if app.status == 'hired' and job.product=='core' and (app.product_ref or org.id in onboarding) %}
+  {% if app.product_ref %}<form class="row mt" method="post" action="/account/applications/{{app.id}}/onboard/revoke">{{csrf_field(csrf)}}<span>{{t('hire.shared')}}</span><button class="btn secondary sm" type="submit">{{t('hire.revoke')}}</button></form>{% else %}
+  <form class="stack mt" method="post" action="/account/applications/{{app.id}}/onboard">
+   {{csrf_field(csrf)}}<label>{{t('account.phone')}}<input class="input" name="mobile" dir="ltr" type="tel" value="{{user.phone or ''}}" required></label>
+   <label class="check"><input type="checkbox" name="agree" value="yes" required>{{t('hire.consent')}}</label>
+   <button class="btn" type="submit">{{t('hire.onboard')}}</button>
+  </form>{% endif %}
+  {% endif %}
+  {% if app.status not in ('withdrawn', 'hired', 'rejected') %}
+  <form method="post" action="/account/applications/{{ app.id }}/withdraw" class="mt" data-confirm="{{ t('market.withdraw_confirm') }}">{{ csrf_field(csrf) }}<button class="btn sm secondary" type="submit">{{ t('market.withdraw') }}</button></form>
+  {% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="card empty">{{model("mail")}}<p>{{ t('market.no_applications') }}</p><a class="btn" href="/jobs">{{ t('market.browse') }}</a></div>
+{% endif %}
+{% endblock %}
