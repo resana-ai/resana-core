@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_mini.html" import model %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card empty">
+  {{model("search")}}
+  <h1 class="section-title">{{ title }}</h1>
+  <p class="section-sub">{{ message }}</p>
+  {% if followups_return|default(false) %}
+  <a class="btn" href="/orgs/{{followups_return}}/follow-ups">{{t("queue.title")}}</a>
+  {% elif workspace_return|default(false) %}
+  <a class="btn" href="/home" data-workspace-return>{{ t('errors.back_to_work') }}</a>
+  {% else %}
+  <a class="btn secondary" href="/">{{ t('errors.home') }}</a>
+  {% endif %}
+</div>
+{% endblock %}
