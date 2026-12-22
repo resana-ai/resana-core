@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf_field, icon %}
+{% from "_mini.html" import model %}
+{% block title %}{{ t('nav.products') }}{% endblock %}
+{% block content %}
+<section class="launch">
+ <div class="intro">
+ {% if org %}<a href="/orgs/{{org.id}}" class="backlink">{{ org.name }}</a>{% endif %}
+ <h1>{{ t('suite.title') if not org else t('suite.manage') }}</h1>
+ <p>{{ t('suite.lead') if not org else t('suite.team') }}</p>
+ <div class="row">
+ {% if directory_only %}<a class="btn flow" href="/guide?lang={{lang}}">{{t('guide.nav')}}</a><a class="btn secondary" href="#workflow">{{t('tour.path')}}</a>{% else %}
+ <a class="btn flow" href="{{ '/orgs/' ~ org.id ~ '/jobs' if org and role in ('owner','admin','recruiter') else '/account' if user else '/signup' }}">{{ t('hire.inbox') if org and role in ('owner','admin','recruiter') else t('account.workspaces') if user else t('auth.create_account') }}</a>
+ <a class="btn secondary" href="{{ '/copilot' if user else '/jobs' }}">{{ t('nav.copilot') if user else t('market.browse') }}</a>
+ {% endif %}
+ </div>
+ </div>
+ {% include "_journey_scene.html" %}
+</section>
+<nav class="journey" aria-label="{{ t('suite.scene') }}">
+{% for key in ['ahanroba','kadr','vaght','pazira'] %}
+<button type="button" data-stage="{{key}}" data-info="{{catalog[key].summary.get(lang) or t('suite.'~key) if key in catalog else t('suite.'~key)}}" aria-pressed="false"><img width="36" height="36" alt="" src="/static/img/{{key}}-icon.svg"><span>{{ t('suite.' ~ key) }}</span></button>
+{% endfor %}
+</nav>
+<div class="scene-note"><span></span><a href="#ahanroba">{{t('suite.inspect')}} ↗</a></div>
+<section id="workflow" class="workflow">
+<div class="workflow-copy"><h2>{{t('tour.path')}}</h2><p>{{t('tour.choose')}}</p>
+<div class="tracks" role="group" aria-label="{{t('tour.path')}}">
+{% for key in ['team','branch','small','career'] %}<button type="button" data-track="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t('tour.'~key)}}</button>{% endfor %}
+</div>
+</div>
+{% for key,ids in [('team',['ahanroba','kadr','vaght','pazira']),('branch',['moaref','fori','tik','pazira']),('small',['niroo','tavan','sohbat','vaght']),('career',['masir','vitrin','jaryan','jooya'])] %}
+<div data-track-body="{{key}}" class="route-map" {{'hidden' if not loop.first}}>
+{% for id in ids if id in catalog %}
+<a href="/products/{{id}}">{{model(id)}}<strong>{{catalog[id].name_fa if lang=='fa' else catalog[id].name_en}}</strong><span>{{t('suite.'~id)}}</span></a>
+{% endfor %}</div>
+{% endfor %}
+</section>
+<div class="catalog" id="directory">
+{% for name,group in groups %}
+<section id="{{name}}"><h2>{{ t('suite.' ~ name) }}</h2>
+{% for key in group if key in catalog %}
+{% set p=catalog[key] %}
+<details class="product" id="{{key}}">
+<summary><img width="46" height="46" src="/static/img/{{key}}-icon.svg" alt=""><span><strong>{{p.name_fa if lang=='fa' else p.name_en}}</strong><small>{{t('suite.' ~ key)}}</small></span>{% if key in installed %}<i class="badge green">{{ t('suite.on') }}</i>{% endif %}<span class="plus" aria-hidden="true"></span></summary>
+<div class="product-info"><p>{{ p.summary.get(lang) or p.summary.get('en') or '' }}</p>
+<div class="row">
+<a href="/products/{{key}}" class="btn sm secondary">{{t('guide.nav')}}</a>
+{% if org and manager %}
+<form method="post" action="/orgs/{{org.id}}/products/{{key}}" {% if key in installed %}data-confirm="{{t('suite.confirm')}}"{% endif %}>{{csrf_field(csrf)}}<input type="hidden" name="action" value="{{'uninstall' if key in installed else 'install'}}"><button class="btn sm {{'secondary' if key in installed}}" type="submit">{{ t('suite.remove' if key in installed else 'suite.add') }}</button></form>
+{% elif not org and not directory_only %}<a href="{{'/account' if user else '/signup'}}">{{ t('suite.choose') }}</a>{% endif %}
+{% if not directory_only and p.app_url and (not org or key in installed) and p.app_url.startswith('https://') %}<a class="btn sm secondary" href="{{p.app_url}}">{{t('common.open')}} ↗</a>{% endif %}
+</div></div></details>
+{% endfor %}
+</section>
+{% endfor %}
+</div>
+{% if not directory_only %}<section class="market-strip" id="connections"><div><h2>{{ t('discover.title') }}</h2><a href="/discover">{{ t('discover.extend') }}</a></div>{% for key in ['jobvision','irantalent','ponisha','jobinja','linkedin','x'] %}<a href="/discover?source={{key}}"><img height="28" src="/static/img/sources/{{key}}.{{'png' if key=='jobinja' else 'svg'}}" alt="{{key}}"></a>{% endfor %}</section>{% endif %}
+<section class="agent-tour with-art" id="assistant">
+<div><h2>{{t('suite.cotitle')}}</h2><p>{{t('suite.cobody')}}</p><a class="btn" href="{{'/static/reference/index.html?section=workflows&lang='~lang if directory_only else '/copilot'}}">{{t('nav.copilot')}}</a>
+<div class="guide">
+{% for id in ['review','approve','track'] %}<details {{'open' if loop.first}}><summary>{{t('suite.'~id)}}<span class="plus"></span></summary><p>{{t('suite.'~id~'_body')}}</p></details>{% endfor %}
+</div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('agent', 'دستیار' if lang=='fa' else 'Copilot', ('/static/reference/index.html?section=workflows&lang=' if directory_only else '/copilot?lang=')~lang),
+  ('tools', 'ابزارها' if lang=='fa' else 'Tools', '/static/reference/index.html?section=tools&lang='~lang~''),
+  ('workflow', 'کار آماده' if lang=='fa' else 'Ready-made tasks', '/static/reference/index.html?section=workflows&lang='~lang~'')
+], t)}}
+</section>
+{% if not directory_only %}<footer class="get-started"><h2>{{ t('suite.start') }}</h2><div class="row"><a class="btn flow" href="/orgs/new">{{t('account.new_org')}}</a><a class="btn secondary" href="/account/applications">{{t('nav.my_applications')}}</a></div></footer>{% endif %}
+{% endblock %}
