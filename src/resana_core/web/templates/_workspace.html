@@ -1,0 +1,12 @@
+{% from "_macros.html" import icon %}
+{% set fa = lang == 'fa' %}
+{% set DAYS = {'sat':('Saturday','شنبه'),'sun':('Sunday','یکشنبه'),'mon':('Monday','دوشنبه'),'tue':('Tuesday','سه‌شنبه'),'wed':('Wednesday','چهارشنبه'),'thu':('Thursday','پنجشنبه'),'fri':('Friday','جمعه')} %}
+{% set RUNS = {'done':('Done','انجام شد'),'waiting':('Waiting for approval','منتظر تأیید'),'running':('Running','در حال اجرا'),'failed':('Failed','ناموفق'),'skipped':('Skipped','اجرا نشد'),'refused':('Refused','رد شد'),'declined':('Not approved','تأیید نشد')} %}
+{% set AUDIENCE = {'owner':('the rule’s owner','صاحب قانون'),'managers':('owners and admins','مالک و مدیران سازمان'),'recruiters':('recruiters, owners and admins','تیم جذب و مدیران')} %}
+{% macro day_picks(days, chosen) %}
+<div class="ws-checks" role="group" aria-label="{{'روزها' if fa else 'Days'}}">{% for d in days %}<label class="check"><input type="checkbox" name="day" value="{{d}}" {{'checked' if d in chosen}}><span>{{DAYS[d][1 if fa else 0]}}</span></label>{% endfor %}</div>
+{% endmacro %}
+{% macro facts(values) %}{% if values %}<div class="ws-facts" dir="ltr">{% for key,value in values.items() %}<bdi>{{key}}: {{value}}</bdi>{% endfor %}</div>{% endif %}{% endmacro %}
+{% macro action_line(a, names) %}{% if a.type == 'approval' %}{{'از شما تأیید می‌گیرد' if fa else 'Asks for approval'}}{% elif a.type == 'notify' %}{{'اعلان برای' if fa else 'Tells'}} {{AUDIENCE[a.to][1 if fa else 0]}}: <span dir="auto">{{a.text}}</span>{% elif a.type in ('channel','webhook') %}<bdi>{{a.name}}</bdi>{% if a.text %}: <span dir="auto">{{a.text}}</span>{% endif %}{% elif a.type == 'applicant' %}{{'به متقاضی' if fa else 'Tells the applicant'}}: <span dir="auto">{{a.text}}</span>{% else %}{{'دستیار' if fa else 'Agent'}} «<bdi>{{names.get(a.agent, a.agent)}}</bdi>»: <span dir="auto">{{a.message}}</span>{% endif %}{% endmacro %}
+{% macro run_state(status) %}<span class="badge {{'green' if status=='done' else 'red' if status in ('failed','refused') else ''}}">{{RUNS.get(status,(status,status))[1 if fa else 0]}}</span>{% endmacro %}
+{% macro when_text(trigger) %}{% if trigger.type == 'event' %}{{event_label(trigger.event, lang)}}{% else %}{% for d in trigger.days %}{{DAYS[d][1 if fa else 0]}}{{'، ' if fa and not loop.last else ', ' if not loop.last}}{% endfor %} · {{t.num(trigger.at)}}{% endif %}{% endmacro %}
