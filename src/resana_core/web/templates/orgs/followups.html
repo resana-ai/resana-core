@@ -1,0 +1,144 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import csrf_field, icon, first %}
+{% block title %}{{t("queue.title")}}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<header class="queue-heading">
+ <div><small class="org-eyebrow">{{org.name}}</small><h1 data-device="mail">{{t("queue.title")}}</h1></div>
+ <a class="btn" href="/copilot?org={{org.id}}&amp;playbook=pipeline_snapshot&amp;days=30">{{icon("ai")}} {{t("queue.plan")}}</a>
+</header>
+<p class="section-sub">{{t("queue.detail")}}</p>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('inbox', 'پیام‌ها' if lang=='fa' else 'Requests', '#requests'),
+  ('workflow', 'استخدام' if lang=='fa' else 'Pipeline', '/orgs/'~org.id~'/jobs'),
+  ('approval', 'بررسی' if lang=='fa' else 'Check risks', '/copilot?org='~org.id~'&playbook=pipeline_snapshot&guidance=risks&lang='~lang)
+], t)}}
+</div>
+{% if stale %}<p role="alert" class="alert error">{{t("queue.stale")}}</p>{% endif %}
+<div class="queue-numbers" id="requests">
+ {% for name,filter in [('followups','all'),('help_requested','help'),('due_reviews','due'),('unassigned','free')] %}
+ <a href="?view={{filter}}{{extra_query}}"><strong>{{t.num(summary[name])}}</strong>{{t('copilot.metric.'~name)}}</a>
+ {% endfor %}
+</div>
+<nav class="queue-filters" aria-label="{{t('queue.title')}}">
+ {% for k in tabs %}<a href="?view={{k}}{{extra_query}}" {{'aria-current=page' if view==k}}>{{t("queue."~k)}}</a>{% endfor %}
+</nav>
+{% set fa=lang=="fa" %}
+{% set captions={"source":"محصول" if fa else "Product","owner":"مسئول" if fa else "Owner","deadline":"پایان مهلت دعوت" if fa else "Link expiry","answer":"پاسخ متقاضی" if fa else "Applicant response","stage":"مرحله" if fa else "Hiring stage","sort":t("desk.sort")} %}
+{% set labels={"mine":t("queue.mine"),"free":t("queue.free"),"assigned":"با مسئول" if fa else "Assigned","expired":t("queue.expired"),"today":"۲۴ ساعت آینده" if fa else "Next 24 hours","later":"بیش از ۲۴ ساعت" if fa else "After 24 hours","expires":"مهلتش زودتر تمام می‌شود" if fa else "Earliest expiry","recent":"تازه‌ترین پاسخ" if fa else "Latest reply"} %}
+<details class="facet" id="queue-refine" {{'open' if filters}}>
+ <summary>{{'فیلتر پیگیری‌ها' if fa else 'Filter follow-ups'}} <span>{{ t.num(match_count) }} {{'مورد' if fa else 'matches'}}</span></summary>
+ <form method="get">
+  <input type="hidden" name="view" value="{{view}}">
+  <div class="facet-fields">
+   {% for key,values in facets.items() %}
+    <label>{{captions[key]}}<select class="input" name="{{key}}">
+     <option value="">{{('فوریت' if fa else 'Priority') if key=='sort' else ('همه' if fa else 'Any')}}</option>
+     {% for value in values %}
+     <option value="{{value}}" {{'selected' if filters.get(key)==value}}>{{t("next."~value) if key in ('source','answer') else t("status."~value) if key=='stage' else labels[value]}}</option>
+     {% endfor %}
+    </select></label>
+   {% endfor %}
+  </div>
+  <div class="row"><button type="submit" class="btn sm">{{'اعمال فیلترها' if fa else 'Apply filters'}}</button><a class="btn sm secondary" href="?view=all">{{'حذف فیلترها' if fa else 'Reset all'}}</a></div>
+ </form>
+</details>
+{% if covered_count and covering %}<p role="status" class="alert">{{t("queue.cover_ok")}}</p>{% endif %}
+{% if view!='reviewed' and team|length>1 %}
+{% set available=namespace(rows=[]) %}
+{% for e in items if e.application_id in apps and e.assignee and e.id not in covering and (e.assignee==user.id or manager) %}
+  {% set available.rows=available.rows+[e] %}
+{% endfor %}
+{% if available.rows %}
+<details class="facet cover-options" id="cover-options">
+  <summary>{{icon("team")}} {{t("queue.cover")}}</summary>
+  <form method="post" action="/orgs/{{org.id}}/follow-ups/cover">
+    {{csrf_field(csrf)}}
+    <p class="section-sub">{{t("queue.cover_help")}}</p>
+    <fieldset>
+      <legend>{{t("queue.cover_pick")}} <span hidden data-count-label>· {{t("queue.selected")}} <output id="cover-count" aria-live="polite">0</output></span></legend>
+      {% for e in available.rows %}
+      {% set app=apps[e.application_id] %}
+      <label class="cover-option">
+        <input type="checkbox" name="selection" data-owner="{{e.assignee}}" value="{{e.id}}:{{e.revision}}">
+        <span><bdi>{{app[2]}}</bdi> · {{t("next."~e.product)}}<small>{{app[3]}} · <bdi>{{team.get(e.assignee,"")}}</bdi></small></span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <p class="section-sub" hidden data-no-substitute role="status">{{t("queue.no_substitute")}}</p>
+    <div class="cover-target">
+      <label>{{t("queue.cover_choose")}}
+        <select class="input" name="substitute" required>
+          <option disabled selected value="">{{t("queue.cover_choose")}}</option>
+          {% for id,name in team.items() if manager or id!=user.id %}<option value="{{id}}">{{name}}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{t("queue.cover_length")}}
+        <select class="input" name="days">
+        {% for n in [1,2,3,5,7,14,30] %}<option value="{{n}}" {{'selected' if n==2}}>{{t("queue.cover_day") if n==1 else t("queue.cover_days",n=t.num(n))}}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit" class="btn">{{t("queue.cover_start")}}</button>
+    </div>
+  </form>
+</details>
+{% endif %}
+{% endif %}
+<div class="review-queue">
+{% for entry in items if entry.application_id in apps %}
+ {% set app=apps[entry.application_id] %}
+ <article data-entry="{{entry.id}}">
+  <div class="queue-context">
+   <img src="/static/img/{{entry.product}}-icon.svg" alt="" width="42" height="42">
+   <div>
+    <small>{{t("next."~entry.product)}} · {{app[3]}}</small>
+    <h2 dir="auto">{{app[2]}}</h2>
+    <a class="quiet-link" href="/orgs/{{org.id}}/jobs?job={{app[1]}}&amp;review={{app[0]}}#record-{{app[0]}}">{{t("queue.record")}} ↗</a>
+   </div>
+  </div>
+  <div class="queue-status">
+   <strong>{{t("next."~(entry.reply or ('opened' if entry.opened_at else 'pending')))}}</strong>
+   {% if entry.reviewed_at %}<small>{{t("queue.reviewed")}} · {{t.datetime(entry.reviewed_at,user.timezone)}}</small>
+   {% elif entry.expires_at<=now %}<small>{{t("queue.expired")}} · {{t.datetime(entry.expires_at,user.timezone)}}</small>
+   {% elif entry.due_at and entry.due_at>now %}<small>{{t("queue.remind")}} · {{t.datetime(entry.due_at,user.timezone)}}</small>
+   {% else %}<small>{{t("next.until")}} {{t.datetime(entry.expires_at,user.timezone)}}</small>{% endif %}
+   {% set substitute=covering.get(entry.id) %}
+   {% if substitute %}
+    <div data-cover>
+      <small>{{t("queue.assignee")}} · <bdi>{{team.get(entry.assignee,t("queue.free"))}}</bdi></small>
+      <strong>{{t("queue.cover_active")}} · <bdi>{{team.get(substitute,"")}}</bdi></strong>
+      <small>{{t("queue.cover_until")}} · <time datetime="{{entry.cover_until.isoformat()}}">{{t.datetime(entry.cover_until,user.timezone)}}</time></small>
+    </div>
+   {% else %}
+    <small>{{t("queue.assignee")}} · <bdi>{{team.get(entry.assignee,t("queue.free"))}}</bdi></small>
+   {% endif %}
+  </div>
+  {% set can_act=manager or not entry.assignee or (substitute or entry.assignee)==user.id %}
+  {% if can_act or entry.assignee==user.id %}
+  <form action="/orgs/{{org.id}}/follow-ups/{{entry.id}}{{("?"~extra_query[1:]) if extra_query else ""}}" method="post" class="queue-actions">
+   {{csrf_field(csrf)}}<input type="hidden" name="revision" value="{{entry.revision}}">
+   <input type="hidden" name="view" value="{{view}}"><input type="hidden" name="page" value="{{page}}">
+   {% if entry.reviewed_at %}
+   <button type="submit" class="btn secondary sm" name="action" value="reopen">{{t("queue.reopen")}}</button>
+   {% else %}
+   {% if can_act %}<button type="submit" class="btn sm" name="action" value="review">{{t("queue.review")}}</button>{% endif %}
+   {% if substitute %}<button class="btn secondary sm" type="submit" name="action" value="return">{{t("queue.cover_end")}}</button>
+   {% elif entry.assignee %}<button class="btn secondary sm" type="submit" name="action" value="release">{{t("queue.release")}}</button>
+   {% else %}<button class="btn secondary sm" type="submit" name="action" value="claim">{{t("queue.claim")}}</button>{% endif %}
+   {% if can_act and entry.expires_at>urgent_at and (not entry.due_at or entry.due_at<=now) %}<button class="btn ghost sm" type="submit" name="action" value="later">{{t("queue.later")}}</button>{% endif %}
+   {% endif %}
+  </form>
+  {% endif %}
+ </article>
+{% else %}
+ {% if filters or view!='all' %}<section class="queue-empty">{{icon('inbox')}}<h2>{{t("queue.empty")}}</h2><a href="?view=all">{{'نمایش همه' if fa else 'Show all'}}</a></section>
+{% else %}{{first('mail', 'هنوز پیگیری‌ای نیست' if fa else 'Nothing to follow up yet', 'وقتی از صفحهٔ استخدام برای یک متقاضی دعوت مصاحبه، آزمون یا بررسی می‌فرستید، پاسخ و مهلتش اینجا می‌آید.' if fa else 'When you invite an applicant to an interview, an assessment or a check from the hiring page, the answer and its deadline show up here.', '/orgs/'~org.id~'/jobs', 'رفتن به استخدام' if fa else 'Go to hiring')}}{% endif %}
+{% endfor %}
+</div>
+<nav class="row">
+{% if page>1 %}<a class="btn sm secondary" href="?view={{view}}&amp;page={{page-1}}{{extra_query}}">{{t('queue.prev')}}</a>{% endif %}
+{% if more %}<a class="btn sm secondary" href="?view={{view}}&amp;page={{page+1}}{{extra_query}}">{{t('queue.more')}}</a>{% endif %}
+</nav>
+{% endblock %}

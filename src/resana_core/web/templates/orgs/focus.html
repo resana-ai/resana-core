@@ -1,0 +1,48 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% block title %}{{t('focus.title')}}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div class="panel-head">
+  <div><div class="org-eyebrow">{{icon('ai')}} {{t('copilot.title')}} · {{t.datetime(run.created_at,tz)}}</div>
+  <h1 data-device="review">{{t('focus.title')}}</h1></div>
+  <a class="btn secondary sm" href="/copilot?org={{org.id}}&amp;run={{run.id}}">{{icon('history')}} {{t('focus.return')}}</a>
+</div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('journal', 'گزارش' if lang=='fa' else 'Brief', '#brief'),
+  ('calendar', 'تقویم' if lang=='fa' else 'Calendar', '/account/calendar'),
+  ('report', 'نمای کلی' if lang=='fa' else 'Overview', '/orgs/'~org.id~'')
+], t)}}
+</div>
+{{alerts(error=error)}}
+{% if event %}
+<section class="card stack" id="reserved">
+  <div class="row spread"><h2>{{icon('date')}} {{t('focus.confirmed')}}</h2>
+  <strong>{{t.datetime(event.starts_at,tz)}} · <bdi>{{tz}}</bdi></strong></div>
+  <p dir="auto" class="cp-text" id="brief">{{note}}</p>
+  <div class="row spread">
+    <a class="btn sm" href="?download=1">{{icon('download')}} {{t('focus.download')}}</a>
+    <form method="post">{{csrf_field(csrf)}}<input type="hidden" name="event" value="{{event.id}}">
+      <button data-keep type="submit" name="action" value="cancel" class="btn secondary sm">{{t('focus.cancel')}}</button>
+    </form>
+  </div>
+</section>
+{% else %}
+<p class="muted">{{t('focus.lead')}}</p>
+<form method="post" class="focus-book" id="brief">
+  {{csrf_field(csrf)}}
+  <div class="field"><label for="brief-note">{{t('focus.note')}}</label>
+    <textarea id="brief-note" dir="auto" rows="15" class="input" required name="note" maxlength="3000">{{note}}</textarea>
+  </div>
+  <section><div class="row spread"><h3>{{icon('date')}} {{t('focus.slots')}}</h3><small><bdi>{{tz}}</bdi></small></div>
+    <p class="hint">{{t('focus.hint' if slots else 'focus.busy')}}</p>
+    {% for slot in slots %}<label class="focus-time">
+      <input type="radio" name="slot" value="{{slot.isoformat()}}" required> {{t.datetime(slot,tz)}}
+    </label>{% endfor %}
+    {% if slots %}<button type="submit" class="btn block" data-keep name="action" value="reserve">{{t('focus.reserve')}}</button>{% endif %}
+  </section>
+</form>
+{% endif %}
+{% endblock %}
