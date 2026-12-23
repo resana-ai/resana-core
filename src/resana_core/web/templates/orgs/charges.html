@@ -1,0 +1,74 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import icon, product_sign %}
+{% from "_section_art.html" import artwork %}
+{% set fa = lang == "fa" %}
+{% set path = '/orgs/'~org.id~'/billing/operations' %}
+{% block title %}{{ 'هزینه‌های دستیار' if fa else 'Agent charges' }}{% endblock %}
+{% macro amount(n) -%}
+<bdi dir="ltr" class="charge-money">{{ t.num("{:,}".format(n)) if fa else "{:,}".format(n) }} <small>IRR</small></bdi>
+{%- endmacro %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+<div class="with-art">
+  <div>
+    <a class="delivery-trace-link" href="{{path if current else '/orgs/'~org.id~'/billing'}}">{{icon("history")}} {{ ('همهٔ هزینه‌ها' if fa else 'All agent charges') if current else t('org.billing') }}</a>
+    <h1 class="section-title">{{ ('رسید مصرف دستیار' if fa else 'Agent usage receipt') if current else ('هزینه‌های دستیار' if fa else 'Agent charges') }}</h1>
+    <p class="section-sub">{{ 'مبالغ به ریال است. مانده، بودجهٔ همان مأموریت در لحظهٔ ثبت هزینه است.' if fa else 'Amounts are in Iranian rials. The balance shows how much of the sourcing budget remained when the product reported this operation.' }}</p>
+  </div>
+  {% if current %}
+    {{ artwork([('billing', 'هزینه' if fa else 'Charge', '#receipt'),('workflow','عملیات' if fa else 'Operation','#operation'),('archive','تصمیم' if fa else 'Review','#decision')],t) }}
+  {% else %}
+    {{ artwork([('receipt','رسیدها' if fa else 'Receipts','#receipts'),('report','مصرف' if fa else 'Usage','/orgs/'~org.id~'/ai/usage'),('archive','تاریخچه' if fa else 'Audit','/orgs/'~org.id~'/audit')],t) }}
+  {% endif %}
+</div>
+{% if current %}
+{% set c=current.cost %}
+<div class="delivery-columns" id="receipt">
+  <section class="delivery-facts">
+    <h2>{{ 'جزئیات هزینه' if fa else 'Cost breakdown' }}</h2>
+    <dl class="charge-sums">
+      <div><dt>{{'هزینهٔ عملیات' if fa else 'Operation charge'}}</dt><dd>{{ amount(c.amount) }}</dd></div>
+      <div><dt>{{'مبلغ برگشتی' if fa else 'Refund'}}</dt><dd>{{ amount(c.refund) }}</dd></div>
+      <div><dt>{{'هزینهٔ خالص' if fa else 'Net charge'}}</dt><dd>{{ amount(c.net) }}</dd></div>
+      <div><dt>{{'بودجهٔ مأموریت' if fa else 'Mission budget'}}</dt><dd>{{ amount(c.budget) }}</dd></div>
+      <div><dt>{{'مانده پس از ثبت' if fa else 'Balance after settlement'}}</dt><dd>{{ amount(c.balance_after) }}</dd></div>
+    </dl>
+    {% if c.balance_after < 0 %}<p class="alert warn">{{ 'هزینه از بودجهٔ مأموریت بیشتر است.' if fa else 'The reported cost exceeded the mission budget.' }}</p>{% endif %}
+    <small class="faint">{{ 'شمارهٔ رسید' if fa else 'Receipt' }} <bdi>{{ c.receipt }}</bdi> · {{ t.datetime(current.at) }}</small>
+  </section>
+  <div class="delivery-facts">
+    <section class="charge-fact" id="operation">
+      <h2>{{ 'عملیات' if fa else 'Originating operation' }}</h2>
+      <span class="who">{{product_sign('ahanroba')}} <bdi>{{ current.title or current.mission }}</bdi></span>
+      <bdi dir="ltr">{{ current.action }}</bdi>
+      <small>{{'مأموریت' if fa else 'Mission'}} <bdi>{{current.mission}}</bdi></small>
+      <small>{{'اجرا' if fa else 'Run'}} <bdi>{{current.run_id}}</bdi></small>
+    </section>
+    <section class="charge-fact" id="decision">
+      <h2>{{'تأیید مأموریت' if fa else 'Mission approval'}}</h2>
+      {% if current.approval %}
+        <span>{{icon('check')}} {{'تأیید شد' if fa else 'Approved'}} · {{ t.datetime(current.approved_at) }}</span>
+        <small><bdi>{{current.approval}}</bdi></small>
+      {% else %}
+        <p class="section-sub">{{ 'هزینهٔ آماده‌سازی پیش از تأیید پیشنهاد ثبت می‌شود.' if fa else 'The planning step prepares the brief before review.' }}</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% else %}
+<div id="receipts">
+  {% for row in records %}
+  <a class="charge-line" data-settlement href="{{path}}/{{row.id}}">
+    {{product_sign('ahanroba')}}
+    <span><bdi>{{row.title or row.mission}}</bdi><small>{{t.datetime(row.at)}} · <bdi dir="ltr">{{row.action}}</bdi></small></span>
+    {{ amount(row.cost.net) }}
+  </a>
+  {% else %}
+    <h2>{{ 'هنوز رسیدی ثبت نشده است' if fa else 'No mission receipts yet' }}</h2>
+    <p class="section-sub">{{ 'هزینه‌ها پس از ارسال رسید مأموریت از آهنربا نمایش داده می‌شوند.' if fa else 'When Ahanroba reports a sourcing operation, its charge and remaining budget appear here.' }}</p>
+  {% endfor %}
+</div>
+<nav class="row mt">{% if page > 1 %}<a class="btn secondary" href="?page={{page-1}}#receipts">{{t('queue.prev')}}</a>{% endif %}
+{% if more %}<a class="btn secondary" href="?page={{page+1}}#receipts">{{t('queue.more')}}</a>{% endif %}</nav>
+{% endif %}
+{% endblock %}
