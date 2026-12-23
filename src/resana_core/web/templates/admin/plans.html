@@ -1,0 +1,72 @@
+{% extends "admin/layout.html" %}
+{% from "_macros.html" import csrf_field, sign, icon %}
+{% block title %}{{ t('admin.plans') }}{% endblock %}
+{% block panel %}
+<div>
+  <h1 class="section-title signed">{{ sign('card') }}{{ t('admin.plans') }}</h1>
+  <p class="section-sub">{{ t('admin.plans_lead') }}</p>
+  <p class="muted">{{ 'این ویرایش برای همین نصب است. با ثبت دوبارهٔ محصول، مبلغ و سقف‌های فهرست اصلی جایگزین می‌شوند.' if lang=='fa' else 'Edits apply to this installation. Registering the product again restores its catalogue prices and limits.' }}</p>
+</div>
+{% set fa = lang == 'fa' %}
+<form data-plan-filter class="plan-filter" role="search" hidden aria-label="{{ 'پیدا کردن طرح' if fa else 'Find a plan' }}">
+  <label class="field">
+    <span class="signed">{{ sign('grid') }} {{ 'محصول' if fa else 'Product' }}</span>
+    <select class="input" data-plan-product>
+      <option value="">{{ 'همهٔ محصولات' if fa else 'All products' }}</option>
+      {% for group in plans|groupby('product') %}
+      {% set product = catalogue.get(group.grouper) %}
+      <option value="{{ group.grouper }}">{{ (product.name_fa if fa else product.name_en) if product else group.grouper }} · {{t.num(group.list|length)}}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span class="signed">{{ sign('search') }} {{ 'نام، شناسه یا سهمیه' if fa else 'Plan name, ID or allowance' }}</span>
+    <input class="input" dir="auto" type="search" autocomplete="off" maxlength="100" placeholder="{{'مثلاً غربالگری' if fa else 'e.g. screenings'}}">
+  </label>
+  <button type="reset" class="btn secondary">{{ icon('close') }}{{'پاک کردن' if fa else 'Clear'}}</button>
+  <div class="row spread plan-filter-meta">
+    <span role="status" aria-live="polite" aria-atomic="true">{{'تعداد طرح‌ها' if fa else 'Matching plans'}} · <bdi data-plan-count>{{ t.num(plans|length) }}</bdi></span>
+    <span>{{'مبالغ به ریال هستند.' if fa else 'Amounts are in rials.'}}</span>
+  </div>
+</form>
+<p class="signed" data-plan-empty hidden>{{sign('search')}}{{'طرحی پیدا نشد. نام یا محصول را تغییر دهید.' if fa else 'No plans match. Try another name or product.'}}</p>
+{% macro price(p, field, caption) %}
+<div class="field">
+  <label class="signed" for="{{ p.id }}-{{ field }}">{{ sign('money') }}{{ caption }}</label>
+  <input id="{{ p.id }}-{{ field }}" class="input ltr" name="{{ field }}" value="{{ p[field] }}" inputmode="numeric" maxlength="19" required>
+</div>
+{% endmacro %}
+{% for p in plans %}
+<form class="card edit-price" id="plan-{{p.id}}" data-product="{{p.product}}" data-names="{{p.name_en}} {{p.name_fa}} {{p.id}}" method="post" action="/admin/plans/{{ p.id }}">
+  {% if selected and selected.id == p.id %}
+  <p class="signed" role="status" data-price-saved>{{sign('card')}}{{'مبالغ و سهمیه‌های ثبت‌شدهٔ این طرح' if fa else 'Current prices and allowances on file'}}</p>
+  {% endif %}
+  {{ csrf_field(csrf) }}
+  <input type="hidden" name="visibility" value="set">
+  <div class="card-head">
+    <div>
+      <h2 class="row">{% if p.product in suite_products %}<img width="30" height="30" src="/static/img/{{p.product}}-icon.svg" alt="">{% else %}{{icon('card')}}{% endif %}{{ p.name_fa if lang == 'fa' else p.name_en }} <span class="badge ltr">{{ p.id }}</span></h2>
+      {% if p.min_seats %}<p class="signed muted">{{ sign('user') }}{{ 'قیمت هر نفر، حداقل' if lang=='fa' else 'Price per seat, minimum' }} {{ t.num(p.min_seats) }}</p>{% endif %}
+    </div>
+    <label class="check"><input type="checkbox" name="public" {{ 'checked' if p.public }}><span>{{ t('admin.public') }}</span></label>
+  </div>
+  <div class="grid-2">
+    {% if p.price_once_irr %}
+      {{ price(p, 'price_once_irr', 'مبلغ یک‌باره به ریال' if lang == 'fa' else 'One-time price in rials') }}
+    {% else %}
+      {{ price(p, 'price_month_irr', t('admin.price_month')) }}
+      {% if not p.checkout_item %}{{ price(p, 'price_year_irr', t('admin.price_year')) }}{% endif %}
+    {% endif %}
+    {% for key, cap in p.limits.items() %}
+    {% set info = labels.get(p.product, {}).get(key, {}) %}
+    <div class="field">
+      <label class="signed" for="{{ p.id }}-limit-{{ key }}">{{ sign('chart') }}{{ info.get(lang) or key|replace('_', ' ') }}</label>
+      <input id="{{ p.id }}-limit-{{ key }}" class="input ltr" name="limit_{{ key }}" value="{{ cap if cap is not none else '' }}" placeholder="∞" maxlength="19" inputmode="numeric">
+    </div>
+    {% endfor %}
+  </div>
+  <button class="btn signed" type="submit">{{ sign('check') }}{{ t('common.save') }}</button>
+</form>
+{% endfor %}
+{% endblock %}
+
