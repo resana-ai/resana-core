@@ -1,0 +1,15 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'دسترسی نقش‌ها' if fa else 'Role access' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'تعیین کنید هر نقش کدام بخش‌ها را ببیند.' if fa else 'Choose which parts each role may open.' }}</p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+{% set areas_text={'automations':('Automations','خودکارسازی‌ها','Create, change and switch on automations.','ساخت، تغییر و روشن کردن خودکارسازی‌ها.'),'agents':('Our assistants','دستیارهای سازمان','Create assistants and set when they work.','ساخت دستیار و زمان کارش.'),'prompts':('Prompts','دستورهای آماده','Save and edit prompts.','ذخیره و ویرایش دستورها.'),'ai_guide':('AI guide','راهنمای هوش مصنوعی','Edit the guide AI writes by.','ویرایش راهنمایی که هوش مصنوعی از رویش می‌نویسد.'),'usage':('AI usage','مصرف هوش مصنوعی','See usage and errors.','دیدن مصرف و خطاها.'),'api_keys':('API keys','کلیدهای API','Create a personal key for this organization.','ساخت کلید شخصی برای این سازمان.'),'export':('Export setup','خروجی تنظیمات','Download the guide, prompts, assistants and automations.','دریافت راهنما، دستورها، دستیارها و خودکارسازی‌ها.')} %}
+<form class="card ws-form" method="post">{{csrf_field(csrf)}}<div class="table-wrap"><table class="table"><thead><tr><th>{{'بخش' if fa else 'Area'}}</th>{% for r in roles %}<th>{{t('roles.'~r)}}</th>{% endfor %}</tr></thead><tbody>{% for area,rule in areas.items() %}<tr><td><strong>{{areas_text[area][1 if fa else 0]}}</strong><br><small class="faint">{{areas_text[area][3 if fa else 2]}}</small></td>{% for r in roles %}<td>{% if r in always %}<input type="checkbox" checked disabled aria-label="{{areas_text[area][1 if fa else 0]}}، {{t('roles.'~r)}}">{% elif r in rule.choices %}<input type="checkbox" name="area_{{area}}" value="{{r}}" {{'checked' if r in rule.roles}} {{'disabled' if role!='owner'}} aria-label="{{areas_text[area][1 if fa else 0]}}، {{t('roles.'~r)}}">{% else %}<span class="faint" title="{{'برای این نقش باز نمی‌شود' if fa else 'Not available to this role'}}">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div><p class="faint">{{'مالک و مدیر سیستم همیشه دسترسی دارند. نقش اعضا را از صفحهٔ اعضا تغییر دهید.' if fa else 'Owners and admins always have access. Change someone’s role on the members page.'}} <a href="/orgs/{{org.id}}/members">{{t('org.members')}}</a></p>{% if role=='owner' %}<button class="btn" type="submit">{{t('common.save')}}</button>{% else %}<p class="faint">{{'فقط مالک سازمان این جدول را تغییر می‌دهد.' if fa else 'Only an owner changes this table.'}}</p>{% endif %}</form>
+{% endblock %}
