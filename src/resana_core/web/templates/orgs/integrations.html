@@ -1,0 +1,93 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, status_badge, icon %}
+{% block title %}{{ t('org.integrations') }}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div><h1 class="section-title">{{ t('org.integrations') }}</h1><p class="section-sub">{{ t('integrations.lead') }}</p></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('relay', 'کانال‌ها' if lang=='fa' else 'Channels', '#channels'),
+  ('agent', 'ربات' if lang=='fa' else 'Bot', '#bot-delivery'),
+  ('mail', 'ایمیل' if lang=='fa' else 'Email', '#email-notices')
+], t)}}
+</div>
+{{ alerts(error=error, notice=notice) }}
+<nav class="row connect-jump"><a class="btn secondary sm" href="/orgs/{{org.id}}/destinations">{{icon("bell")}} {{'اعلان‌های تیم' if lang=='fa' else 'Team notifications'}} ↗</a><a href="#channels">{{t("integrations.channels")}}</a><a href="#bot-delivery">{{t("menu.bot")}}</a><a href="#email-notices">{{t("account.notifications")}}</a>{% if 'vaght' in installed and products|selectattr("id","equalto","vaght")|selectattr("app_url")|list %}<a href="#meetings">{{t("menu.scheduling")}}</a>{% endif %}{% if manager %}<a href="#webhooks">{{t("menu.webhooks")}}</a>{% endif %}</nav>
+{% if 'vaght' in installed %}
+{% for p in products if p.id=='vaght' and p.app_url %}
+<section class="card calendar-entry" id="meetings">
+  <span class="service-pair"><img width="29" height="29" src="/static/img/integrations/google-calendar.svg" alt=""><img width="29" height="29" src="/static/img/integrations/google-meet.svg" alt=""></span><div class="grow"><h2 class="signed">{{sign('date')}}{{t('gcal.title')}}</h2><p class="muted">{{t('gcal.manage')}}</p></div>
+  <a class="btn secondary" href="{{p.app_url.rstrip('/')}}/{{lang}}/app/calendars">{{t('gcal.settings')}} ↗</a>
+</section>
+<section class="card calendar-entry">
+  <span class="service-pair"><img width="29" height="29" src="/static/img/integrations/zoom.svg" alt=""><img width="29" height="29" src="/static/img/integrations/jitsi.svg" alt=""><img width="29" height="29" src="/static/img/integrations/teams.svg" alt=""></span>
+  <div><h2 class="signed">{{sign('video')}}{{t("video.title")}}</h2>
+    <p>{{t('video.enrolled' if zoom_mapped else 'video.manual')}}</p>
+    <p class="muted">{{t("video.detail")}}</p>
+  </div>
+  <a class="btn secondary" href="{{p.app_url.rstrip('/')}}/{{lang}}/app/event-types">{{t("video.setup")}} ↗</a>
+</section>
+{% endfor %}
+{% endif %}
+<section class="card calendar-entry" id="email-notices">
+ {{icon('bell')}}<div class="grow"><h2 class="signed">{{sign('mail')}}{{t("menu.email")}}</h2><p class="muted">{{t("menu.email_hint")}}</p></div>
+ <a class="btn secondary" href="/account/notifications">{{t("account.notifications")}} ↗</a>
+</section>
+<section class="card" id="bot-delivery">
+ <div class="calendar-entry">
+  <div class="service-pair"><img width="28" height="28" alt="" src="/static/img/integrations/telegram.svg"><img width="28" height="28" alt="" src="/static/img/integrations/bale.svg"></div>
+  <div class="grow"><h2 class="signed">{{sign('chat')}}{{t('menu.bot')}}</h2><p class="muted">{{t('menu.bot_copy')}}</p></div>
+ </div>
+ <div class="row mt">
+ {% if manager and bot_settings %}<a class="btn secondary sm" href="{{bot_settings}}">{{t("menu.bot_setup")}} ↗</a>
+ {% elif manager %}<a href="/orgs/{{org.id}}/products#moaref">{{t('menu.bot_off')}}</a>{% endif %}
+ {% if manager and bot_testable %}
+ <form method="post" action="/orgs/{{org.id}}/integrations/check-bot">{{csrf_field(csrf)}}<button class="btn sm" type="submit">{{t("menu.bot_test")}}</button></form>
+ {% endif %}
+ <a class="btn sm ghost" href="/static/reference/index.html?lang={{lang}}&amp;section=handbook&amp;item=bot">{{t('guide.nav')}} ↗</a>
+ </div>
+ {% if delivery_checks %}
+ <div class="row spread mt"><h3>{{t("menu.delivery")}}</h3><a href="/orgs/{{org.id}}/integrations?refresh={{delivery_checks[0].id}}#bot-delivery" class="btn secondary sm" id="reload-delivery">{{t('menu.refresh')}}</a></div>
+ {% for check in delivery_checks %}
+ <div class="row spread delivery-check">
+ <span>{{t.datetime(check.created_at,user.timezone)}}</span>
+ <bdi dir="ltr">{{"HTTP "~check.response_status if check.response_status else '—'}}</bdi>
+ <span role="status" class="badge">{{t("menu."~check.status if check.status in ['dead','delivered'] else "menu.pending")}}</span>
+ </div>{% endfor %}
+ {% endif %}
+</section>
+<div class="card" id="channels">
+  <div class="card-head"><div><h2 class="signed">{{sign('horn')}}{{ t('integrations.channels') }}</h2><p>{{ t('integrations.channels_lead') }}</p></div></div>
+  {% include "orgs/_connection_status.html" %}
+</div>
+{% if manager %}
+<form class="card" id="channel-setup" method="post" action="/orgs/{{ org.id }}/integrations">
+  {{ csrf_field(csrf) }}
+  <div class="card-head"><div><h2 class="signed">{{sign('plug')}}{{ t('integrations.connect') }}</h2><p>{{ t('integrations.connect_lead') }}</p></div></div>
+  <ol class="muted"><li>{{ t('integrations.step_1') }}</li><li>{{ t('integrations.step_2') }}</li><li>{{ t('integrations.step_3') }}</li></ol>
+  <div class="grid-2">
+    <div class="field"><label for="provider">{{ t('integrations.provider') }}</label><div class="provider-pick">{% for key in providers if key in ['telegram','bale','eitaa'] %}<img data-messenger="{{key}}" alt="" class="service-icon" src="/static/img/integrations/{{key}}.svg" width="34" height="34" {{'hidden' if not loop.first}}>{% endfor %}<select class="input" id="provider" name="provider">{% for key, p in providers.items() if key in ['telegram','bale','eitaa'] %}<option value="{{ key }}">{{ p['label_fa'] if lang == 'fa' else p['label_en'] }}</option>{% endfor %}</select></div></div>
+    <div class="field"><label for="channel">{{ t('integrations.channel') }}</label><input class="input" id="channel" name="channel" dir="ltr" placeholder="@my_jobs_channel" required></div>
+    <div class="field"><label for="bot_token">{{ t('integrations.token') }}</label><input class="input" id="bot_token" type="password" name="bot_token" dir="ltr" autocomplete="off" required><span class="hint">{{ t('integrations.token_hint') }}</span></div>
+    <div class="field"><label>&nbsp;</label><button class="btn" type="submit">{{ t('integrations.verify_connect') }}</button></div>
+  </div>
+</form>
+<form class="card" id="team-chat" method="post" action="/orgs/{{ org.id }}/integrations">
+  {{ csrf_field(csrf) }}
+  <div class="card-head"><div><h2 class="signed">{{sign('chat')}}{{ 'اتصال اسلک یا دیسکورد' if lang == 'fa' else 'Connect Slack or Discord' }}</h2><p>{{ 'آگهی‌ها و خبرهای خودکار به این کانال می‌روند. رسانا پیام‌های کانال را نمی‌خواند.' if lang == 'fa' else 'Automations and jobs can post to this channel. Resana cannot read its messages.' }}</p></div></div>
+  <ol class="muted"><li>{% if lang == 'fa' %}در <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/" rel="noreferrer">اسلک</a> یک Incoming Webhook بسازید، یا در تنظیمات کانال <a href="https://support.discord.com/hc/en-us/articles/228383668" rel="noreferrer">دیسکورد</a> بخش Integrations را باز کنید و یک Webhook بسازید.{% else %}Create an incoming webhook in <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/" rel="noreferrer">Slack</a>, or open Integrations in the settings of your <a href="https://support.discord.com/hc/en-us/articles/228383668" rel="noreferrer">Discord</a> channel and create a webhook.{% endif %}</li><li>{{ 'آدرس آن را اینجا بچسبانید. رسانا بدون فرستادن پیام آن را بررسی می‌کند.' if lang == 'fa' else 'Paste its address here. Resana checks it without posting anything.' }}</li></ol>
+  <div class="grid-2">
+    <div class="field"><label for="hook-provider">{{ t('integrations.provider') }}</label><select class="input" id="hook-provider" name="provider">{% for key, p in providers.items() if key in ['slack','discord'] %}<option value="{{ key }}">{{ p['label_fa'] if lang == 'fa' else p['label_en'] }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="hook-name">{{ 'نام کانال' if lang == 'fa' else 'Channel name' }}</label><input class="input" id="hook-name" name="channel" dir="auto" maxlength="120" placeholder="#hiring" required></div>
+    <div class="field"><label for="hook-url">{{ 'آدرس وب‌هوک' if lang == 'fa' else 'Webhook address' }}</label><input class="input" id="hook-url" type="password" name="bot_token" dir="ltr" autocomplete="off" required><span class="hint">{{ 'مثل رمز عبور است؛ رمزنگاری‌شده نگهش می‌داریم.' if lang == 'fa' else 'Kept encrypted, like a password.' }}</span></div>
+    <div class="field"><label>&nbsp;</label><button class="btn" type="submit">{{ t('integrations.verify_connect') }}</button></div>
+  </div>
+</form>
+<div class="card" id="webhooks">
+  <div class="card-head"><div><h2 class="signed">{{sign('link')}}{{ t('integrations.webhooks') }}</h2><p>{{ t('integrations.webhooks_lead') }}</p></div></div>
+  {% if hooks %}<ul>{% for h in hooks %}<li class="ltr">{{ h.url }} — {{ h.events|join(', ') }} {{ status_badge(h.status, t) }}</li>{% endfor %}</ul>{% else %}<p class="muted">{{ t('integrations.no_webhooks') }}</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "orgs/layout.html" %}
+{% block title %}{{ 'پیگیری دعوت‌نامه' if lang=='fa' else 'Invitation delivery' }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+{% from "_macros.html" import icon %}
+{% from "_section_art.html" import artwork %}
+{% set fa = lang=='fa' %}
+{% set labels = {
+  "smtp_accepted": "سرور ایمیل پذیرفت" if fa else "Mail server accepted the message",
+  "retrying": "اختلال موقت در ارسال" if fa else "Temporary delivery failure",
+  "failed": "ارسال ناموفق" if fa else "Delivery failed",
+  "stopped": "ارسال متوقف شد" if fa else "Delivery stopped",
+  "queued": "در صف ارسال" if fa else "Queued for delivery",
+  "unknown": "وضعیت نامشخص" if fa else "Status unavailable"
+} %}
+<div class="with-art delivery-intro">
+  <div>
+    <a class="delivery-trace-link" href="/orgs/{{org.id}}/audit?q={{trace.ref}}#audit-filter">{{ icon("history") }} {{ 'بازگشت به رویداد' if fa else 'Back to audit event' }}</a>
+    <h1 class="section-title">{{ 'پیگیری دعوت‌نامه' if fa else 'Invitation delivery' }}</h1>
+    <p class="section-sub">{{ 'پذیرش پیام توسط سرور ایمیل به معنی باز شدن پیام یا پذیرش دعوت نیست.' if fa else 'Mail server acceptance confirms the handoff. The recipient may still have missed the email.' }}</p>
+  </div>
+  {{ artwork([
+    ('workflow', 'روند ارسال' if fa else 'Delivery', '#arrival'),
+    ('talk', 'گزارش پشتیبانی' if fa else 'Support', '#support-copy'),
+    ('people', 'همکاران' if fa else 'Team', '/orgs/'~org.id~'/members')
+  ],t) }}
+</div>
+<div class="delivery-columns">
+  <section id="arrival" class="delivery-facts" aria-labelledby="origin-title">
+    <h2 id="origin-title">{{ 'سابقهٔ ارسال' if fa else 'Delivery history' }}</h2>
+    <div class="delivery-event">
+      <b>{{ 'عضو تیم دعوت شد' if fa else 'Team member invited' }}</b>
+      <time datetime="{{trace.at.isoformat()}}">{{ t.datetime(trace.at) }}</time>
+      <small>{{ 'رویداد' if fa else 'Event' }} <bdi>#{{trace.id}}</bdi> · Resana Core</small>
+    </div>
+    {% for item in trace.deliveries %}
+    <div class="delivery-event">
+      <b>{{ 'ایمیل در صف قرار گرفت' if fa else 'Email queued' }}</b>
+      <time datetime="{{item.queued_at.isoformat()}}">{{ t.datetime(item.queued_at) }}</time>
+      <small><bdi>{{item.id}}</bdi></small>
+    </div>
+    {% for step in item.history %}
+    <div class="delivery-event" data-delivery-step>
+      <b>{{labels[step.result]}}</b>
+      <time datetime="{{step.at.isoformat()}}">{{ t.datetime(step.at) }}</time>
+      <small>{{ 'تلاش' if fa else 'Attempt' }} {{ t.num(step.number) }}</small>
+    </div>
+    {% endfor %}
+    {% if item.count > item.history|length %}
+      <p class="hint">{{ 'زمان دقیق برخی تلاش‌های قبلی ثبت نشده است.' if fa else 'The exact times of some earlier attempts were not recorded.' }}</p>
+    {% endif %}
+    {% if not item.history or item.status != item.history[-1].result %}
+      <p class="hint">{{labels[item.status]}} · {{'تعداد تلاش‌ها' if fa else 'Attempts'}} {{t.num(item.count)}}</p>
+    {% endif %}
+    {% if item.next_at %}
+      <p>{{ 'تلاش بعدی' if fa else 'Next attempt' }} · {{t.datetime(item.next_at)}}</p>
+    {% endif %}
+    {% else %}
+      <p>{{ 'سابقه‌ای از ارسال در دسترس نیست.' if fa else 'No delivery record is available.' }}</p>
+    {% endfor %}
+  </section>
+  <section id="support-copy" class="delivery-facts" aria-labelledby="support-title">
+    <h2 id="support-title"><label for="support-summary">{{ 'گزارش برای پشتیبانی' if fa else 'Support summary' }}</label></h2>
+    <p class="section-sub" id="support-explain">{{ 'فقط شناسه‌ها، زمان‌ها به وقت جهانی و نتیجهٔ ارسال کپی می‌شوند. نام، نشانی، متن و لینک دعوت حذف شده‌اند.' if fa else 'Share the references, UTC times and delivery outcomes. Names, addresses, message text and the invitation link are excluded.' }}</p>
+    <textarea id="support-summary" class="input" readonly dir="ltr" rows="10" spellcheck="false" aria-describedby="support-explain">{{summary}}</textarea>
+    <button type="button" class="btn" data-copy="support-summary" data-done="{{'کپی شد' if fa else 'Copied'}}" data-copy-fallback="manual-copy" aria-live="polite">{{icon('copy')}} {{ 'کپی گزارش' if fa else 'Copy summary' }}</button>
+    <p id="manual-copy" role="status" hidden>{{ 'متن انتخاب‌شده را دستی کپی کنید.' if fa else 'Copy the selected text manually.' }}</p>
+  </section>
+</div>
+{% endblock %}
