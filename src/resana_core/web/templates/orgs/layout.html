@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block content %}
+{% set can = org|allows(role) %}
+<div class="shell">
+  <button type="button" class="panel-menu" aria-expanded="false" aria-controls="sections">{{t('tour.menu')}}<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button>
+  <aside id="sections" class="side" aria-label="{{ t('org.nav') }}">
+    <div class="org-card"><span class="org-mark">{% if org.logo_file_id %}<img src="/files/{{ org.logo_file_id }}/logo" alt="">{% else %}{{ org.name|initial }}{% endif %}</span><div><strong>{{ org.name_en if lang == 'en' and org.name_en else org.name }}</strong><div class="faint">{{ t('roles.' ~ role) }}</div></div></div>
+    <a href="/orgs/{{ org.id }}" class="{{ 'active' if section == 'overview' }}">{{ icon('home') }}{{ t('org.overview') }}</a>
+    {% if role in ('owner','admin','recruiter') %}<a href="/orgs/{{ org.id }}/jobs" class="{{ 'active' if section == 'jobs' }}">{{ icon('kanban') }}{{ t('hire.inbox') }}</a>
+    <a href="/orgs/{{org.id}}/follow-ups" class="{{'active' if section=='followups'}}">{{icon('chat')}}{{t('queue.title')}}</a>
+    <a href="/orgs/{{org.id}}/workflows" class="{{'active' if section=='workflows'}}">{{icon('flow')}}{{t('flows.title')}}</a>{% endif %}
+    <a href="/orgs/{{ org.id }}/products">{{ icon('grid') }}{{ t('nav.products') }}</a>
+    <a href="/orgs/{{ org.id }}/members" class="{{ 'active' if section == 'members' }}">{{ icon('team') }}{{ t('org.members') }}</a>
+    <a href="/orgs/{{ org.id }}/billing" class="{{ 'active' if section == 'billing' }}">{{ icon('card') }}{{ t('org.billing') }}</a>
+    <a href="/orgs/{{ org.id }}/integrations" class="{{ 'active' if section == 'integrations' }}">{{ icon('plug') }}{{ t('org.integrations') }}</a>
+    <a href="/orgs/{{ org.id }}/verification" class="{{ 'active' if section == 'verification' }}">{{ icon('shield') }}{{ t('org.verification') }}</a>
+    {% if manager %}<a href="/orgs/{{ org.id }}/audit" class="{{ 'active' if section == 'audit' }}">{{ icon('history') }}{{ t('org.audit') }}</a>{% endif %}
+    {% set fa = lang == 'fa' %}
+    <span class="side-title">{{ 'هوش مصنوعی و خودکارسازی' if fa else 'AI and automation' }}</span>
+    {% if can('automations') %}<a href="/orgs/{{org.id}}/automations" class="{{'active' if section=='automations'}}">{{icon('bolt')}}{{'خودکارسازی‌ها' if fa else 'Automations'}}</a>{% endif %}
+    <a href="/orgs/{{org.id}}/agents" class="{{'active' if section=='agents'}}">{{icon('bot')}}{{'دستیارهای سازمان' if fa else 'Our assistants'}}</a>
+    <a href="/orgs/{{org.id}}/prompts" class="{{'active' if section=='prompts'}}">{{icon('edit')}}{{'دستورهای آماده' if fa else 'Prompts'}}</a>
+    {% if can('ai_guide') %}<a href="/orgs/{{org.id}}/ai" class="{{'active' if section=='ai'}}">{{icon('book')}}{{'راهنمای هوش مصنوعی' if fa else 'AI guide'}}</a>{% endif %}
+    {% if can('usage') %}<a href="/orgs/{{org.id}}/ai/usage" class="{{'active' if section=='usage'}}">{{icon('chart')}}{{'مصرف هوش مصنوعی' if fa else 'AI usage'}}</a>{% endif %}
+    <span class="side-title">{{ 'مدیریت' if fa else 'Manage' }}</span>
+    {% if manager %}<a href="/orgs/{{org.id}}/health" class="{{'active' if section=='health'}}">{{icon('check')}}{{'سلامت اتصال‌ها' if fa else 'Connection health'}}</a>
+    <a href="/orgs/{{org.id}}/deliveries" class="{{'active' if section=='deliveries'}}">{{icon('send')}}{{'پیام‌های ارسالی' if fa else 'Sent messages'}}</a>
+    <a href="/orgs/{{org.id}}/webhooks" class="{{'active' if section=='webhooks'}}">{{icon('link')}}{{'وب‌هوک‌ها' if fa else 'Webhooks'}}</a>{% endif %}
+    <a href="/orgs/{{org.id}}/access" class="{{'active' if section=='access'}}">{{icon('lock')}}{{'دسترسی نقش‌ها' if fa else 'Role access'}}</a>
+    {% if can('export') %}<a href="/orgs/{{org.id}}/transfer" class="{{'active' if section=='transfer'}}">{{icon('download')}}{{'خروجی و ورودی تنظیمات' if fa else 'Export and import'}}</a>{% endif %}
+    <span class="side-title">{{ t('org.products') }}</span>
+    {% for product in products %}{% if product.id in installed and (product.id in suite_products or (product.app_url and product.app_url.startswith('https://'))) %}<a href="{{ product.app_url if product.app_url and product.app_url.startswith('https://') else '/products/' ~ product.id }}"><img width="23" height="23" alt="" src="/static/img/{{product.id~'-icon' if product.id in suite_products else 'resana-mark'}}.svg">{{ product.name_fa if lang == 'fa' else product.name_en }} ↗</a>{% endif %}{% endfor %}
+  </aside>
+  <section class="stack">{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}
