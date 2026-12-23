@@ -1,0 +1,61 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'راهنمای هوش مصنوعی' if fa else 'AI guide' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'به هوش مصنوعی بگویید با چه لحنی بنویسد، چه چیزهایی درست است و چه کلمه‌هایی به کار ببرد.' if fa else 'Tell the AI what tone to use, what is true about you and which words to prefer.' }}</p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+{% if proposed %}
+<section class="card guide-review" id="compare" aria-labelledby="compare-heading">
+  <h2 class="signed" id="compare-heading">{{sign('history')}}
+    {{ 'تغییرات با بازیابی نسخهٔ' if fa else 'Changes if you restore version' }} {{t.num(proposed.version)}}
+  </h2>
+  <p class="section-sub">{{ 'نسخهٔ کنونی' if fa else 'Current version' }} {{ t.num(guide.version) }} ·
+    {{ 'بازیابی نسخهٔ جدیدی می‌سازد. پیام‌های تأییدشده تغییر نمی‌کنند.' if fa else 'Restoring creates a new version. Approved messages stay unchanged.' }}</p>
+  {% for key,en,local in [('voice','Tone','لحن'),('facts','Facts','اطلاعات'),('wording','Preferred wording','عبارت‌های پیشنهادی'),('avoid','Avoid','موارد ممنوع')] %}
+    {% if key in changes %}
+    <section class="guide-diff">
+      <h3>{{ local if fa else en }}</h3>
+      {% for line in changes[key].removed %}
+        <div><span>{{ 'حذف' if fa else 'Remove' }}</span><bdi dir="auto"><del>{{ line }}</del></bdi></div>
+      {% endfor %}
+      {% for line in changes[key].added %}
+        <div><span>{{ 'افزودن' if fa else 'Add' }}</span><bdi dir="auto"><ins>{{ line }}</ins></bdi></div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  {% endfor %}
+  {% if changes %}
+  <details class="facet"><summary>{{'دستورهای پس از بازیابی' if fa else 'Instructions after restoration'}}</summary>
+    <pre dir="auto">{{ future or ('بدون دستور' if fa else 'No instructions') }}</pre>
+  </details>
+  {% else %}<p>{{ 'متن دو نسخه یکسان است.' if fa else 'These versions have identical instructions.' }}</p>{% endif %}
+  <form class="row" method="post" action="/orgs/{{org.id}}/ai">
+    {{csrf_field(csrf)}}
+    <input type="hidden" name="version" value="{{guide.version}}">
+    <input type="hidden" name="restore" value="{{proposed.version}}">
+    {% if changes %}<button class="btn" name="do" value="restore" data-keep>{{'بازیابی به‌عنوان نسخهٔ' if fa else 'Restore as version'}} {{ t.num(guide.version+1) }}</button>{% endif %}
+    <a class="btn secondary" href="/orgs/{{org.id}}/ai" data-guide-cancel>{{ t('common.cancel') }}</a>
+  </form>
+</section>
+{% else %}
+{% set g = typed or guide %}
+<form class="card ws-form" method="post">{{csrf_field(csrf)}}<input type="hidden" name="version" value="{{guide.version}}">
+  <label>{{'لحن' if fa else 'Tone'}}<textarea class="input" name="voice" maxlength="{{limits.voice}}" rows="3" dir="auto" placeholder="{{'مثلاً دوستانه و کوتاه؛ خواننده را «شما» خطاب کن.' if fa else 'Friendly and brief. Address the reader directly.'}}">{{g.voice}}</textarea></label>
+  {% for name,en,local,hint_en,hint_fa in [('facts','Facts that may be stated','اطلاعاتی که می‌تواند بگوید','One on each line, such as working hours, benefits or office address.','هر خط یک مورد؛ مثل ساعت کار، مزایا یا آدرس دفتر.'),('wording','Preferred wording','کلمه‌هایی که می‌پسندید','One on each line, such as: colleague, not staff.','هر خط یک مورد؛ مثل: «همکار» به‌جای «پرسنل».'),('avoid','Leave alone','دربارهٔ این‌ها ننویسد','One subject on each line.','هر خط یک موضوع.')] %}
+  <label>{{local if fa else en}}<textarea class="input" name="{{name}}" rows="4" dir="auto">{{g[name] if g[name] is string else g[name]|join('\n')}}</textarea><small class="faint">{{hint_fa if fa else hint_en}} {{'حداکثر' if fa else 'At most'}} {{t.num(limits[name])}} {{'خط.' if fa else 'lines.'}}</small></label>{% endfor %}
+  <p class="faint">{{'این راهنما قانون‌های تأیید، حریم خصوصی و انصاف را عوض نمی‌کند. متن هوش مصنوعی را همیشه خودتان بخوانید.' if fa else 'This guide does not change the rules on approval, privacy or fairness. Always read what the AI writes.'}}</p>
+  <button class="btn" type="submit" name="do" value="save" data-keep>{{t('common.save')}}</button></form>
+{% if preview %}<details class="facet"><summary>{{'متنی که به هوش مصنوعی داده می‌شود' if fa else 'The text the AI receives'}}</summary><p class="ws-text" dir="auto">{{preview}}</p></details>{% endif %}
+<section class="card"><h2 class="signed">{{sign('edit')}}{{'چیزهایی که همهٔ دستیارها باید بدانند' if fa else 'What every assistant should know'}}</h2><p class="section-sub">{{'همهٔ دستیارها این‌ها را می‌خوانند. چیز محرمانه یا شخصی ننویسید.' if fa else 'Every assistant reads these. Do not write secrets or personal details.'}}</p><div class="ws-lines">
+{% for n in notes %}<div><span><strong dir="auto">{{n.key}}</strong><small dir="auto">{{n.value}}</small><small class="faint">{{t.date(n.updated_at)}}{% if n.agent != '*' %} · <bdi>{{n.agent}}</bdi>{% endif %}</small></span>{% if manager %}<form method="post" data-confirm="{{'این یادداشت پاک شود؟' if fa else 'Forget this note?'}}">{{csrf_field(csrf)}}<input type="hidden" name="item" value="{{n.id}}"><button class="btn sm secondary" name="do" value="forget" data-keep>{{'پاک کن' if fa else 'Forget'}}</button></form>{% endif %}</div>{% else %}<p class="faint">{{'هنوز یادداشتی ننوشته‌اید.' if fa else 'No shared notes yet.'}}</p>{% endfor %}</div>
+{% if manager %}<form class="ws-form mt" method="post">{{csrf_field(csrf)}}<div class="ws-pair"><label>{{'عنوان' if fa else 'Title'}}<input class="input" name="key" maxlength="200" required></label><label>{{'یادداشت' if fa else 'Note'}}<input class="input" name="value" maxlength="2000" required></label><button class="btn secondary" name="do" value="remember" data-keep>{{'افزودن' if fa else 'Add'}}</button></div></form>{% endif %}</section>
+{% if history %}<section class="card"><h2 class="signed">{{sign('history')}}{{'نسخه‌ها' if fa else 'Versions'}}</h2><div class="ws-lines">{% for h in history %}<div><span><strong>{{'نسخهٔ' if fa else 'Version'}} {{t.num(h.version)}}</strong><small class="faint"><bdi>{{names.get(h.created_by,'')}}</bdi> · {{t.datetime(h.created_at,user.timezone)}}</small></span>{% if loop.first %}<span class="badge green">{{'در حال استفاده' if fa else 'In use'}}</span>{% else %}<a class="btn sm secondary" href="?compare={{ h.version }}#compare">{{ 'مقایسه' if fa else 'Compare' }}</a>{% endif %}</div>{% endfor %}</div></section>{% endif %}
+{% endif %}
+{% endblock %}
