@@ -1,0 +1,147 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign, icon %}
+{% from "_macros.html" import alerts, csrf_field, status_badge %}
+{% block title %}{{ t('org.billing') }}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div><h1 class="section-title">{{ t('org.billing') }}</h1><p class="section-sub">{{ t('billing.lead') }}</p></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('calculator', 'طرح‌ها' if lang=='fa' else 'Plans', '#pricing'),
+  ('receipt', 'تراکنش‌ها' if lang=='fa' else 'History', '#payments') if manager else ('report', 'طرح فعلی' if lang=='fa' else 'Current plan', '#plan'),
+  ('tools', 'محصولات' if lang=='fa' else 'Products', '/orgs/'~org.id~'/products')
+], t)}}
+</div>
+{{ alerts(error=error, notice=notice) }}
+{% if manager %}
+<a class="btn secondary" href="/orgs/{{org.id}}/billing/operations">{{ sign("history") }} {{'هزینه‌های دستیار' if lang=='fa' else 'Agent charges'}}</a>
+{% endif %}
+{% if products|length > 1 %}
+<nav class="tabs billing-catalogue" aria-label="{{ t('billing.products') }}">
+  {% for p in products %}
+  <a class="tab {{ 'active' if p.id == product }}" href="/orgs/{{ org.id }}/billing?product={{ p.id }}" {% if p.id == product %}aria-current="page"{% endif %}>
+    {% if p.id in suite_products %}<img src="/static/img/{{p.id}}-icon.svg" width="21" height="21" alt="">
+    {% else %}{{icon('grid')}}{% endif %}
+    {{ p.name_fa if lang == 'fa' else p.name_en }}
+  </a>
+  {% endfor %}
+</nav>
+{% endif %}
+<div id="plan">
+{% if current_plan %}
+<div class="card">
+  <div class="card-head"><div><h2 class="signed">{{sign('card')}}{{ t('billing.current', plan=(current_plan.name_fa if lang == 'fa' else current_plan.name_en)) }}</h2><p>{{ t('billing.until', when=t.date(subscription.current_period_end)) if subscription.current_period_end else t('billing.no_expiry') }}</p></div></div>
+  <div class="stack">
+  {% if subscription.seats %}<div class="row spread"><span>{{ 'صندلی‌های خریداری‌شده' if lang == 'fa' else 'Seats purchased' }}</span><strong class="num">{{ t.num(subscription.seats) }}</strong></div>{% endif %}
+  {% for key, cap in current_plan.limits.items() %}
+    {% set info = limit_info.get(key, {}) %}
+    {% set label = info.get(lang) or key %}
+    {% if info.get('kind') == 'flag' %}
+    <div class="row spread"><span>{{ label }}</span><span class="badge {{ 'green' if cap else '' }}">{{ t('billing.included') if cap else t('billing.not_included') }}</span></div>
+    {% elif info.get('unit') %}
+    {% set used = usage.get(info.unit, 0) %}
+    <div><div class="row spread"><span>{{ label }}</span><span class="num">{{ t.num(used) }} / {{ t.num(cap) if cap is not none else '∞' }}</span></div>
+    {% if cap %}{% set pct = ((used / cap * 10)|round(0, 'ceil')|int * 10) %}<div class="meter"><span class="w-{{ [pct, 100]|min }}"></span></div>{% endif %}</div>
+    {% else %}
+    <div class="row spread"><span>{{ label }}</span><span class="num">{{ t.num(cap) if cap is not none else t('billing.unlimited') }}</span></div>
+    {% endif %}
+  {% endfor %}
+  </div>
+</div>
+{% endif %}
+</div>
+<div id="pricing">
+{% if not plans %}
+<div class="card"><h2 class="signed">{{sign('tune')}}{{t('billing.custom')}}</h2><p class="muted">{{t('billing.no_plans')}}</p>
+<a href="/products/{{product}}">{{t('guide.nav')}} ↗</a></div>
+{% endif %}
+<div class="plans">
+{% for plan in plans %}
+  <div class="plan {{ 'current' if current_plan and plan.id == current_plan.id }}">
+    <div class="row spread"><h3>{{ plan.name_fa if lang == 'fa' else plan.name_en }}</h3>{% if current_plan and plan.id == current_plan.id %}<span class="badge violet">{{ t('billing.your_plan') }}</span>{% endif %}</div>
+    <div class="price">
+      {% if plan.price_once_irr %}{{ t.money(plan.price_once_irr) }} <span class="faint">{{ 'یک‌بار' if lang == 'fa' else 'once' }}</span>
+      {% elif plan.price_month_irr %}{{ t.money(plan.price_month_irr) }}
+      <span class="faint">/ {% if plan.min_seats %}{{ 'هر نفر' if lang == 'fa' else 'seat' }} / {% endif %}{{ t('billing.month') }}</span>
+      {% else %}{{ t('billing.free') }}{% endif %}
+    </div>
+    {% if plan.min_seats %}<p>{{ 'حداقل نفرات' if lang == 'fa' else 'Minimum seats' }} · {{ t.num(plan.min_seats) }}</p>{% endif %}
+    {% if plan.price_month_irr %}
+    <details class="bill-compare">
+      <summary>{{icon('date')}} {{t('billing.compare')}}</summary>
+      <div>{{t('billing.monthly',price=t.money(plan.price_month_irr))}} · {{t.num(plan.price_month_irr)}} {{t('billing.rial')}}</div>
+      {% if plan.price_year_irr %}
+      <div>{{t('billing.yearly',price=t.money(plan.price_year_irr))}} · {{t.num(plan.price_year_irr)}} {{t('billing.rial')}}</div>
+      {% set saving = 12*plan.price_month_irr - plan.price_year_irr %}
+      {% if saving>0 %}<strong>{{t('billing.savings',amount=t.money(saving))}}</strong>{% endif %}
+      {% endif %}
+    </details>
+    {% endif %}
+    <p class="muted">{{ (plan.description_fa if lang == 'fa' else plan.description_en) or '' }}</p>
+    <ul>{% for key, cap in plan.limits.items() %}{% set info = limit_info.get(key, {}) %}{% if info.get('kind') == 'flag' %}{% if cap %}<li>{{ info.get(lang) or key }}</li>{% endif %}{% else %}<li>{{ info.get(lang) or key }}: {{ t.num(cap) if cap is not none else t('billing.unlimited') }}</li>{% endif %}{% endfor %}</ul>
+    {% if plan.checkout_item and manager and checkout_home %}
+      <a class="btn secondary block" href="{{ checkout_home.rstrip('/') }}/{{ lang }}/settings/billing">{{sign("card")}}{{ 'انتخاب پروژه و پرداخت در نیرو' if lang=='fa' else 'Choose a project and pay in Niroo' }}</a>
+    {% elif manager and plan.price_month_irr and (not current_plan or plan.id != current_plan.id or subscription.current_period_end) %}
+      {% if payments_enabled %}
+      <form method="post" action="/orgs/{{ org.id }}/billing/checkout" class="stack" data-checkout="{{t('billing.review')}}">
+        {{ csrf_field(csrf) }}<input type="hidden" name="plan_id" value="{{ plan.id }}"><input type="hidden" name="product" value="{{ product }}">
+        {% if plan.min_seats %}
+        {% set quantity = subscription.seats if current_plan and current_plan.id == plan.id and subscription.seats else plan.min_seats %}
+        <label><span class="signed">{{ sign('user') }}{{ 'تعداد نفرات' if lang == 'fa' else 'Number of seats' }}</span>
+        <input class="input" type="number" inputmode="numeric" name="seats" min="{{ plan.min_seats }}" max="{{ [2147483647, 9223372036854775807 // ([plan.price_year_irr, plan.price_month_irr]|max)]|min }}" value="{{ quantity }}" required></label>
+        {% if current_plan and current_plan.id == plan.id %}<small class="muted">{{ 'با تغییر تعداد نفرات، اعتبار باقی‌مانده بر اساس نفرروز محاسبه می‌شود.' if lang=='fa' else 'When you resize, remaining time is converted by seat-days.' }}</small>{% endif %}
+        {% endif %}
+        <label class="field"><span class="signed">{{sign('date')}}{{'دورهٔ پرداخت' if lang == 'fa' else 'Billing period'}}</span>
+        <select class="input" name="period" aria-label="{{t('billing.compare')}}"><option value="month" data-irr="{{plan.price_month_irr}}">{{ t('billing.monthly', price=t.money(plan.price_month_irr)) }}</option>{% if plan.price_year_irr %}<option value="year" data-irr="{{plan.price_year_irr}}">{{ t('billing.yearly', price=t.money(plan.price_year_irr)) }}</option>{% endif %}</select></label>
+        {% if plan.min_seats %}
+        <output class="row spread" aria-live="polite" data-seat-total data-label="{{ 'مبلغ پرداختی' if lang=='fa' else 'Due today' }}" data-currency="{{t('billing.rial')}}"></output>
+        {% endif %}
+        <button class="btn block" type="submit">{{ sign("card") }}{{ t('billing.pay') }}</button>
+      </form>
+      {% else %}<p class="faint">{{ t('billing.payments_off', email=brand) }}</p>{% endif %}
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+</div>
+{% if manager %}
+<div class="card" id="payments">
+  {% set fa = lang == 'fa' %}
+  <div class="card-head">
+    <h2 class="signed">{{sign('history')}}{{ t('billing.history') }} <span class="badge">{{ t.num(payment_total) }}</span></h2>
+  </div>
+  <nav class="tabs" aria-label="{{'وضعیت پرداخت' if fa else 'Payment status'}}">
+    {% for key in [''] + payment_states|list %}
+    <a class="tab{{' active' if payment_state==key}}" {{'aria-current=true' if payment_state==key}}
+       href="?product={{product}}{% if key %}&amp;state={{key}}{% endif %}#payments">
+      {{t('status.' ~ key) if key else ('همه' if fa else 'All payments')}}
+    </a>
+    {% endfor %}
+  </nav>
+  {% if payments %}
+  <div class="table-wrap"><table class="table"><thead><tr><th>{{ t('billing.date') }}</th><th>{{"شرح خرید" if fa else "Purchase"}}</th><th>{{ t('billing.amount') }}</th><th>{{ t('billing.reference') }}</th><th>{{"وضعیت" if fa else "Status"}}</th></tr></thead><tbody>
+  {% for p in payments %}
+    <tr><td data-field="{{ t('billing.date') }}">{{ t.datetime(p.created_at) }}</td>
+      <td data-field="{{'شرح خرید' if fa else 'Purchase'}}">
+        {% if p.plan_id %}<bdi>{{payment_labels.get(p.plan_id) or p.plan_id}}</bdi>
+        {% else %}<span>{{'خرید تکی' if fa else 'One-time purchase'}}{% if p.item %} · <bdi>{{p.item}}</bdi>{% endif %}</span>{% endif %}
+      </td>
+      <td data-field="{{ t('billing.amount') }}">{{ t.money(p.amount_irr) }}</td>
+      <td data-field="{{ t('billing.reference') }}"><bdi dir="ltr">{{ p.reference_id or '—' }}</bdi></td>
+      <td data-field="{{'وضعیت' if fa else 'Status'}}">{{ status_badge(p.status, t) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% if payment_pages > 1 %}
+  <nav class="row" aria-label="{{'صفحه‌های پرداخت' if fa else 'Payment pages'}}">
+    {% set link = '?product=' ~ product ~ '&state=' ~ payment_state ~ '&page=' %}
+    {% if payment_page > 1 %}<a class="btn secondary" rel="prev" href="{{link}}{{payment_page-1}}#payments">{{'قبلی' if fa else 'Previous'}}</a>{% endif %}
+    <span>{{t.num(payment_page)}} {{'از' if fa else 'of'}} {{t.num(payment_pages)}}</span>
+    {% if payment_page < payment_pages %}<a class="btn secondary" rel="next" href="{{link}}{{payment_page+1}}#payments">{{'بعدی' if fa else 'Next'}}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}<p class="muted">{{ t('billing.no_payments') }}</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
