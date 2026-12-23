@@ -1,0 +1,19 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = row.title if row else ('دستور جدید' if fa else 'New prompt') %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub"><a href="/orgs/{{org.id}}/prompts">{{ "همهٔ دستورهای آماده" if fa else "All prompts" }}</a></p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+<form class="card ws-form" method="post">{{csrf_field(csrf)}}{% if row %}<input type="hidden" name="version" value="{{row.version}}">{% endif %}<label>{{'عنوان' if fa else 'Title'}}<input class="input" name="title" value="{{prompt.title}}" required minlength="2" maxlength="160" dir="auto" {{'readonly' if not may_edit}}></label><label>{{'متن' if fa else 'Text'}}<textarea class="input" name="text" rows="10" required minlength="3" maxlength="6000" dir="auto" {{'readonly' if not may_edit}}>{{prompt.text}}</textarea><small class="faint">{{'جاهای خالی را داخل آکولاد بنویسید، مثل {عنوان شغل}. موقع استفاده پرشان می‌کنید.' if fa else 'Write blanks in braces, such as {job title}. You fill them in when you use it.'}}</small></label>
+{% if blanks %}<p class="faint">{{'جاهای خالی:' if fa else 'Blanks:'}} {% for b in blanks %}<span class="badge" dir="auto">{{b}}</span> {% endfor %}</p>{% endif %}
+{% if may_edit %}{% if row %}<label>{{'چه چیزی عوض شد؟ (اختیاری)' if fa else 'What changed? (optional)'}}<input class="input" name="note" value="{{prompt.note}}" maxlength="200" dir="auto"></label>{% endif %}<label class="check"><input type="checkbox" name="shared" {{'checked' if prompt.shared}}><span>{{'همهٔ سازمان ببیند' if fa else 'Share with the organization'}}</span></label><div class="row"><button class="btn" name="do" value="save" type="submit" data-keep>{{t('common.save')}}</button>{% if row %}<a class="btn secondary" href="/copilot?org={{org.id}}&amp;prompt={{row.id}}">{{'استفاده در دستیار' if fa else 'Use in the assistant'}}</a>{% endif %}</div>{% endif %}</form>
+{% if row %}<section class="card"><h2 class="signed">{{sign('history')}}{{'نسخه‌ها' if fa else 'Versions'}}</h2>{% for h in history %}<details class="facet"><summary>{{'نسخهٔ' if fa else 'Version'}} {{t.num(h.version)}}{{' · ' if h.note}}<bdi>{{h.note or ''}}</bdi><span>{% if h.version==row.version %}{{'در حال استفاده' if fa else 'In use'}} · {% endif %}{{t.datetime(h.created_at,user.timezone)}}</span></summary><p class="ws-text" dir="auto">{{h.text}}</p><p class="faint"><bdi>{{names.get(h.created_by,'')}}</bdi></p>{% if may_edit and h.version!=row.version %}<form method="post">{{csrf_field(csrf)}}<input type="hidden" name="use" value="{{h.version}}"><button class="btn sm secondary" name="do" value="use" data-keep>{{'از این نسخه استفاده کن' if fa else 'Use this version'}}</button></form>{% endif %}</details>{% endfor %}</section>
+{% if may_edit %}<form method="post" data-confirm="{{'این دستور با همهٔ نسخه‌هایش حذف شود؟' if fa else 'Delete this prompt and every version?'}}">{{csrf_field(csrf)}}<button class="btn secondary" name="do" value="delete" data-keep>{{'حذف' if fa else 'Delete'}}</button></form>{% endif %}{% endif %}
+{% endblock %}

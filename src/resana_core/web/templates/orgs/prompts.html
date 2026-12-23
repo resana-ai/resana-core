@@ -1,0 +1,14 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge, first, sign %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'دستورهای آماده' if fa else 'Prompts' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'متن‌هایی که تیم بارها به دستیار می‌دهد. نسخه‌های قبلی هم می‌ماند.' if fa else 'Text your team often gives to the assistant. Earlier versions are kept.' }}</p></div>{% if may_make %}<a class="btn" href="/orgs/{{org.id}}/prompts/new">{{'دستور جدید' if fa else 'New prompt'}}</a>{% endif %}</header>
+{{ alerts(error=error, notice=notice) }}
+
+<section class="card"><div class="ws-lines">{% for p,v in rows %}<div>{{sign('text')}}<a class="ws-open" href="/orgs/{{org.id}}/prompts/{{p.id}}"><strong dir="auto">{{p.title}}</strong><small class="faint"><bdi>{{names.get(p.owner_id,'')}}</bdi> · {{'نسخهٔ' if fa else 'version'}} {{t.num(p.version)}} · {{t.date(p.updated_at)}}{% if not p.shared %} · {{'فقط من' if fa else 'only me'}}{% endif %}</small></a><a class="btn sm secondary" href="/copilot?org={{org.id}}&amp;prompt={{p.id}}">{{'استفاده' if fa else 'Use'}}</a></div>{% else %}{{first('review', 'متن‌های پرتکرار تیم' if fa else 'Text your team repeats', 'متنی را که هر بار از نو می‌نویسید یک بار ذخیره کنید؛ مثلاً پاسخ به متقاضی. نسخه‌های قبلی هم می‌ماند.' if fa else 'Save what you keep rewriting, such as a reply to an applicant. Earlier versions stay.', '/orgs/'~org.id~'/prompts/new' if may_make else none, 'ساخت دستور' if fa else 'Create a prompt')}}{% endfor %}</div></section>
+{% endblock %}
