@@ -1,0 +1,14 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge, first, product_sign %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'وب‌هوک‌ها' if fa else 'Webhooks' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'خبرهای سازمان را با امضا به سیستم خودتان بفرستید.' if fa else 'Send news of this organization to your own system, signed.' }}</p></div><a class="btn" href="/orgs/{{org.id}}/webhooks/new">{{'وب‌هوک جدید' if fa else 'New webhook'}}</a></header>
+{{ alerts(error=error, notice=notice) }}
+
+<section class="card"><div class="ws-lines">{% for r in rows %}<div>{{product_sign(r.product)}}<a class="ws-open" href="/orgs/{{org.id}}/webhooks/{{r.id}}"><strong dir="auto">{{r.description or r.url}}</strong><small class="faint" dir="ltr">{{r.url}}</small><small class="faint">{{product_label(r.product,lang)}} · {{t.num(r.events|length)}} {{'اتفاق' if fa else 'events'}}</small></a>{{status_badge(r.status,t)}}</div>{% else %}{{first('bridge', 'خبر به سیستم خودتان' if fa else 'Tell your own system', 'وقتی درخواستی می‌رسد یا کسی استخدام می‌شود، رسانا پیامی امضاشده به آدرس شما می‌فرستد.' if fa else 'When an application arrives or someone is hired, Resana sends a signed message to your address.', '/orgs/'~org.id~'/webhooks/new', 'ساخت وب‌هوک' if fa else 'Add a webhook')}}{% endfor %}</div></section><p><a href="/static/reference/index.html?lang={{lang}}&amp;section=events">{{'راهنمای رویدادها و بررسی امضا' if fa else 'Guide to events and signatures'}}</a></p>
+{% endblock %}

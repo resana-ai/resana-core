@@ -1,0 +1,74 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = (sub.description or ('وب‌هوک' if fa else 'Webhook')) if sub else ('وب‌هوک جدید' if fa else 'New webhook') %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub"><a href="/orgs/{{org.id}}/webhooks">{{ "همهٔ وب‌هوک‌ها" if fa else "All webhooks" }}</a></p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+{% if secret %}<section class="card" role="status"><h2 class="signed">{{sign('key')}}{{'کلید امضا' if fa else 'Signing key'}}</h2><p>{{'با این کلید امضای هر پیام را بررسی کنید. دیگر نمایش داده نمی‌شود.' if fa else 'Check the signature of each delivery with it. It is not shown again.'}}</p><div class="ws-secret"><input class="input" id="hook-secret" readonly value="{{secret}}" aria-label="{{'کلید امضا' if fa else 'Signing key'}}"><button class="btn secondary" type="button" data-copy="hook-secret" data-done="{{'کپی شد' if fa else 'Copied'}}">{{'کپی' if fa else 'Copy'}}</button></div></section>{% endif %}
+{% if sub %}<div class="row">{{status_badge(sub.status,t)}}<span class="badge">{{product_label(sub.product,lang)}}</span></div>{% if sub.disabled_reason %}{{alerts(error=('بعد از چند خطای پشت سر هم خاموش شد: ' if fa else 'Switched off after repeated failures: ')~sub.disabled_reason)}}{% endif %}{% endif %}
+{% set url=typed.url if typed else (sub.url if sub else '') %}{% set chosen=typed.events if typed else (sub.events if sub else []) %}{% set product=typed.product if typed else (sub.product if sub else 'core') %}
+<form class="card ws-form" method="post">{{csrf_field(csrf)}}<label>{{'آدرس' if fa else 'Address'}}<input class="input" type="url" name="url" value="{{url}}" required maxlength="1000" dir="ltr" placeholder="https://"></label><label>{{'توضیح' if fa else 'Description'}}<input class="input" name="description" value="{{typed.description if typed else (sub.description or '') if sub else ''}}" maxlength="200" dir="auto"></label>
+<fieldset><legend class="signed">{{sign('bolt')}}{{'رویدادها' if fa else 'Events'}}</legend>{% if not sub %}<p class="faint">{{'هر وب‌هوک خبرهای یک محصول را می‌فرستد.' if fa else 'A webhook sends the events of one product.'}}</p>{% endif %}{% for name,events in groups.items() %}{% if not sub or name==sub.product %}<details class="facet" {{'open' if name==product}}><summary>{{product_label(name,lang)}}<span>{{t.num(events|length)}}</span></summary><div class="ws-order">{% for e in events %}<label class="check"><input type="checkbox" name="event" value="{{e}}" {{'checked' if e in chosen}}><span>{{event_label(e,lang)}} <bdi class="faint">{{e}}</bdi></span></label>{% endfor %}</div></details>{% endif %}{% endfor %}</fieldset>
+<div class="row"><button class="btn" name="do" value="save" type="submit" data-keep>{{t('common.save')}}</button></div></form>
+{% if sub %}<div class="row"><form method="post">{{csrf_field(csrf)}}<button class="btn secondary" name="do" value="test" data-keep>{{icon('play')}}{{'ارسال آزمایشی' if fa else 'Send a test'}}</button></form><form method="post">{{csrf_field(csrf)}}<button class="btn secondary" name="do" value="{{'pause' if sub.status=='active' else 'resume'}}" data-keep>{{('توقف' if sub.status=='active' else 'فعال کردن') if fa else ('Pause' if sub.status=='active' else 'Switch on')}}</button></form><form method="post" data-confirm="{{'کلید قبلی همان لحظه از کار می‌افتد. ادامه می‌دهید؟' if fa else 'The old key stops working at once. Continue?'}}">{{csrf_field(csrf)}}<button class="btn secondary" name="do" value="rotate" data-keep>{{'کلید امضای جدید' if fa else 'New signing secret'}}</button></form><form method="post" data-confirm="{{'این وب‌هوک حذف شود؟' if fa else 'Delete this webhook?'}}">{{csrf_field(csrf)}}<button class="btn secondary" name="do" value="delete" data-keep>{{'حذف' if fa else 'Delete'}}</button></form></div>
+<section class="card" id="log">
+  <h2 class="signed">{{sign('history')}}{{'گزارش ارسال' if fa else 'Delivery log'}}</h2>
+  <p class="section-sub">{{ 'مقصد فعلی' if fa else 'Current endpoint' }} <bdi dir="ltr" class="hook-endpoint">{{ sub.url }}</bdi></p>
+  {% if deliveries %}
+  <p class="section-sub">{{ 'اگر پاسخی نرسیده باشد ممکن است مقصد رویداد را ثبت کرده باشد. رویدادهای تکراری را با شناسهٔ رویداد تشخیص دهید.' if fa else 'A timeout can happen after the receiver saves an event. Use the event ID to ignore duplicates.' }}</p>
+  {% endif %}
+  {% for d in deliveries %}
+  {% set o=outcomes.get(d.status,'retrying') %}
+  <article class="hook-entry" aria-labelledby="title-{{ d.id }}">
+    <div class="row spread">
+      <strong id="title-{{ d.id }}">{{ event_label(d.event_type,lang) }}</strong>
+      <span class="badge {{'green' if o=='delivered' else 'red' if o=='failed'}}">{{ {'delivered':('Delivered','رسید'),'failed':('Failed','نرسید'),'retrying':('Waiting','در صف')}[o][1 if fa else 0] }}</span>
+    </div>
+    <div class="row">
+      <span>{{ 'شناسهٔ رویداد' if fa else 'Event ID' }} <code dir="ltr">{{ d.event_id }}</code></span>
+      <time datetime="{{ d.created_at.isoformat() }}">{{ t.datetime(d.created_at,user.timezone) }}</time>
+      <span>{{ 'تلاش‌ها' if fa else 'Attempts' }} {{ t.num(d.attempts) }}</span>
+      {% if d.response_status %}<bdi>HTTP {{ d.response_status }}</bdi>
+      {% elif d.error %}
+      {% set known_errors={
+        'All connection attempts failed':('Could not connect to the endpoint','اتصال به مقصد برقرار نشد'),
+        'ReadTimeout':('The receiver did not respond in time','مهلت دریافت پاسخ از مقصد تمام شد'),
+        'ConnectTimeout':('Connection timed out','مهلت اتصال به مقصد تمام شد'),
+        'webhook destination changed':('The endpoint has changed','نشانی مقصد تغییر کرده است'),
+        'original webhook destination unknown':('Original endpoint unconfirmed','مقصد اولیه تأیید نشده است'),
+        'subscription is not active':('Webhook inactive','وب‌هوک غیرفعال است')
+      } %}
+      <span>{{ known_errors.get(d.error,('Delivery failed','ارسال ناموفق بود'))[1 if fa else 0] }}</span>
+      {% endif %}
+    </div>
+    {% if d.next_attempt_at and o=='retrying' %}
+    <div>{{ 'تلاش بعدی' if fa else 'Next attempt' }}
+      <time data-next-attempt="{{ d.id }}" datetime="{{ d.next_attempt_at.isoformat() }}">{{ t.datetime(d.next_attempt_at,user.timezone) }} {{ user.timezone }}</time>
+    </div>
+    {% elif o=='failed' %}
+    <div class="row spread">
+      <span class="faint">{{ 'تلاش دیگری برنامه‌ریزی نشده است.' if fa else 'No further attempts scheduled.' }}</span>
+      {% if can_retry(sub,d) %}
+      <form method="post" data-confirm="{{ 'همین رویداد دوباره به مقصد اولیه ارسال شود؟' if fa else 'Send this event to the original endpoint again?' }}">
+        {{ csrf_field(csrf) }}
+        <input type="hidden" name="delivery_id" value="{{ d.id }}">
+        <input type="hidden" name="attempts" value="{{ d.attempts }}">
+        <button type="submit" class="btn secondary sm" name="do" value="retry" aria-describedby="title-{{ d.id }}">{{ 'ارسال دوباره' if fa else 'Retry delivery' }}</button>
+      </form>
+      {% else %}
+      <small>{{ 'برای تلاش دوباره، مقصد اولیه باید مشخص و فعال باشد.' if fa else 'Retry requires a verified, active original endpoint.' }}</small>
+      {% endif %}
+    </div>
+    {% endif %}
+  </article>
+  {% else %}<p class="faint">{{'هنوز چیزی ارسال نشده است.' if fa else 'Nothing has been sent yet.'}}</p>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

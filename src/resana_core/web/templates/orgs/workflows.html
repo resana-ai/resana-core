@@ -1,0 +1,61 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import csrf_field, icon %}
+{% block title %}{{t('flows.title')}}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div class="panel-head">
+ <div><div class="org-eyebrow">{{org.name}} · {{t('nav.copilot')}}</div><h1 data-device="tools">{{t('flows.title')}}</h1></div>
+ <form method="post">{{csrf_field(csrf)}}<button class="btn" type="submit">{{icon('link')}} {{t('flows.check')}}</button></form>
+</div>
+<p class="muted">{{t('flows.lead')}} {{t('flows.help')}}</p>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('agent', 'دستیار' if lang=='fa' else 'Copilot', '/copilot?org='~org.id~'&lang='~lang),
+  ('terminal', 'ابزارها' if lang=='fa' else 'Find tools', '#workflow-query'),
+  ('relay', 'اتصال‌ها' if lang=='fa' else 'Integrations', '/orgs/'~org.id~'/integrations')
+], t)}}
+</div>
+<div class="row spread plan-index">
+ <div class="period" role="group" aria-label="{{t('flows.title')}}">{% for group in ['all','base','single','multi'] %}<button type="button" data-type="{{group}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t('flows.'~group)}}</button>{% endfor %}</div>
+ <label class="lead grow">{{icon('search')}}<input class="input" id="workflow-query" type="search" placeholder="{{t('flows.filter')}}" aria-label="{{t('flows.filter')}}"></label>
+</div>
+{% set fa=lang=="fa" %}
+<div class="row" id="workflow-tools">
+ <select id="workflow-ready" class="input" aria-label="{{'وضعیت اتصال' if fa else 'Connection state'}}">
+  <option value="">{{'همهٔ وضعیت‌ها' if fa else 'All connection states'}}</option>
+  <option value="available">{{'آماده' if fa else 'Ready'}}</option>
+  <option value="missing">{{'محصولش فعال نیست' if fa else 'Product is off'}}</option>
+  <option value="offline">{{'ابزار در دسترس نیست' if fa else 'Tool unavailable'}}</option>
+  <option value="model">{{'هوش مصنوعی فعال نیست' if fa else 'AI is off'}}</option>
+ </select>
+ <select class="input" id="workflow-product" aria-label="{{'محصول' if fa else 'Product'}}">
+  <option value="">{{'همهٔ محصولات' if fa else 'All products'}}</option>
+  <option value="core">{{'خود رسانا' if fa else 'Core'}}</option>
+  {% for p in products %}<option value="{{p.id}}">{{p.name_fa if fa else p.name_en}}</option>{% endfor %}
+ </select>
+ <span id="workflow-count" role="status"></span>
+ <button class="btn sm secondary" type="button" id="workflow-reset">{{'حذف فیلترها' if fa else 'Reset filters'}}</button>
+</div>
+<section class="work-list">
+{% for item in cards|sort(attribute='required') %}
+{% set reason='missing' if item.missing else 'offline' if item.offline else 'model' if item.model and not configured else '' %}
+<article data-plan="{{item.id}}" data-availability="{{reason or 'available'}}" data-products="{{(item.required or ['core'])|join(' ')}}" data-kind="{{'base' if not item.required else 'single' if item.required|length==1 else 'multi'}}">
+ <div class="work-row">
+ <div class="tool-logos">{% for product in item.required or ['core'] %}<img src="/static/img/{{'resana-mark' if product=='core' else product~'-icon'}}.svg" width="32" height="32" alt="{{product}}">{% endfor %}</div>
+ <h2>{{item.title}}</h2></div>
+ {% if item.id=='market_comparison' %}<small class="muted">{{t('flows.outward')}}</small>{% endif %}
+ <ol>{% for name in item.steps %}{% set product,tool=name.split('.',1) %}
+ <li><a href="/static/reference/index.html?lang={{lang}}&amp;product={{product}}&amp;section=tools&amp;tool={{tool}}">{{tool_label(name,lang)}} <span class="raw-name">{{name}}</span></a></li>
+ {% endfor %}</ol>
+ <div class="row spread">
+ <small class="muted">{{t('flows.'~(reason or ('listed' if checked else 'pending')))}}</small>
+ {% if reason=='missing' %}<a href="/orgs/{{org.id}}/products#{{item.missing[0]}}">{{t('suite.manage')}} ↗</a>
+ {% elif not reason %}<a class="btn secondary sm" href="/copilot?org={{org.id}}&amp;playbook={{item.id}}&amp;lang={{lang}}">{{t('flows.open')}} ↗</a>
+ {% else %}<a href="/orgs/{{org.id}}/integrations">{{t('org.integrations')}} ↗</a>{% endif %}
+ </div>
+</article>
+{% endfor %}
+</section>
+<p id="no-workflows" class="muted" role="status" hidden>{{t('flows.empty')}}</p>
+{% endblock %}
