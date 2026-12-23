@@ -1,0 +1,135 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import csrf_field, icon %}
+{% block title %}{{t("plan.title")}} · {{job.title}}{% endblock %}
+{% block panel %}
+{% from "_mini.html" import model %}
+{% set fa=lang=="fa" %}
+{% set writable=manager and job.status!='closed' %}
+<div class="queue-heading">
+ <div><a href="/orgs/{{org.id}}/jobs?job={{job.id}}">← {{job.title}}</a>
+ <h1 data-device="path">{{t('plan.title')}}</h1></div>
+ <a class="btn secondary" href="/copilot?org={{org.id}}&amp;playbook=interview_kit">{{icon('ai')}} {{t("plan.ai")}}</a>
+</div>
+<p class="section-sub">{{t("plan.hint")}}</p>
+{% if issue %}<p role="alert" class="alert error">{{t("plan.changed" if issue=="changed" else "plan.invalid")}}</p>{% endif %}
+<div class="plan-studio">
+ {% if writable %}
+ <form id="plan-assist" action="/orgs/{{org.id}}/jobs/{{job.id}}/pipeline/proposal?lang={{lang}}" method="post" class="plan-assist">
+  {{csrf_field(csrf)}}
+  <label for="plan-goal">{{icon('ai')}} {{'چطور می‌خواهید استخدام کنید؟' if fa else 'How would you like to hire?'}}</label>
+  {% if ai_ready %}
+  <textarea class="input" name="goal" id="plan-goal" dir="auto" rows="2" minlength="3" maxlength="500" required placeholder="{{'مثلاً یک مصاحبه با تیم طراحی و بررسی نمونه‌کار در دو روز' if fa else 'For example, review a portfolio and meet the design team within two days.'}}"></textarea>
+  <div class="row" id="plan-examples">
+   {% for name,goal in [
+    ('فشرده' if fa else 'Fast track','حداکثر دو روز و یک جلسه. بنویس چه کسی بررسی می‌کند و تصمیم آخر با کیست.' if fa else 'Allow two days and one meeting. Include a human review and final sign-off.'),
+    ('مهارت‌محور' if fa else 'Skills first','یک نمونه‌کار مرتبط و یک مصاحبه با پرسش‌های یکسان و معیار روشن بگذار.' if fa else 'Plan a short work sample and a structured interview with clear criteria for team review.'),
+    ('تا روز اول' if fa else 'Through day one','از بررسی اولیه تا پیشنهاد، رضایت و برنامهٔ شروع کار را طراحی کن.' if fa else 'Include review, the offer, consent and a first-day handover.') ] %}
+   <button type="button" class="btn ghost sm" data-goal="{{goal}}">{{name}}</button>
+   {% endfor %}
+  </div>
+  <div class="plan-orchestrate">
+   <small>{{'عنوان شغل، مهارت‌ها، محصولات فعال و چیزی که می‌نویسید به هوش مصنوعی داده می‌شود. اطلاعات شخصی ننویسید.' if fa else 'The AI receives the job title, skills, the products you use and what you write. Leave out personal details.'}}</small>
+   <button class="btn" id="plan-compose" type="submit">{{'پیشنهاد مرحله‌ها' if fa else 'Suggest stages'}}</button>
+  </div>
+  {% else %}
+  <p>{{'هوش مصنوعی هنوز فعال نیست. با نمونهٔ آماده شروع کنید و آن را برای این شغل تغییر دهید.' if fa else 'AI is not on yet. Start with the ready example and change it for this job.'}}</p>
+  {% endif %}
+  <p id="plan-feedback" role="status"></p>
+  <section id="plan-suggestion" hidden>
+    <small id="plan-model" dir="auto"></small>
+    <p id="plan-rationale" dir="auto"></p>
+    <ol></ol>
+    <div class="row">
+     <button type="button" class="btn sm" id="plan-use">{{'جایگزینی پیش‌نویس' if fa else 'Use instead of the draft'}}</button>
+     <button type="button" class="btn secondary sm" id="plan-extend">{{'افزودن به پیش‌نویس' if fa else 'Add to the draft'}}</button>
+     <button type="button" class="btn ghost sm" id="plan-dismiss">{{'بستن' if fa else 'Dismiss'}}</button>
+    </div>
+  </section>
+ </form>
+ {% endif %}
+ <nav class="plan-map" aria-label="{{t('plan.steps')}}">
+  {% for phase in phases %}
+  <button type="button" data-plan-jump="{{phase}}" aria-controls="lane-{{phase}}">
+    {{model(['kadr','vaght','shafaf','pazira'][loop.index0])}}
+    <b>{{t("status."~phase)}}</b><small></small>
+  </button>
+  {% endfor %}
+ </nav>
+ <div class="row plan-controls">
+  {% if writable %}
+  <button class="btn secondary sm" id="plan-undo" type="button" disabled>{{'برگرداندن' if fa else 'Undo'}}</button>
+  <button class="btn secondary sm" id="plan-redo" type="button" disabled>{{'دوباره انجام دادن' if fa else 'Redo'}}</button>
+  <button class="btn ghost sm" id="plan-export" type="button" disabled>{{'دریافت فایل' if fa else 'Download as a file'}}</button>
+  <button class="btn ghost sm" id="plan-import" type="button">{{'وارد کردن فایل' if fa else 'Load from a file'}}</button>
+  <input type="file" id="plan-file" accept="application/json,.json" hidden>
+  {% endif %}
+ </div>
+</div>
+{% if others and writable %}
+<form class="row" method="get">
+ <label class="grow">{{t("plan.copy")}}<select class="input" name="source" required><option value="">{{t("hire.position")}}</option>
+ {% for other in others %}<option value="{{other.id}}" {{'selected' if source==other.id}}>{{other.title}}</option>{% endfor %}</select></label>
+ <button class="btn secondary sm">{{t('plan.preview')}}</button>
+</form>
+{% endif %}
+<div class="row plan-search">
+ <input class="input" id="plan-filter" type="search" aria-label="{{t('plan.tools')}}" placeholder="{{'جست‌وجوی ابزار' if fa else 'Search tools'}}">
+ <label><input type="checkbox" id="plan-available"> {{'فقط ابزارهای فعال' if fa else 'Enabled tools only'}}</label>
+ <small id="plan-found" role="status"></small>
+</div>
+<div id="plan-editor" data-initial="{{initial|tojson|forceescape}}" data-confirm="{{t('plan.confirm')}}" data-limit="{{t('plan.limit')}}">
+ <aside>
+  <h2 class="signed">{{sign('layers')}}{{t('plan.tools')}}</h2>
+  {% for key,tool in tools.items() %}
+  {% set enabled=key=='core' or key in installed %}
+  <button type="button" data-add="{{key}}" data-available="{{1 if enabled else 0}}" data-play="{{tool.copilot}}" data-phase="{{tool.phase}}" data-label="{{t('plan.'~key)}}" {{'disabled' if not enabled or not writable}}>
+   <img src="/static/img/{{'resana-mark' if key=='core' else key~'-icon'}}.svg" alt="" width="31" height="31">
+   <span>{{t('plan.'~key)}}<small>{{'Resana Core' if key=='core' else t('suite.'~key)}}</small></span>
+   {% if enabled %}<span aria-hidden="true">＋</span>{% else %}{{icon('lock')}}{% endif %}
+  </button>
+  {% endfor %}
+  <a href="/orgs/{{org.id}}/products">{{t('plan.manage')}} ↗</a>
+ </aside>
+ <div>
+  <div class="row spread"><h2>{{t('plan.steps')}} <span id="plan-count"></span></h2>
+  {% if writable %}<button type="button" id="plan-starter" class="btn secondary sm">{{t('plan.starter')}}</button>{% endif %}</div>
+  <p role="status" id="plan-status"></p>
+  <form method="post" action="/orgs/{{org.id}}/jobs/{{job.id}}/pipeline" id="plan-form">
+   {{csrf_field(csrf)}}<input type="hidden" name="version" value="{{job.review_plan.get('version',0)}}">
+   {% for phase in phases %}
+   <section class="plan-lane" id="lane-{{phase}}" data-lane="{{phase}}">
+    <h3 tabindex="-1"><b>{{t.num(loop.index)}}</b> {{t('status.'~phase)}}</h3>
+    <div class="lane-list"></div>
+    <p>{{t("plan.empty")}}</p>
+   </section>
+   {% endfor %}
+   <div class="plan-save">
+    <p>{{t('plan.manual')}}</p>
+    {% if manager and job.status!='closed' %}
+    <div class="row">
+     <button type="submit" class="btn" id="plan-publish" name="intent" value="save" disabled>{{t('plan.save')}}</button>
+     {% if job.review_plan.get('steps') %}<button type="submit" formnovalidate class="btn secondary" name="intent" value="clear">{{t('plan.clear')}}</button>{% endif %}
+    </div>
+    {% else %}<p>{{t('plan.readonly')}}</p>{% endif %}
+   </div>
+  </form>
+ </div>
+ <template id="step-editor">
+  <article class="step-edit">
+    <div class="row">
+     <img width="28" height="28" alt=""><strong class="grow"></strong>
+     <a class="plan-evidence" target="_blank" rel="noopener" title="{{'دیدن نتیجهٔ این محصول در دستیار' if fa else 'See this product’s result in the assistant'}}" aria-label="{{'دیدن نتیجهٔ این محصول در دستیار' if fa else 'See this product’s result in the assistant'}}">{{icon('ai')}}</a>
+     {% for key,mark in [('up','↑'),('down','↓'),('remove','×')] %}<button class="btn ghost sm" type="button" data-move="{{key}}" aria-label="{{t('plan.'~key)}}" title="{{t('plan.'~key)}}">{{mark}}</button>{% endfor %}
+    </div>
+    <input type="hidden" name="product">
+    <input class="input" type="text" name="title" maxlength="100" aria-label="{{t('plan.label')}}" required>
+    <div class="step-select">
+     <select name="phase" class="input" aria-label="{{t('hire.stage')}}">{% for phase in phases %}<option value="{{phase}}">{{t('status.'~phase)}}</option>{% endfor %}</select>
+     <select name="rule" class="input" aria-label="{{t('plan.rule')}}"><option value="required">{{t("plan.required")}}</option><option value="optional">{{t("plan.optional")}}</option></select>
+    </div>
+  </article>
+ </template>
+</div>
+<script src="/static/hiring-plan.js" defer></script>
+{% endblock %}

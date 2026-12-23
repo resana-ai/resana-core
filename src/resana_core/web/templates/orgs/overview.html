@@ -1,0 +1,169 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% block title %}{{ org.name }}{% endblock %}
+{% block panel %}
+<section class="desk-intro"><div class="org-hero">
+ <div><div class="row org-eyebrow">{{icon('shield')}} {{t('org.verified') if org.verified_at else t('org.not_verified')}}{% if members_count %} <span>·</span> {{t.count('desk.counts.members', members_count)}}{% endif %}</div>
+ <h1 data-device="board">{{org.name_en if lang=='en' and org.name_en else org.name}}</h1></div>
+ <div class="row">{% if not org.verified_at %}<a class="btn secondary" href="/orgs/{{org.id}}/verification">{{t('org.verification')}}</a>{% endif %}
+ {% if listing is defined %}<a class="btn secondary" href="/orgs/{{org.id}}/jobs">{{icon('kanban')}} {{t('hire.inbox')}}</a>{% endif %}</div>
+{% if listing is defined %}
+{% set fa=lang=='fa' %}
+<div class="desk-brief">
+ <h2>{{icon("ai")}} {{'دستیار استخدام' if fa else 'Hiring assistant'}}</h2>
+ <p>{{t.num(days)}} {{t('desk.days')}} · {{t.count('desk.counts.applications', received)}} · {{t.count('desk.counts.open_roles', open_roles)}}</p>
+ {% if follow_up.help_requested %}
+ <a href="/orgs/{{org.id}}/follow-ups?view=help">{{t.count('desk.counts.help', follow_up.help_requested)}} ↗</a>
+ {% elif totals.get("submitted",0) %}
+ <p>{{'منتظر بررسی اولیه' if fa else 'Awaiting first review'}} · {{t.num(totals.submitted)}}</p>
+ {% elif totals.get('interview',0) %}
+ <p>{{'در مرحلهٔ مصاحبه' if fa else 'At interview'}} · {{t.num(totals.interview)}}</p>
+ {% endif %}
+ <div class="row">
+ {% set target='/copilot?org='~org.id~'&playbook=pipeline_snapshot&days='~days~'&lang='~lang %}
+ {% if has_model %}
+ {% for mode,title in [('actions',t('focus.daily')),('risks','بررسی ریسک‌ها' if fa else 'Check risks'),('handover','یادداشت برای همکار' if fa else 'Note for a colleague')] %}
+ <a data-guidance="{{mode}}" class="btn sm {{'secondary' if not loop.first}}" href="{{target}}&amp;guidance={{mode}}">{{title}} ↗</a>
+ {% endfor %}
+ {% else %}
+ <a class="btn sm" href="{{target}}">{{t('focus.check')}} ↗</a>
+ {% endif %}
+ <a class="btn ghost sm" href="/copilot?org={{org.id}}&amp;lang={{lang}}">{{'گفت‌وگو' if fa else 'Open chat'}} ↗</a>
+ </div>
+ {% if latest_brief %}
+ <details class="desk-latest">
+  <summary>{{'آخرین گزارش من' if fa else 'My last report'}} · {{t.datetime(latest_brief.created_at)}}</summary>
+  <p dir="auto">{{latest_brief.output.answer|truncate(420, true)}}</p>
+  <div class="row">
+   <a href="/copilot?org={{org.id}}&amp;run={{latest_brief.id}}&amp;lang={{lang}}">{{'دیدن داده‌ها' if fa else 'See the data'}} ↗</a>
+   <a href="/orgs/{{org.id}}/focus/{{latest_brief.id}}">{{'گذاشتن وقت در تقویم' if fa else 'Put time in my calendar'}} ↗</a>
+  </div>
+ </details>
+ {% endif %}
+</div>
+{% endif %}
+{% set stages = [('ahanroba','/discover'),('kadr',('/orgs/'~org.id~'/jobs') if listing is defined else '/products/kadr'),('vaght','/products/vaght'),('pazira','/products/pazira')] %}
+<nav class="desk-path" aria-label="{{t('suite.scene')}}">
+ {% for key,dest in stages %}
+ <button type="button" data-stage="{{key}}" data-destination="{{dest}}" data-info="{{t('guide.'~key~'1')}}" aria-pressed="false">{{t('tour.'~key)}}</button>
+ {% endfor %}
+</nav>
+<div class="scene-note">
+ <div class="desk-caption">
+  <span></span>
+  {% for key,dest in stages %}<i aria-hidden="true">{{t('guide.'~key~'1')}}</i>{% endfor %}
+ </div>
+ <a href="/discover">{{t('common.open')}} ↗</a>
+</div>
+</div>
+{% include "_journey_scene.html" %}
+</section>
+{{ alerts(error=error,notice=notice) }}
+{% if listing is defined %}
+{% if follow_up.followups %}<a class="queue-signal" href="/orgs/{{org.id}}/follow-ups">{{icon("inbox")}} <strong>{{t('queue.title')}} · {{t.num(follow_up.followups)}}</strong><span>{{t('copilot.metric.help_requested')}} · {{t.num(follow_up.help_requested)}}</span><span>{{t('copilot.metric.due_reviews')}} · {{t.num(follow_up.due_reviews)}}</span> ↗</a>{% endif %}
+<section class="pulse">
+  {% if has_model %}<a href="/copilot?org={{org.id}}&amp;playbook=pipeline_insights&amp;days={{days}}&amp;lang={{lang}}" class="btn ghost sm">{{icon('ai')}} {{t('guide.pipeline')}}</a>{% endif %}
+  <div class="row spread"><h2>{{icon('case')}} {{t('desk.activity')}}</h2>
+   <nav class="period" aria-label="{{t('desk.range')}}">{% for n in [7,30,90] %}<a href="?days={{n}}" {{'aria-current=page' if n==days}}>{{t.num(n)}} {{t('desk.days')}}</a>{% endfor %}</nav>
+  </div>
+  {% set stages=['submitted','viewed','in_review','interview','offer','hired','rejected'] %}
+  <div class="breakdown" data-days="{{days}}">
+    <div class="dial" aria-hidden="true">
+     <svg viewBox="0 0 240 240" fill="none" stroke-width="17">
+       <circle cx="120" cy="120" r="96" stroke="var(--line)"/>
+       {% set offset=namespace(n=0) %}
+       {% for stage in stages if totals.get(stage,0) %}
+       {% set share=100*totals[stage]/received %}
+       <circle data-arc="{{stage}}" transform="rotate(-90 120 120)" pathLength="100" cx="120" cy="120" r="96" stroke-dasharray="{{share if share==100 else share*0.98}} 100" stroke-dashoffset="{{-offset.n}}"/>
+       {% set offset.n=offset.n+share %}
+       {% endfor %}
+       <circle cx="120" cy="120" r="111" pathLength="120" stroke="var(--line-strong)" stroke-width="5" stroke-dasharray=".15 .85"/>
+     </svg>
+     <div><b>{{t.num(received)}}</b><span>{{t('desk.received')}}</span></div>
+    </div>
+    <div class="ledger">
+      <div class="row spread"><h3>{{t('desk.received')}} · {{t.num(received)}}</h3><button type="button" class="export" aria-label="{{t('desk.download')}}" title="{{t('desk.download')}}">{{icon('download')}} {{t('desk.download')}}</button></div>
+      <p>{{t('desk.filter')}}</p>
+      <div class="stage-index" role="group" aria-label="{{t('desk.filter')}}">
+       {% for stage in stages if stage!='viewed' or totals.get(stage,0) %}
+        {% set count=totals.get(stage,0) %}
+        <button type="button" data-index-stage="{{stage}}" data-count="{{t.num(count)}}" aria-pressed="false" {{'disabled' if not count}}>
+         <i aria-hidden="true"></i><span>{{t('status.'~stage)}}</span><b>{{t.num(count)}}</b>
+        </button>
+       {% endfor %}
+       {% if totals.get('viewed',0) %}<button type="button" data-reset>{{t('desk.all')}}</button>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="row spread role-heading"><h2 class="signed">{{sign('chart')}}{{t('desk.source')}}</h2>
+   <span>{{t('desk.open')}} · {{t.num(open_roles)}}</span>
+   <button class="clear-stage" type="button" data-reset hidden>{{t('desk.all')}} {{icon('close')}}</button>
+  </div>
+  {% if listing %}
+  <div class="role-table" tabindex="0" role="region" aria-label="{{t('desk.source')}}">
+    {% for role_row in listing %}
+    {% set source=role_row.product %}{% set line=by_job.get(role_row.id,{}) %}{% set amount=line.values()|sum %}
+    <div class="role-line" data-source="{{source}}">
+     <a href="{{'/orgs/'~org.id~'/jobs?job='~role_row.id~'&days='~days if source=='core' else '/products/'~source if source in suite_products else '/orgs/'~org.id~'/products'}}">
+      {% if source not in suite_products %}{{icon('case')}}{% else %}<img src="/static/img/{{source}}-icon.svg" alt="" width="30" height="30">{% endif %}
+      <span><strong dir="auto">{{role_row.title}}</strong><small>{{'Resana Core' if source=='core' else t('suite.'~source) if source in suite_products else source}} · {{t('status.'~role_row.status)}}</small></span>
+     </a>
+     <div class="stage-bar">{% for stage in stages if stage!='viewed' or totals.get(stage,0) %}
+       <div data-cell="{{stage}}" class="mark-{{stage}}"><meter min="0" max="{{amount or 1}}" value="{{line.get(stage,0)}}" aria-label="{{t('status.'~stage)}}"></meter>
+         <span>{{t.num(line.get(stage,0))}} {{t('status.'~stage)}}</span></div>
+     {% endfor %}</div>
+     <strong>{{t.num(amount)}}</strong>
+    </div>{% endfor %}
+  </div>
+  {% else %}<p class="muted">{{t('desk.first')}}</p>{% endif %}
+  <p class="muted cohort-note">{{t('desk.legend')}}</p>
+
+</section>
+{% endif %}
+{% set available_products=products|selectattr('id','in',installed)|selectattr('id','in',suite_products)|list %}
+<section class="launchpad">
+ <div class="row spread"><h2>{{icon('grid')}} {{t('org.products')}} · {{t.num(available_products|length)}}</h2><a href="/orgs/{{org.id}}/products">{{t('suite.manage')}} ↗</a></div>
+ <div class="launch-links">{% for p in available_products %}
+  {% set linked=p.app_url and p.app_url.startswith('https://') %}
+  <a href="{{p.app_url if linked else '/products/'~p.id}}"><img width="40" height="40" src="/static/img/{{p.id}}-icon.svg" alt="">
+   <span><b>{{p.name_fa if lang=='fa' else p.name_en}}</b><small>{{t('common.open') if linked else t('guide.nav')}}</small></span>{{icon('link' if linked else 'page')}}</a>
+ {% endfor %}</div>
+</section>
+{% if subscriptions %}
+<details class="desk-fold"><summary>{{t('org.billing')}} <span class="plus"></span></summary>
+<div class="stat-grid">{% for product, plan, sub, usage in subscriptions if product.id in installed %}
+ <div class="stat"><div class="label">{{product.name_fa if lang=='fa' else product.name_en}}</div>
+ <div class="value">{{plan.name_fa if lang=='fa' else plan.name_en}}</div>
+ <div class="faint">{{t('billing.until',when=t.date(sub.current_period_end)) if sub.current_period_end else t('billing.no_expiry')}}</div></div>
+{% endfor %}</div></details>{% endif %}
+{% if manager %}
+<details class="desk-fold" {{ "open" if error }}><summary>{{icon("home")}} {{t("org.profile")}} <span class="plus"></span></summary>
+<form class="card" method="post" action="/orgs/{{ org.id }}" enctype="multipart/form-data">
+  {{ csrf_field(csrf) }}
+  <div class="card-head"><div><h2 class="signed">{{sign('building')}}{{ t('org.profile') }}</h2><p>{{ t('org.profile_lead') }}</p></div></div>
+  <div class="grid-2">
+    <div class="field"><label for="name">{{ t('org.name') }}</label><input class="input" id="name" name="name" value="{{ org.name }}" required></div>
+    <div class="field"><label for="name_en">{{ t('org.name_en') }}</label><input class="input" id="name_en" name="name_en" value="{{ org.name_en or '' }}" dir="ltr"></div>
+    <div class="field"><label for="website">{{ t('org.website') }}</label><input class="input" id="website" name="website" value="{{ org.website or '' }}" dir="ltr"></div>
+    <div class="field"><label for="industry">{{ t('org.industry') }}</label><input class="input" id="industry" name="industry" value="{{ org.industry or '' }}"></div>
+    <div class="field"><label for="size">{{ t('org.size') }}</label><input class="input" id="size" name="size" value="{{ org.size or '' }}" dir="ltr"></div>
+    <div class="field"><label for="city">{{ t('org.city') }}</label><input class="input" id="city" name="city" value="{{ org.city or '' }}"></div>
+    <div class="field"><label for="brand_color">{{ t('org.brand_color') }}</label><input class="input" id="brand_color" name="brand_color" value="{{ org.brand_color or '' }}" dir="ltr" placeholder="#8B5CF6"></div>
+    <div class="field"><label for="logo">{{ t('org.logo') }}</label><input class="input" id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  </div>
+  <div class="field"><label for="about_fa">{{ t('org.about_fa') }}</label><textarea class="input" id="about_fa" name="about_fa" dir="rtl">{{ org.about_fa or '' }}</textarea></div>
+  <div class="field"><label for="about_en">{{ t('org.about_en') }}</label><textarea class="input" id="about_en" name="about_en" dir="ltr">{{ org.about_en or '' }}</textarea></div>
+  <button class="btn" type="submit">{{ t('common.save') }}</button>
+</form></details>
+{% endif %}
+{% if role == 'owner' %}
+<details class="desk-fold"><summary>{{icon('lock')}} {{t('org.close_title')}} <span class="plus"></span></summary>
+<form class="card" method="post" action="/orgs/{{ org.id }}/close" data-confirm="{{ t('org.close_confirm') }}">
+  {{ csrf_field(csrf) }}
+  <h2 class="signed">{{sign('trash')}}{{ t('org.close_title') }}</h2><p class="muted">{{ t('org.close_body') }}</p>
+  <div class="field"><label for="confirm_name">{{ t('org.close_type_name') }}</label><input class="input" id="confirm_name" name="confirm" placeholder="{{ org.name }}" autocomplete="off"></div>
+  <button class="btn danger" type="submit">{{ t('org.close_button') }}</button>
+</form></details>
+{% endif %}
+{% endblock %}
