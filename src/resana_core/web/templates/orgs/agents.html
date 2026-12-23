@@ -1,0 +1,15 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge, first, sign %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'دستیارهای سازمان' if fa else 'Our assistants' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'دستیارهایی که خودتان ساخته‌اید. کار، ابزار، زمان و اجازه‌هایشان دست شماست.' if fa else 'Assistants you made. You set their work, tools, times and limits.' }}</p></div>{% if may_make %}<a class="btn" href="/orgs/{{org.id}}/agents/new">{{'دستیار جدید' if fa else 'New assistant'}}</a>{% endif %}</header>
+{{ alerts(error=error, notice=notice) }}
+
+<section class="card"><div class="ws-lines">{% for r in rows %}<div>{{sign('bot')}}<a class="ws-open" href="/orgs/{{org.id}}/agents/{{r.id}}"><strong dir="auto">{{r.name}}</strong><small class="faint" dir="auto">{{r.purpose}}</small><small class="faint"><bdi>{{names.get(r.owner_id,'')}}</bdi> · {{t.num(r.tools|length)}} {{'ابزار' if fa else 'tools'}}{% if r.schedule %} · {{when_text(dict(r.schedule,type='schedule'))}}{% endif %}{% if not r.shared %} · {{'فقط من' if fa else 'only me'}}{% endif %}</small></a>{{status_badge(r.status,t)}}</div>{% else %}{{first('agent', 'اولین دستیار سازمان' if fa else 'Your first assistant', 'کارش را به زبان خودتان بنویسید؛ مثلاً هر شنبه درخواست‌هایی را فهرست کند که بیش از سه روز بی‌پاسخ مانده‌اند.' if fa else 'Write its work in your own words: every Saturday, list the applications left unanswered for three days.', '/orgs/'~org.id~'/agents/new' if may_make else none, 'ساخت دستیار' if fa else 'Create an assistant')}}{% endfor %}</div></section>
+<p><a href="/copilot?org={{org.id}}">{{'رفتن به صفحهٔ دستیار' if fa else 'Open the assistant page'}}</a></p>
+{% endblock %}
