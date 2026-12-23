@@ -1,0 +1,27 @@
+{% extends "account/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'کلیدهای API' if fa else 'API keys' %}
+{% block title %}{{heading}}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+<header><h1 class="section-title">{{heading}}</h1><p class="section-sub">{{'برای برنامه‌ها و ابزارهای خودتان. هر کلید فقط در یک سازمان و با دسترسی‌هایی کار می‌کند که شما انتخاب می‌کنید.' if fa else 'For your own programs and tools. A key works in one organization, with the access you pick.'}}</p></header>
+{{alerts(error=error, notice=notice)}}
+{% if secret %}<section class="card" role="status"><h2 class="signed">{{sign('check')}}{{'کلید شما آماده است' if fa else 'Your key is ready'}}</h2><p>{{'همین حالا آن را در جای امنی نگه دارید؛ دیگر نمایش داده نمی‌شود.' if fa else 'Store it somewhere safe now; it is not shown again.'}}</p>
+<div class="ws-secret"><input class="input" id="new-key" readonly value="{{secret}}" aria-label="{{'کلید' if fa else 'Key'}}"><button class="btn secondary" type="button" data-copy="new-key" data-done="{{'کپی شد' if fa else 'Copied'}}">{{'کپی' if fa else 'Copy'}}</button></div></section>{% endif %}
+<section class="card"><h2 class="signed">{{sign('key')}}{{'کلیدهای من' if fa else 'My keys'}}</h2><div class="ws-lines">
+{% for k in keys %}<div><span><strong dir="auto">{{k.name}}</strong> <bdi class="faint">{{k.hint}}</bdi><small class="faint"><bdi>{{names.get(k.org_id,k.org_id)}}</bdi> · {{'تا' if fa else 'until'}} {{t.date(k.expires_at|fromiso)}} · {% if k.last_used_at %}{{'آخرین استفاده' if fa else 'last used'}} {{t.datetime(k.last_used_at|fromiso,user.timezone)}}{% else %}{{'هنوز استفاده نشده' if fa else 'never used'}}{% endif %} · {{t.num(k.scopes|length)}} {{'مجوز' if fa else 'scopes'}}</small></span>
+{% if k.state=='active' %}<form method="post" action="/account/keys/{{k.id}}/revoke" data-confirm="{{'این کلید لغو شود؟ برنامه‌هایی که از آن استفاده می‌کنند از کار می‌افتند.' if fa else 'Cancel this key? Programs that use it stop working.'}}">{{csrf_field(csrf)}}<button class="btn sm secondary">{{'لغو کلید' if fa else 'Revoke'}}</button></form>{% else %}<span class="badge">{{('لغوشده' if k.state=='revoked' else 'منقضی') if fa else k.state|capitalize}}</span>{% endif %}</div>
+{% else %}<p class="faint">{{'هنوز کلیدی نساخته‌اید.' if fa else 'You have no keys yet.'}}</p>{% endfor %}</div></section>
+{% if orgs %}<form class="card ws-form" method="post" action="/account/keys" id="new">{{csrf_field(csrf)}}<h2 class="signed">{{sign('add')}}{{'کلید جدید' if fa else 'New key'}}</h2>
+<div class="ws-pair"><label>{{'نام' if fa else 'Name'}}<input class="input" name="name" value="{{typed.get('name','')}}" required minlength="2" maxlength="120" placeholder="{{'مثلاً گزارش هفتگی' if fa else 'Weekly report script'}}"></label>
+<label>{{'سازمان' if fa else 'Organization'}}<select class="input" name="org">{% for o in orgs %}<option value="{{o.id}}" {{'selected' if typed.get('org')==o.id}}>{{o.name}}</option>{% endfor %}</select></label>
+<label>{{'مدت اعتبار' if fa else 'Valid for'}}<select class="input" name="days">{% for d in periods %}<option value="{{d}}" {{'selected' if (typed.get('days') or '90')==d|string}}>{{t.num(d)}} {{'روز' if fa else 'days'}}</option>{% endfor %}</select></label></div>
+<fieldset><legend class="signed">{{sign('shield')}}{{'دسترسی‌ها' if fa else 'Scopes'}}</legend><p class="faint">{{'با کلید نمی‌شود چیزی را تأیید کرد، پول پرداخت یا اعضا را مدیریت کرد.' if fa else 'A key cannot decide approvals, pay or manage members.'}}</p><div class="ws-order">{% for s,label in scopes %}<label class="check"><input type="checkbox" name="scope" value="{{s}}" {{'checked' if s in typed.get('scopes',[])}}><span>{{label}} <bdi class="faint">{{s}}</bdi></span></label>{% endfor %}</div></fieldset>
+<button class="btn" type="submit">{{'ساخت کلید' if fa else 'Create key'}}</button></form>
+<details class="facet"><summary>{{'نمونهٔ استفاده' if fa else 'How to use it'}}</summary><pre class="ws-text" dir="ltr">curl {{api}}/workspace/home \
+  -H "Authorization: Bearer $RESANA_KEY" \
+  -H "X-Resana-Org: {{orgs[0].id}}"</pre></details>
+{% else %}<div class="card"><p>{{'هنوز اجازهٔ ساخت کلید ندارید. از مالک سازمان بخواهید آن را در «دسترسی نقش‌ها» برایتان باز کند.' if fa else 'You may not create keys yet. Ask an owner of your organization to allow it under Role access.'}}</p></div>{% endif %}
+{% endblock %}
