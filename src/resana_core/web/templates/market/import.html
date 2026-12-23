@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "_macros.html" import alerts, csrf_field, first, icon, lead, sign %}
+{% set fa = lang=='fa' %}{% set n = 0 if fa else 1 %}
+{% set kinds = {'full_time':('تمام‌وقت','Full time'),'part_time':('پاره‌وقت','Part time'),'contract':('قراردادی','Contract'),'temporary':('موقت','Temporary'),'internship':('کارآموزی','Internship'),'volunteer':('داوطلبانه','Volunteer')} %}
+{% set modes = {'remote':('دورکاری','Remote'),'hybrid':('ترکیبی','Hybrid'),'on_site':('حضوری','On site')} %}
+{% set levels = {'intern':('کارآموز','Intern'),'junior':('جونیور','Junior'),'mid':('میانی','Mid-level'),'senior':('ارشد','Senior'),'lead':('سرپرست','Lead')} %}
+{% set per = {'month':('ماهانه','a month'),'hour':('ساعتی','an hour'),'day':('روزانه','a day'),'week':('هفتگی','a week'),'year':('سالانه','a year')} %}
+{% set ways = {'phone':('تلفن','Phone'),'email':('ایمیل','Email'),'telegram':('تلگرام','Telegram'),'url':('لینک','Link')} %}
+{% set where = {'x':('ایکس','X'),'telegram':('تلگرام','Telegram'),'bale':('بله','Bale'),'page':('صفحهٔ شغل','Job page'),'text':('متنی که خودتان گذاشتید','Text you pasted'),'other':('جای دیگر','Elsewhere')} %}
+{% set names = {'title':('عنوان','title'),'company':('شرکت','company'),'place':('مکان','place'),'mode':('شیوهٔ کار','work mode'),'type':('نوع همکاری','type'),'level':('سطح','level'),'pay':('حقوق','pay'),'tags':('مهارت‌ها','skills'),'contacts':('راه تماس','contacts'),'expires_at':('مهلت','deadline')} %}
+{% set said = {'saved':('آگهی ذخیره شد.','The job is saved.'),'there':('این آگهی را قبلاً ذخیره کرده‌اید.','You have already saved this job.'),'changed':('تغییرها ذخیره شد.','Your changes are saved.'),'removed':('آگهی حذف شد.','The job was removed.')} %}
+{% set asks = {'telegram_link':('لینک تلگرام را باز نمی‌کنیم. متن پیام را کپی کنید و اینجا بگذارید.','We do not open Telegram links. Copy the message and paste its text here.'),'bale_link':('لینک بله را باز نمی‌کنیم. متن پیام را کپی کنید و اینجا بگذارید.','We do not open Bale links. Copy the message and paste its text here.'),'no_job_data':('این صفحه اطلاعات شغل را به شکلی که بتوانیم بخوانیم ندارد. متن آگهی را اینجا بگذارید.','This page has no job details we can read. Paste the text of the job here.')} %}
+{% block title %}{{'آگهی‌هایی که آورده‌ام' if fa else 'Jobs I brought in'}}{% endblock %}
+{% macro choice(name, options, value, label, mark) %}<label><span>{{icon(mark)}}{{label}}</span><select class="input" name="{{name}}"><option value="">{{'نگفته' if fa else 'Not stated'}}</option>{% for k,o in options.items() %}<option value="{{k}}" {{'selected' if value==k}}>{{o[n]}}</option>{% endfor %}</select></label>{% endmacro %}
+{% macro source(o) %}{{where.get(o.platform or 'text', where.other)[n]}}{% if o.author or o.channel_title %} · <bdi>{{o.author or o.channel_title}}</bdi>{% endif %}{% if o.posted_at %} · {{t.date(when(o.posted_at))}}{% endif %}{% if o.url %} · <a href="{{o.url}}" target="_blank" rel="noopener noreferrer nofollow">{{'دیدن اصل آگهی' if fa else 'See the original'}} ↗</a>{% endif %}{% endmacro %}
+{% block content %}
+<link rel="stylesheet" href="/static/workspace.css"><link rel="stylesheet" href="/static/job-search.css">
+<div class="research js"><p><a href="/discover">{{'بازگشت به جست‌وجوی شغل' if fa else 'Back to job search'}}</a></p>
+<h1 data-device="mail">{{('ویرایش آگهی' if row else 'آگهی را بررسی کنید') if fa and draft else (('Edit the job' if row else 'Check the job') if draft else ('آگهی‌هایی که آورده‌ام' if fa else 'Jobs I brought in'))}}</h1>
+{{alerts(error=error, notice=said[done][n] if done else None)}}
+{% if found and found.why %}<p class="alert info" role="status"><span>{{asks[found.why][n]}}</span></p>{% endif %}
+
+{% if draft %}
+<section class="card"><h2 class="signed">{{sign('case')}}{{'اطلاعات آگهی' if fa else 'Job details'}}</h2>
+<p class="muted js-origin">{{source(origin)}}</p>
+{% if found and not found.looks_like_job %}<p class="alert info" role="status"><span>{{'این متن شبیه آگهی شغلی نیست. اگر مطمئنید، خودتان کاملش کنید.' if fa else 'This does not look like a job. If you are sure it is, fill in the details yourself.'}}</span></p>{% endif %}
+{% if same %}<p class="alert info" role="status"><span>{{'شبیه این را قبلاً ذخیره کرده‌اید:' if fa else 'You already saved one like this:'}} {% for s in same %}<a href="/discover/imported?job={{s.id}}"><bdi>{{s.title}}{% if s.company %} · {{s.company}}{% endif %}</bdi></a>{{('، ' if fa else ', ') if not loop.last}}{% endfor %}</span></p>{% endif %}
+{% if missing %}<p class="muted">{{'در متن نبود:' if fa else 'Not in the text:'}} {% for m in missing %}{{names[m][n]}}{{('، ' if fa else ', ') if not loop.last}}{% endfor %}. {{'اگر می‌دانید بنویسید، وگرنه خالی بگذارید.' if fa else 'Fill in what you know and leave the rest empty.'}}</p>{% endif %}
+<form method="post" action="/discover/imported{{('/'~row~(('?'~retained) if retained else '')) if row}}" class="ws-form">{{csrf_field(csrf)}}{% if row %}<input type="hidden" name="revision" value="{{revision}}">{% else %}<input type="hidden" name="origin" value="{{origin|tojson|forceescape}}">{% endif %}
+<div class="ws-pair"><label><span>{{icon('case')}}{{'عنوان شغل' if fa else 'Job title'}}</span><input class="input" name="title" required minlength="2" maxlength="220" dir="auto" value="{{draft.title or ''}}"></label>
+<label><span>{{icon('building')}}{{'شرکت' if fa else 'Company'}}</span><input class="input" name="company" maxlength="140" dir="auto" value="{{draft.company or ''}}"></label>
+<label><span>{{icon('pin')}}{{'مکان' if fa else 'Place'}}</span><input class="input" name="place" maxlength="160" dir="auto" value="{{draft.place or ''}}"></label></div>
+<div class="ws-pair">{{choice('mode', modes, draft.mode, 'شیوهٔ کار' if fa else 'Work mode', 'home')}}{{choice('type', kinds, draft.type, 'نوع همکاری' if fa else 'Type', 'clock')}}{{choice('level', levels, draft.level, 'سطح' if fa else 'Level', 'chart')}}
+<label><span>{{icon('hourglass')}}{{'مهلت' if fa else 'Deadline'}}</span><input class="input" type="date" name="expires_at" value="{{(draft.expires_at or '')[:10]}}"></label></div>
+{% set p = draft.pay or {} %}
+<fieldset><legend class="signed">{{sign('money')}}{{'حقوق' if fa else 'Pay'}}</legend><div class="ws-pair">
+<label>{{'حداقل' if fa else 'Lowest'}}<input class="input" name="min" inputmode="decimal" dir="ltr" value="{{p.min or ''}}"></label>
+<label>{{'حداکثر' if fa else 'Highest'}}<input class="input" name="max" inputmode="decimal" dir="ltr" value="{{p.max or ''}}"></label>
+<label>{{'واحد پول' if fa else 'Currency'}}<select class="input" name="currency"><option value="">{{'نامشخص' if fa else 'Unspecified'}}</option>{% for k,o in {'IRT':('تومان','Toman'),'USD':('دلار','US dollar'),'EUR':('یورو','Euro'),'GBP':('پوند','Pound')}.items() %}<option value="{{k}}" {{'selected' if p.currency==k}}>{{o[n]}}</option>{% endfor %}{% if p.currency and p.currency not in ('IRT','USD','EUR','GBP') %}<option selected>{{p.currency}}</option>{% endif %}</select></label>
+{{choice('period', per, p.period, 'برای' if fa else 'Per', 'date')}}</div>{% if draft.pay_text %}<label>{{'همان‌طور که در آگهی آمده' if fa else 'As the job says it'}}<input class="input" name="pay_text" maxlength="120" dir="auto" value="{{draft.pay_text}}"></label>{% endif %}</fieldset>
+<label><span>{{icon('star')}}{{'مهارت‌ها (با ویرگول جدا کنید)' if fa else 'Skills (separate with commas)'}}</span><input class="input" name="tags" dir="auto" value="{{draft.tags|join('، ' if fa else ', ')}}"></label>
+<fieldset><legend class="signed">{{sign('phone')}}{{'راه‌های تماس' if fa else 'Contacts'}}</legend><p class="muted">{{'فقط خودتان این‌ها را می‌بینید.' if fa else 'Only you see these.'}}</p>
+{% for c in draft.contacts + [{}] %}<div class="js-way"><select class="input" name="contact_kind" aria-label="{{'نوع راه تماس' if fa else 'Kind of contact'}}">{% for k,o in ways.items() %}<option value="{{k}}" {{'selected' if c.kind==k}}>{{o[n]}}</option>{% endfor %}</select><input class="input" name="contact" maxlength="300" dir="ltr" value="{{c.value or ''}}" aria-label="{{'راه تماس' if fa else 'Contact'}}"></div>{% endfor %}</fieldset>
+<label><span>{{icon('text')}}{{'متن آگهی' if fa else 'Text of the job'}}</span><textarea class="input" name="text" rows="9" maxlength="20000" dir="auto">{{draft.text or ''}}</textarea></label>
+<div class="row"><button class="btn" type="submit">{{icon('check')}}{{('ذخیرهٔ تغییرها' if row else 'ذخیرهٔ آگهی') if fa else ('Save changes' if row else 'Save the job')}}</button><a class="btn secondary" href="/discover/imported{% if retained %}?{{retained}}#saved{% endif %}">{{'انصراف' if fa else 'Cancel'}}</a></div></form></section>
+{% else %}
+<section class="card"><h2 class="signed">{{sign('add')}}{{'آوردن یک آگهی' if fa else 'Bring in a job'}}</h2>
+<p class="muted">{{'لینک یک پست ایکس یا صفحهٔ شغل، یا متن آگهی را بگذارید. متن برای هوش مصنوعی فرستاده نمی‌شود.' if fa else 'Paste a link to an X post or a job page, or the text of the job. The text is not sent to AI.'}}</p>
+<form method="post" action="/discover/import" class="ws-form">{{csrf_field(csrf)}}<label><span>{{icon('text')}}{{'لینک یا متن آگهی' if fa else 'Link or text of the job'}}</span><textarea class="input" name="text" rows="5" required maxlength="20000" dir="auto">{{typed}}</textarea></label><button class="btn" type="submit">{{icon('search')}}{{'خواندن آگهی' if fa else 'Read the job'}}</button></form></section>
+<section class="card" id="saved">
+{% set options = {'all':('همه','All jobs'), 'current':('آگهی‌های جاری','Current'), 'review':('نیاز به بررسی','Check availability'), 'expired':('مهلت گذشته','Past deadline'), 'similar':('موارد مشابه','Possible duplicates')} %}
+<div class="js-head">
+  <h2 class="signed">{{sign('list')}}{{'آگهی‌های ذخیره‌شده' if fa else 'Saved jobs'}}</h2>
+  <span class="badge" role="status">{{t.num(total)}} {{'نتیجه' if fa else ('match' if total==1 else 'matches')}}</span>
+</div>
+<form method="get" action="/discover/imported#saved" class="ws-form">
+  <div class="ws-pair">
+    <label class="grow"><span>{{icon('case')}}{{'عنوان، شرکت، شهر یا مهارت' if fa else 'Title, company, city or skill'}}</span>
+      <input type="search" class="input" dir="auto" name="q" maxlength="100" value="{{q}}">
+    </label>
+    <label class="grow"><span>{{icon('tune')}}{{'نمایش' if fa else 'Show'}}</span>
+      <select name="show" class="input">{% for key,label in options.items() %}<option value="{{key}}" {{'selected' if key==bucket}}>{{label[n]}}</option>{% endfor %}</select>
+    </label>
+  </div>
+  <div class="row">
+    <button type="submit" class="btn">{{icon('search')}}{{'جست‌وجو' if fa else 'Search'}}</button>
+    {% if q or bucket!='all' %}<a class="btn secondary" href="/discover/imported#saved">{{'پاک کردن فیلترها' if fa else 'Clear filters'}}</a>{% endif %}
+  </div>
+</form>
+{% if bucket=='similar' %}
+<p class="muted">{{'عنوان، شرکت و محل کار این آگهی‌ها یکی است. پیش از حذف، منبع و مهلت را مقایسه کنید.' if fa else 'These jobs share a title, employer and location. Compare their sources and deadlines before removing a copy.'}}</p>
+{% elif bucket=='review' %}
+<p class="muted">{{'از انتشار یا ذخیرهٔ این آگهی‌ها دست‌کم ۳۰ روز گذشته و مهلتی ندارند. از منبع اصلی بپرسید که هنوز نیرو می‌گیرند یا نه.' if fa else 'These jobs have no deadline and are at least 30 days old. Check the original listing before you apply.'}}</p>
+{% endif %}
+{% for r in rows %}{% if loop.first %}<div class="ws-lines">{% endif %}<div><a class="ws-open" href="/discover/imported?job={{r.id}}{% if retained %}&amp;{{retained}}{% endif %}"><strong dir="auto">{{r.draft.title}}</strong><small class="muted">{% if r.draft.company %}<bdi>{{r.draft.company}}</bdi> · {% endif %}{% if r.draft.place %}<bdi>{{r.draft.place}}</bdi> · {% endif %}{{where.get(r.origin.platform or 'text', where.other)[n]}} · {{t.date(when(r.created_at))}}</small>
+{% if r.state!='current' or r.draft.expires_at or r.copies>1 %}
+<small class="muted js-import-details">
+{% if r.state=='review' %}<span>{{icon('hourglass')}}{{options.review[n]}}</span>{% endif %}
+{% if r.draft.expires_at %}<span>{{icon('date')}}{{options.expired[n] if r.state=='expired' else ('مهلت' if fa else 'Deadline')}} <bdi>{{t.date(when(r.draft.expires_at).date())}}</bdi></span>{% endif %}
+{% if r.copies>1 %}<span>{{icon('list')}}{{t.num(r.copies)}} {{'آگهی مشابه' if fa else 'similar jobs'}}</span>{% endif %}
+</small>{% endif %}</a>
+<div class="js-row">{% if r.origin.url %}<a class="btn sm secondary" href="{{r.origin.url}}" target="_blank" rel="noopener noreferrer nofollow">{{icon('link')}}{{'اصل آگهی' if fa else 'Original'}}</a>{% endif %}<form method="post" action="/discover/imported/{{r.id}}{% if q or bucket!='all' or page>1 %}?{{browse}}&amp;page={{page}}{% endif %}" data-confirm="{{'این آگهی حذف شود؟' if fa else 'Remove this job?'}}">{{csrf_field(csrf)}}<input type="hidden" name="revision" value="{{r.updated_at}}"><input type="hidden" name="do" value="remove"><button class="btn sm secondary" type="submit" aria-label="{{('حذف ' if fa else 'Remove ')~r.draft.title}}">{{icon('trash')}}{{'حذف' if fa else 'Remove'}}</button></form></div></div>{% if loop.last %}</div>{% endif %}
+{% else %}
+<p class="muted">{% if q or bucket!='all' %}{{'نتیجه‌ای پیدا نشد. عبارت کوتاه‌تری بنویسید یا فیلتر را بردارید.' if fa else 'No matching jobs. Try fewer words or clear the filters.'}}{% else %}{{'هنوز آگهی‌ای ذخیره نکرده‌اید.' if fa else 'You have no saved jobs yet.'}}{% endif %}</p>
+{% endfor %}
+{% if pages>1 %}
+<nav class="row" aria-label="{{'صفحه‌های آگهی' if fa else 'Saved job pages'}}">
+{% if page>1 %}<a class="btn secondary" rel="prev" href="?{{browse}}&amp;page={{page-1}}#saved">{{'قبلی' if fa else 'Previous'}}</a>{% endif %}
+<span>{{t.num(page)}} {{'از' if fa else 'of'}} {{t.num(pages)}}</span>
+{% if page<pages %}<a class="btn secondary" rel="next" href="?{{browse}}&amp;page={{page+1}}#saved">{{'بعدی' if fa else 'Next'}}</a>{% endif %}
+</nav>
+{% endif %}
+</section>
+{% endif %}
+</div>
+{% endblock %}

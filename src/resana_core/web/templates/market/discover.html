@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "_section_art.html" import artwork %}
+{% from "_macros.html" import icon %}
+{% set fa = lang == 'fa' %}
+{% set internal = source not in ('x', 'linkedin') %}
+{% macro options(name, choices) -%}
+<label>{{ t('discover.' ~ name) }}
+  <select class="input" name="{{ name }}">
+    <option value="">{{ t('discover.any') if name != 'sort' else ('پیش‌فرض سایت' if fa else 'Site default') }}</option>
+    {% for value in choices %}
+    <option value="{{ value }}" {{ 'selected' if filters.get(name)==value }}>
+      {% if name=='experience' and value in ('2-5','5-8','8-12','3_6') %}
+      {{ t.num(value.replace('_','–').replace('-','–')) }}
+      {% else %}
+      {{ t('discover.high_pay' if name=='sort' and value=='salary' else 'discover.' ~ value) }}
+      {% endif %}
+    </option>
+    {% endfor %}
+  </select>
+</label>
+{%- endmacro %}
+{% macro check(name) -%}
+<label class="check"><input type="checkbox" name="{{ name }}" value="yes" {{'checked' if filters.get(name)=='yes'}}>{{ t('discover.' ~ name) }}</label>
+{%- endmacro %}
+{% macro amount(bounds, label) -%}
+<span class="market-amount">{{ label }}
+  {% if bounds.min and bounds.max %}
+  <bdi>{{ t.num(bounds.min) }} – {{ t.num(bounds.max) }}</bdi>
+  {% elif bounds.min %}
+  {{ t('discover.from', value=t.num(bounds.min)) }}
+  {% elif bounds.max %}
+  {{ t('discover.to', value=t.num(bounds.max)) }}
+  {% endif %}
+  {{ t('discover.toman') }}
+</span>
+{%- endmacro %}
+{% block title %}{{ sources[source][1 if fa else 0] }} · {{t('discover.title')}}{% endblock %}
+{% block content %}
+<div class="research market-browser">
+  <div class="with-art">
+    <header>
+      <a class="market-return" href="/discover?lang={{lang}}&amp;q={{q|urlencode}}">{{icon('globe')}}{{t('discover.back_to_all')}}</a>
+      <h1>{{t('discover.title')}}</h1>
+      <p>{{t('discover.lead')}}</p>
+      {% if header_copilot %}
+      <a class="btn secondary" href="/copilot?playbook=market_comparison&amp;lang={{lang}}">{{icon('ai')}}{{'مقایسه با دستیار' if fa else 'Compare with Copilot'}}</a>
+      {% endif %}
+    </header>
+    {{artwork([
+      ('radar', 'سایت‌ها' if fa else 'Sites', '#sources'),
+      ('board', 'آگهی‌ها' if fa else 'Job board', '/jobs'),
+      ('agent', 'دستیار' if fa else 'Copilot', '/copilot?playbook=market_comparison&lang='~lang)
+    ], t)}}
+  </div>
+  <nav aria-label="{{t('nav.discover')}}" class="sources" id="sources">
+    {% for code,labels in sources.items() %}
+    <a href="?source={{code}}&amp;q={{q|urlencode}}&amp;lang={{lang}}" {% if source==code %}aria-current="page"{% endif %}>
+      <img src="/static/img/sources/{{code}}.{{'png' if code=='jobinja' else 'svg'}}" alt="">
+      <span>{{labels[1 if fa else 0]}}</span>
+    </a>
+    {% endfor %}
+  </nav>
+  <form method="get" action="/discover" class="card stack" role="search" id="listing-filters">
+    <input type="hidden" name="source" value="{{source}}">
+    <input type="hidden" name="lang" value="{{lang}}">
+    <div class="row spread">
+      <label for="market-query">{{t('discover.query')}} · {{sources[source][1 if fa else 0]}}</label>
+      {% if internal and filters.keys()|list|length > 3 %}
+      <a href="?{{clear}}#listing-filters">{{t('discover.clear')}}</a>
+      {% endif %}
+    </div>
+    <div class="market-query">
+      <input id="market-query" dir="auto" class="input" name="q" required maxlength="100" value="{{q}}" aria-describedby="market-disclosure">
+      <button type="submit" class="btn flow">{{icon('search')}}{{t('market.search')}}</button>
+    </div>
+    {% if internal %}
+    <div class="options">
+      {% if source in ('jobvision','jobinja') %}
+        {% if source=='jobinja' %}
+        <label>{{t('discover.province')}}<input name="province" maxlength="50" class="input" value="{{filters.get('province','')}}"></label>
+        {% endif %}
+        <label>{{t('market.city')}}<input name="city" maxlength="50" class="input" value="{{filters.get('city','')}}"></label>
+        {{ options('experience', ['under_2','3_6','7_plus'] if source=='jobinja' else ['none','under-2','2-5','5-8','8-12','over-12']) }}
+        <label>{{t('discover.salary')}}<input type="number" min="1" max="300" name="salary" class="input" value="{{filters.get('salary','')}}"></label>
+        {{ options('sort', ['relevance','newest','salary']) }}
+        {% if source=='jobvision' %}{{options('posted_within', ['3d','1w','15d','1m'])}}{% endif %}
+      {% elif source=='ponisha' %}
+        <label>{{t('discover.skills')}}<input dir="auto" class="input" name="skills" value="{{filters.get('skills','')}}" aria-describedby="skills-help"></label>
+        {% for name in ['min_budget','max_budget'] %}
+        <label>{{t('discover.'~name)}}<input class="input" name="{{name}}" value="{{filters.get(name,'')}}" type="number" min="0" max="999999999999"></label>
+        {% endfor %}
+        {{options('sort',['newest','ending_soon','fewest_bids','most_bids'])}}
+      {% elif source=='irantalent' %}
+        {{options('work_type',['on_site','remote','hybrid'])}}
+      {% endif %}
+    </div>
+    {% if source=='ponisha' %}<small class="muted" id="skills-help">{{t('discover.skills_hint')}}</small>
+    {% else %}
+    <div class="row">
+      {% if source=='irantalent' %}{{check('urgent')}}{% else %}{{check('remote')}}{% endif %}
+      {% if source in ('jobvision','jobinja') %}{{check('internship')}}{% endif %}
+    </div>
+    {% endif %}
+    {% if source=='jobinja' %}<small class="muted">{{t('discover.salary_hint')}}</small>{% endif %}
+    {% endif %}
+    <small id="market-disclosure" class="muted">{{t('discover.data')}}</small>
+  </form>
+  {% if source=='jobinja' %}<p class="alert info">{{t('discover.ip')}}</p>{% endif %}
+  {% if result %}
+  <section aria-labelledby="market-results">
+    <div class="row spread mt">
+      <h2 id="market-results" tabindex="-1">{{t('discover.'~result.status)}}</h2>
+      {% if result.link %}<a target="_blank" rel="noopener noreferrer" href="{{result.link}}">{{sources[source][1 if fa else 0]}} ↗</a>{% endif %}
+    </div>
+    {% if result.failed %}<p class="muted">{{t('discover.missing')}} {% for site in result.failed %}{{sources[site][1 if fa else 0]}} {% endfor %}</p>{% endif %}
+    {% if not result.get('items') and result.status in ('ok', 'partial') %}
+      <p>{{ t('discover.no_active' if result.has_more or page > 1 else 'discover.empty') }}</p>
+    {% endif %}
+    <div class="jobs">{% for item in result.get('items',[]) %}
+      <a href="{{item.url}}" target="_blank" rel="noopener noreferrer" class="job-card">
+        <img width="42" height="36" class="provider" alt="" src="/static/img/sources/{{item.source}}.{{'png' if item.source=='jobinja' else 'svg'}}">
+        <div>
+          <h3 dir="auto">{{item.title}}</h3>
+          <div class="meta muted">
+            {% if item.company %}<bdi>{{item.company}}</bdi>{% endif %}
+            {% if item.city %}<bdi>{{item.city}}</bdi>{% endif %}
+            {% if item.remote %}<span>{{t('discover.remote')}}</span>{% endif %}
+            {% if item.salary %}{{ amount(item.salary,t('discover.monthly')) }}{% endif %}
+            {% if item.budget %}{{ amount(item.budget,t('discover.budget')) }}{% endif %}
+            {% if item.get('bids') is not none %}<span>{{t.num(item.bids)}} {{t('discover.bids')}}</span>{% endif %}
+          </div>
+          {% if item.tags %}<div class="market-skills">{% for tag in item.tags %}<bdi>{{tag}}</bdi>{% endfor %}</div>{% endif %}
+        </div>
+        <span class="go">{{sources[item.source][1 if fa else 0]}} ↗</span>
+      </a>
+    {% endfor %}</div>
+    {% if internal and (page > 1 or result.has_more) and page <= 100 %}
+    <nav class="market-pages" aria-label="{{ t('discover.pages') }}">
+      {% if page>1 %}<a class="btn secondary" rel="prev" href="?{{previous}}#market-results">{{t('discover.previous')}}</a>{% endif %}
+      <span aria-current="page">{{t('discover.page', value=page)}}</span>
+      {% if page<100 and result.has_more %}<a class="btn secondary" rel="next" href="?{{more}}#market-results">{{t('discover.more')}}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
