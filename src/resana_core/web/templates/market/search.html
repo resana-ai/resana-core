@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sign, lead %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% set fa = lang=='fa' %}{% set n = 0 if fa else 1 %}
+{% block title %}{{'جست‌وجوی شغل' if fa else 'Job search'}}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/job-search.css"><script src="/static/job-search.js" defer></script>
+<div class="research js"><div class="with-art"><header><h1>{{'همهٔ شغل‌ها، یک جست‌وجو' if fa else 'One search, every job source'}}</h1><p>{{'آگهی‌های رسانا و سایت‌های شغلی را کنار هم ببینید؛ هر نتیجه منبع و تاریخ خودش را دارد.' if fa else 'Resana’s openings and public job sites side by side, each with its source and date.'}}</p></header>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('search', 'سایت‌ها' if fa else 'Sites', '#sites'),
+  ('campus', 'آگهی‌ها' if fa else 'Job board', '/jobs'),
+  ('agent', 'دستیار' if fa else 'Copilot', '/copilot?playbook=market_comparison&lang='~lang)
+], t)}}
+</div>
+{{alerts(error=error)}}
+{% if user and ai %}<form method="post" action="/discover/sentence" class="js-say">{{csrf_field(csrf)}}
+<label for="say">{{icon("ai")}}{{'با یک جمله بگویید دنبال چه کاری هستید' if fa else 'Say what you want in a sentence'}}</label>
+<div class="row"><input class="input grow" id="say" name="text" required minlength="3" maxlength="500" dir="auto" value="{{note.text if note else ''}}" placeholder="{{'مثلاً: کار پایتون دورکاری، آگهی‌های همین هفته' if fa else 'For example: remote Python work posted this week'}}"><button type="submit" class="btn secondary">{{icon("ai")}}{{'پر کردن فیلترها' if fa else 'Fill the filters'}}</button></div></form>{% endif %}
+{% if note and note.failed %}<p class="alert error" role="alert">{{note.failed}} {{'می‌توانید فیلترها را خودتان پر کنید.' if fa else 'You can fill the filters yourself.'}}</p>
+{% elif note %}<p class="alert info" role="status"><span>{{'هوش مصنوعی این فیلترها را از جملهٔ شما درآورد. یک نگاه بیندازید که درست باشند.' if fa else 'AI took these filters from your sentence. Have a look to make sure they are right.'}}{% if note.left_out %} {{'برای این‌ها فیلتری نداریم:' if fa else 'We have no filter for:'}} <bdi>{{note.left_out|join('، ' if fa else ', ')}}</bdi>{% endif %}</span></p>{% endif %}
+<section class="card js-bring" id="bring"><h2 class="signed">{{sign('link')}}{{'آگهی را در ایکس، تلگرام یا سایتی دیدید؟' if fa else 'Saw a job on X, in Telegram or on a site?'}}</h2>
+<p class="muted">{{'لینک پست ایکس یا صفحهٔ شغل، یا متن آگهی را اینجا بگذارید. اطلاعاتش را جدا می‌کنیم؛ شما نگاه می‌کنید و ذخیره می‌کنید.' if fa else 'Paste a link to an X post or a job page, or the text itself. We pick out the details; you check them and save.'}}</p>
+{% if user %}<form method="post" action="/discover/import" class="row">{{csrf_field(csrf)}}<textarea class="input grow" name="text" rows="2" required maxlength="20000" dir="auto" placeholder="{{'لینک یا متن آگهی' if fa else 'A link or the text of a job'}}" aria-label="{{'لینک یا متن آگهی' if fa else 'A link or the text of a job'}}"></textarea><button class="btn secondary" type="submit">{{icon('text')}}{{'خواندن آگهی' if fa else 'Read the job'}}</button></form>{% else %}<p><a class="btn sm secondary" href="/signin?next=/discover/imported">{{icon('user')}}{{'برای ذخیره وارد شوید' if fa else 'Sign in to save jobs'}}</a></p>{% endif %}
+{% if user %}<p class="js-links"><a href="/discover/imported">{{icon('list')}}{{'آگهی‌هایی که آورده‌ام' if fa else 'Jobs I brought in'}}</a> <a href="/discover/channels">{{icon('horn')}}{{'کانال خودم را وصل می‌کنم' if fa else 'Connect my own channel'}}</a></p>{% endif %}</section>
+<form method="get" action="/discover" role="search" class="card stack js-form" id="job-form">
+<div class="row">{% call lead("search", "grow") %}<input class="input" name="q" maxlength="100" dir="auto" value="{{query.q or ''}}" placeholder="{{'عنوان شغل یا مهارت' if fa else 'Job title or skill'}}" aria-label="{{'عنوان شغل یا مهارت' if fa else 'Job title or skill'}}">{% endcall %}<button type="submit" class="btn flow">{{icon("search")}}{{t('market.search')}}</button></div>
+<div class="options">
+<label><span>{{'مکان' if fa else 'Place'}}</span>{% call lead("pin") %}<input class="input" name="place" maxlength="60" dir="auto" value="{{query.place or ''}}" placeholder="{{'مثلاً تهران' if fa else 'For example Tehran'}}">{% endcall %}</label>
+<label><span>{{'شرکت' if fa else 'Company'}}</span>{% call lead("building") %}<input class="input" name="company" maxlength="80" dir="auto" value="{{query.company or ''}}" placeholder="{{'نام شرکت' if fa else 'Company name'}}">{% endcall %}</label>
+<label><span>{{'نوع همکاری' if fa else 'Type'}}</span><select class="input" name="type"><option value="">{{'همه' if fa else 'Any'}}</option>{% for k,name in {'full_time':('تمام‌وقت','Full time'),'part_time':('پاره‌وقت','Part time'),'contract':('قراردادی','Contract'),'temporary':('موقت','Temporary'),'internship':('کارآموزی','Internship'),'volunteer':('داوطلبانه','Volunteer')}.items() %}<option value="{{k}}" {{'selected' if query.type==k}}>{{name[n]}}</option>{% endfor %}</select></label>
+<label><span>{{'تاریخ انتشار' if fa else 'Posted'}}</span><select class="input" name="days">{% for d in periods %}<option value="{{d or ''}}" {{'selected' if (query.days or 0)|string==d|string}}>{% if d %}{{(t.num(d)~' روز گذشته') if fa else ('Last day' if d==1 else 'Last '~d~' days')}}{% else %}{{'هر زمان' if fa else 'Any time'}}{% endif %}</option>{% endfor %}</select></label>
+<label><span>{{'ترتیب' if fa else 'Order'}}</span><select class="input" name="order"><option value="">{{'نزدیک‌ترین' if fa else 'Best match'}}</option><option value="recent" {{'selected' if query.order=='recent'}}>{{'تازه‌ترین' if fa else 'Newest'}}</option></select></label>
+</div><div class="chips"><label class="chip-check"><input type="checkbox" name="remote" value="1" {{'checked' if query.remote}}>{{icon('home')}}{{'دورکاری' if fa else 'Remote'}}</label>
+<label class="chip-check"><input type="checkbox" name="pay" value="1" {{'checked' if query.pay}}>{{icon('money')}}{{'حقوق مشخص' if fa else 'Pay shown'}}</label></div>
+<p class="js-links"><a href="/discover/saved">{{icon("star")}}{{'جست‌وجوهای ذخیره‌شده و صفحه‌های شرکت‌ها' if fa else 'Saved searches and company boards'}}</a></p></form>
+<p id="job-progress" class="js-progress" role="status" aria-live="polite" data-reading="{{'در حال گشتن سایت‌ها' if fa else 'Searching the sites'}}" data-done="{{'همهٔ سایت‌ها را گشتیم.' if fa else 'All sites have been searched.'}}" data-failed="{{'همهٔ سایت‌ها پاسخ ندادند. صفحه را دوباره باز کنید.' if fa else 'Not every site answered. Reload to try again.'}}"></p>
+{% if results %}{% include "market/_results.html" %}{% endif %}
+<section class="js-sites" id="sites"><h2 class="signed">{{sign('globe')}}{{'جست‌وجو در یک سایت' if fa else 'Search one site'}}</h2>
+<nav aria-label="{{t('nav.discover')}}" class="sources">{% for code,labels in sites.items() %}
+<a href="/discover?source={{code}}&amp;q={{(query.q or '')|urlencode}}"><img src="/static/img/sources/{{code}}.{{'png' if code=='jobinja' else 'svg'}}" alt=""><span>{{labels[1 if fa else 0]}}</span></a>{% endfor %}</nav></section>
+</div>
+{% endblock %}
