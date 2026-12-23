@@ -1,0 +1,25 @@
+{% set fa=lang=='fa' %}
+{% set either=[('yes','دارد' if fa else 'Present'),('no','ندارد' if fa else 'Missing')] %}
+<details class="facet" id="refine-candidates">
+ <summary>{{'فیلترهای پیشرفته' if fa else 'Advanced filters'}} <span id="active-filter-count"></span></summary>
+ <div class="facet-fields">
+ {% for key,title,choices in [
+   ('age','زمان از آخرین تغییر' if fa else 'Since last change', [('1','۱ روز یا بیشتر' if fa else '1 day or longer'),('3','۳ روز یا بیشتر' if fa else '3 days or longer'),('7','۷ روز یا بیشتر' if fa else '7 days or longer'),('14','۱۴ روز یا بیشتر' if fa else '14 days or longer')]),
+   ('cv',t('account.resume'),either), ('answers','پاسخ به پرسش‌ها' if fa else 'Answers to your questions',either),
+   ('letter','یادداشت متقاضی' if fa else 'Cover letter',either),
+   ('pending','کار اجباری مانده دارد' if fa else 'Has required steps left',either),
+   ('invitation','دعوت باز' if fa else 'Active invitation',[('none','بدون دعوت' if fa else 'No active link')]+[('vaght',t('next.vaght')),('tavan',t('next.tavan')),('sohbat',t('next.sohbat')),('tik',t('next.tik'))]),
+   ('response','پاسخ به دعوت' if fa else 'Invitation response',[('pending',t('next.pending')),('opened',t('next.opened')),('help',t('next.help')),('done',t('next.done')),('decline',t('next.decline'))])
+ ] %}
+ <label>{{title}}<select class="input" data-criterion="{{key}}" aria-label="{{title}}"><option value="">{{'همه' if fa else 'Any'}}</option>{% for value,text in choices %}<option value="{{value}}">{{text}}</option>{% endfor %}</select></label>
+ {% endfor %}
+ <label class="check"><input type="checkbox" id="stack-stages"> {{'انتخاب چند مرحله' if fa else 'Select multiple stages'}}</label>
+ </div>
+ <div class="row">
+ <button type="button" id="keep-view" class="btn sm secondary">{{'ذخیره برای همین تب' if fa else 'Keep in this tab'}}</button>
+ <button type="button" id="restore-view" class="btn sm secondary" disabled>{{'برگرداندن' if fa else 'Restore'}}</button>
+ <button type="button" id="forget-view" class="btn sm ghost" disabled>{{'پاک کردن فیلتر ذخیره‌شده' if fa else 'Clear saved filter'}}</button>
+ <small role="status" id="view-status" class="facet-status">{{'چیزی که در جست‌وجو می‌نویسید ذخیره نمی‌شود.' if fa else 'What you type in the search is not kept.'}}</small>
+ </div>
+</details>
+<div id="active-criteria" class="facet-tags" data-reset="{{'حذف فیلترها' if fa else 'Reset filters'}}" data-key="{{org.id}}/{{current.id}}/{{user.id}}"></div>
