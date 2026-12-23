@@ -1,0 +1,52 @@
+{% extends "account/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% from "_section_art.html" import artwork %}
+{% set fa = lang == 'fa' %}
+{% block title %}{{ t('network.title') }}{% endblock %}
+{% macro see(name) %}<label class="check"><input type="checkbox" name="visible" value="{{name}}" aria-label="{{('شرکت‌ها ببینند: ' if fa else 'Companies see: ') ~ t('network.field.'~name).split(' (')[0]}}" {{'checked' if name in typed.visible}}><span>{{'شرکت‌ها ببینند' if fa else 'Companies see it'}}</span></label>{% endmacro %}
+{% macro answer(r, decision, label, tone='secondary', ask=None) %}<form method="post" action="/account/network/requests/{{r.id}}"{% if ask %} data-confirm="{{ask}}"{% endif %}>{{csrf_field(csrf)}}<button class="btn sm {{tone}}" name="decision" value="{{decision}}">{{label}}</button></form>{% endmacro %}
+{% macro company_label(r) %}<strong dir="auto">{{r.org_name}}</strong> {% if r.org_verified %}<span class="badge green">{{t('org.verified')}}</span>{% else %}<span class="badge amber">{{t('org.not_verified')}}</span>{% endif %}{% endmacro %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+<div class="with-art"><div><h1 class="section-title">{{ t('network.title') }}</h1><p class="section-sub">{{ t('network.lead') }}</p>
+<p>{% if typed.discoverable and profile and profile.discoverable %}<span class="badge green">{{icon('search')}} {{'پروفایل شما باز است' if fa else 'Companies can find you'}}</span>{% else %}<span class="badge">{{icon('lock')}} {{'هیچ شرکتی شما را پیدا نمی‌کند' if fa else 'No company can find you'}}</span>{% endif %}</p></div>
+{{artwork([
+  ('identity', 'پروفایل من' if fa else 'My profile', '#profile'),
+  ('mail', t('network.requests'), '#requests'),
+  ('lock', 'شرکت‌های مسدود' if fa else 'Blocked', '#blocked')
+], t)}}</div>
+{{ alerts(error=error, notice=notice) }}
+
+<section class="card" id="requests"><h2>{{icon('inbox')}} {{t('network.requests')}}</h2><div class="ws-lines">
+{% for r in waiting %}<div id="{{r.id}}"><span>{{company_label(r)}}<small class="faint">{{t.date(r.created)}} · {{'مهلت پاسخ' if fa else 'answer until'}} {{t.date(r.expires)}} · {{r.product|capitalize}}</small><p dir="auto">{{r.body}}</p>
+<small class="faint">{{'اگر بپذیرید، این شرکت نام، ایمیل و شمارهٔ تأییدشدهٔ شما را می‌بیند. هر وقت بخواهید پایانش می‌دهید.' if fa else 'If you accept, this company sees your name, e-mail and confirmed phone number. You can end that at any time.'}}</small>
+<span class="row mt">{{answer(r,'accept',t('network.accept'),'')}}{{answer(r,'decline',t('network.decline'))}}{{answer(r,'block','رد و مسدود کردن شرکت' if fa else 'Decline and block','secondary','این شرکت دیگر شما را پیدا نکند و درخواستی نفرستد؟' if fa else 'Keep this company from finding and asking you?')}}</span></span></div>
+{% else %}<p class="faint">{{t('network.no_requests')}}</p>{% endfor %}</div>
+{% if access %}<h3>{{'چه کسانی راه تماس شما را دارند' if fa else 'Who has your contact details'}}</h3><div class="ws-lines">{% for r in access %}<div id="{{r.id}}"><span>{{company_label(r)}}<small class="faint">{{'از' if fa else 'since'}} {{t.date(r.decided)}}</small></span><span class="row">{{answer(r,'revoke',t('network.revoke'),'secondary','این شرکت دیگر ایمیل و شمارهٔ شما را در رسانا نبیند؟' if fa else 'Stop showing this company your e-mail and phone on Resana?')}}{% if r.org_id not in blocked_ids %}{{answer(r,'block','مسدود کردن شرکت' if fa else 'Block','secondary','دسترسی قطع شود و این شرکت دیگر شما را پیدا نکند؟' if fa else 'End the access and keep this company from finding you?')}}{% endif %}</span></div>{% endfor %}</div>{% endif %}
+{% if history %}<details class="facet"><summary>{{'سابقه' if fa else 'History'}} <span>{{t.num(history|length)}}</span></summary><div class="ws-lines">{% for r in history %}<div id="{{r.id}}"><span>{{company_label(r)}}<small class="faint">{{t.date(r.created)}}{% if r.decided %} · {{'پاسخ شما' if fa else 'you answered'}} {{t.date(r.decided)}}{% endif %}</small><p dir="auto">{{r.body}}</p></span><span class="badge">{{t('network.status.'~r.status)}}</span></div>{% endfor %}</div></details>{% endif %}
+</section>
+
+<form class="card ws-form" id="profile" method="post" action="/account/network">{{csrf_field(csrf)}}
+<h2>{{icon('user')}} {{'پروفایل من' if fa else 'My profile'}}</h2>
+<label class="check"><input type="checkbox" name="discoverable" value="1" {{'checked' if typed.discoverable}}><span><strong>{{t('network.discoverable')}}</strong><small class="faint">{{'هر وقت بخواهید روشن یا خاموش کنید. با هر بار روشن شدن یک ایمیل می‌گیرید.' if fa else 'Switch it on or off at any time. You get an e-mail each time it is switched on.'}}</small></span></label>
+<div class="ws-pair"><div><label>{{'عنوان' if fa else 'Headline'}}<input class="input" name="headline" dir="auto" maxlength="200" value="{{typed.headline}}" {{'aria-invalid=true' if wrong=='headline'}} placeholder="{{'مثلاً توسعه‌دهندهٔ ارشد پایتون' if fa else 'Senior Python developer'}}"></label>{{see('headline')}}</div>
+<div><label>{{'شهر' if fa else 'City'}}<input class="input" name="city" dir="auto" maxlength="120" value="{{typed.city}}" autocomplete="address-level2"></label>{{see('city')}}</div>
+<div><label>{{t('network.field.experience_years')}}<input class="input" name="experience_years" inputmode="numeric" maxlength="2" value="{{typed.experience_years}}" {{'aria-invalid=true' if wrong=='experience_years'}}></label>{{see('experience_years')}}</div></div>
+<div><label>{{t('network.field.skills')}}<input class="input" name="skills" dir="auto" value="{{typed.skills}}"></label>{{see('skills')}}</div>
+<details class="facet" {{'open' if typed.industries or typed.summary or typed.remote_ok or wrong=='visible'}}><summary>{{'گزینه‌های بیشتر' if fa else 'More options'}}</summary><div class="ws-form">
+<label class="check"><input type="checkbox" name="remote_ok" value="1" {{'checked' if typed.remote_ok}}><span>{{t('network.field.remote_ok')}}</span></label>{{see('remote_ok')}}
+<div><label>{{t('network.field.industries')}}<input class="input" name="industries" dir="auto" value="{{typed.industries}}"></label>{{see('industries')}}</div>
+<div><label>{{t('network.field.summary')}}<textarea class="input" name="summary" dir="auto" maxlength="1200" rows="4">{{typed.summary}}</textarea></label>{{see('summary')}}</div>
+<fieldset><legend class="signed">{{sign('edit')}}{{t('network.field.name')}}</legend><p class="faint">{{'نامتان را از حسابتان برمی‌داریم. اگر این گزینه خاموش باشد، شرکت فقط بعد از اینکه درخواستش را پذیرفتید نامتان را می‌بیند.' if fa else 'Your name comes from your account. Without this, a company sees it only after you accept its request.'}}</p>{{see('name')}}</fieldset></div></details>
+<p class="faint">{{'شرکت‌ها با چیزی که نشان نمی‌دهید، شما را پیدا هم نمی‌کنند.' if fa else 'A part you do not show is not used in the companies’ search either.'}}</p>
+<div class="row"><button class="btn" type="submit">{{t('common.save')}}</button></div></form>
+
+{% if seen %}<section class="card"><h2>{{icon('search')}} {{'شرکت‌ها این را می‌بینند' if fa else 'What companies see'}}</h2><div class="ws-lines">{% for name in fields if name in seen.visible_fields %}{% set value = seen[name] %}<div><span class="faint">{{t('network.field.'~name).split(' (')[0]}}</span><strong dir="auto">{% if name=='remote_ok' %}{{('بله' if fa else 'Yes') if value else ('خیر' if fa else 'No')}}{% elif name=='experience_years' %}{{t.num(value) if value is not none else '—'}}{% elif value is string %}{{value}}{% else %}{{(value or [])|join('، ' if fa else ', ') or '—'}}{% endif %}</strong></div>{% else %}<p class="faint">{{'هیچ بخشی انتخاب نشده است.' if fa else 'No part is chosen.'}}</p>{% endfor %}</div></section>{% endif %}
+
+<section class="card" id="blocked"><h2>{{icon('lock')}} {{'شرکت‌هایی که شما را پیدا نکنند' if fa else 'Companies that must not find you'}}</h2><p class="section-sub">{{'مثلاً جایی که الان کار می‌کنید. به آن شرکت خبر نمی‌دهیم.' if fa else 'For example where you work now. We do not tell the company.'}}</p>
+<div class="ws-lines">{% for b in blocked %}<div><strong dir="auto">{{b.org_name}}</strong><form method="post" action="/account/network/blocks/{{b.org_id}}/remove">{{csrf_field(csrf)}}<button class="btn sm secondary">{{'باز کردن' if fa else 'Unblock'}}</button></form></div>{% endfor %}</div>
+<form class="ws-form" method="post" action="/account/network/blocks">{{csrf_field(csrf)}}<label>{{'نام کامل شرکت' if fa else 'Exact company name'}}<input class="input" name="company" dir="auto" required maxlength="200" value="{{company}}" {{'aria-invalid=true' if wrong=='company'}}></label><div class="row"><button class="btn secondary">{{'بستن' if fa else 'Block'}}</button></div></form></section>
+
+{% if profile %}<form class="card" method="post" action="/account/network/delete" data-confirm="{{'پروفایل، درخواست‌ها و دسترسی‌ها حذف شوند؟ این کار راه برگشت ندارد.' if fa else 'Delete the profile, its requests and every access? This cannot be undone.'}}">{{csrf_field(csrf)}}<h2 class="signed">{{sign('trash')}}{{t('network.delete')}}</h2><p class="section-sub">{{'همهٔ درخواست‌ها و دسترسی‌ها هم پاک می‌شود. فهرست شرکت‌های مسدود می‌ماند.' if fa else 'All requests and access end with it. The list of blocked companies stays.'}}</p><button class="btn danger">{{t('network.delete')}}</button></form>{% endif %}
+{% endblock %}
