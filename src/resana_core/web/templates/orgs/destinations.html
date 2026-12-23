@@ -1,0 +1,182 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'اعلان‌های تیم' if fa else 'Team notifications' %}
+{% set state_names = {
+    'pending': 'در صف' if fa else 'Queued',
+    'retrying': 'تلاش دوباره' if fa else 'Retrying',
+    'failed': 'ناموفق' if fa else 'Failed',
+    'sent': 'ارسال شد' if fa else 'Sent',
+    'cancelled': 'لغو شد' if fa else 'Cancelled'
+} %}
+{% set product_names = {
+    'core': 'رسانا', 'vaght':'وقت', 'shafaf':'شفاف', 'ahanroba':'آهنربا',
+    'pazira':'پذیرا', 'moaref':'معرف', 'kadr':'کادر', 'sohbat':'صحبت',
+    'tavan':'توان', 'tik':'تیک', 'niroo':'نیرو', 'fori':'فوری'
+} %}
+{# The manifest controls the available choices; services/event_names.py names them. #}
+{% macro event_name(event) %}{{ event_label(event, lang) }}{% endmacro %}
+{% macro mark(name) %}
+  {% set image = {'telegram':'telegram', 'github':'github', 'microsoft teams':'teams', 'teams':'teams', 'google chat':'google', 'bale':'bale', 'eitaa':'eitaa'}.get(name|lower) %}
+  {% if image %}<span class="dest-logo"><img width="22" height="22" src="/static/img/integrations/{{image}}.svg" loading="lazy" alt=""></span>
+  {% else %}<span class="dest-symbol">{{ icon('link') }}</span>{% endif %}
+{% endmacro %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/destinations.css">
+<script defer src="/static/destinations.js"></script>
+<div class="destinations" data-destinations>
+<div class="with-art"><div>
+  <header>
+    <a class="dest-return" href="/orgs/{{org.id}}/integrations">{{ icon('grid') }} {{ t('org.integrations') }}</a>
+    <h1 class="section-title">{{heading}}</h1>
+    <p class="section-sub">{{'انتخاب کنید هر تیم از چه چیزی باخبر شود و ببینید پیام‌ها رسیده‌اند یا نه.' if fa else 'Choose what each team hears about and see whether the messages arrived.'}}</p>
+  </header>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('workflow', 'مسیرها' if lang=='fa' else 'Routes', '/orgs/'~org.id~'/integrations'),
+  ('inbox', 'اعلان‌ها' if lang=='fa' else 'Inbox', '/account/notifications'),
+  ('relay', 'سرویس‌ها' if lang=='fa' else 'Adapters', '#adapters')
+], t)}}
+</div>
+  {{ alerts(error=error, notice=notice) }}
+  {% if manager %}
+  <nav class="dest-index" aria-label="{{ heading }}">
+    <a href="#configured">{{ icon('bell') }} {{ 'گیرنده‌ها' if fa else 'Receivers' }} <b>{{t.num(destinations|length)}}</b></a>
+    <a href="#delivery-log">{{ icon('history') }} {{ 'سابقهٔ ارسال' if fa else 'Delivery history' }} <b>{{t.num(deliveries|length)}}</b></a>
+    <a href="#adapters">{{ icon('grid') }} {{ 'سرویس‌ها' if fa else 'Supported services' }} <b>{{t.num(providers|length)}}</b></a>
+  </nav>
+
+  <section id="configured" aria-labelledby="dest-title">
+    <h2 id="dest-title" class="signed">{{sign('send')}}{{'جاهایی که خبر می‌دهیم' if fa else 'Where we send news'}}</h2>
+    <p class="dest-note">{{icon('lock')}}<span>
+      {{'گیرنده‌ها را مدیر سرور رسانا اضافه می‌کند. بعد از آن، شما انتخاب می‌کنید چه چیزی برایشان برود.' if fa else 'The person who runs your Resana server adds receivers. After that you choose what they get.'}}
+    </span></p>
+    {% for dest in destinations %}
+    <details class="dest-card" data-destination="{{dest.id}}" id="target-{{dest.id}}" {% if loop.first %}open{% endif %}>
+      <summary>
+        {{mark(dest.provider)}}
+        <span class="dest-label"><strong><bdi>{{dest.title}}</bdi></strong><small><bdi>{{dest.provider}}</bdi> · {{t.num(dest.events|length)}} {{'مورد انتخاب‌شده' if fa else 'chosen'}}</small></span>
+        <span class="dest-state" data-state="{{'enabled' if dest.enabled else 'paused'}}">{{icon('play' if dest.enabled else 'pause')}}{{ ('فعال' if fa else 'Active') if dest.enabled else (('متوقف' if fa else 'Paused') if dest.revision else ('غیرفعال' if fa else 'Inactive')) }}</span>
+        <span class="dest-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="dest-body">
+        <div class="dest-tools" hidden data-enhance>
+          <label class="dest-find">{{ icon('search') }}
+            <input type="search" autocomplete="off" data-event-filter placeholder="{{'جست‌وجوی محصول یا خبر' if fa else 'Find a product or a piece of news'}}" aria-label="{{'جست‌وجوی رویدادهای' if fa else 'Find events for'}} {{dest.title}}">
+          </label>
+          <span role="status"><span data-selected>{{t.num(dest.events|length)}}</span> {{'انتخاب‌شده' if fa else 'selected'}}</span>
+        </div>
+        {% if manager %}
+        <form method="post" action="/orgs/{{org.id}}/destinations/{{dest.id}}" data-subscriptions
+          data-discard="{{'تغییرهایتان هنوز ذخیره نشده است. بدون ذخیره ادامه می‌دهید؟' if fa else 'Your changes are not saved. Continue without saving?'}}">
+          {{csrf_field(csrf)}}<input type="hidden" name="revision" value="{{dest.revision}}">
+        {% endif %}
+          <div class="dest-groups">
+          {% for product, events in groups.items() if events %}
+            <details data-event-group="{{product}}" {% if loop.first or dest.events|select('in', events)|list %}open{% endif %}>
+              <summary>
+                {% if product in product_names %}<img width="20" height="20" alt="" src="/static/img/{{'resana-favicon' if product == 'core' else product ~ '-icon'}}.svg">{% endif %}
+                <b>{{product_names.get(product, product) if fa else product|capitalize}}</b>
+                <small dir="ltr"><span data-group-selected>{{t.num(dest.events|select('in', events)|list|length)}}</span> / {{t.num(events|length)}}</small>
+                <span class="dest-chevron" aria-hidden="true"></span>
+              </summary>
+              {% if manager %}<div class="dest-bulk" hidden data-enhance>
+                <button type="button" data-bulk="select">{{'انتخاب همهٔ این‌ها' if fa else 'Select visible'}}</button>
+                <button type="button" data-bulk="clear">{{'برداشتن همهٔ این‌ها' if fa else 'Clear visible'}}</button>
+              </div>{% endif %}
+              <div class="dest-options">
+                {% for event in events %}
+                <label data-event-option><input type="checkbox" name="event" value="{{event}}" {% if event in dest.events %}checked{% endif %} {% if not manager %}disabled{% endif %}><span class="dest-trigger"><span>{{event_name(event)}}</span> <code dir="ltr">{{event}}</code></span></label>
+                {% endfor %}
+              </div>
+            </details>
+          {% endfor %}
+          </div>
+          <p class="dest-empty" data-no-events role="status" hidden>{{'چیزی پیدا نشد. کلمهٔ دیگری را امتحان کنید.' if fa else 'Nothing found. Try another word.'}}</p>
+        {% if manager %}
+          <p class="dest-hint" data-changed hidden>{{'تغییرات هنوز ذخیره نشده‌اند.' if fa else 'Unsaved changes'}}</p>
+          <p class="dest-hint" data-required>{{'برای فعال کردن، دست‌کم یک مورد را انتخاب کنید.' if fa else 'Choose at least one item to switch it on.'}}</p>
+          <div class="dest-actions">
+            <button type="submit" class="btn sm flow" name="action" value="save" data-keep>{{ ('ذخیرهٔ تغییرات' if fa else 'Save changes') if dest.enabled else ('ذخیره و فعال کردن' if fa else 'Save and activate') }}</button>
+            {% if dest.enabled %}<button type="submit" class="btn sm secondary" name="action" value="pause" data-keep>{{icon('pause')}}{{'توقف ارسال' if fa else 'Pause alerts'}}</button>{% endif %}
+            <button type="submit" name="action" value="test" class="btn sm secondary" data-keep disabled
+              data-test-confirm="{{'یک پیام آزمایشی، بدون اطلاعات استخدام، فرستاده شود به' if fa else 'Send a test message, without any hiring data, to'}} {{dest.title}}">{{icon('bell')}}{{'ارسال آزمایشی' if fa else 'Send test'}}</button>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+    </details>
+    {% else %}
+    <div class="dest-empty">{{icon('inbox')}}<span>{{'هنوز گیرنده‌ای برای این سازمان اضافه نشده است.' if fa else 'No receiver has been added for this organization yet.'}}</span>
+      <a href="#adapters">{{'دیدن سرویس‌ها' if fa else 'Browse supported services'}}</a></div>
+    {% endfor %}
+  </section>
+
+  <section id="delivery-log" aria-labelledby="delivery-title">
+    <div class="dest-line"><h2 id="delivery-title">{{icon('history')}}{{'سابقهٔ ارسال' if fa else 'Delivery history'}}</h2>
+      <a href="/orgs/{{org.id}}/destinations#delivery-log" data-refresh hidden>{{'به‌روز کردن' if fa else 'Refresh'}}</a>
+    </div>
+    <p>{{'۳۰ پیام آخر را می‌بینید. «ارسال شد» یعنی سرویس پیام را گرفته است؛ معلوم نمی‌کند کسی آن را خوانده باشد.' if fa else 'These are the last 30 messages. “Sent” means the service took the message; it does not tell whether anybody read it.'}}</p>
+    {% if deliveries %}
+      <div class="dest-tools" hidden data-enhance>
+        <label class="dest-find">{{icon('search')}}<input type="search" id="delivery-filter" placeholder="{{'گیرنده یا خبر' if fa else 'Receiver or news'}}" aria-label="{{'جست‌وجو در سابقهٔ ارسال' if fa else 'Search delivery history'}}"></label>
+        <select id="delivery-state" aria-label="{{'وضعیت ارسال' if fa else 'Delivery status'}}" class="input">
+          <option value="">{{'همهٔ وضعیت‌ها' if fa else 'All statuses'}}</option>
+          {% for state, label in state_names.items() %}<option value="{{state}}">{{label}}</option>{% endfor %}
+        </select>
+      </div>
+      <ol class="dest-history">
+      {% for d in deliveries %}
+        <li data-delivery="{{d.status}}">
+          <span class="dest-label"><strong><bdi>{{d.target}}</bdi> · {{event_name(d.event)}}</strong><small><code dir="ltr">{{d.event}}</code></small></span>
+          <span class="dest-state" data-state="{{d.status}}">{{state_names.get(d.status, d.status)}}</span>
+          <span class="dest-when"><time datetime="{{d.at.isoformat()}}">{{t.datetime(d.at,user.timezone)}}</time><small>{{'تعداد تلاش‌ها' if fa else 'Attempts'}} {{t.num(d.attempts)}}</small></span>
+        </li>
+      {% endfor %}
+      </ol>
+      <p hidden class="dest-empty" role="status" data-no-deliveries>{{'با این فیلترها پیامی پیدا نشد.' if fa else 'No messages match these filters.'}}</p>
+    {% else %}
+      <p class="dest-empty">{{icon('history')}}{{'هنوز پیامی فرستاده نشده است.' if fa else 'No messages sent yet.'}}</p>
+    {% endif %}
+  </section>
+
+  {% else %}
+    <p class="dest-note">{{icon('lock')}}{{'تنظیم گیرنده‌ها و سابقهٔ ارسال را فقط مالک و مدیر سازمان می‌بینند. راهنمای سرویس‌ها برای شما باز است.' if fa else 'Only owners and admins see the receivers and the messages sent. The guides below are open to you.'}}</p>
+  {% endif %}
+
+  <section id="adapters" aria-labelledby="adapter-title">
+    <h2 id="adapter-title">{{icon('grid')}}{{'سرویس‌هایی که می‌شود وصل کرد' if fa else 'Services you can connect'}}</h2>
+    <p>{{'این سرویس‌ها هنوز وصل نیستند. برای وصل کردن، راهنمای سرویس را به مدیر سرور رسانا بدهید. این فهرست از Apprise است.' if fa else 'These services are not connected by being listed. To connect one, give its guide to the person who runs your Resana server. The list comes from Apprise.'}}</p>
+    {% if providers %}
+      <div class="dest-tools" hidden data-enhance>
+        <label class="dest-find">{{icon('search')}}<input type="search" id="adapter-filter" placeholder="{{'نام سرویس' if fa else 'Service name'}}" aria-label="{{'جست‌وجوی سرویس' if fa else 'Search services'}}"></label>
+        {% if manager %}<label class="dest-toggle"><input type="checkbox" id="adapter-configured">{{'فقط وصل‌شده‌ها' if fa else 'Connected only'}}</label>{% endif %}
+        <span role="status"><span data-adapter-count>{{t.num(providers|length)}}</span> {{'سرویس' if fa else 'services'}}</span>
+      </div>
+      <div class="dest-directory">
+        {% for provider in providers %}
+        {% set matched = destinations|selectattr('provider','equalto',provider.name)|list %}
+        <article data-adapter="{{provider.name}}" data-configured="{{'true' if matched else 'false'}}">
+          {{mark(provider.name)}}
+          <div class="dest-label">
+            <h3><bdi>{{provider.name}}</bdi></h3>
+            <code dir="ltr">{{provider.schemes|join(' · ')}}</code>
+          </div>
+          <div class="dest-footer">
+            {% if matched %}<a href="#target-{{matched[0].id}}" data-show-target>{{'تنظیم‌شده' if fa else 'Configured'}} ({{t.num(matched|length)}})</a>
+            {% else %}<span>{{'می‌شود وصل کرد' if fa else 'Can be connected'}}</span>{% endif %}
+            <a href="{{provider.docs}}" rel="noopener noreferrer" target="_blank" aria-label="{{'راهنمای راه‌اندازی' if fa else 'Setup guide for'}} {{provider.name}}">{{'راهنمای راه‌اندازی' if fa else 'Setup guide'}} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p hidden class="dest-empty" role="status" data-no-adapters>{{'سرویسی با این نام پیدا نشد.' if fa else 'No services match these filters.'}}</p>
+    {% else %}
+      <p class="dest-empty">{{'فهرست سرویس‌ها در دسترس نیست.' if fa else 'The service directory is unavailable.'}}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
