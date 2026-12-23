@@ -1,0 +1,92 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, avatar, status_badge, icon %}
+{% block title %}{{ t('org.members') }}{% endblock %}
+{% block panel %}
+{% set fa = lang == 'fa' %}
+<div class="with-art"><div>
+<div><h1 class="section-title">{{ t('org.members') }}</h1><p class="section-sub">{{ t('org.members_lead') }}</p></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('people', 'اعضا' if lang=='fa' else 'Members', '#roster'),
+  ('inbox', 'اعلان‌ها' if lang=='fa' else 'Inbox', '/account/notifications'),
+  ('report', 'نمای کلی' if lang=='fa' else 'Overview', '/orgs/'~org.id~'')
+], t)}}
+</div>
+{{ alerts(error=error, notice=notice) }}
+{% if manager %}
+<form class="card ws-form" method="post" action="/orgs/{{ org.id }}/members/invite">
+  {{ csrf_field(csrf) }}
+  <div class="card-head"><div><h2 class="signed">{{sign('mail')}}{{ t('org.invite_title') }}</h2><p>{% if seats is not none %}{{ t('org.seats', count=seats) }}{% else %}{{ t('org.seats_unlimited') }}{% endif %}</p></div></div>
+  <div class="grid-2">
+    <div class="field"><label for="email">{{ t('auth.email') }}</label><textarea class="input" id="email" name="email" rows="2" dir="ltr" required aria-describedby="email-hint">{{ form.email }}</textarea><span class="hint" id="email-hint">{{ ('یک یا چند آدرس، هرکدام در یک خط؛ تا ' ~ t.num(most) ~ ' آدرس در هر بار.') if fa else ('One or more addresses, each on its own line; up to ' ~ most ~ ' at a time.') }}</span></div>
+    <div class="field"><label for="role">{{ t('org.role') }}</label><select class="input" id="role" name="role">{% for r in roles %}{% if r != 'owner' or role == 'owner' %}<option value="{{ r }}" {{ 'selected' if r == (form.role or 'recruiter') }}>{{ t('roles.' ~ r) }}</option>{% endif %}{% endfor %}</select><span class="hint">{{ t('org.roles_hint') }}</span></div>
+  </div>
+  <details class="facet" {{ 'open' if form.note or form.name or form.language }}>
+    <summary>{{ 'گزینه‌های بیشتر' if fa else 'More options' }}</summary>
+    <div class="grid-2">
+      <div class="field"><label for="iname">{{ t('auth.full_name') }}</label><input class="input" id="iname" name="name" maxlength="160" value="{{ form.name }}"><span class="hint">{{ 'فقط وقتی یک نفر را دعوت می‌کنید.' if fa else 'Only used when you invite one person.' }}</span></div>
+      <div class="field"><label for="language">{{ 'زبان ایمیل' if fa else 'Language of the email' }}</label><select class="input" id="language" name="language"><option value="">{{ 'مثل زبان من' if fa else 'The same as mine' }}</option><option value="fa" {{ 'selected' if form.language == 'fa' }}>فارسی</option><option value="en" {{ 'selected' if form.language == 'en' }}>English</option></select><span class="hint">{{ 'کسی که حساب رسانا دارد، به زبان خودش ایمیل می‌گیرد.' if fa else 'People with a Resana account get it in their own language.' }}</span></div>
+    </div>
+    <div class="field"><label for="note">{{ 'پیام شما در ایمیل' if fa else 'Your message in the email' }}</label><textarea class="input" id="note" name="note" rows="3" maxlength="500">{{ form.note }}</textarea><span class="hint">{{ 'تا ۵۰۰ کاراکتر، بدون لینک.' if fa else 'Up to 500 characters, no links.' }}</span></div>
+  </details>
+  <div class="row"><button class="btn" type="submit">{{ icon('team') }} {{ t('org.send_invite') }}</button></div>
+</form>
+{% endif %}
+<div class="card" id="roster">
+  <div class="row spread">
+    <p class="section-sub" role="status">{{ (t.num(people|length) ~ ' از ' ~ t.num(everyone) ~ ' نفر') if fa else (people|length ~ ' of ' ~ everyone ~ ' people') }}</p>
+    {% if manager %}<a class="btn sm secondary" href="/orgs/{{ org.id }}/members.csv" download>{{ icon('download') }} {{ 'فهرست به‌صورت فایل' if fa else 'List as a file' }}</a>{% endif %}
+  </div>
+  <nav class="queue-filters" aria-label="{{ t('org.role') }}">
+    <a href="?" {{ 'aria-current=page' if not filters.role }}>{{ 'همه' if fa else 'All' }} {{ t.num(everyone) }}</a>
+    {% for r, n in per_role.items() %}<a href="?role={{ r }}" {{ 'aria-current=page' if filters.role == r }}>{{ t('roles.' ~ r) }} {{ t.num(n) }}</a>{% endfor %}
+  </nav>
+  <form class="facet-fields" method="get">
+    {% if filters.role %}<input type="hidden" name="role" value="{{ filters.role }}">{% endif %}
+    <label>{{ 'نام یا ایمیل' if fa else 'Name or email' }}<input class="input" type="search" name="q" maxlength="80" value="{{ filters.q }}"></label>
+    <label>{{ t('org.status') }}<select class="input" name="status"><option value="">{{ 'همه' if fa else 'Any' }}</option>{% for s in states %}<option value="{{ s }}" {{ 'selected' if filters.status == s }}>{{ t('status.' ~ s) }}</option>{% endfor %}</select></label>
+    <label>{{ 'ترتیب' if fa else 'Order' }}<select class="input" name="sort">{% set names = {'joined': 'زمان پیوستن' if fa else 'When they joined', 'name': 'نام' if fa else 'Name', 'role': t('org.role')} %}{% for s in sorts %}<option value="{{ s }}" {{ 'selected' if filters.sort == s }}>{{ names[s] }}</option>{% endfor %}</select></label>
+    <div class="row"><button class="btn sm" type="submit">{{ icon('search') }} {{ 'اعمال' if fa else 'Apply' }}</button>{% if query %}<a class="btn sm secondary" href="?">{{ 'حذف فیلترها' if fa else 'Clear all' }}</a>{% endif %}</div>
+  </form>
+  {% if people %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr>{% if manager %}<th><span class="sr-only">{{ 'انتخاب' if fa else 'Choose' }}</span></th>{% endif %}<th>{{ t('org.person') }}</th><th>{{ t('org.role') }}</th><th>{{ t('org.status') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in people %}
+      <tr>
+        {% if manager %}<td>{% if p.user_id != user.id %}<input type="checkbox" name="who" form="several" value="{{ p.user_id or p.invitation_id }}" aria-label="{{ ('انتخاب ' if fa else 'Choose ') ~ p.name }}">{% endif %}</td>{% endif %}
+        <td><div class="person">{{ avatar(p.user_id or p.email, p.name) }}<div><strong>{{ p.name }}</strong><small class="ltr">{{ p.email }}</small></div></div></td>
+        <td>
+          {% if manager and p.user_id and p.user_id != user.id %}
+          <form method="post" action="/orgs/{{ org.id }}/members/{{ p.user_id }}/role-review" class="inline-form">{{ csrf_field(csrf) }}<select class="input" name="role" aria-label="{{ t('org.role') }} · {{ p.name }}">{% for r in roles %}<option value="{{ r }}" {{ 'selected' if r == p.role }}>{{ t('roles.' ~ r) }}</option>{% endfor %}</select><button class="btn secondary" type="submit">{{ 'بررسی دسترسی' if fa else 'Review access' }}</button></form>
+          {% else %}<span class="badge violet">{{ t('roles.' ~ p.role) }}</span>{% endif %}
+        </td>
+        <td>{{ status_badge(p.status, t) }}{% if p.status == 'invited' %}<div class="faint">{{ 'تا' if fa else 'until' }} {{ t.date(p.open_until) }}</div>{% endif %}</td>
+        <td class="row">
+          {% if p.status == 'invited' and manager %}
+          <form method="post" action="/orgs/{{ org.id }}/invitations/{{ p.invitation_id }}/again">{{ csrf_field(csrf) }}<button class="btn sm ghost" type="submit">{{ 'ارسال دوباره' if fa else 'Send again' }}</button></form>
+          <form method="post" action="/orgs/{{ org.id }}/invitations/{{ p.invitation_id }}/revoke">{{ csrf_field(csrf) }}<button class="btn sm ghost" type="submit">{{ t('org.revoke_invite') }}</button></form>
+          {% elif p.user_id and (manager or p.user_id == user.id) %}
+          <form method="post" action="/orgs/{{ org.id }}/members/{{ p.user_id }}/remove" data-confirm="{{ t('org.remove_confirm', name=p.name) if p.user_id != user.id else t('org.leave_confirm') }}">{{ csrf_field(csrf) }}<button class="btn sm ghost" type="submit">{{ t('org.leave') if p.user_id == user.id else t('common.remove') }}</button></form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% if manager %}
+  <form class="row mt" id="several" method="post" action="/orgs/{{ org.id }}/members/several">
+    {{ csrf_field(csrf) }}
+    <label for="several-role">{{ 'برای افراد انتخاب‌شده' if fa else 'For the people you chose' }}</label>
+    <select class="input" id="several-role" name="role">{% for r in roles %}{% if r != 'owner' or role == 'owner' %}<option value="{{ r }}" {{ 'selected' if r == 'recruiter' }}>{{ t('roles.' ~ r) }}</option>{% endif %}{% endfor %}</select>
+    <button class="btn sm" name="action" value="role" type="submit">{{ 'تغییر نقش' if fa else 'Change role' }}</button>
+    <button class="btn sm danger" name="action" value="remove" type="submit">{{ t('common.remove') }}</button>
+  </form>
+  {% endif %}
+  {% else %}
+  <p class="section-sub">{{ 'کسی با این فیلترها پیدا نشد.' if fa else 'Nobody matches these filters.' }} <a href="?">{{ 'حذف فیلترها' if fa else 'Clear all' }}</a></p>
+  {% endif %}
+</div>
+{% endblock %}

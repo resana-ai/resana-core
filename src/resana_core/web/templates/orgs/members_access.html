@@ -1,0 +1,61 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import csrf_field, icon %}
+{% block title %}{{ t('org.members') }}{% endblock %}
+{% block panel %}
+{% set fa = lang == 'fa' %}
+{% macro access(value) %}
+  {% if value == 'assigned' %}{{ 'فقط مصاحبه‌های محول‌شده' if fa else 'Assigned interviews' }}
+  {% elif value == 'all' %}{{ 'همهٔ پرونده‌ها' if fa else 'All candidates' }}
+  {% elif value == 'none' %}{{ 'بدون دسترسی' if fa else 'No access' }}
+  {% elif value %}{{ 'مجاز' if fa else 'Allowed' }}
+  {% else %}{{ 'غیرمجاز' if fa else 'Blocked' }}{% endif %}
+{% endmacro %}
+{% macro difference(before, after) %}
+  {% set levels = {'none': 0, 'assigned': 1, 'all': 2, false: 0, true: 2} %}
+  {% if before != after %}
+    {% set gain = levels[after] > levels[before] %}
+    <strong class="badge violet">{{ ('افزایش' if fa else 'Gain') if gain else ('کاهش' if fa else 'Loss') }}</strong>
+    <div>{{ access(before) }} {{ 'به' if fa else 'to' }} {{ access(after) }}</div>
+  {% else %}
+    <div>{{ access(after) }}</div><small class="faint">{{ 'بدون تغییر' if fa else 'Unchanged' }}</small>
+  {% endif %}
+{% endmacro %}
+<form class="card" method="post" action="/orgs/{{ org.id }}/members/{{ review.user_id }}/role-review">
+  {{ csrf_field(csrf) }}
+  <input type="hidden" name="review_id" value="{{ review_id }}">
+  <input type="hidden" name="role" value="{{ review.proposed }}">
+  <h1 class="section-title">{{ 'بررسی دسترسی' if fa else 'Review access' }} · <bdi>{{ person.name }}</bdi></h1>
+  <p class="muted">{{ t('roles.' ~ review.current) }} {{ 'به' if fa else 'to' }} {{ t('roles.' ~ review.proposed) }}</p>
+  {% if stale %}<p role="alert">{{ 'دسترسی‌ها تغییر کرده است. پیش از تأیید دوباره بررسی کنید.' if fa else 'Access changed while you were reviewing. Check the new comparison before confirming.' }}</p>{% endif %}
+  {% if review.jobs %}
+  <h2>{{ 'تیم‌های استخدام در کادر' if fa else 'Kadr job teams' }} · {{ t.num(review.jobs|length) }}</h2>
+  <p class="muted">{{ 'عضویت در تیم و محدودیت نمایش اطلاعات شخصی حفظ می‌شود.' if fa else 'Team membership and candidate privacy restrictions stay in place.' }}</p>
+  <div class="table-wrap" tabindex="0">
+    <table>
+      <thead><tr>
+        <th scope="col">{{ 'موقعیت شغلی' if fa else 'Job' }}</th>
+        <th scope="col">{{ 'مشاهدهٔ متقاضیان' if fa else 'View candidates' }}</th>
+        <th scope="col">{{ 'ویرایش تیم' if fa else 'Edit team' }}</th>
+        <th scope="col">{{ 'خروجی پرونده‌ها' if fa else 'Export records' }}</th>
+      </tr></thead>
+      <tbody>
+      {% for job in review.jobs %}
+        <tr data-job="{{ job.job_id }}">
+          <th scope="row"><bdi>{{ job.title }}</bdi><div class="faint">{{ ('عضو تیم' if fa else 'On team') if job.on_team else ('خارج از تیم' if fa else 'Outside team') }}</div></th>
+          {% for key in ['candidates','team','export'] %}<td>{{ difference(job.before[key],job.after[key]) }}</td>{% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif 'kadr' in installed %}
+    <p>{{ 'موقعیتی در کادر ثبت نشده است.' if fa else 'Kadr has no jobs to compare.' }}</p>
+  {% else %}
+    <p>{{ 'کادر برای این سازمان فعال نیست.' if fa else 'Kadr is not installed for this organization.' }}</p>
+  {% endif %}
+  <div class="row mt">
+    <button class="btn" type="submit">{{ icon('team') }} {{ 'تأیید تغییر نقش' if fa else 'Confirm role change' }}</button>
+    <a class="btn secondary" href="/orgs/{{ org.id }}/members">{{ t('common.cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

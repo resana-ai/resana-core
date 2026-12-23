@@ -1,0 +1,57 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import csrf_field, avatar, icon %}
+{% block title %}{{ t('org.members') }}{% endblock %}
+{% block panel %}
+{% set fa = lang == 'fa' %}
+<link rel="stylesheet" href="/static/workspace.css">
+<form class="card" method="post"
+  {% if single|default(false) %}action="/orgs/{{ org.id }}/members/{{ single }}/remove"
+  {% else %}action="/orgs/{{ org.id }}/members/several"{% endif %}>
+  {{ csrf_field(csrf) }}
+  <input type="hidden" name="action" value="{{ action }}"><input type="hidden" name="role" value="{{ new_role }}"><input type="hidden" name="sure" value="yes">
+  <h1 class="section-title">{% if single|default(false) %}{{ ("حذف " ~ people[0].name ~ " از سازمان؟") if fa else ("Remove " ~ people[0].name ~ " from the organization?") }}{% elif action == 'role' %}{{ ('نقش این ' ~ t.num(people|length) ~ ' نفر «' ~ t('roles.' ~ new_role) ~ '» شود؟') if fa else ('Give these ' ~ people|length ~ ' people the role “' ~ t('roles.' ~ new_role) ~ '”?') }}{% else %}{{ ('این ' ~ t.num(people|length) ~ ' نفر از سازمان حذف شوند؟') if fa else (('Remove ' ~ people[0].name ~ ' from the organization?') if people|length == 1 else ('Remove these ' ~ people|length ~ ' people from the organization?')) }}{% endif %}</h1>
+  {% if single|default(false) %}
+  <p class="section-sub">{{ 'دسترسی این عضو پس از تأیید قطع می‌شود.' if fa else 'This member loses access as soon as you confirm.' }}</p>
+  {% else %}
+  <p class="section-sub">{% if action == 'remove' %}{{ 'دسترسی‌شان همان لحظه قطع می‌شود و دعوت‌های باز لغو می‌شود.' if fa else 'They lose access at once, and open invitations are cancelled.' }} {% endif %}{{ 'یا برای همه انجام می‌شود یا برای هیچ‌کس.' if fa else 'It is done for all of them or for none.' }}</p>
+  {% endif %}
+  <div class="table-wrap mt"><table class="table"><tbody>
+  {% for p in people %}<tr><td><input type="hidden" name="who" value="{{ p.user_id or p.invitation_id }}"><div class="person">{{ avatar(p.user_id or p.email, p.name) }}<div><strong>{{ p.name }}</strong><small class="ltr">{{ p.email }}</small></div></div></td><td>{{ t('roles.' ~ p.role) }}{% if action == 'role' %} {{ '←' if fa else '→' }} {{ t('roles.' ~ new_role) }}{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if rules %}
+  <h2 class="mt">{{ 'گردش‌های فعال' if fa else 'Active automations' }}</h2>
+  <p class="section-sub">
+    {{ 'گردش‌ها با حذف عضو متوقف می‌شوند.' if fa else 'Removing this member pauses their rules.' }}
+    {% if manager and single|default('') != user.id %}
+    {{ 'گردش‌هایی را که با دسترسی خودتان ادامه می‌دهید انتخاب کنید. زمان اجرای بعدی حفظ می‌شود.' if fa else 'Choose the rules to run with your permissions. Each one keeps its next scheduled time.' }}
+    {% endif %}
+  </p>
+  {% for rule in rules %}
+    <div class="rule-handoff">
+      <div>
+        <strong dir="auto">{{ rule.name }}</strong>
+        {% if people|length>1 %}
+        {% for person in people if person.user_id == rule.owner_id %}
+        <small class="faint"> · <bdi>{{ person.name }}</bdi></small>
+        {% endfor %}
+        {% endif %}
+        <div>
+        {% if rule.next_run_at %}
+          {{ 'اجرای بعدی' if fa else 'Next run' }}
+          <time data-next-run="{{ rule.id }}" datetime="{{ rule.next_run_at.isoformat() }}">{{ t.datetime(rule.next_run_at,user.timezone) }} · <bdi>{{ user.timezone }}</bdi></time>
+        {% else %}{{ event_label(rule.event,lang) }}{% endif %}
+        </div>
+      </div>
+      <input type="hidden" name="rule_{{ rule.id }}" value="{{ rule_version(rule) }}">
+      <select class="input" name="owner_{{ rule.id }}" aria-label="{{ rule.name }}">
+        <option value="pause">{{ 'توقف' if fa else 'Pause' }}</option>
+        {% if manager and user.id != rule.owner_id %}
+        <option value="{{ user.id }}">{{ 'انتقال به من' if fa else 'Transfer to me' }}</option>
+        {% endif %}
+      </select>
+    </div>
+  {% endfor %}
+  {% endif %}
+  <div class="row mt"><button class="btn {{ 'danger' if action == 'remove' }}" type="submit">{{ icon('team') }} {{ t('common.remove') if action == 'remove' else ('تغییر نقش' if fa else 'Change role') }}</button><a class="btn secondary" href="/orgs/{{ org.id }}/members">{{ t('common.cancel') }}</a></div>
+</form>
+{% endblock %}
