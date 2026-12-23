@@ -1,0 +1,19 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'خروجی و ورودی تنظیمات' if fa else 'Export and import' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'راهنما، دستورها، دستیارها و خودکارسازی‌ها در یک فایل.' if fa else 'The guide, prompts, assistants and automations in one file.' }}</p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+{% set names={'guide':('AI guide','راهنمای هوش مصنوعی'),'prompts':('Prompts','دستورهای آماده'),'agents':('Agents','دستیارها'),'automations':('Automations','خودکارسازی‌ها')} %}
+<section class="card"><h2 class="signed">{{sign('download')}}{{'دریافت فایل' if fa else 'Export'}}</h2><p class="section-sub">{{'رمز، آدرس وب‌هوک و اطلاعات اعضا یا متقاضی‌ها در این فایل نیست. اگر خودتان در متن‌ها چیز محرمانه‌ای نوشته‌اید، پیش از فرستادن نگاهشان کنید.' if fa else 'It has no passwords, webhook addresses, members or applicants in it. If you wrote something private in your texts, check them before you share the file.'}}</p><form method="post" action="/orgs/{{org.id}}/transfer/export">{{csrf_field(csrf)}}<button class="btn" type="submit" data-keep>{{icon('download')}}{{'دریافت' if fa else 'Download'}}</button></form></section>
+{% if manager %}<form class="card ws-form" method="post" action="/orgs/{{org.id}}/transfer/import" enctype="multipart/form-data">{{csrf_field(csrf)}}<div><h2 class="signed">{{sign('upload')}}{{'وارد کردن فایل' if fa else 'Import'}}</h2><p class="section-sub">{{'اول پیش‌نمایش را می‌بینید. دستیارها و خودکارسازی‌ها خاموش وارد می‌شوند تا خودتان روشنشان کنید.' if fa else 'You see a preview first. Assistants and automations arrive switched off until you turn them on.'}}</p></div><label>{{'فایل' if fa else 'File'}}<input class="input" type="file" name="file" data-most="1000000" accept="application/json,.json" required></label><div class="ws-checks">{% for p in all_parts %}<label class="check"><input type="checkbox" name="part" value="{{p}}" {{'checked' if p in parts}}><span>{{names[p][1 if fa else 0]}}</span></label>{% endfor %}</div><button class="btn secondary" type="submit" name="do" value="preview" data-keep>{{'پیش‌نمایش' if fa else 'Preview'}}</button></form>{% endif %}
+{% if results is not none %}<section class="card" role="status"><h2 class="signed">{{sign('eye')}}{{('وارد شد' if applied else 'پیش‌نمایش') if fa else ('Imported' if applied else 'Preview')}}{% if source %} · <bdi>{{source}}</bdi>{% endif %}</h2>{% if not applied %}<p class="faint">{{'هنوز چیزی ذخیره نشده است.' if fa else 'Nothing has been saved yet.'}}</p>{% endif %}<div class="ws-lines">{% for r in results %}<div><span><strong dir="auto">{{r.name}}</strong><small class="faint">{{names[r.part][1 if fa else 0]}}{% if r.reason %} · {{say(r.reason)}}{% endif %}</small></span><span class="badge {{'green' if r.ok else 'red'}}">{{(('وارد شد' if applied else 'آماده') if r.ok else 'وارد نمی‌شود') if fa else (('Imported' if applied else 'Ready') if r.ok else 'Left out')}}</span></div>{% else %}<p>{{'در بخش‌های انتخابی چیزی نبود.' if fa else 'The chosen parts are empty.'}}</p>{% endfor %}</div>
+{% if not applied and results|selectattr('ok')|list %}<form method="post" action="/orgs/{{org.id}}/transfer/import" class="mt">{{csrf_field(csrf)}}<textarea name="data" hidden>{{data}}</textarea>{% for p in parts %}<input type="hidden" name="part" value="{{p}}">{% endfor %}<button class="btn" name="do" value="apply" data-keep>{{'وارد کردن موارد آماده' if fa else 'Bring in what is ready'}}</button></form>{% endif %}</section>{% endif %}
+{% endblock %}
