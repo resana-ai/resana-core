@@ -1,0 +1,167 @@
+{% extends "account/layout.html" %}
+{% from "_macros.html" import sign, kind_sign, channel_sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% block title %}{{ t('account.notifications') }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+<div class="with-art"><div>
+<div class="row spread">
+  <h1 class="section-title">{{ t('account.notifications') }}</h1>
+  <a class="btn secondary sm" href="#email-settings">{{ icon('bell') }} {{ t('notify.email_settings') }}</a>
+</div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('inbox', 'پیام‌ها' if lang=='fa' else 'Messages', '#inbox-title'),
+  ('controls', 'تنظیم ایمیل' if lang=='fa' else 'Preferences', '#email-settings'),
+  ('cardfile', 'درخواست‌ها' if lang=='fa' else 'Applications', '/account/applications')
+], t)}}
+</div>
+{{ alerts(error=error, notice=notice) }}
+<section class="card stack" aria-labelledby="inbox-title">
+  <div class="row spread">
+    <h2 id="inbox-title">{{ icon('inbox') }} {{ t('notify.inbox') }}</h2>
+    {% if unread_count and not applied %}
+    <form method="post" action="/account/notifications/read" data-confirm="{{ t('notify.confirm_all') }}">
+      {{ csrf_field(csrf) }}
+      <button class="btn secondary sm" name="target" value="all">{{ t('notify.mark_all') }}</button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="row"><nav class="tabs" aria-label="{{ t('notify.inbox') }}">
+    <a class="tab {{ 'active' if not unread_only }}" href="/account/notifications{{'?'~applied_q if applied else ''}}" {% if not unread_only %}aria-current="page"{% endif %}>{{ t('notify.all') }}</a>
+    <a class="tab {{ 'active' if unread_only }}" href="/account/notifications?unread=1{{'&'~applied_q if applied else ''}}" {% if unread_only %}aria-current="page"{% endif %}>{{ t('notify.unread') }} · {{ t.num(unread_count) }}</a>
+  </nav></div>
+  {% set fa=lang=="fa" %}
+  <details class="facet" id="inbox-refine" {{'open' if applied}}>
+    <summary>{{'فیلتر اعلان‌ها' if fa else 'Filter inbox'}}<span>{{t.num(matches)}} {{'پیام' if fa else 'messages'}}</span></summary>
+    <form method="get">
+      {% if unread_only %}<input type="hidden" name="unread" value="1">{% endif %}
+      <div class="facet-fields">
+        <label>{{'موضوع' if fa else 'Category'}}<select class="input" name="kind">
+          <option value="">{{t("notify.all")}}</option>
+          {% for name in kinds %}<option value="{{name}}" {{'selected' if applied.get('kind')==name}}>{{t("notify."~name)}}</option>{% endfor %}
+        </select></label>
+        <label>{{'زمان دریافت' if fa else 'Received'}}<select class="input" name="period"><option value="">{{t('desk.any_date')}}</option>
+          {% for days in (1,7,30,90) %}<option value="{{days}}" {{'selected' if applied.get('period')==days|string}}>{{t.num(days)~' روز اخیر' if fa else 'Past '~days~(' days' if days>1 else ' day')}}</option>{% endfor %}
+        </select></label>
+        <label>{{'ایمیل' if fa else 'Email'}}<select class="input" name="copy">
+          <option value="">{{t("notify.all")}}</option>
+          <option value="queued" {{'selected' if applied.get('copy')=='queued'}}>{{'ایمیلش در راه است' if fa else 'Email on its way'}}</option>
+          <option value="inbox" {{'selected' if applied.get('copy')=='inbox'}}>{{'فقط در رسانا' if fa else 'Only in Resana'}}</option>
+        </select></label>
+      </div>
+      <div class="row"><button class="btn sm" type="submit">{{'اعمال فیلترها' if fa else 'Apply filters'}}</button><a class="btn sm secondary" href="/account/notifications">{{'حذف فیلترها' if fa else 'Reset'}}</a></div>
+    </form>
+  </details>
+  {% if applied and unread_page %}
+  <form method="post" action="/account/notifications/read?{{applied_q}}">
+    {{ csrf_field(csrf) }}
+    {% for id in unread_page %}<input type="hidden" name="selected" value="{{id}}">{% endfor %}
+    <input type="hidden" name="page" value="{{inbox_page}}">
+    <input type="hidden" name="unread" value="{{1 if unread_only else 0}}">
+    <button class="btn sm secondary" type="submit" name="target" value="page">{{'همهٔ این صفحه را خواندم' if fa else 'Mark this page as read'}} · {{t.num(unread_page|length)}}</button>
+  </form>
+  {% endif %}
+  {% for item in inbox %}
+  {% set older=thread_history.get(item.id) %}
+  <article aria-labelledby="notification-{{ item.id }}">
+    <div class="row spread">
+      <div class="row">{{ kind_sign(item.kind) }}<span class="badge">{{ t('notify.read' if item.read_at else 'notify.unread') }}</span>
+        <time class="faint" datetime="{{ item.created_at.isoformat() }}">{{ t.datetime(item.created_at, user.timezone) }}</time>
+      </div>
+      {% if not item.read_at %}
+      <form method="post" action="/account/notifications/read{{'?'~applied_q if applied else ''}}">
+        {{ csrf_field(csrf) }}
+        <input type="hidden" name="page" value="{{ inbox_page }}">
+        <input type="hidden" name="unread" value="{{ 1 if unread_only else 0 }}">
+        <button class="linkish" name="target" value="{{ item.id }}" aria-describedby="notification-{{ item.id }}">{{ t('notify.mark_thread' if older else 'notify.mark') }}</button>
+      </form>
+      {% endif %}
+    </div>
+    <h3 id="notification-{{ item.id }}" dir="auto">{{ item.title }}</h3>
+    {% if item.body %}<p dir="auto">{{ item.body }}</p>{% endif %}
+    {% if older %}
+    <details class="notice-timeline" data-thread>
+      <summary>{{ icon("clock") }} {{t("notify.history",n=t.num(older|length))}}</summary>
+      <ol>
+        {% for previous in older %}
+        <li>
+          <bdi dir="auto">{{previous.title}}</bdi>
+          <time class="faint" datetime="{{previous.created_at.isoformat()}}">{{t.datetime(previous.created_at,user.timezone)}}</time>
+        </li>
+        {% endfor %}
+      </ol>
+    </details>
+    {% endif %}
+    {% if item.id in opens %}<a class="btn secondary sm" href="/account/notifications/{{ item.id }}/open" aria-describedby="notification-{{ item.id }}">{{'باز کردن' if fa else 'Open'}}</a>{% endif %}
+    {% if item.product == 'core' and item.kind == 'candidate_step' %}
+    <a class="btn sm" href="/account/applications">{{ icon('case') }} {{ t('account.applications') }}</a>
+    {% endif %}
+  </article>
+  {% else %}
+    <div class="first-step">{{ sign('inbox') }}<p>{{ t('notify.caught_up' if unread_only and not unread_count else 'notify.empty') }}</p>{% if not applied %}<a class="btn sm secondary" href="#email-settings">{{ icon('tune') }}{{ 'چه چیزی خبر بدهد؟' if fa else 'Choose what tells you' }}</a>{% endif %}</div>
+  {% endfor %}
+  {% if more or inbox_page > 1 %}
+  <nav class="row">
+    {% if inbox_page > 1 %}<a class="btn secondary sm" href="?page={{ inbox_page - 1 }}&amp;{{applied_q}}&amp;unread={{ 1 if unread_only else 0 }}">{{ t('notify.newer') }}</a>{% endif %}
+    {% if more %}<a class="btn secondary sm" href="?page={{ inbox_page + 1 }}&amp;{{applied_q}}&amp;unread={{ 1 if unread_only else 0 }}">{{ t('notify.older') }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% set names = {'telegram':'تلگرام' if fa else 'Telegram','bale':'بله' if fa else 'Bale','sms':'پیامک' if fa else 'Text message'} %}
+{% set says = {'linked':'وصل است' if fa else 'Linked','not_linked':'وصل نیست' if fa else 'Not linked','blocked':'بات در این گفت‌وگو متوقف شده است و پیامی نمی‌رسد' if fa else 'The bot was stopped there; nothing is sent','not_connected':'بات رسانا هنوز در این پیام‌رسان راه نیفتاده است' if fa else 'Resana’s bot is not running in this messenger yet'} %}
+<section class="card" id="chats"><h2 class="signed">{{sign('chat')}}{{'گفت‌وگوهای من' if fa else 'My chats'}}</h2>
+  <p class="faint">{{'اعلان‌ها کوتاه به تلگرام یا بله می‌آیند و لینکشان بعد از ورود باز می‌شود. شماره، ایمیل و مبلغ در آن‌ها نیست. بعد از وصل کردن، خبر تأییدها، مصاحبه‌ها، پیام‌ها و مهلت‌ها روشن می‌شود؛ پایین‌تر می‌توانید عوضش کنید.' if fa else 'Notifications arrive in Telegram or Bale as one short line; the link opens after you sign in. Phone numbers, emails and amounts are left out. Connecting turns on approvals, interviews, messages and deadlines; change them below.'}}</p>
+  {% if link %}<div class="alert info" role="status"><span>{{'بات را باز کنید و «شروع» را بزنید. این لینک ده دقیقه کار می‌کند.' if fa else 'Open the bot and press Start. This link works for ten minutes.'}} <a href="{{link.url}}" target="_blank" rel="noopener noreferrer">{{names[link.provider]}} · <bdi>@{{link.bot}}</bdi></a></span></div>{% endif %}
+  <div class="ws-lines">{% for chat in chats %}<div>{{channel_sign(chat.provider)}}<span><strong>{{names[chat.provider]}}</strong><small class="faint">{{says[chat.state]}}</small></span>
+    {% if chat.state != 'not_connected' %}<div class="row">
+      {% if chat.state == 'linked' %}<form method="post" action="/account/chats/{{chat.provider}}/test">{{csrf_field(csrf)}}<button class="btn sm secondary" type="submit">{{'پیام آزمایشی' if fa else 'Send a test'}}</button></form>
+      {% else %}<form method="post" action="/account/chats/{{chat.provider}}/link">{{csrf_field(csrf)}}<button class="btn sm" type="submit">{{('دوباره وصل کن' if fa else 'Link again') if chat.state=='blocked' else ('وصل کن' if fa else 'Link')}}</button></form>{% endif %}
+      {% if chat.state != 'not_linked' %}<form method="post" action="/account/chats/{{chat.provider}}/unlink">{{csrf_field(csrf)}}<button class="btn sm secondary" type="submit">{{'قطع' if fa else 'Unlink'}}</button></form>{% endif %}
+    </div>{% endif %}</div>{% endfor %}</div>
+</section>
+{% set places = chats|selectattr('state','in',['linked','blocked'])|map(attribute='provider')|list + (['sms'] if texts else []) %}
+<form class="card ws-form" method="post" action="/account/notifications" id="email-settings">
+  <h2 class="signed">{{sign('tune')}}{{ t('notify.email_settings') }}</h2>
+  {% for place in places %}<input type="hidden" name="chats" value="{{place}}">{% endfor %}
+  <p class="section-sub">{{ t('account.notifications_lead') }}</p>
+  {{ csrf_field(csrf) }}
+  <div class="ws-lines">
+  {% for kind in kinds %}
+    <div>{{kind_sign(kind)}}<span><strong id="label-{{kind}}">{{ t('notify.' ~ kind) }}</strong><small class="faint">{{ t('notify.' ~ kind ~ '_hint') }}</small></span>
+    <select class="input" name="mode_{{kind}}" aria-labelledby="label-{{kind}}">
+      {% for value,en,local in [('now','E-mail right away','ایمیل فوری'),('digest','In the summary','در خلاصه'),('inbox','Only in Resana','فقط در رسانا')] %}
+      <option value="{{value}}" {{'selected' if prefs.modes[kind]==value}}>{{local if fa else en}}</option>{% endfor %}
+    </select>
+    {% if places %}<span class="ws-checks" role="group" aria-labelledby="label-{{kind}}">{% for place in places %}<label class="check"><input type="checkbox" name="chat_{{place}}" value="{{kind}}" {{'checked' if kind in prefs.chats[place]}}>{% if place!='sms' %}<img src="/static/img/integrations/{{place}}.svg" alt="" width="18" height="18">{% else %}{{icon('phone')}}{% endif %}<span>{{names[place]}}</span></label>{% endfor %}</span>{% endif %}</div>
+  {% endfor %}
+  </div>
+  {% if texts %}<p class="faint">{{'پیامک حداکثر روزی '~t.num(texts)~' بار فرستاده می‌شود.' if fa else 'At most '~texts~' text messages a day.'}}</p>{% endif %}
+  <fieldset><legend class="signed">{{sign('mail')}}{{'خلاصهٔ ایمیلی' if fa else 'E-mail summary'}}</legend>
+    <p class="faint">{{'هر چه را روی «در خلاصه» گذاشته‌اید در یک ایمیل می‌فرستیم. اگر خبر جدیدی نباشد، ایمیلی نمی‌آید.' if fa else 'Everything set to “In the summary” arrives in one email. If there is nothing new, no email comes.'}}</p>
+    <div class="ws-pair">
+      <label>{{'زمان ارسال' if fa else 'Send it'}}<select class="input" name="digest">
+        {% for value,en,local in [('off','Never','هیچ‌وقت'),('daily','Every day','هر روز'),('weekly','Every Saturday','هر شنبه')] %}<option value="{{value}}" {{'selected' if prefs.digest==value}}>{{local if fa else en}}</option>{% endfor %}
+      </select></label>
+      <label>{{'ساعت' if fa else 'At'}}<input class="input" type="time" name="digest_at" value="{{prefs.digest_at}}"></label>
+    </div>
+  </fieldset>
+  <fieldset><legend class="signed">{{sign('moon')}}{{'ساعت‌های سکوت' if fa else 'Quiet hours'}}</legend>
+    <p class="faint">{{'در این ساعت‌ها پیامی نمی‌فرستیم و بعد از آن همه را می‌رسانیم. در خود رسانا همان لحظه می‌بینید.' if fa else 'We send nothing in these hours and deliver it afterwards. In Resana you see it at once.'}} {{'منطقهٔ زمانی:' if fa else 'Time zone:'}} <bdi>{{user.timezone}}</bdi></p>
+    <div class="ws-pair">
+      <label>{{'از' if fa else 'From'}}<input class="input" type="time" name="quiet_from" value="{{prefs.quiet_hours['from']}}"></label>
+      <label>{{'تا' if fa else 'To'}}<input class="input" type="time" name="quiet_to" value="{{prefs.quiet_hours.to}}"></label>
+    </div>
+    <div class="ws-checks" role="group" aria-label="{{'چه چیزی ساکت باشد' if fa else 'What stays quiet'}}">
+      {% for value,en,local in [('email','E-mail','ایمیل'),('sms','Text message','پیامک'),('messenger','Messengers','پیام‌رسان‌ها')] %}{% set mark={'email':'mail','sms':'phone','messenger':'chat'}[value] %}
+      <label class="check"><input type="checkbox" name="quiet_channel" value="{{value}}" {{'checked' if value in prefs.quiet_hours.channels}}>{{icon(mark)}}<span>{{local if fa else en}}</span></label>{% endfor %}
+    </div>
+    <details class="facet"><summary>{{'چه چیزی حتی در این ساعت‌ها برسد؟' if fa else 'What may still arrive?'}}</summary>
+    <div class="ws-checks">
+      {% for kind in kinds %}<label class="check"><input type="checkbox" name="quiet_always" value="{{kind}}" {{'checked' if kind in prefs.quiet_hours.always}}><span>{{t('notify.' ~ kind)}}</span></label>{% endfor %}
+    </div></details>
+  </fieldset>
+  <div class="row"><button class="btn" type="submit">{{ icon('check') }}{{ t('common.save') }}</button><a class="btn secondary" href="/home/brief">{{'خلاصهٔ کار روزانه' if fa else 'Work brief'}}</a></div>
+</form>
+{% endblock %}
