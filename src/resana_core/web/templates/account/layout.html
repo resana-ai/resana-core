@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% from "_macros.html" import avatar %}
+{% block content %}
+<div class="shell">
+  <button type="button" class="panel-menu" aria-expanded="false" aria-controls="sections">{{t('tour.menu')}}<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button>
+  <aside id="sections" class="side" aria-label="{{ t('account.nav') }}">
+    <div class="org-card">{{ avatar(user.id, user.name) }}<div><strong>{{ user.name }}</strong><div class="faint ltr one-line" title="{{ user.email }}">{{ user.email }}</div></div></div>
+    <a href="/account" class="{{ 'active' if section == 'profile' }}">{{ icon('user') }}{{ t('account.profile') }}</a>
+    <a href="/account/security" class="{{ 'active' if section == 'security' }}">{{ icon('lock') }}{{ t('account.security') }}</a>
+    <a href="/account/notifications" class="{{ 'active' if section == 'notifications' }}">{{ icon('bell') }}{{ t('account.notifications') }}</a>
+    <a href="/account/calendar" class="{{ 'active' if section == 'calendar' }}">{{ icon('date') }}{{ t('account.calendar') }}</a>
+    <a href="/account/assistant" class="{{ 'active' if section == 'assistant' }}">{{ icon('bot') }}{{ 'دستیار من' if lang == 'fa' else 'My assistant' }}</a>
+    <a href="/account/keys" class="{{ 'active' if section == 'keys' }}">{{ icon('key') }}{{ 'کلیدهای API' if lang == 'fa' else 'API keys' }}</a>
+    <a href="/account/apps" class="{{ 'active' if section == 'apps' }}">{{ icon('grid') }}{{ t('account.apps') }}</a>
+    <span class="side-title">{{ t('account.candidate') }}</span>
+    <a href="/account/applications" class="{{ 'active' if section == 'applications' }}">{{ icon('send') }}{{ t('account.applications') }}</a>
+    <a href="/account/resume" class="{{ 'active' if section == 'resume' }}">{{ icon('page') }}{{ t('account.resume') }}</a>
+    <a href="/account/network" class="{{ 'active' if section == 'network' }}">{{ icon('team') }}{{ t('network.title') }}</a>
+    <a href="/account/privacy" class="{{ 'active' if section == 'privacy' }}">{{ icon('shield') }}{{ t('account.privacy') }}</a>
+  </aside>
+  <section class="stack">{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}
