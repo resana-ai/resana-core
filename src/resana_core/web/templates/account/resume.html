@@ -1,0 +1,40 @@
+{% extends "account/layout.html" %}
+{% from "_macros.html" import alerts, csrf_field %}
+{% block title %}{{ t('account.resume') }}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div><h1 class="section-title">{{ t('account.resume') }}</h1><p class="section-sub">{{ t('resume.lead') }}</p></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('cardfile', 'درخواست‌ها' if lang=='fa' else 'Applications', '/account/applications'),
+  ('radar', 'جست‌وجو' if lang=='fa' else 'Find jobs', '/jobs'),
+  ('shield', 'حریم خصوصی' if lang=='fa' else 'Privacy', '/account/privacy')
+], t)}}
+</div>
+{{ alerts(error=error, notice=notice) }}
+{% if incoming %}
+<form class="card stack" method="post" action="/account/resume/import/{{ handoff_id }}">
+  {{ csrf_field(csrf) }}
+  <input type="hidden" name="previous" value="{{ user.default_resume_file_id or 'none' }}">
+  <input type="hidden" name="version" value="{{ incoming.sha256 }}">
+  <h2 class="section-title">{{ 'بررسی نسخهٔ ویترین' if lang=='fa' else 'Review your Vitrin export' }}</h2>
+  <p><bdi>{{ incoming.name }}</bdi> · {{ t.date(incoming.created_at) }}</p>
+  <p><a class="btn secondary" href="?download=1" download>{{ 'دریافت و بررسی فایل' if lang=='fa' else 'Download and check this file' }}</a></p>
+  {% if current %}<p>{{ t('resume.current', name=current.name, when=t.date(current.created_at)) }}</p>{% endif %}
+  <p>{{ 'رسانا یک کپی مستقل از این فایل برای درخواست‌های آینده ذخیره می‌کند. درخواست‌های قبلی تغییری نمی‌کنند. این کار رزومه را برای کارفرما نمی‌فرستد.' if lang=='fa' else 'Resana will save a separate copy for future applications. Previous applications stay unchanged. Saving here does not send your résumé to an employer.' }}</p>
+  <label><input type="checkbox" name="confirm" value="yes" required> {{ 'این فایل را به‌عنوان رزومهٔ پیش‌فرض انتخاب می‌کنم.' if lang=='fa' else 'Use this file as my default résumé.' }}</label>
+  <div class="actions">
+    <button class="btn" type="submit">{{ 'ثبت رزومهٔ پیش‌فرض' if lang=='fa' else 'Set default résumé' }}</button>
+    <a class="btn secondary" href="/account/resume">{{ 'انصراف' if lang=='fa' else 'Cancel' }}</a>
+  </div>
+</form>
+{% else %}
+<form class="card" method="post" action="/account/resume" enctype="multipart/form-data">
+  {{ csrf_field(csrf) }}
+  {% if current %}<div class="alert info"><span class="dot"></span><span>{{ t('resume.current', name=current.name, when=t.date(current.created_at)) }}</span></div>{% endif %}
+  <div class="field"><label for="resume">{{ t('resume.file') }}</label><input class="input" id="resume" name="resume" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" required><span class="hint">{{ t('resume.types') }}</span></div>
+  <button class="btn" type="submit">{{ t('resume.upload') }}</button>
+</form>
+{% endif %}
+{% endblock %}
