@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon %}
+{% set fa = lang=='fa' %}{% set n = 0 if fa else 1 %}
+{% set places = {'in_app':('اعلان رسانا','Resana inbox'),'email':('ایمیل','Email'),'telegram':('تلگرام','Telegram'),'bale':('بله','Bale')} %}
+{% set days = {'sat':('شنبه','Saturday'),'sun':('یکشنبه','Sunday'),'mon':('دوشنبه','Monday'),'tue':('سه‌شنبه','Tuesday'),'wed':('چهارشنبه','Wednesday'),'thu':('پنجشنبه','Thursday'),'fri':('جمعه','Friday')} %}
+{% set kinds = {'full_time':('تمام‌وقت','Full time'),'part_time':('پاره‌وقت','Part time'),'contract':('قراردادی','Contract'),'temporary':('موقت','Temporary'),'internship':('کارآموزی','Internship'),'volunteer':('داوطلبانه','Volunteer')} %}
+{% set said = {'saved':('جست‌وجو ذخیره شد. از این به بعد فقط شغل‌های جدید را خبر می‌دهیم.','Saved. From now on we tell you only about new jobs.'),'removed':('حذف شد.','Removed.'),'on':('خبر دادن روشن شد.','Alerts are on.'),'off':('خبر دادن خاموش شد.','Alerts are off.'),'board':('صفحهٔ شرکت اضافه شد و در جست‌وجوهای شما می‌آید.','The board was added and is now part of your searches.'),'unlinked':('گفت‌وگو جدا شد.','The chat was unlinked.')} %}
+{% block title %}{{'جست‌وجوهای ذخیره‌شده' if fa else 'Saved searches'}}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/workspace.css"><link rel="stylesheet" href="/static/job-search.css">
+<div class="research js"><p><a href="/discover">{{'بازگشت به جست‌وجوی شغل' if fa else 'Back to job search'}}</a></p>
+<h1 data-device="search">{{'جست‌وجوهای ذخیره‌شده' if fa else 'Saved searches'}}</h1>
+{{alerts(error=error, notice=said[done][n] if done else None)}}
+{% if link %}<div class="alert info" role="status"><span>{{'بات را باز کنید و «شروع» را بزنید تا وصل شود. این لینک ده دقیقه کار می‌کند.' if fa else 'Open the bot and press Start to link it. This link works for ten minutes.'}} <a href="{{link.url}}" target="_blank" rel="noopener noreferrer">{{places[link.provider][n]}} · <bdi>@{{link.bot}}</bdi></a></span></div>{% endif %}
+<section class="card"><h2 class="signed">{{sign('star')}}{{'جست‌وجوهای شما' if fa else 'Your searches'}}</h2>
+{% if not rows %}<p class="muted">{{'هنوز جست‌وجویی ذخیره نکرده‌اید. فرم زیر را پر کنید تا شغل‌های جدید را خبر بدهیم.' if fa else 'Nothing saved yet. Fill the form below to hear about new jobs.'}}</p>{% endif %}
+<div class="ws-lines">{% for row in rows %}<div><a class="ws-open" href="/discover?saved={{row.id}}"><strong dir="auto">{{row.name}}</strong>
+<small class="muted">{% if row.schedule %}{{('هر روز' if row.schedule.days|length==7 else days[row.schedule.days[0]][n]) if fa else ('Every day' if row.schedule.days|length==7 else 'Every '~days[row.schedule.days[0]][1])}} · {{t.num(row.schedule.at)}}{% else %}{{'همان لحظه' if fa else 'As soon as found'}}{% endif %} · {% for c in row.channels %}{{places[c][n]}}{{('، ' if fa else ', ') if not loop.last}}{% endfor %}
+<br>{% if not row.enabled %}{{'خبر دادن خاموش است' if fa else 'Alerts are off'}}{% elif row.last_at %}{{'آخرین بررسی' if fa else 'Last checked'}} {{t.datetime(when(row.last_at),user.timezone)}} · {{t.num(row.last_new)}} {{'تازه' if fa else 'new'}}{% else %}{{'به‌زودی اولین بار می‌گردیم' if fa else 'First search is coming soon'}}{% endif %}{% if row.last_error %} · {{'دفعهٔ قبل کامل نشد' if fa else 'the last search did not finish'}}{% endif %}</small></a>
+<div class="js-row"><form method="post" action="/discover/saved/{{row.id}}/{{'off' if row.enabled else 'on'}}">{{csrf_field(csrf)}}<button class="btn sm secondary" type="submit">{{('خاموش' if row.enabled else 'روشن') if fa else ('Turn off' if row.enabled else 'Turn on')}}</button></form>
+<form method="post" action="/discover/saved/{{row.id}}/remove">{{csrf_field(csrf)}}<button class="btn sm secondary" type="submit" aria-label="{{('حذف ' if fa else 'Remove ')~row.name}}">{{'حذف' if fa else 'Remove'}}</button></form></div></div>{% endfor %}</div></section>
+
+<section class="card"><h2 class="signed">{{sign('add')}}{{'جست‌وجوی جدید' if fa else 'New saved search'}}</h2>
+<form method="post" action="/discover/saved" class="ws-form">{{csrf_field(csrf)}}
+<div class="ws-pair"><label>{{'نام' if fa else 'Name'}}<input class="input" name="name" maxlength="80" dir="auto" value="{{typed.name or query.q or ''}}"></label>
+<label>{{'عنوان شغل یا مهارت' if fa else 'Job title or skill'}}<input class="input" name="q" maxlength="100" dir="auto" value="{{query.q or ''}}"></label>
+<label>{{'مکان' if fa else 'Place'}}<input class="input" name="place" maxlength="60" dir="auto" value="{{query.place or ''}}"></label>
+<label>{{'شرکت' if fa else 'Company'}}<input class="input" name="company" maxlength="80" dir="auto" value="{{query.company or ''}}"></label>
+<label>{{'نوع همکاری' if fa else 'Type'}}<select class="input" name="type"><option value="">{{'همه' if fa else 'Any'}}</option>{% for k,name in kinds.items() %}<option value="{{k}}" {{'selected' if query.type==k}}>{{name[n]}}</option>{% endfor %}</select></label></div>
+<div class="ws-checks"><label class="check"><input type="checkbox" name="remote" value="1" {{'checked' if query.remote}}>{{'دورکاری' if fa else 'Remote'}}</label><label class="check"><input type="checkbox" name="pay" value="1" {{'checked' if query.pay}}>{{'حقوق مشخص' if fa else 'Pay shown'}}</label></div>
+<div class="ws-pair"><label>{{'چه وقت خبر بدهیم' if fa else 'When to tell you'}}<select class="input" name="every">{% for k,name in {'':('همان لحظه','As soon as found'),'daily':('روزی یک بار','Once a day'),'weekly':('هفته‌ای یک بار','Once a week')}.items() %}<option value="{{k}}" {{'selected' if typed.every==k}}>{{name[n]}}</option>{% endfor %}</select></label>
+<label>{{'ساعت (روزانه و هفتگی)' if fa else 'Time (daily and weekly)'}}<input class="input" type="time" name="at" value="{{typed.at or '09:00'}}"></label>
+<label>{{'روز (هفتگی)' if fa else 'Day (weekly)'}}<select class="input" name="day">{% for d in week %}<option value="{{d}}" {{'selected' if typed.day==d}}>{{days[d][n]}}</option>{% endfor %}</select></label></div>
+<fieldset><legend class="signed">{{sign('bell')}}{{'کجا خبر بدهیم' if fa else 'Where to tell you'}}</legend><div class="ws-checks">
+{% for c,name in places.items() %}{% set usable = c=='in_app' or (c=='email' and mail) or c in linked %}<label class="check"><input type="checkbox" name="channels" value="{{c}}" {{'checked' if c in (typed.channels or ['in_app'])}} {{'disabled' if not usable}}>{{name[n]}}{% if not usable %} <small class="muted">{{('ایمیل خود را تأیید کنید' if fa else 'verify your email first') if c=='email' else (('اول گفت‌وگو را وصل کنید' if fa else 'link the chat first') if bots[c] else ('هنوز به رسانا وصل نیست' if fa else 'not connected yet'))}}</small>{% endif %}</label>{% endfor %}</div>
+<p class="muted">{{'ساعت سکوت' if fa else 'Quiet hours from'}} <a href="/account/notifications">{{'تنظیمات اعلان' if fa else 'your notification settings'}}</a> {{'اینجا هم رعایت می‌شود.' if fa else 'apply here too.'}}</p></fieldset>
+<div><button class="btn" type="submit">{{'ذخیرهٔ جست‌وجو' if fa else 'Save search'}}</button></div></form></section>
+
+<section class="card" id="chats"><h2 class="signed">{{sign('chat')}}{{'تلگرام و بله' if fa else 'Telegram and Bale'}}</h2><div class="ws-lines">
+{% for p in ('telegram','bale') %}<div><span><strong>{{places[p][n]}}</strong><small class="muted">{% if p in linked %}{{'وصل است' if fa else 'Linked'}}{% elif bots[p] %}{{'وصل نیست' if fa else 'Not linked'}}{% else %}{{'بات رسانا هنوز در این پیام‌رسان راه نیفتاده است.' if fa else 'Resana’s bot is not running in this messenger yet.'}}{% endif %}</small></span>
+{% if p in linked or bots[p] %}<form method="post" action="/discover/chats/{{p}}">{{csrf_field(csrf)}}{% if p in linked %}<input type="hidden" name="remove" value="1">{% endif %}<button class="btn sm secondary" type="submit">{{('جدا کردن' if fa else 'Unlink') if p in linked else ('وصل کردن' if fa else 'Link')}}</button></form>{% endif %}</div>{% endfor %}</div></section>
+
+<section class="card" id="boards"><h2 class="signed">{{sign('building')}}{{'صفحهٔ استخدام شرکت‌ها' if fa else 'Company job boards'}}</h2>
+<p class="muted">{{'آدرس صفحهٔ استخدام شرکت را وارد کنید. صفحه‌های Greenhouse، Lever، Ashby و بیشتر صفحه‌های استخدام را می‌شناسیم.' if fa else 'Paste the address of a company’s careers page. We know Greenhouse, Lever, Ashby and most careers pages.'}}</p>
+<form method="post" action="/discover/boards" class="row">{{csrf_field(csrf)}}<input class="input grow" type="url" name="address" required maxlength="500" dir="ltr" value="{{typed.address or ''}}" placeholder="https://boards.greenhouse.io/company" aria-label="{{'آدرس صفحهٔ استخدام' if fa else 'Careers page address'}}"><button class="btn secondary" type="submit">{{'افزودن' if fa else 'Add'}}</button></form>
+<div class="ws-lines">{% for b in boards %}<div><span><strong dir="ltr">{{b.address}}</strong><small class="muted">{{label(b.source).fa if fa else label(b.source).en}}</small></span><form method="post" action="/discover/boards/{{b.id}}/remove">{{csrf_field(csrf)}}<button class="btn sm secondary" type="submit" aria-label="{{('حذف ' if fa else 'Remove ')~b.address}}">{{'حذف' if fa else 'Remove'}}</button></form></div>{% endfor %}</div></section>
+</div>
+{% endblock %}
