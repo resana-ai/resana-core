@@ -1,0 +1,47 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, first, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'مصرف هوش مصنوعی' if fa else 'AI usage' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'هر بار که این سازمان از هوش مصنوعی استفاده کرده، اینجا ثبت شده است.' if fa else 'Every time this organization used AI, it is recorded here.' }}</p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+{% if not has_model %}{{alerts(info='هوش مصنوعی هنوز فعال نیست. مدیر رسانا باید آن را راه بیندازد.' if fa else 'AI is not on yet. The person who runs Resana has to set it up.')}}{% endif %}
+<nav class="tabs" aria-label="{{'بازه' if fa else 'Period'}}">{% for d in periods %}<a class="tab {{'active' if d==report.days}}" href="?days={{d}}" {% if d==report.days %}aria-current="page"{% endif %}>{{t.num(d)}} {{'روز' if fa else 'days'}}</a>{% endfor %}</nav>
+<div class="stat-grid">{% for en,local,value in [('Requests','درخواست‌ها',report.calls),('Usage','میزان مصرف',report.tokens),('Failed','ناموفق',report.failed),('Personal details hidden','اطلاعات شخصی پوشانده‌شده',report.masked)] %}<div class="stat"><div class="label">{{local if fa else en}}</div><div class="value">{{t.num(value)}}</div></div>{% endfor %}</div>
+{% if report.calls %}
+<section class="card"><h2 class="signed">{{sign('chart')}}{{'مصرف در روز' if fa else 'Usage a day'}}</h2>{% set peak=[report.daily|map(attribute='tokens')|max,1]|max %}{% set n=report.daily|length %}<div class="ws-bars" dir="ltr"><svg viewBox="0 0 {{n*10}} 100" preserveAspectRatio="none" role="img" aria-label="{{'نمودار مصرف روزانه؛ عددها در جدول زیر آمده است' if fa else 'Daily usage; the table below has the numbers'}}">{% for d in report.daily %}{% set h=(d.tokens*100/peak)|round(1) %}<rect x="{{loop.index0*10+1}}" y="{{100-h}}" width="8" height="{{h}}"><title>{{d.day}}: {{d.tokens}}</title></rect>{% endfor %}</svg></div>
+<details class="facet"><summary>{{'جدول روزانه' if fa else 'Daily table'}}</summary><div class="table-wrap"><table class="table"><thead><tr><th>{{'روز' if fa else 'Day'}}</th><th>{{'درخواست' if fa else 'Requests'}}</th><th>{{'میزان مصرف' if fa else 'Usage'}}</th></tr></thead><tbody>{% for d in report.daily %}<tr><td>{{t.date(d.day|fromiso)}}</td><td>{{t.num(d.calls)}}</td><td>{{t.num(d.tokens)}}</td></tr>{% endfor %}</tbody></table></div></details></section>
+{% for key,en,local in [('products','By product','بر اساس محصول'),('tasks','By task','بر اساس کار'),('models','By model','بر اساس مدل')] %}<section class="card"><h2 class="signed">{{sign('grid')}}{{local if fa else en}}</h2><div class="table-wrap"><table class="table"><thead><tr><th>{{'نام' if fa else 'Name'}}</th><th>{{'درخواست' if fa else 'Requests'}}</th><th>{{'میزان مصرف' if fa else 'Usage'}}</th><th>{{'ناموفق' if fa else 'Failed'}}</th><th>{{'میانگین پاسخ' if fa else 'Average time'}}</th></tr></thead><tbody>{% for r in report[key] %}<tr><td>{% if key=='products' %}{{product_label(r.name,lang)}}{% else %}<bdi>{{r.name}}</bdi>{% endif %}</td><td>{{t.num(r.calls)}}</td><td>{{t.num(r.tokens)}}</td><td>{{t.num(r.failed)}}</td><td>{{t.num((r.latency_ms/1000)|round(1))}} {{'ثانیه' if fa else 's'}}</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}
+{% elif fa %}{{first('agent','در این مدت از هوش مصنوعی استفاده نشده است','اولین پرسشتان را از دستیار بپرسید؛ مقدار مصرف همین‌جا دیده می‌شود.','/copilot?org='~org.id,'پرسیدن از دستیار')}}
+{% else %}{{first('agent','AI was not used in this period','Ask the assistant your first question; how much it used shows up here.','/copilot?org='~org.id,'Ask the assistant')}}{% endif %}
+{% if failures %}<section class="card"><h2 class="signed">{{sign('alert')}}{{'آخرین خطاها' if fa else 'Latest failures'}}</h2><div class="ws-lines">{% for f in failures %}<div><span><strong>{{product_label(f.product,lang)}}</strong> <bdi class="faint">{{f.task}}</bdi><small class="faint" dir="ltr">{{f.error}}</small></span><time class="faint">{{t.datetime(f.at,user.timezone)}}</time></div>{% endfor %}</div></section>{% endif %}
+<section class="card"><h2 class="signed">{{sign('tune')}}{{'سقف مصرف' if fa else 'Limits'}}</h2><p class="section-sub">{{'مصرف این ماه:' if fa else 'Used this month:'}} <strong>{{t.num(report.month_tokens)}}</strong>{% if report.limits.monthly_tokens %} {{'از' if fa else 'of'}} {{t.num(report.limits.monthly_tokens)}}{% endif %} {{'واحد (توکن)' if fa else 'tokens'}}</p>
+{% if manager %}<form class="ws-form" method="post">{{csrf_field(csrf)}}<div class="ws-pair"><label>{{'سقف مصرف در ماه (خالی: فقط سقف پلن)' if fa else 'Usage a month, in tokens (empty: only the plan’s limit)'}}<input class="input" name="monthly_tokens" inputmode="numeric" dir="ltr" value="{{report.limits.monthly_tokens or ''}}"></label></div>
+<fieldset>
+  <legend>{{ 'هشدار مصرف' if fa else 'Usage warning' }}</legend>
+  <p class="faint">{{ 'با رسیدن مجموع مصرف همهٔ محصولات به این درصد، هر ماه یک‌بار در صندوق رسانا هشدار می‌گیرید.' if fa else 'Selected administrators get one Resana inbox warning per month when usage across all products reaches this percentage.' }}</p>
+  <label>{{ 'درصد سقف ماهانه' if fa else 'Percentage of the monthly cap' }}
+    <select class="input" name="warning_percent">
+      <option value="">{{ 'خاموش' if fa else 'Off' }}</option>
+      {% for percent in warning_choices %}
+      <option value="{{percent}}" {{'selected' if percent==warning.get('warning_percent')}}>{{t.num(percent)}}{{'٪' if fa else '%'}}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <strong>{{ 'دریافت‌کنندگان هشدار' if fa else 'Notify these administrators' }}</strong>
+  {% for admin in managers %}
+  <label class="check">
+    <input type="checkbox" name="warning_recipient" value="{{admin.id}}" {{'checked' if admin.id in warning.get('recipients',[])}}>
+    <span><bdi>{{admin.name}}</bdi><br><small class="faint"><bdi>{{admin.email}}</bdi></small></span>
+  </label>
+  {% endfor %}
+  {% if warning.get('warned_month') %}<p class="faint">{{ 'آخرین ماه ارسال هشدار' if fa else 'Last warning month' }} <bdi>{{warning.warned_month}}</bdi> UTC</p>{% endif %}
+</fieldset>
+<label class="check"><input type="checkbox" name="paused" {{'checked' if report.limits.paused}}><span>{{'هوش مصنوعی این سازمان را خاموش کن' if fa else 'Turn off AI for this organization'}}<br><small class="faint">{{'بقیهٔ کارها ادامه دارد؛ فقط هیچ محصولی از هوش مصنوعی استفاده نمی‌کند.' if fa else 'Everything else goes on; no product uses AI.'}}</small></span></label><button class="btn" type="submit">{{t('common.save')}}</button></form>{% else %}<p class="faint">{{'مالک یا مدیر سیستم می‌تواند این سقف را تغییر دهد.' if fa else 'An owner or admin can change these.'}}</p>{% endif %}</section>
+{% endblock %}
