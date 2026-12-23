@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block content %}
+<div class="shell">
+  <button type="button" class="panel-menu" aria-expanded="false" aria-controls="sections">{{t('tour.menu')}}<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button>
+  <aside id="sections" class="side" aria-label="{{ t('admin.nav') }}">
+    <span class="side-title">{{ t('admin.title') }}</span>
+    <a href="/admin" class="{{ 'active' if section == 'dashboard' }}">{{ icon('home') }}{{ t('admin.dashboard') }}</a>
+    <a href="/admin/orgs" class="{{ 'active' if section == 'orgs' }}">{{ icon('case') }}{{ t('admin.orgs') }}</a>
+    <a href="/admin/users" class="{{ 'active' if section == 'users' }}">{{ icon('team') }}{{ t('admin.users') }}</a>
+    <a href="/admin/plans" class="{{ 'active' if section == 'plans' }}">{{ icon('card') }}{{ t('admin.plans') }}</a>
+    <a href="/admin/holidays" class="{{ 'active' if section == 'holidays' }}">{{ icon('date') }}{{ t('admin.holidays') }}</a>
+    <a href="/admin/ai" class="{{ 'active' if section == 'ai' }}">{{ icon('ai') }}{{ t('admin.ai') }}</a>
+  </aside>
+  <section class="stack">{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}
