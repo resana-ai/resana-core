@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sign %}
+{% block title %}{{ org.name_en if lang == 'en' and org.name_en else org.name }}{% endblock %}
+{% block content %}
+<section class="board-hero">
+<div class="with-art"><div>
+  <h1 data-device="people">{{ org.name_en if lang == 'en' and org.name_en else org.name }}</h1>
+  <p>{{ (org.about_en if lang == 'en' and org.about_en else org.about_fa) or t('market.company_default', count=jobs|length) }}</p>
+  <div class="row">{% if org.verified_at %}<span class="badge green">{{ t('org.verified') }}</span>{% endif %}{% if org.city %}<span class="badge">{{ org.city }}</span>{% endif %}{% set site = org.website|web_url %}{% if site %}<a class="badge sky ltr" href="{{ site }}" rel="noopener noreferrer" target="_blank">{{ org.website }}</a>{% endif %}</div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('campus', 'استخدام' if lang=='fa' else 'Open roles', '#open-roles'),
+  ('search', 'جست‌وجو' if lang=='fa' else 'Find jobs', '/jobs'),
+  ('identity', 'رزومه' if lang=='fa' else 'Résumé', '/account/resume')
+], t)}}
+</div>
+</section>
+<h2 class="signed">{{sign('case')}}{{ t('market.open_roles', count=jobs|length) }}</h2>
+<div class="jobs" id="open-roles">
+{% for job in jobs %}<a class="job-card" href="/jobs/{{ job.id }}"><span class="org-mark">{{ org.name|initial }}</span><div><h3>{{ job.title_en if lang == 'en' and job.title_en else job.title }}</h3><div class="meta">{% if job.city %}<span class="badge">{{ job.city }}</span>{% endif %}{% if job.remote_type %}<span class="badge sky">{{ t('market.mode.' ~ job.remote_type) }}</span>{% endif %}</div></div><span class="go faint">{{ t.date(job.published_at) }}</span></a>
+{% else %}<div class="card empty"><p>{{ t('market.no_roles') }}</p></div>{% endfor %}
+</div>
+{% endblock %}

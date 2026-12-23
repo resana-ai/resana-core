@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import alerts, channel_sign, csrf_field, first, icon, sign %}
+{% set fa = lang=='fa' %}{% set n = 0 if fa else 1 %}
+{% set apps = {'telegram':('تلگرام','Telegram'),'bale':('بله','Bale')} %}
+{% set states = {'active':('وصل است','Connected'),'ended':('بات دیگر مدیر کانال نیست','The bot is no longer an administrator'),'private':('کانال خصوصی است و پست‌هایش لینک عمومی ندارند','The channel is private, so its posts have no public link'),'taken':('یک نفر دیگر این کانال را وصل کرده است','Somebody else has already connected this channel')} %}
+{% set said = {'stopped':('کانال قطع شد و آگهی‌هایش از جست‌وجو برداشته شد.','The channel is disconnected and its jobs have left the search.'),'ended':('این آگهی دیگر نشان داده نمی‌شود.','This job is no longer shown.')} %}
+{% block title %}{{'کانال‌های من' if fa else 'My channels'}}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/workspace.css"><link rel="stylesheet" href="/static/job-search.css">
+<div class="research js"><p><a href="/discover">{{'بازگشت به جست‌وجوی شغل' if fa else 'Back to job search'}}</a></p>
+<h1 data-device="mail">{{'کانال خودتان را وصل کنید' if fa else 'Connect your own channel'}}</h1>
+<p class="muted">{{'آگهی‌های شغلی کانالتان خودکار در جست‌وجوی رسانا دیده می‌شود و هر کدام به همان پست لینک دارد.' if fa else 'The job posts of your channel appear in Resana’s job search, each with a link to the post.'}}</p>
+{{alerts(error=error, notice=said[done][n] if done else None)}}
+
+{% if code %}
+<section class="card"><h2 class="signed">{{sign('key')}}{{'دو کار مانده است' if fa else 'Two steps left'}}</h2>
+<ol class="js-steps"><li>{{'در' if fa else 'In'}} {{apps[code.provider][n]}} {{'بات' if fa else 'make the bot'}} <bdi dir="ltr"><strong>@{{code.bot}}</strong></bdi> {{'را مدیر کانال کنید. هیچ دسترسی خاصی لازم ندارد.' if fa else 'an administrator of your channel. It needs no special rights.'}}</li>
+<li>{{'این کد را در کانال بفرستید:' if fa else 'Post this code in the channel:'}} <button type="button" class="copy-id" data-copy="channel-code" data-done="✓" aria-label="{{'کپی کد' if fa else 'Copy the code'}}"><code id="channel-code" dir="ltr">{{code.code}}</code></button></li></ol>
+<p class="muted">{{'کد نیم ساعت کار می‌کند. وقتی وصل شد، پست کد را پاک کنید.' if fa else 'The code works for half an hour. Delete the post once the channel is connected.'}}</p>
+<a class="btn" href="/discover/channels">{{icon('check')}}{{'فرستادم، نشان بده' if fa else 'Done, show me'}}</a></section>
+{% else %}
+{% if waiting %}<p class="alert info" role="status"><span>{{'هنوز کدی از کانال' if fa else 'No code has arrived yet from your'}} {% for w in waiting %}{{apps[w.provider][n]}}{{(' و ' if fa else ' or ') if not loop.last}}{% endfor %}{{' نرسیده است. اگر کد را گم کرده‌اید یا وقتش گذشته، کد جدید بگیرید.' if fa else ' channel. If you lost the code or it has expired, get a new one.'}}</span></p>{% endif %}
+{% for r in rows %}
+<section class="card"><h2 class="signed">{{channel_sign(r.provider)}}{% if r.url %}<a href="{{r.url}}" target="_blank" rel="noopener noreferrer"><bdi>{{r.title or r.url}}</bdi></a>{% else %}<bdi>{{r.title or apps[r.provider][n]}}</bdi>{% endif %}</h2>
+<p><span class="badge {{'green' if r.state=='active' else 'amber'}}">{{states[r.state][n]}}</span>{% if r.state=='active' %} <span class="muted">{{(t.num(r.jobs)~' آگهی در جست‌وجو') if fa else (r.jobs~' in the search')}}</span>{% endif %}</p>
+{% if r.posts %}<div class="ws-lines">{% for p in r.posts %}<div><a class="ws-open" href="{{p.item.url}}" target="_blank" rel="noopener noreferrer"><strong dir="auto">{{p.item.title}}</strong><small class="muted">{% if p.item.company %}<bdi>{{p.item.company}}</bdi> · {% endif %}{{t.date(p.posted_at)}}{% if p.ended_at %} · {{'دیگر نشان داده نمی‌شود' if fa else 'no longer shown'}}{% endif %}</small></a>
+{% if not p.ended_at %}<form method="post" action="/discover/channels/{{r.id}}">{{csrf_field(csrf)}}<input type="hidden" name="post" value="{{p.message_id}}"><button class="btn sm secondary" type="submit" aria-label="{{('برداشتن ' if fa else 'Take down ')~p.item.title}}">{{icon('close')}}{{'برداشتن از جست‌وجو' if fa else 'Take down'}}</button></form>{% endif %}</div>{% endfor %}</div>
+{% elif r.state=='active' %}<p class="muted">{{'آگهی بعدی که در کانال بگذارید اینجا می‌آید. پست‌های قبلی خوانده نمی‌شوند.' if fa else 'The next job you post in the channel will appear here. Earlier posts are not read.'}}</p>{% endif %}
+<form method="post" action="/discover/channels/{{r.id}}" data-confirm="{{'این کانال و همهٔ آگهی‌هایش از رسانا برداشته شود؟' if fa else 'Remove this channel and all its jobs from Resana?'}}">{{csrf_field(csrf)}}<button class="btn sm secondary" type="submit">{{icon('trash')}}{{'قطع کانال' if fa else 'Disconnect'}}</button></form></section>
+{% endfor %}
+<section class="card"><h2 class="signed">{{sign('horn')}}{{'وصل کردن کانال' if fa else 'Connect a channel'}}</h2>
+{% if not bots.values()|select|list %}<p class="alert info" role="status"><span>{{'بات رسانا هنوز در تلگرام و بله فعال نیست. فعلاً متن آگهی را خودتان در جست‌وجوی شغل بگذارید.' if fa else 'Resana’s bot is not active in Telegram or Bale yet. For now, paste the text of a job on the job search page.'}}</span></p>
+{% else %}
+<ul class="muted"><li>{{'فقط پست‌های جدیدی که آگهی شغلی‌اند خوانده می‌شود؛ پست‌های فورواردی نه.' if fa else 'Only new posts that offer a job are read; forwarded posts are not.'}}</li>
+<li>{{'شمارهٔ تلفن، ایمیل و آیدی نشان داده نمی‌شود؛ برای تماس، خود پست باز می‌شود.' if fa else 'Phone numbers, emails and account names are not shown; people open the post to get in touch.'}}</li>
+<li>{{'اگر پست را ویرایش کنید، آگهی هم عوض می‌شود. اگر پاکش کنید، پیام‌رسان به ما خبر نمی‌دهد؛ همین‌جا هم آن را بردارید. هر آگهی بعد از ۳۰ روز خودش برداشته می‌شود.' if fa else 'Edit the post and the job changes too. If you delete it, the messenger does not tell us, so take it down here as well. Every job leaves after 30 days.'}}</li>
+<li>{{'رسانا هیچ‌وقت در کانال شما چیزی نمی‌نویسد.' if fa else 'Resana never writes anything in your channel.'}}</li></ul>
+<form method="post" action="/discover/channels" class="ws-form">{{csrf_field(csrf)}}
+<fieldset><legend>{{'پیام‌رسان' if fa else 'Messenger'}}</legend><div class="chips">{% for p,name in apps.items() if bots[p] %}<label class="chip-check"><input type="radio" name="provider" value="{{p}}" required {{'checked' if loop.first}}>{{channel_sign(p)}}{{name[n]}}</label>{% endfor %}</div></fieldset>
+<label class="chip-check"><input type="checkbox" name="agree" value="1" required>{{'این کانال مال من است و می‌خواهم آگهی‌های شغلی‌اش برای همه دیده شود.' if fa else 'This channel is mine, and I want its job posts to be visible to everyone.'}}</label>
+<button class="btn" type="submit">{{icon('key')}}{{'گرفتن کد' if fa else 'Get the code'}}</button></form>{% endif %}</section>
+{% endif %}
+</div>
+{% endblock %}
