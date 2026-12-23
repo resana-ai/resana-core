@@ -1,0 +1,82 @@
+{% from "_macros.html" import sign, csrf_field %}
+{% set fa = lang == "fa" %}
+{% set labels = {
+  'permission': ('Missing permission', 'دسترسی ناکافی'),
+  'credentials': ('Expired or invalid credentials', 'اعتبار اتصال منقضی یا نامعتبر است'),
+  'agreement': ('Provider agreement required', 'نیازمند قرارداد با ارائه‌دهنده'),
+  'outage': ('Provider unavailable', 'اختلال در سرویس'),
+  'unverified': ('Not checked yet', 'هنوز بررسی نشده'),
+  'check': ('Check needed', 'نیازمند بررسی'),
+  'ready': ('Verified', 'تأییدشده')
+} %}
+{% set hints = {
+  'permission': ('Give the bot permission to publish in this channel, then verify the connection.', 'اجازهٔ انتشار در این کانال را به ربات بدهید و سپس اتصال را بررسی کنید.'),
+  'credentials': ('Replace the token or webhook in the provider’s settings and reconnect.', 'توکن یا وب‌هوک را در تنظیمات سرویس عوض کنید و اتصال را دوباره برقرار کنید.'),
+  'outage': ('The last request did not complete. Keep your credentials and check again shortly.', 'آخرین درخواست کامل نشد. اطلاعات اتصال را نگه دارید و کمی بعد دوباره بررسی کنید.'),
+  'check': ('Check that the connection still works before posting.', 'پیش از انتشار، اتصال را دوباره بررسی کنید.'),
+  'unverified': ('Verify the connection before sending a message.', 'پیش از ارسال پیام، اتصال را بررسی کنید.'),
+  'agreement': ('This job feed is paused until the platform operator confirms a commercial agreement.', 'تا زمان تأیید قرارداد تجاری توسط مدیر سامانه، دریافت آگهی از این منبع متوقف است.')
+} %}
+{% macro summary(state, last) %}
+  <div class="connection-copy">
+    <span class="badge">{{labels[state][1 if fa else 0]}}</span>
+    {% if state in hints %}<p>{{hints[state][1 if fa else 0]}}</p>{% endif %}
+    <small class="muted">{{'آخرین بررسی موفق' if fa else 'Last successful check'}} ·
+      {% if last %}<time datetime="{{last.isoformat()}}">{{t.datetime(last,user.timezone)}}</time>
+      {% else %}{{'ثبت نشده' if fa else 'None recorded'}}{% endif %}
+    </small>
+  </div>
+{% endmacro %}
+<div class="connection-list">
+{% for c in connections %}
+  {% set state = check_state(c) %}
+  <article data-connection-state="{{ state }}">
+    <div class="connection-name">
+      {% if c.provider in ['bale','telegram','eitaa'] %}
+        <img alt="" class="service-icon" height="32" width="32" src="/static/img/integrations/{{c.provider}}.svg">
+      {% else %}{{sign("chat")}}{% endif %}
+      <div><h3><bdi>{{c.display_name}}</bdi></h3>
+        <small class="muted">{{ c.provider|title if c.kind=='messenger_bot' or c.provider not in providers else providers[c.provider]['label_fa' if fa else 'label_en'] }}
+        {% if manager and c.provider not in ['slack','discord'] and c.config.chat_id %}
+          · <bdi dir="ltr">{{ '@' ~ c.config.username if c.config.username else c.config.chat_id }}</bdi>
+        {% endif %}</small>
+      </div>
+    </div>
+    {{summary(state, c.verified_at)}}
+    {% if manager %}
+      <div class="connection-controls">
+        {% if c.kind == 'messenger_bot' and bot_settings %}
+          <a class="btn secondary sm" href="{{bot_settings}}">{{t("menu.bot_setup")}} ↗</a>
+        {% elif state in ['permission','credentials'] %}
+          <a class="btn secondary sm" href="{{'#team-chat' if c.provider in ['slack','discord'] else '#channel-setup'}}">{{ 'تنظیم اتصال' if fa else 'Open setup' }}</a>
+        {% endif %}
+        <form method="post" action="/orgs/{{org.id}}/health/test">
+          {{ csrf_field(csrf) }}
+          <button class="btn secondary sm" name="name" value="conn_{{c.id}}" aria-label="{{'بررسی اتصال' if fa else 'Verify connection'}} · {{c.display_name}}">{{'بررسی' if fa else 'Verify'}}</button>
+        </form>
+        {% if c.kind != 'messenger_bot' %}
+        <form method="post" action="/orgs/{{org.id}}/integrations/{{c.id}}/remove" data-confirm="{{ t('integrations.remove_confirm') }}">
+          {{ csrf_field(csrf) }}
+          <button class="btn sm ghost" type="submit" aria-label="{{t('common.remove')}} · {{c.display_name}}">{{ t('common.remove') }}</button>
+        </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </article>
+{% else %}
+  <p class="muted">{{ t('integrations.none') }}</p>
+{% endfor %}
+{% for service in agreements %}
+  <article data-connection-state="agreement">
+    <div class="connection-name">{{sign("link")}}<div>
+      <h3><bdi>{{service.fa if fa else service.en}}</bdi></h3>
+      <small class="muted">{{'منبع آگهی' if fa else 'Job feed'}}</small>
+    </div></div>
+    {{summary("agreement", service.last)}}
+    {% if manager %}<a class="btn secondary sm" href="{{service.terms}}" rel="noreferrer noopener" target="_blank">{{'شرایط سرویس' if fa else 'Provider terms'}} ↗</a>{% endif %}
+  </article>
+{% endfor %}
+</div>
+{% if not manager %}
+  <p class="muted">{{'برای بررسی و تنظیم اتصال، از مدیر فضای کاری کمک بخواهید.' if fa else 'Request help from a workspace admin to verify or change a connection.'}}</p>
+{% endif %}

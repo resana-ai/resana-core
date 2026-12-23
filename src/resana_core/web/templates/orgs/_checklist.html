@@ -1,0 +1,36 @@
+{% if current.review_plan.get('steps') and a.status!='rejected' %}
+{% set completed=checklists[a.id] %}
+<section class="case-plan">
+ <div class="row spread"><h3>{{t('plan.steps')}}</h3><b>{{t.num(completed|length)}} / {{t.num(current.review_plan.steps|length)}}</b></div>
+ {% if plan_issue and a.id==expanded %}<p class="alert error" role="alert">{{t('plan.changed' if plan_issue=='changed' else 'plan.blocked')}}</p>{% endif %}
+ {% for step in current.review_plan.steps %}
+ {% set key=step.product %}{% set active=key=='core' or key in installed %}{% set ready=can_verify(step.phase,a.status) %}
+ <div class="case-step" data-complete="{{'yes' if loop.index0 in completed else 'no'}}">
+  <img width="32" height="32" src="/static/img/{{'resana-mark' if key=='core' else key~'-icon'}}.svg" alt="">
+  <div class="grow">
+   <small>{{t('status.'~step.phase)}} · {{t('plan.'~step.rule)}}</small>
+   <strong dir="auto">{{step.title}}</strong>
+   <div class="row">
+    {% if active %}
+    <a href="{{plan_tools[key].copilot}}">{{t('nav.copilot')}} ↗</a>
+    {% if key!='core' %}<a href="{{plan_tools[key].url or '/products/'~key}}">{{t('suite.'~key) if plan_tools[key].url else t('guide.nav')}} ↗</a>{% endif %}
+    {% if key=='pazira' and a.status=='hired' %}<span>{{t('hire.shared' if a.product_ref else 'plan.wait')}}</span>{% endif %}
+    {% else %}<a href="/orgs/{{org.id}}/products">{{t('plan.manage')}}</a>{% endif %}
+   </div>
+  </div>
+  {% if ready and active %}
+  <form method="post" action="/orgs/{{org.id}}/jobs/{{current.id}}/checks">
+   {{csrf_field(csrf)}}
+   <input type="hidden" name="application" value="{{a.id}}">
+   <input type="hidden" name="revision" value="{{a.review_plan.get('revision',0)}}">
+   <input type="hidden" name="version" value="{{current.review_plan.version}}">
+   <input type="hidden" name="position" value="{{loop.index0}}">
+   {% if loop.index0 in completed %}<button type="submit" class="btn secondary sm" name="action" value="reopen">✓ {{t('queue.reopen')}}</button>
+   {% elif key!='pazira' or a.product_ref %}<button class="btn sm" name="action" value="verify">{{t("plan.verify")}}</button>{% endif %}
+  </form>
+  {% elif loop.index0 in completed %}✓{% endif %}
+ </div>
+ {% endfor %}
+ <small>{{t("plan.manual")}}</small>
+</section>
+{% endif %}

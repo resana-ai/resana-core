@@ -1,0 +1,20 @@
+{% if channel_error in ['failed','changed'] %}{{alerts(error=t('menu.'~channel_error))}}{% endif %}
+{% if channel_panel %}
+<details class="card send-vacancy" id="broadcast" {{'open' if channel_error}}>
+ <summary class="row">{{icon("link")}} {{t("menu.channel")}}
+  <span class="service-pair">{% for provider in ["telegram","bale","eitaa"] %}<img src="/static/img/integrations/{{provider}}.svg" alt="{{provider}}" width="20" height="20">{% endfor %}</span>
+  <span class="plus"></span>
+ </summary>
+ <p class="muted">{{t("menu.post_hint")}}</p>
+ <p class="channel-copy" dir="auto">{{channel_panel.text}}</p>
+ {% for c in channel_panel.channels %}
+ <form class="row" method="post" action="/orgs/{{org.id}}/jobs/{{current.id}}/broadcast" data-confirm="{{t('menu.confirm')}}">
+  <img src="/static/img/integrations/{{c.provider}}.svg" width="24" height="24" alt="{{c.provider}}">
+  <div class="grow"><strong>{{c.display_name}}</strong><br><bdi dir="ltr">{{'@'~c.config.username if c.config.username else c.config.chat_id}}</bdi></div>
+  {% if c.id in channel_panel.receipts %}<span role="status">{{t('menu.sent')}} · <bdi>{{channel_panel.receipts[c.id]}}</bdi></span>
+  {% else %}{{csrf_field(csrf)}}<input type="hidden" name="preview" value="{{channel_panel.text}}"><button name="channel" value="{{c.id}}" type="submit" class="btn sm">{{t('menu.send')}}</button>{% endif %}
+ </form>
+ {% endfor %}
+ <a class="btn secondary sm mt" href="/orgs/{{org.id}}/integrations#channels">{{t('menu.nochannel')}} ↗</a>
+</details>
+{% endif %}
