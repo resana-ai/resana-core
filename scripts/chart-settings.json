@@ -1,0 +1,1429 @@
+{
+  "core": {
+    "chart": "resana-core",
+    "local": false,
+    "values": [
+      "image",
+      "config",
+      "existingSecret",
+      "migrations",
+      "metrics",
+      "networkPolicy",
+      "postgres"
+    ],
+    "resources": {
+      "api": {
+        "key": "api",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "512Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 6
+      },
+      "worker": {
+        "key": "worker",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "512Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "scheduler": {
+        "key": "scheduler",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "50m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "agents": {
+        "key": "agents",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "512Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "kadr": {
+    "chart": "kadr",
+    "local": false,
+    "values": [
+      "image",
+      "hosts",
+      "gateway",
+      "config",
+      "secrets",
+      "migrations",
+      "cronJobs",
+      "networkPolicy",
+      "serviceMonitor",
+      "postgres"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "careers": {
+        "key": "components.careers",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 20
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "320Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 20
+      },
+      "scheduler": {
+        "key": "components.scheduler",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "intake": {
+        "key": "components.intake",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "screening": {
+        "key": "components.screening",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "publisher": {
+        "key": "components.publisher",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "platform": {
+        "key": "components.platform",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "384Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "platform-worker": {
+        "key": "components.platform-worker",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "niroo": {
+    "chart": "niroo",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "secrets",
+      "postgres",
+      "serviceMonitor",
+      "observability",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 20
+      },
+      "identity": {
+        "key": "components.identity",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 6
+      },
+      "chat": {
+        "key": "components.chat",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 12
+      },
+      "agent": {
+        "key": "components.agent",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 12
+      },
+      "sourcing": {
+        "key": "components.sourcing",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "384Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      }
+    }
+  },
+  "fori": {
+    "chart": "fori",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "manager": {
+        "key": "components.manager",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "apply": {
+        "key": "components.apply",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 16
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "160Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "scheduler": {
+        "key": "components.scheduler",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 6
+      },
+      "bot": {
+        "key": "components.bot",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "50m",
+        "memory": "128Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 6
+      }
+    }
+  },
+  "ahanroba": {
+    "chart": "ahanroba",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "config",
+      "secrets",
+      "migrations",
+      "postgres",
+      "networkPolicy",
+      "serviceMonitor",
+      "observability"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "320Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "api-worker": {
+        "key": "components.api-worker",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "search": {
+        "key": "components.search",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "384Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 12
+      },
+      "search-worker": {
+        "key": "components.search-worker",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 8
+      },
+      "import": {
+        "key": "components.import",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "500m",
+        "memory": "512Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 12
+      },
+      "agent": {
+        "key": "components.agent",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "250m",
+        "memory": "320Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 6
+      }
+    }
+  },
+  "moaref": {
+    "chart": "moaref",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "worker": {
+        "key": "components.worker",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "share": {
+        "key": "components.share",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 12
+      }
+    }
+  },
+  "pazira": {
+    "chart": "pazira",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "portal": {
+        "key": "components.portal",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "160Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "journeys": {
+        "key": "components.journeys",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 6
+      }
+    }
+  },
+  "vaght": {
+    "chart": "vaght",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 16
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "160Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "sync": {
+        "key": "components.sync",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 8
+      }
+    }
+  },
+  "shafaf": {
+    "chart": "shafaf",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 16
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "160Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "ingest": {
+        "key": "components.ingest",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "analytics": {
+        "key": "components.analytics",
+        "enabled": false,
+        "replicas": null,
+        "cpu": "100m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "tik": {
+    "chart": "tik",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "portal": {
+        "key": "components.portal",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 16
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "checks": {
+        "key": "components.checks",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "160Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 4
+      }
+    }
+  },
+  "tavan": {
+    "chart": "tavan",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "player": {
+        "key": "components.player",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "150m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 24
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "160Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "grader": {
+        "key": "components.grader",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "sandbox": {
+        "key": "components.sandbox",
+        "enabled": false,
+        "replicas": 3,
+        "cpu": "1",
+        "memory": "1Gi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 3,
+        "maximum": 40
+      }
+    }
+  },
+  "sohbat": {
+    "chart": "sohbat",
+    "local": true,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "migrations",
+      "config",
+      "secrets",
+      "postgres",
+      "networkPolicy"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "room": {
+        "key": "components.room",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "160Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "160Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "conductor": {
+        "key": "components.conductor",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "500m",
+        "memory": "512Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 30
+      },
+      "evaluator": {
+        "key": "components.evaluator",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "384Mi",
+        "scaling": true,
+        "controller": "KEDA",
+        "minimum": 2,
+        "maximum": 12
+      }
+    }
+  },
+  "jaryan": {
+    "chart": "jaryan",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "secrets",
+      "postgres"
+    ],
+    "resources": {
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "worker": {
+        "key": "components.worker",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "bot": {
+        "key": "components.bot",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "sources": {
+        "key": "components.sources",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "350m",
+        "memory": "384Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "normalizer": {
+        "key": "components.normalizer",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "500m",
+        "memory": "512Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "alerts": {
+        "key": "components.alerts",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      }
+    }
+  },
+  "vitrin": {
+    "chart": "vitrin",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "secrets",
+      "postgres"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "128Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "worker": {
+        "key": "components.worker",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "128Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "separ": {
+    "chart": "separ",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "secrets",
+      "postgres"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 3,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 3,
+        "maximum": 20
+      },
+      "worker": {
+        "key": "components.worker",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "jooya": {
+    "chart": "jooya",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "secrets",
+      "postgres"
+    ],
+    "resources": {
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "512Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "chat": {
+        "key": "components.chat",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "agent": {
+        "key": "components.agent",
+        "enabled": false,
+        "replicas": 1,
+        "cpu": "200m",
+        "memory": "512Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "apply": {
+        "key": "components.apply",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "200m",
+        "memory": "512Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "50m",
+        "memory": "256Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "browser": {
+        "key": "components.browser",
+        "enabled": false,
+        "replicas": 1,
+        "cpu": "500m",
+        "memory": "1Gi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "masir": {
+    "chart": "masir",
+    "local": false,
+    "values": [
+      "image",
+      "host",
+      "gateway",
+      "cronJobs",
+      "secrets",
+      "postgres"
+    ],
+    "resources": {
+      "web": {
+        "key": "components.web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "api": {
+        "key": "components.api",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "relay": {
+        "key": "components.relay",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "consumer": {
+        "key": "components.consumer",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "jobs": {
+        "key": "components.jobs",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "100m",
+        "memory": "192Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null
+      }
+    }
+  },
+  "tajrobe": {
+    "chart": "tajrobe",
+    "local": true,
+    "values": [
+      "image",
+      "gateway",
+      "host",
+      "postgres",
+      "secrets",
+      "networkPolicy",
+      "serviceMonitor"
+    ],
+    "resources": {
+      "api": {
+        "key": "api",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "250m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "web": {
+        "key": "web",
+        "enabled": true,
+        "replicas": 2,
+        "cpu": "200m",
+        "memory": "256Mi",
+        "scaling": true,
+        "controller": "HPA",
+        "minimum": 2,
+        "maximum": 8
+      },
+      "worker": {
+        "key": "worker",
+        "enabled": true,
+        "replicas": 1,
+        "cpu": "450m",
+        "memory": "384Mi",
+        "scaling": false,
+        "controller": null,
+        "minimum": null,
+        "maximum": null,
+        "containers": [
+          "consumer",
+          "relay",
+          "worker"
+        ]
+      }
+    }
+  }
+}
