@@ -1,0 +1,17 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import alerts, csrf_field, icon, status_badge %}
+{% from "_workspace.html" import day_picks, facts, action_line, run_state, when_text with context %}
+{% set fa = lang == 'fa' %}
+{% set heading = 'خودکارسازی‌ها' if fa else 'Automations' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+
+<header class="row spread"><div><h1 class="section-title">{{ heading }}</h1><p class="section-sub">{{ 'بگویید چه وقت، چه کاری خودش انجام شود؛ مثلاً به تیم خبر بدهد یا کاری را به دستیار بسپارد.' if fa else 'Say when and what should happen by itself, such as telling the team or giving an assistant work.' }}</p></div></header>
+{{ alerts(error=error, notice=notice) }}
+
+<form class="card ws-form" method="post" action="/orgs/{{org.id}}/automations/new">{{csrf_field(csrf)}}<label>{{'با یک جمله بنویسید چه می‌خواهید' if fa else 'Say it in one sentence'}}<textarea class="input" name="sentence" rows="2" maxlength="1000" required dir="auto" placeholder="{{'وقتی درخواستی برای آگهی‌ها ثبت شد به تیم جذب خبر بده' if fa else 'When someone applies, tell the recruiters'}}"></textarea></label><div class="row"><button class="btn" name="do" value="draft" data-keep {{'disabled' if not has_model}}>{{icon('ai')}}{{'پیش‌نویس کن' if fa else 'Draft it'}}</button><a class="btn secondary" href="/orgs/{{org.id}}/automations/new">{{'خودم می‌سازم' if fa else 'Build it myself'}}</a></div>{% if not has_model %}<p class="faint">{{'هوش مصنوعی هنوز فعال نیست. خودتان فرم را پر کنید.' if fa else 'AI is not on yet. Fill in the form yourself.'}}</p>{% else %}<p class="faint">{{'هوش مصنوعی فقط فرم را پر می‌کند. تا خودتان ذخیره نکنید، چیزی ذخیره نمی‌شود.' if fa else 'AI only fills in the form. Nothing is saved until you save it.'}}</p>{% endif %}</form>
+<section class="card" id="recipes"><h2 class="signed">{{sign('layers')}}{{'از یک نمونهٔ آماده شروع کنید' if fa else 'Start from a ready one'}}</h2><p class="section-sub">{{'فقط فرم را پر می‌کند. پیش از فعال کردن، روی رویدادهای گذشته امتحانش کنید.' if fa else 'It only fills the form. Try it on past events before you switch it on.'}}</p><div class="ws-lines">{% for r in recipes %}<div><a class="ws-open" href="/orgs/{{org.id}}/automations/new?recipe={{r.id}}"><strong>{{r.name}}</strong><small class="faint">{{when_text(r.trigger)}}</small></a></div>{% endfor %}</div></section>
+<section class="card"><div class="ws-lines">{% for r in rows %}{% set run=last.get(r.id) %}<div><a class="ws-open" href="/orgs/{{org.id}}/automations/{{r.id}}"><strong dir="auto">{{r.name}}</strong><small class="faint">{{when_text(r.spec.trigger)}} · <bdi>{{names.get(r.owner_id,'')}}</bdi>{% if run %} · {{'آخرین بار' if fa else 'last time'}} {{t.datetime(run.at,user.timezone)}}{% endif %}</small></a>{% if run %}{{run_state(run.status)}}{% endif %}{{status_badge(r.status,t)}}</div>{% else %}<p class="faint">{{'هنوز خودکارسازی ندارید.' if fa else 'No automations yet.'}}</p>{% endfor %}</div></section>
+{% endblock %}

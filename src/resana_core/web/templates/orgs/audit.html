@@ -1,0 +1,62 @@
+{% extends "orgs/layout.html" %}
+{% block title %}{{ t('org.audit') }}{% endblock %}
+{% block panel %}
+<link rel="stylesheet" href="/static/workspace.css">
+{% from "_macros.html" import icon, sign, product_sign %}
+{% macro ident(value, id) %}<button type="button" class="copy-id" data-copy="{{id}}" data-done="✓" title="{{value}}" aria-label="{{('کپی کد ' if lang=='fa' else 'Copy code ')~value}}"><span class="raw-name" id="{{id}}">{{value}}</span></button>{% endmacro %}
+{% set fa = lang == 'fa' %}
+<div class="with-art"><div>
+<div class="row spread"><div><h1 class="section-title">{{ t('org.audit') }}</h1><p class="section-sub">{{ t('audit.lead') }}</p></div>
+<span class="badge {{ 'green' if intact else 'red' }}">{{ t('audit.intact', count=count) if intact else t('audit.broken', index=count) }}</span></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('archive', 'رویدادها' if lang=='fa' else 'Activity', '#audit-filter'),
+  ('lock', 'امنیت' if lang=='fa' else 'Security', '/account/security'),
+  ('people', 'همکاران' if lang=='fa' else 'Team', '/orgs/'~org.id~'/members')
+], t)}}
+</div>
+<div class="card" id="audit-filter">
+  <nav class="audit-period" aria-label="{{ 'بازهٔ زمانی' if fa else 'Date range' }}">
+    {% for days, selected, params in quick_ranges %}
+    <a href="?{{params}}#audit-filter" {% if selected %}aria-current="true"{% endif %}>
+      {% if days == 1 %}{{ 'امروز' if fa else 'Today' }}
+      {% else %}{{ t.num(days) ~ ' روز اخیر' if fa else 'Last ' ~ days ~ ' days' }}{% endif %}
+    </a>
+    {% endfor %}
+    <small class="faint" dir="ltr">{{zone}}</small>
+  </nav>
+  <form class="facet-fields audit-fields" method="get" action="#audit-filter">
+    <label>{{ 'نام، ایمیل، کار یا کد' if fa else 'Name, email, action or code' }}<input class="input" type="search" name="q" maxlength="80" value="{{ filters.q }}"></label>
+    <label>{{ t('audit.product') }}<select class="input" name="product"><option value="">{{ t('audit.all_products') }}</option>{% for p in products %}<option value="{{ p.id }}" {{ 'selected' if filters.product == p.id }}>{{ p.name_fa if fa else p.name_en }}</option>{% endfor %}<option value="core" {{ 'selected' if filters.product == 'core' }}>{{ brand }}</option></select></label>
+    <label>{{ t('audit.actor') }}<select class="input" name="by"><option value="">{{ 'همه' if fa else 'Any' }}</option>{% for a in actors %}<option value="{{ a }}" {{ 'selected' if filters.by == a }}>{{ t('audit.actor_' ~ a) }}</option>{% endfor %}</select></label>
+    <label>{{ 'از روز' if fa else 'From day' }}<input class="input" type="date" name="since" value="{{ filters.since }}"></label>
+    <label>{{ 'تا روز' if fa else 'To day' }}<input class="input" type="date" name="until" value="{{ filters.until }}"></label>
+    <div class="row"><button class="btn sm" type="submit">{{ icon('search') }} {{ 'اعمال' if fa else 'Apply' }}</button>{% if query %}<a class="btn sm secondary" href="?">{{ 'حذف فیلترها' if fa else 'Clear all' }}</a>{% endif %}</div>
+  </form>
+  <div class="audit-results">
+    <p class="section-sub" role="status">{{ (t.num(matches) ~ ' رویداد') if fa else ('1 event' if matches == 1 else matches ~ ' events') }}</p>
+    {% if invalid_range %}
+    <span class="alert warn" role="alert">{{ 'فیلترها و بازهٔ زمانی را بررسی کنید. تا آن زمان دریافت فایل غیرفعال است.' if fa else 'Check the filters and date range before exporting.' }}</span>
+    {% elif matches > report_limit %}
+    <span class="hint">{{ 'برای دریافت فایل بازهٔ زمانی را کوتاه‌تر کنید.' if fa else 'Narrow the date range to export these events.' }}</span>
+    {% elif matches %}
+    <a class="btn sm secondary" download href="?export=csv{{ '&' ~ query if query }}">
+      {{ icon('download') }} {{ 'دریافت نتایج با فرمت CSV' if fa else 'Export results as CSV' }}
+    </a>
+    {% endif %}
+  </div>
+  {% if events %}
+  <div class="table-wrap audit-table" role="region" aria-label="{{ t('org.audit') }}" tabindex="0"><table class="table"><thead><tr><th>{{ t('audit.when') }}</th><th>{{ t('audit.actor') }}</th><th>{{ t('audit.action') }}</th><th>{{ t('audit.subject') }}</th><th>{{ t('audit.hash') }}</th></tr></thead><tbody>
+  {% for e in events %}<tr><td>{{ t.datetime(e.at) }}</td><td><span class="badge">{{ t('audit.actor_' ~ e.actor.get('type', 'user')) }}</span> {% set who = e.actor.get('id', '') %}{% if who in names %}{{ names[who] }}{% elif who %}{{ident(who,'a'~loop.index)}}{% endif %}</td><td><span class="who">{{product_sign(e.product)}}<span>{{action_label(e.action,lang)}}<br><span class="raw-name">{{e.product}} · {{e.action}}</span></span></span>
+  {% if e.product == 'core' and e.action == 'member.invited' and e.subject %}
+  <a class="delivery-trace-link" href="/orgs/{{org.id}}/audit/{{e.id}}/delivery">{{ icon("mail") }} {{ 'پیگیری ارسال' if fa else 'Trace delivery' }}</a>
+  {% endif %}</td><td>{% if e.subject in names %}{{ names[e.subject] }}{% elif e.subject %}{{ident(e.subject,'s'~loop.index)}}{% endif %}</td><td class="hash">{{ e.hash[:12] }}…</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p>{{ 'با این فیلترها چیزی پیدا نشد.' if fa else 'Nothing matches these filters.' }} <a href="?">{{ 'حذف فیلترها' if fa else 'Clear all' }}</a></p>{% endif %}
+  <nav class="row mt">
+    {% if page > 1 %}<a class="btn sm secondary" href="?page={{ page - 1 }}{{ '&' ~ query if query }}">{{ t('queue.prev') }}</a>{% endif %}
+    {% if more %}<a class="btn sm secondary" href="?page={{ page + 1 }}{{ '&' ~ query if query }}">{{ t('queue.more') }}</a>{% endif %}
+  </nav>
+</div>
+{% endblock %}
