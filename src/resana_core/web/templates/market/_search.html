@@ -1,0 +1,27 @@
+{% from "_macros.html" import icon, lead %}
+{% set fa = lang=="fa" %}
+{% set names = {"q":"کلمه" if fa else "Keywords","city":t("market.city"),"remote":t("market.work_mode"),"employer":"شرکت" if fa else "Employer","posted_days":"روزهای اخیر" if fa else "Days back","min_pay_toman":"حداقل حقوق (تومان)" if fa else "Minimum pay (toman)","employment":"نوع همکاری" if fa else "Employment","order":t("desk.sort"),"verified":"شرکت تأییدشده" if fa else "Verified employer","disclosed":"حقوق مشخص" if fa else "Pay shown"} %}
+{% set orders = {"recent":t("desk.newest"),"oldest":t("desk.oldest"),"pay":"بیشترین حقوق" if fa else "Highest pay"} %}
+<form method="get" action="/jobs" role="search" class="market-query">
+ <div class="search-bar">
+  {% call lead("search") %}<input class="input" name="q" value="{{q}}" maxlength="200" placeholder="{{t('market.search_placeholder')}}" aria-label="{{t('market.search_placeholder')}}">{% endcall %}
+  {% call lead("pin") %}<select class="input" name="city" aria-label="{{names.city}}"><option value="">{{t("market.any_city")}}</option>{% for c in cities %}<option value="{{c}}" {{'selected' if c==city}}>{{c}}</option>{% endfor %}</select>{% endcall %}
+  {% call lead("home") %}<select class="input" name="remote" aria-label="{{names.remote}}"><option value="">{{t('market.any_mode')}}</option>{% for m in ['onsite','hybrid','remote'] %}<option value="{{m}}" {{'selected' if m==remote}}>{{t('market.mode.'~m)}}</option>{% endfor %}</select>{% endcall %}
+  <button class="btn flow" type="submit">{{icon("search")}}{{ t('market.search') }}</button>
+ </div>
+ <details class="facet" id="market-refine" {{'open' if filters.get('employer') or filters.get('min_pay_toman') or filters.get('employment') or filters.get('posted_days') or filters.get('disclosed') or filters.get('verified') or filters.get('order')}}>
+  <summary>{{'فیلتر آگهی‌ها' if fa else 'Filter jobs'}} <span>{{t.num(total)}} {{'نتیجه' if fa else 'results'}}</span></summary>
+  <div class="facet-fields">
+   <label>{{names.employer}}{% call lead("building") %}<input class="input" name="employer" dir="auto" value="{{filters.get('employer','')}}" maxlength="120" placeholder="{{'نام شرکت' if fa else 'Company name'}}">{% endcall %}</label>
+   <label>{{names.employment}}<select class="input" name="employment"><option value="">{{'همه' if fa else 'Any'}}</option>{% for val in ('full_time','part_time','contract','internship','project') %}<option value="{{val}}" {{'selected' if filters.get('employment')==val}}>{{t('market.type.'~val)}}</option>{% endfor %}</select></label>
+   <label>{{'تاریخ انتشار' if fa else 'Posted'}}<select class="input" name="posted_days"><option value="">{{t('desk.any_date')}}</option>{% for n in (1,3,7,14,30,90) %}<option value="{{n}}" {{'selected' if filters.get('posted_days')==n|string}}>{{t.num(n)~' روز اخیر' if fa else 'Past '~n~(' days' if n>1 else ' day')}}</option>{% endfor %}</select></label>
+   <label>{{names.min_pay_toman}}{% call lead("money") %}<input class="input" inputmode="numeric" name="min_pay_toman" pattern="[0-9۰-۹٠-٩,٬]*" maxlength="21" value="{{filters.get('min_pay_toman','')}}" placeholder="{{'مثلاً ۴۰٬۰۰۰٬۰۰۰' if fa else 'For example 40,000,000'}}">{% endcall %}</label>
+   <label>{{names.order}}<select class="input" name="order">{% for val,title in orders.items() %}<option value="{{val}}" {{'selected' if filters.get('order')==val}}>{{title}}</option>{% endfor %}</select></label>
+   <div class="facet-checks">{% for key in ('verified','disclosed') %}<label><input type="checkbox" value="1" name="{{key}}" {{'checked' if key in filters}}> {{names[key]}}</label>{% endfor %}</div>
+  </div>
+  <button type="submit" class="btn sm">{{icon("tune")}}{{'اعمال فیلترها' if fa else 'Apply filters'}}</button>
+ </details>
+</form>
+{% if filters %}<nav class="facet-tags" aria-label="{{'فیلترهای فعال' if fa else 'Active filters'}}">
+ {% for k,val in filters.items() %}<a href="/jobs?{{without[k]}}">{{names[k]}}{% if k not in ('verified','disclosed') %} · <bdi>{{t("market.mode."~val) if k=='remote' and val in ('remote','hybrid','onsite') else t("market.type."~val) if k=='employment' else orders[val] if k=='order' else t.num(val|int) if k in ('min_pay_toman','posted_days') else val}}</bdi>{% endif %} ×</a>{% endfor %}
+ <a href="/jobs">{{'حذف همه' if fa else 'Reset all'}}</a></nav>{% endif %}

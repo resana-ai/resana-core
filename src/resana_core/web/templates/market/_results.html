@@ -1,0 +1,61 @@
+{% from "_macros.html" import sign %}
+{% from "_macros.html" import icon %}
+{% set fa = lang=='fa' %}
+{% set states = {
+ 'ok': ('پاسخ داد','answered'),
+ 'no_results': ('نتیجه‌ای نداشت','nothing matched'),
+ 'waiting': ('هنوز خوانده نشده','not read yet'),
+ 'not_connected': ('هنوز وصل نیست','not connected yet'),
+ 'sign_in': ('برای این منبع وارد شوید','sign in to use it'),
+ 'needs_words': ('یک کلمه برای جست‌وجو لازم دارد','needs a word to search for'),
+ 'needs_agreement': ('خود سایت هنوز اجازه نداده','waiting for the site’s permission'),
+ 'off': ('خاموش است','switched off'),
+ 'slow': ('دیر پاسخ داد','took too long'),
+ 'busy': ('فعلاً پاسخ نمی‌دهد؛ درخواست‌ها زیاد است','asked us to wait'),
+ 'missing': ('این صفحه پیدا نشد','page not found'),
+ 'denied': ('اجازهٔ خواندن نداد','refused the request'),
+ 'address': ('این آدرس قبول نیست','address refused'),
+ 'redirect': ('به سایت دیگری فرستاد','sent us to another site'),
+ 'too_large': ('پاسخش خیلی بزرگ بود','answer was too large'),
+ 'changed': ('پاسخش خوانا نبود','answer could not be read')
+} %}
+{% set whys = {'title':('عنوان','title'),'skill':('مهارت','skill'),'company':('شرکت','company'),'text':('متن','text')} %}
+{% set kinds = {'full_time':('تمام‌وقت','Full time'),'part_time':('پاره‌وقت','Part time'),'contract':('قراردادی','Contract'),'temporary':('موقت','Temporary'),'internship':('کارآموزی','Internship'),'volunteer':('داوطلبانه','Volunteer')} %}
+{% set per = {'hour':('ساعتی','an hour'),'day':('روزانه','a day'),'week':('هفتگی','a week'),'month':('ماهانه','a month'),'year':('سالانه','a year')} %}
+{% set n = 0 if fa else 1 %}
+<div id="job-results" class="js-results" data-due="{% for s in due %}{{s.id}}|{{s.key}}{{'\n' if not loop.last}}{% endfor %}">
+<div class="js-head"><h2 class="signed">{{sign('list')}}{{t.num(found.total)}} {{'شغل' if fa else ('job' if found.total==1 else 'jobs')}}</h2>
+<a class="btn sm secondary" href="/discover/saved?{{params|urlencode}}">{{icon('bell')}}{{'ذخیره و خبر دادن' if fa else 'Save and alert me'}}</a></div>
+<details class="js-sources" id="sources"><summary>{{'سایت‌هایی که گشتیم' if fa else 'Sites we searched'}} · {{t.num(found.sources|selectattr('fetched_at')|list|length + 1)}} {{'از' if fa else 'of'}} {{t.num(found.sources|length)}}</summary>
+<ul>{% for s in found.sources if s.count or s.id!='channels' %}<li data-state="{{s.state}}"><strong>{{s.name[lang] if lang in s.name else s.name.en}}{% if s.board_name or s.key and s.board %} · <bdi>{{s.board_name or s.key}}</bdi>{% endif %}</strong>
+<span>{% if s.count %}{{t.num(s.count)}} {{'نتیجه' if fa else 'found'}}{% else %}{{states[s.state][n] if s.state in states else ('الان در دسترس نیست' if fa else 'not available now')}}{% endif %}{% if s.count and s.state not in ('ok','no_results') %} · {{states[s.state][n] if s.state in states else ('این بار خوانده نشد' if fa else 'could not be read again')}}{% endif %}</span>
+<small>{% if s.fetched_at %}{{'خوانده‌شده' if fa else 'read'}} {{t.datetime(when(s.fetched_at), user.timezone if user else 'Asia/Tehran')}}{% elif s.id=='resana' %}{{'آگهی‌های خود رسانا' if fa else 'Resana’s own openings'}}{% endif %}</small></li>{% endfor %}</ul>
+{% if due %}<p class="js-plain"><a href="/discover?{{params|urlencode}}&amp;live=1">{{'بقیهٔ سایت‌ها را هم بگرد' if fa else 'Search the remaining sites'}}</a></p>{% endif %}
+</details>
+{% if not shown %}<div class="empty"><h3>{{'شغلی پیدا نشد' if fa else 'No job matches this search'}}</h3><p>{{'کلمه‌های کمتری بنویسید، شهر را بردارید یا آگهی‌های قدیمی‌تر را هم ببینید.' if fa else 'Use fewer words, clear the city or include older posts.'}}</p></div>{% endif %}
+<ol class="js-list">{% for job in shown %}
+<li class="js-job"><h3 dir="auto"><a href="{{job.url}}" target="_blank" rel="noopener">{{job.title}}</a></h3>
+<p class="js-meta">{% if job.company %}<a href="/discover?company={{job.company|urlencode}}" dir="auto">{{job.company}}</a>{% endif %}
+{% if job.place %}<span dir="auto">{{job.place}}</span>{% endif %}{% if job.remote %}<span>{{'دورکاری' if fa else 'Remote'}}</span>{% endif %}
+{% if job.type %}<span>{{kinds[job.type][n]}}</span>{% endif %}
+{% if job.pay %}<span><bdi>{% if job.pay.min and job.pay.max and job.pay.min!=job.pay.max %}{{t.num(job.pay.min|int)}} – {{t.num(job.pay.max|int)}}{% else %}{{t.num((job.pay.min or job.pay.max)|int)}}{% endif %}</bdi> {{('تومان' if fa else 'toman') if job.pay.currency=='IRT' else job.pay.currency}}{% if job.pay.period in per %} {{per[job.pay.period][n]}}{% endif %}</span>{% elif job.pay_text %}<span dir="auto">{{job.pay_text}}</span>{% endif %}</p>
+<p class="js-from">{% if job.posted_at %}<time datetime="{{job.posted_at}}">{{t.date(when(job.posted_at), user.timezone if user else 'Asia/Tehran')}}</time>{% else %}<span>{{'بدون تاریخ' if fa else 'No date given'}}</span>{% endif %}
+{% for s in job.sources %}<a href="{{s.url}}" target="_blank" rel="noopener">{{label(s.source)[lang] if lang=='fa' else label(s.source).en}} ↗</a>{% endfor %}</p>
+<details><summary>{{'جزئیات و اقدام' if fa else 'Details and actions'}}</summary>
+{% if job.text %}<p class="js-text" dir="auto">{{job.text[:600]}}{{'…' if job.text|length>600}}</p>{% endif %}
+{% if job.tags %}<p class="js-tags" dir="auto">{{job.tags|join(' · ')}}</p>{% endif %}
+{% if job.why %}<p class="js-why"><strong>{{'چرا این را می‌بینید؟' if fa else 'Why you see this'}}</strong> {% for w in job.why %}<span><bdi>{{w.word}}</bdi> {{'در' if fa else 'in the'}} {{whys[w['in']][n]}}</span>{% endfor %}</p>{% endif %}
+<p class="js-act">
+<a href="/discover?q={{job.similar|urlencode}}">{{'شغل‌های مشابه' if fa else 'More like this'}}</a>
+{% set go = {'title':job.title,'company':job.company,'url':job.url}|urlencode %}
+{% if products.jaryan %}<a href="{{products.jaryan}}/{{lang}}/tracker/new?{{go}}">{{'پیگیری در جریان' if fa else 'Track in Jaryan'}}</a>{% endif %}
+{% if products.vitrin %}<a href="{{products.vitrin}}/tailor">{{'رزومه برای این شغل در ویترین' if fa else 'Tailor a resume in Vitrin'}}</a>{% endif %}
+{% if products.jooya %}<a href="{{products.jooya}}/opportunities">{{'آماده کردن درخواست در جویا' if fa else 'Prepare to apply in Jooya'}}</a>{% endif %}
+{% if products.sohbat %}<a href="{{products.sohbat}}/practice">{{'تمرین مصاحبه در صحبت' if fa else 'Practise in Sohbat'}}</a>{% endif %}
+{% if products.shafaf and job.company %}<a href="{{products.shafaf}}/search?q={{job.company|urlencode}}">{{'حقوق و نظرها در شفاف' if fa else 'Pay and reviews in Shafaf'}}</a>{% endif %}
+{% if products.tajrobe and job.company %}<a href="{{products.tajrobe}}/mentors?q={{job.company|urlencode}}">{{'گفت‌وگو با یک نفر از این شرکت در تجربه' if fa else 'Find a mentor in Tajrobe'}}</a>{% endif %}
+</p></details></li>
+{% endfor %}</ol>
+<nav class="js-pages" aria-label="{{'صفحه‌ها' if fa else 'Pages'}}">{% if page>1 %}<a class="btn secondary" href="/discover?{{params|urlencode}}&amp;page={{page-1}}">{{'قبلی' if fa else 'Previous'}}</a>{% endif %}{% if more %}<a class="btn secondary" href="/discover?{{params|urlencode}}&amp;page={{page+1}}">{{'بعدی' if fa else 'Next'}}</a>{% endif %}</nav>
+{% if found.links %}<p class="js-else muted">{{'رسانا این سایت‌ها را نمی‌گردد؛ همین جست‌وجو را در خودشان باز کنید:' if fa else 'Resana does not read these sites. Open the same search there:'}} {% for site,url in found.links.items() %}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{label(site)[lang] if lang=='fa' else label(site).en}} ↗</a> {% endfor %}</p>{% endif %}
+</div>
