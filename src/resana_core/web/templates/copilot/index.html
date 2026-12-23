@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% from "_mini.html" import model %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ t('copilot.title') }}{% endblock %}
+{% block content %}
+{% set fa = lang == "fa" %}
+<link rel="stylesheet" href="/static/studio.css">
+<div id="copilot" class="copilot">
+  <div class="studio-bar">
+    <h1 class="section-title">{{ icon('ai') }}{{ t('copilot.title') }}</h1>
+    <label class="sr-only" for="cp-org">{{ t('copilot.org') }}</label>
+    <select class="input cp-org" id="cp-org" aria-label="{{ t('copilot.org') }}"></select>
+    <button class="btn sm secondary" type="button" id="cp-new" title="{{ t('copilot.new_run') }}" disabled>
+      <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+      <span class="studio-action-label">{{ t('copilot.new_run') }}</span>
+    </button>
+    <button class="btn sm secondary" type="button" id="cp-waiting" aria-controls="cp-approvals" title="{{ 'منتظر من' if fa else 'Waiting for me' }}">{{icon('inbox')}}<span class="studio-action-label">{{ 'منتظر من' if fa else 'Waiting for me' }}</span><span id="cp-waiting-count" aria-live="polite" hidden></span></button>
+    <button class="btn sm ghost" type="button" id="cp-signout" aria-label="{{ t('copilot.signout') }}" title="{{ t('copilot.signout') }}">{{icon('exit')}}<span>{{ t('copilot.signout') }}</span></button>
+  </div>
+  <div class="alert error" id="cp-error" role="alert" hidden></div>
+  <p class="muted" id="cp-signing-in" aria-live="polite">{{ t('copilot.signing_in') }}</p>
+  <div class="card empty" id="cp-no-org" hidden>
+    {{model("agent")}}
+    <p>{{ t('copilot.no_orgs') }}</p>
+    <a class="btn" href="/orgs/new">{{ t('copilot.create_org') }}</a>
+  </div>
+  <div class="cp-layout" id="cp-work" data-pane="chat" hidden>
+    <nav class="studio-switch" aria-label="{{ 'چه چیزی را ببینید' if fa else 'Copilot view' }}">
+      {% for id,mark,title in [('history','history','سابقه' if fa else 'History'), ('chat','ai','گفت‌وگو' if fa else 'Chat'), ('canvas','grid','نقشهٔ کار' if fa else 'Work map')] %}
+      <button type="button" data-pane="{{id}}" aria-controls="cp-{{id}}" aria-pressed="{{ 'true' if id == 'chat' else 'false' }}">{{icon(mark)}}{{title}}{% if id == 'canvas' %}<span id="cp-tab-count" hidden></span>{% endif %}</button>
+      {% endfor %}
+    </nav>
+    <aside id="cp-history" aria-labelledby="cp-history-title">
+      <h2 class="studio-label" id="cp-history-title">{{ icon('history') }}{{ t('copilot.runs') }}</h2>
+      <label class="studio-search">{{icon('search')}}<input id="cp-search" type="search" aria-label="{{ 'جست‌وجو در همهٔ سابقه' if fa else 'Search all history' }}" placeholder="{{ 'جست‌وجو در همهٔ سابقه' if fa else 'Search all history' }}"></label>
+      <details class="facet" id="cp-refine">
+        <summary>{{"فیلتر سابقه" if fa else "History filters"}}<span id="cp-found" role="status"></span></summary>
+        <div class="facet-fields">
+          <label>{{"وضعیت" if fa else "Status"}}<select class="input" id="cp-status"><option value="">{{"همه" if fa else "Any"}}</option>{% for s in ("queued","running","awaiting_approval","succeeded","failed","cancelled","budget_exhausted") %}<option value="{{s}}">{{t("copilot.run_status."~s)}}</option>{% endfor %}</select></label>
+          <label>{{"نوع" if fa else "Type"}}<select id="cp-kind" class="input"><option value="">{{"همه" if fa else "Any"}}</option>
+            <option value="chat">{{"گفت‌وگو" if fa else "Chat"}}</option><option value="plan">{{"کار آماده" if fa else "Ready-made task"}}</option><option value="brief">{{"گزارش" if fa else "Report"}}</option></select></label>
+          <label>{{"زمان شروع" if fa else "Started"}}<select id="cp-age" class="input"><option value="">{{t("desk.any_date")}}</option>{% for n in (1,7,30,90) %}<option value="{{n}}">{{t.num(n)~' روز اخیر' if fa else 'Past '~n~(' days' if n>1 else ' day')}}</option>{% endfor %}</select></label>
+          <label>{{"با کدام محصول" if fa else "With which product"}}<select id="cp-product" class="input"></select></label>
+          <label class="check"><input id="cp-has-tools" type="checkbox">{{"فقط کارهای انجام‌شده با ابزار" if fa else "Only where tools were used"}}</label>
+          <label class="check"><input id="cp-mine" type="checkbox">{{"فقط گفت‌وگوهای من" if fa else "Only mine"}}</label>
+        </div>
+        <button type="button" id="cp-clear" class="btn sm secondary">{{"حذف فیلترها" if fa else "Reset filters"}}</button>
+        <div class="studio-view"><input class="input" id="cp-view-name" maxlength="40" dir="auto" aria-label="{{'نام فیلتر' if fa else 'Filter name'}}" placeholder="{{'نام فیلتر' if fa else 'Filter name'}}"><button type="button" class="btn sm secondary" id="cp-save-view">{{'ذخیرهٔ فیلتر' if fa else 'Save filter'}}</button></div>
+      </details>
+      <div id="cp-views"></div>
+      <div id="cp-runs"></div>
+      <button type="button" class="btn sm secondary" id="cp-more" hidden>{{'قدیمی‌ترها' if fa else 'Older'}}</button>
+      <p class="faint" id="cp-no-runs" hidden>{{ t('copilot.no_runs') }}</p>
+      <p class="faint" id="cp-no-results" hidden>{{'گفت‌وگویی پیدا نشد.' if fa else 'No matching conversations.'}}</p>
+      <nav class="studio-help" aria-label="{{t('guide.nav')}}">
+        <a href="/guide?lang={{lang}}">{{icon('page')}} {{t('guide.nav')}}</a>
+        <a href="/static/reference/index.html?product=core&amp;lang={{lang}}&amp;section=workflows" target="_blank" rel="noopener">{{icon('link')}} {{'راهنمای کارهای آماده' if fa else 'Guide to ready-made tasks'}}</a>
+      </nav>
+    </aside>
+    <section id="cp-chat" aria-label="{{'گفت‌وگو' if fa else 'Conversation'}}">
+      <div id="cp-thread">
+        <section id="cp-empty">
+          <img width="66" height="66" src="/static/img/resana-mark-animated.svg" alt="">
+          <h2>{{t('guide.task')}}</h2>
+          <p>{{t('guide.edit')}}</p>
+          <div class="studio-suggestions">
+            {% for key,mark in [('pipeline','kanban'),('roles','case'),('market','search'),('interview','team'),('welcome','date')] %}
+            <button type="button" data-suggestion="{{key}}" title="{{t('guide.'~key~'_prompt')}}">{{icon(mark)}}{{t('guide.'~key)}}<small hidden>{{t('guide.'~key~'_prompt')}}</small></button>
+            {% endfor %}
+          </div>
+        </section>
+        <section id="cp-workflow" hidden>
+          <div class="studio-logos"></div>
+          <h2></h2>
+          <p>{{ 'اطلاعات را نگاه کنید و «شروع» را بزنید.' if fa else 'Check the details, then press Start.' }}</p>
+          <button class="studio-jump" type="button" id="cp-view-plan">{{icon('list')}}{{ 'دیدن مرحله‌ها در نقشهٔ کار' if fa else 'See the steps on the work map' }}</button>
+        </section>
+        <article id="cp-run" hidden>
+          <header class="studio-run-header">
+            <div><h2 id="cp-run-title" dir="auto"></h2><div class="row" id="cp-run-meta" aria-live="polite"></div></div>
+            <div class="studio-acts">
+              <button type="button" class="studio-act" id="cp-rename-open">{{'تغییر نام' if fa else 'Rename'}}</button>
+              <button type="button" class="studio-act" id="cp-download">{{'دریافت' if fa else 'Download'}}</button>
+              <button class="btn sm secondary" type="button" id="cp-cancel" hidden>{{ t('copilot.cancel') }}</button>
+            </div>
+          </header>
+          <form id="cp-rename" class="studio-view" hidden><input class="input" name="title" maxlength="120" dir="auto" aria-label="{{'نام گفت‌وگو' if fa else 'Conversation name'}}"><button class="btn sm" type="submit" data-keep>{{t('common.save')}}</button></form>
+          <div id="cp-messages" role="log" aria-live="polite"></div>
+          <p class="alert info" id="cp-run-reason" hidden></p>
+          <section id="cp-recovery" aria-labelledby="cp-recovery-title" hidden></section>
+          <div class="alert info" id="cp-invite-result" role="status" hidden></div>
+          <section id="cp-evidence" hidden></section>
+          <details id="cp-sources" hidden></details>
+          <section id="cp-brief" hidden>
+            <h3>{{icon('ai')}} {{t('copilot.report')}}</h3>
+            <p dir="auto" class="cp-text" id="cp-answer"></p>
+            <nav id="cp-priorities" aria-label="{{'مرور پیشنهادهای دستیار' if fa else 'Review the suggested checks'}}" hidden></nav>
+            <div class="row"><a class="btn sm" id="cp-reserve" hidden>{{icon('date')}} {{t('copilot.book')}}</a>
+            <a class="btn sm" id="cp-calendar" hidden>{{icon('date')}} {{'تقویم من' if fa else 'My calendar'}}</a>
+            <button class="btn sm secondary" type="button" id="cp-export">{{icon('download')}} {{t('copilot.save_report')}}</button></div>
+          </section>
+          <button class="btn sm secondary" type="button" id="cp-draft" hidden>{{icon('list')}}{{'شروع دوبارهٔ این کار' if fa else 'Do this task again'}}</button>
+        </article>
+        <section id="cp-approvals-wrap" class="cp-approvals-wrap" hidden>
+          <h2>{{ t('copilot.approvals') }}</h2>
+          <div class="stack" id="cp-approvals"></div>
+        </section>
+      </div>
+      <form id="cp-start">
+        <div class="studio-controls">
+          <label>{{ t('copilot.agent') }}<select class="input" id="cp-agent" required></select></label>
+          <label>{{ t('copilot.playbook') }}<select class="input" id="cp-playbook"></select></label>
+        </div>
+        <label id="cp-saved" hidden>{{ 'دستورهای آماده' if fa else 'Saved prompts' }}<select class="input"></select></label>
+        <div id="cp-inputs"></div>
+        <p class="faint" id="cp-inputs-hint" hidden>{{ t('copilot.inputs_hint') }}</p>
+        <div id="cp-message-field">
+          <label class="sr-only" for="cp-message">{{ t('copilot.message') }}</label>
+          <textarea dir="auto" id="cp-message" rows="3" placeholder="{{t('copilot.message')}}" maxlength="20000"></textarea>
+        </div>
+        <div class="studio-send">
+          <small>{{icon('shield')}} {{t('guide.guard')}}</small>
+          <button class="btn" type="submit" id="cp-start-button" data-keep>
+            {{ t('copilot.start') }} <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+        </div>
+      </form>
+      <form id="cp-follow-up" hidden>
+        <label class="sr-only" for="cp-follow-text">{{ t('copilot.follow_up') }}</label>
+        <textarea rows="2" id="cp-follow-text" dir="auto" placeholder="{{ t('copilot.follow_up') }}" maxlength="20000"></textarea>
+        <button class="btn sm" type="submit" data-keep>{{ t('copilot.send') }}</button>
+      </form>
+    </section>
+    <aside id="cp-canvas" aria-labelledby="cp-canvas-title">
+      <h2 id="cp-canvas-title" class="studio-label">{{icon('grid')}}{{'نقشهٔ کار' if fa else 'Execution canvas'}}<span id="cp-live" role="status"></span></h2>
+      <section id="cp-team" hidden></section>
+      <section id="cp-plan">
+        <h3 class="studio-agent">{{icon('ai')}}<span id="cp-agent-name"></span></h3>
+        <p id="cp-agent-about"></p>
+        <div id="cp-preview"></div>
+        <div id="cp-instructions">
+          <h3>{{icon('list')}}{{'چطور کار می‌کند' if fa else 'How it works'}}</h3>
+          <p>{{ t('copilot.lead') }}</p>
+          <p>{{t('copilot.message_hint')}}</p>
+        </div>
+      </section>
+      <section id="cp-trace" hidden>
+        <dl id="cp-usage"></dl>
+        <div class="studio-trace-bar">
+          <h3>{{t('copilot.timeline')}} <span id="cp-count"></span></h3>
+          <button type="button" class="btn sm secondary" id="cp-filter" aria-pressed="false" aria-controls="cp-steps">{{'فقط داده‌ها' if fa else 'Data only'}}</button>
+        </div>
+        <ol class="cp-steps" id="cp-steps"></ol>
+        <p class="faint" id="cp-no-tools" hidden>{{'هنوز نتیجه‌ای نرسیده است.' if fa else 'No results yet.'}}</p>
+      </section>
+    </aside>
+  </div>
+</div>
+<script type="application/json" id="copilot-config">{{ config|tojson }}</script>
+<script defer src="/static/studio-rich.js"></script>
+<script defer src="/static/studio-compose.js"></script>
+<script defer src="/static/studio-widgets.js"></script>
+<script defer src="/static/studio-team.js"></script>
+<script src="/static/copilot.js" defer></script>
+{% endblock %}
