@@ -1,0 +1,141 @@
+{% extends "orgs/layout.html" %}
+{% from "_macros.html" import csrf_field, alerts, status_badge, icon, sign %}
+{% block title %}{{t('hire.inbox')}}{% endblock %}
+{% block panel %}
+<div class="with-art"><div>
+<div class="panel-head"><div><div class="org-eyebrow">{{icon("kanban")}} {{org.name}} · {{t.num(jobs|length)}} {{t("nav.jobs")}}</div><h1>{{t('hire.inbox')}}</h1></div><a class="btn secondary" href="/copilot?org={{org.id}}&amp;playbook=pipeline_insights&amp;days={{days or 30}}">{{icon("ai")}} {{t('guide.pipeline')}}</a></div>
+</div>
+{% from "_section_art.html" import artwork %}
+{{artwork([
+  ('board', 'موقعیت‌ها' if lang=='fa' else 'Roles', '#role-list'),
+  ('approval', 'بررسی' if lang=='fa' else 'Check risks', '/copilot?org='~org.id~'&playbook=pipeline_snapshot&guidance=risks&lang='~lang),
+  ('inbox', 'پیگیری' if lang=='fa' else 'Follow-ups', '/orgs/'~org.id~'/follow-ups')
+], t)}}
+</div>
+{{alerts(error=error)}}
+{% if not org.verified_at %}
+{% set fa = lang == 'fa' %}
+<section class="card"{% if not current %} id="role-list"{% endif %}><h2 class="signed">{{sign('flow')}}{{'تا اولین آگهی، سه قدم' if fa else 'Three steps to your first job post'}}</h2><p class="section-sub">{{t('hire.verify')}}</p>
+<ol class="hire-steps">
+<li>{{sign('shield')}}<span><strong>{{'شرکت را تأیید کنید' if fa else 'Have your company checked'}}</strong><small>{{'شناسهٔ ملی شرکت و آگهی تأسیس را بفرستید؛ همکاران رسانا نتیجه را خبر می‌دهند.' if fa else 'Send the national ID and the registration notice; Resana’s team tells you the result.'}}</small></span><a class="btn" href="/orgs/{{org.id}}/verification">{{'شروع بررسی' if fa else 'Start the check'}}</a></li>
+<li>{{sign('team')}}<span><strong>{{'همکاران جذب را دعوت کنید' if fa else 'Invite your hiring team'}}</strong><small>{{'کارشناس جذب آگهی و مرحله‌ها را پیش می‌برد و مدیر استخدام متقاضی‌ها را می‌بیند. لازم نیست منتظر تأیید شرکت بمانید.' if fa else 'A recruiter handles the job and its stages; a hiring manager sees the applicants. You need not wait for the check.'}}</small></span><a class="btn secondary" href="/orgs/{{org.id}}/members">{{'دعوت همکار' if fa else 'Invite a colleague'}}</a></li>
+<li>{{sign('horn')}}<span><strong>{{'آگهی را بنویسید و منتشر کنید' if fa else 'Write and publish the job'}}</strong><small>{{'پس از تأیید، فرم آگهی همین‌جا باز می‌شود و هوش مصنوعی پیش‌نویس متن را پیشنهاد می‌دهد.' if fa else 'After the check the form opens right here, and AI offers a first draft of the text.'}}</small></span><span></span></li>
+</ol></section>
+{% else %}
+<details class="card new-job"{% if not current %} id="role-list"{% endif %} {{'open' if not jobs or error or edit}}>
+<summary>{{t('hire.edit' if edit else 'hire.new')}} <span class="plus"></span></summary>
+<form method="post" action="/orgs/{{org.id}}/jobs" class="stack mt" id="vacancy">
+ {{csrf_field(csrf)}}
+ {% if edit %}<input type="hidden" name="editing" value="{{current.id}}"><input type="hidden" name="revision" value="{{form.revision}}">{% endif %}
+ <div class="grid-2"><label>{{t('hire.position')}}<input class="input" name="title" value="{{form.title}}" minlength="3" maxlength="200" required></label>
+ <label>{{t('market.city')}}<input class="input" name="city" value="{{form.city}}" maxlength="80"></label>
+ <label>{{t('market.work_mode')}}<select class="input" name="mode">{% for mode in ['hybrid','onsite','remote'] %}<option value="{{mode}}" {{'selected' if form.mode==mode}}>{{t('market.mode.'~mode)}}</option>{% endfor %}</select></label>
+ <label>{{t('hire.skills')}}<input class="input" name="skills" value="{{form.skills}}" maxlength="500"></label>
+ <label>{{t('hire.low')}}<input class="input" inputmode="numeric" name="minimum" value="{{form.minimum}}" maxlength="16"></label>
+ <label>{{t('hire.high')}}<input class="input" inputmode="numeric" name="maximum" value="{{form.maximum}}" maxlength="16"></label></div>
+ <label>{{t('hire.describe')}}<textarea class="input" rows="6" name="description" minlength="30" maxlength="20000" required>{{form.description}}</textarea></label>
+ <section class="kit">
+  <div class="row spread"><h3>{{icon('page')}} {{t("hire.screen")}}</h3>
+   <button type="button" id="prepare-kit" class="btn secondary sm">{{icon("ai")}} {{t("hire.prepare")}}</button>
+  </div>
+  <label for="screening" class="muted">{{t("hire.screen_hint")}}</label>
+  <textarea class="input" rows="3" name="screening" id="screening" maxlength="1510" dir="auto">{{form.screening or ''}}</textarea>
+  <label class="check"><input type="checkbox" name="require_answers" value="yes" {{'checked' if form.require_answers=='yes'}}>{{t('hire.require')}}</label>
+  <div role="status" id="kit-status"></div>
+  <section id="kit-results" hidden>
+   <p class="muted">{{t('hire.kit_private')}}</p>
+   <p id="kit-review" dir="auto"></p>
+   <div id="kit-list"></div>
+   <button id="kit-download" type="button" class="btn sm secondary">{{icon("download")}} {{t('hire.export_kit')}}</button>
+  </section>
+  <template id="kit-entry"><article><strong dir="auto"></strong><dl><dt>{{t('hire.probe')}}</dt><dd dir="auto"></dd><dt>{{t('hire.evidence')}}</dt><dd dir="auto"></dd></dl>
+    <button type="button" class="btn sm secondary">{{t('hire.add_question')}}</button></article></template>
+ </section>
+ <div class="row spread"><button type="button" class="btn secondary" id="draft" data-path="/orgs/{{org.id}}/draft?lang={{lang}}" data-error="{{t('hire.ai_error')}}" data-wait="{{t('hire.wait')}}">{{t('hire.draft')}}</button>{% if edit %}<a href="?job={{current.id}}">{{t('hire.cancel')}}</a>{% endif %}<button type="submit" class="btn flow">{{t('common.save' if edit else 'hire.publish')}}</button></div>
+ <div id="proposal" aria-live="polite" hidden><p class="muted"></p><blockquote class="prose"></blockquote><button type="button" class="btn secondary" hidden>{{t('hire.use')}}</button></div>
+</form>
+</details>
+{% endif %}
+{% if current %}
+<div class="row" id="role-list"><label class="grow"><select class="input" id="pick-job" aria-label="{{t('hire.position')}}">{% for job in jobs %}<option value="{{job.id}}" {{'selected' if job.id==current.id}}>{{job.title}} · {{t('status.'~job.status)}}</option>{% endfor %}</select></label>
+<a class="btn secondary sm" id="build-pipeline" href="/orgs/{{org.id}}/jobs/{{current.id}}/pipeline">{{icon("kanban")}} {{t("plan.title")}} · {{t.num(current.review_plan.get('steps',[])|length)}}</a>
+{% if current.status!='paused' %}<a href="/jobs/{{current.id}}">{{t('hire.ad')}} ↗</a>{% endif %}
+{% if current.status!='closed' %}{% if not edit %}<a href="?job={{current.id}}&amp;edit=true" class="btn sm secondary">{{t('hire.edit')}}</a>{% endif %}{% for action in ['paused' if current.status=='published' else 'published','closed'] %}
+<form method="post" action="/orgs/{{org.id}}/jobs/{{current.id}}" {% if action=='closed' %}data-confirm="{{t('hire.confirm')}}"{% endif %}>{{csrf_field(csrf)}}<input type="hidden" name="stage" value="{{action}}"><button type="submit" class="btn sm secondary">{{t('hire.'~action)}}</button></form>{% endfor %}{% endif %}</div>
+{% include "orgs/_broadcast.html" %}
+{% if published %}<p role="status">{{t('plan.saved')}}</p>{% endif %}
+{% if days %}<div class="row">{{t('desk.range')}} · {{t.num(days)}} {{t('desk.days')}} <a href="?job={{current.id}}">{{t('desk.any_date')}}</a></div>{% endif %}
+<div class="funnel">{% for step in ['submitted','viewed','in_review','interview','offer','hired','rejected'] if step!='viewed' or applicants|selectattr('0.status','equalto','viewed')|list %}
+<button type="button" data-filter="{{step}}" data-caption="{{t('status.'~step)}}" aria-pressed="false"><b>{{t.num(applicants|selectattr('0.status','equalto',step)|list|length)}}</b>{{t('status.'~step)}}</button>
+{% endfor %}</div>
+<div class="controls"><h2>{{icon('team')}} {{t('hire.applicants')}} <span id="found" aria-live="polite">{{t.num(applicants|length)}}</span></h2>
+<select id="sort-apps" class="input" aria-label="{{t('desk.sort')}}">{% for key in ['newest','oldest','waiting','name'] %}<option value="{{key}}">{{t('desk.'~key)}}</option>{% endfor %}</select>
+<button type="button" class="btn sm secondary" id="review" aria-pressed="false">{{icon('history')}} {{t('desk.action')}}</button>
+<input class="input find" type="search" id="find" placeholder="{{t('hire.find')}}" aria-label="{{t('hire.find')}}"></div>
+{% include "orgs/_refine.html" %}
+<div class="applicants">
+{% for a,url in applicants %}
+{% set check=namespace(pending=false) %}
+{% for item in current.review_plan.get('steps',[]) %}
+ {% if item.rule=='required' and can_verify(item.phase,a.status) and loop.index0 not in checklists[a.id] %}{% set check.pending=true %}{% endif %}
+{% endfor %}
+<details {{ "open" if a.id==expanded }} class="candidate"
+ data-cv="{{'yes' if url else 'no'}}" data-answers="{{'yes' if a.answers else 'no'}}"
+ data-letter="{{'yes' if a.cover_letter else 'no'}}" data-pending="{{'yes' if check.pending else 'no'}}"
+ data-links="{% for invite in invitations.get(a.id,[]) %}{{invite.product}}/{{invite.reply or ('opened' if invite.opened_at else 'pending')}} {% endfor %}" id="record-{{a.id}}" data-index="{{loop.index0}}" data-age="{{age[a.id]}}" data-status="{{a.status}}" data-name="{{a.applicant.name}} {{a.applicant.emails|join(' ')}}">
+<summary><span class="avatar av-{{loop.index0%8}}">{{a.applicant.name|initial}}</span><strong dir="auto">{{a.applicant.name}}</strong>
+<small>{{icon("history")}} {{t.num(age[a.id])}} {{t('desk.age')}}</small>{{status_badge(a.status,t)}}<span class="plus"></span></summary>
+<div class="stack">
+<div class="record-body"><div class="record-context">
+<div class="row"><bdi>{{a.applicant.emails|join(', ')}}</bdi><bdi>{{a.applicant.phones|join(', ')}}</bdi>{% if url %}<a class="resume" href="{{url}}">{{icon("page")}} {{t("account.resume")}}</a>{% endif %}</div>
+{% if a.cover_letter %}<p dir="auto">{{a.cover_letter}}</p>{% endif %}
+{% for item in a.answers %}<p>{{item.question}} · {{item.answer}}</p>{% endfor %}
+{% if a.status in ('interview','offer','hired') %}
+<nav class="row phase-links" aria-label="{{t('guide.related')}}">{% for p in products if p.id in installed and p.id in (['vaght','tavan','sohbat'] if a.status=='interview' else ['kadr','tik','shafaf'] if a.status=='offer' else ['pazira']) %}
+<a href="{{p.app_url.rstrip('/')~('/'~lang~'/offers' if p.id=='kadr' else '') if p.app_url and p.app_url.startswith('https://') else '/products/'~p.id}}"><img src="/static/img/{{p.id}}-icon.svg" width="25" height="25" alt="">{{t('suite.'~p.id) if p.app_url and p.app_url.startswith('https://') else t('guide.nav')~' · '~(p.name_fa if lang=='fa' else p.name_en)}} ↗</a>
+{% endfor %}</nav>{% endif %}
+</div><div class="timeline"><b>{{icon("history")}} {{t("desk.timeline")}}</b>{% for item in a.timeline %}<span>{{t('status.'~item.status)}} · {{t.datetime(item.at|fromiso,user.timezone)}}</span>{% endfor %}</div></div>
+{% include 'orgs/_checklist.html' %}
+{% if a.status in invite_statuses and org.verified_at %}
+{% set choices = invite_origins.keys()|select('in',installed)|list %}
+{% if invitations.get(a.id) or choices %}
+<section class="invite-set" id="next-{{a.id}}">
+ <div class="row spread"><h3>{{icon("link")}} {{t("next.title")}}</h3><a href="/orgs/{{org.id}}/follow-ups">{{t("queue.title")}} ↗</a></div>
+ {% if invite_error and expanded==a.id %}<p role="alert">{{t('next.invalid')}}</p>{% endif %}
+ {% for task in invitations.get(a.id,[]) %}
+ <div class="invite-line">
+  <img width="32" height="32" src="/static/img/{{task.product}}-icon.svg" alt="">
+  <div class="grow"><strong>{{t('next.'~task.product)}}</strong>
+    <div>{{t('next.'~(task.reply or ('opened' if task.opened_at else 'pending')))}} · {{t('next.until')}} {{t.datetime(task.expires_at,user.timezone)}}</div></div>
+  <form method="post" action="/orgs/{{org.id}}/applications/{{a.id}}/invitations" data-confirm="{{t('next.confirm')}}">
+   {{csrf_field(csrf)}}<input type="hidden" name="product" value="{{task.product}}"><button type="submit" class="btn sm secondary" name="remove" value="{{task.id}}">{{t('next.remove')}}</button>
+  </form>
+ </div>
+ {% endfor %}
+ {% set used=invitations.get(a.id,[])|map(attribute="product")|list %}
+ {% if choices|reject('in',used)|list %}
+ <details class="invite-edit" {{ "open" if invite_error and expanded==a.id }}>
+  <summary>{{t("next.add")}} <span class="plus"></span></summary>
+  <p>{{t("next.how")}}</p>
+  <form class="invite-compose" action="/orgs/{{org.id}}/applications/{{a.id}}/invitations" method="post" autocomplete="off">
+   {{csrf_field(csrf)}}
+   <label>{{t('next.task')}}<select class="input" name="product">{% for p in choices if p not in used %}<option value="{{p}}">{{t("next."~p)}}</option>{% endfor %}</select></label>
+   <label>{{t("next.days")}}<select class="input" name="days">{% for n in [1,3,7,14] %}<option value="{{n}}" {{'selected' if n==7}}>{{t.num(n)}}</option>{% endfor %}</select></label>
+   <label>{{t("next.link")}}<input name="link" dir="ltr" class="input" placeholder="https://…" type="url" maxlength="450" required spellcheck="false" autocomplete="off"></label>
+   <button class="btn sm" type="submit">{{t("next.share")}}</button>
+  </form>
+ </details>
+ {% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% if a.status not in ('hired','rejected') %}
+<form class="row" method="post" action="/orgs/{{org.id}}/jobs/{{current.id}}" data-final="{{t('hire.final')}}">
+{{csrf_field(csrf)}}<input type="hidden" name="application" value="{{a.id}}">
+<select class="input grow" name="stage" aria-label="{{t('hire.stage')}}" required><option value="">{{t('hire.stage')}}</option>{% for s in stages if s!=a.status %}<option value="{{s}}">{{t('status.'~s)}}</option>{% endfor %}</select>
+<button type="submit" class="btn sm">{{t('common.save')}}</button></form>{% endif %}
+</div></details>
+{% endfor %}
+<p class="muted" id="nothing" {% if applicants %}hidden{% endif %}>{{t('hire.empty')}}</p></div>
+{% endif %}
+{% endblock %}
