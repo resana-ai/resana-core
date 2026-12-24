@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Architecture explorer · Resana</title>
+<style>
+:root{color-scheme:dark;--line:#2e3032;--mid:#b5b8bb;--white:#f4f5f6;--bg:#090a0b;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--white)}
+*{box-sizing:border-box}
+body,figure,h1,h2,h3,p,dl,dd{margin:0}
+body{max-width:1536px;margin:auto;padding:0 clamp(16px,4vw,64px) 64px}
+a{color:inherit;text-underline-offset:.24em}
+header,header nav,.tools,.toolbar,.links,.step,.options{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.toolbar{justify-content:space-between}
+header{min-height:74px;border-bottom:1px solid var(--line);padding:16px 0}
+header a,.links a,.toolbar a,button,.step{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:.875rem;text-decoration:none}
+header a,.links a,.toolbar a{min-height:36px;color:var(--mid)}
+a:hover,button:hover{color:white}
+header nav{gap:22px}
+svg.ui{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button,select,input{border:1px solid #3e4144;background:#121416;min-height:42px;font-family:inherit;color:inherit;border-radius:8px;padding:8px 13px}
+button,select{cursor:pointer}
+button:hover{border-color:#8b8e91;background:#1c1e20}
+:focus-visible{outline:2px solid white;outline-offset:4px}
+a:focus-visible{text-decoration:underline}
+h1,h2,h3,dd{letter-spacing:-.035em;line-height:1.17}
+h1{font-size:clamp(1.85rem,3vw,2.65rem)}
+h2{font-size:clamp(1.5rem,2vw,2.1rem)}
+h3{font-size:1.35rem}
+p,small{color:var(--mid)}
+.eyebrow{display:block;font:600 .72rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;margin-bottom:11px;color:#b8bbbe}
+.toolbar{padding:36px 0 26px;gap:22px}
+.toolbar p{margin-top:8px;max-width:73ch;font-size:.95rem}
+.tools{gap:6px}
+.tools button[aria-pressed=true]{background:var(--white);color:#111}
+figure{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(300px,1fr);align-items:stretch;border-block:1px solid var(--line)}
+#map{display:grid;align-content:center;min-width:0;padding:16px 0}
+#map>svg{width:100%;height:auto;display:block}
+#map .service{cursor:pointer}
+#map .service[aria-pressed=true]>path{fill:#292d30;stroke:#fff;stroke-width:3.5px}
+#map .service:focus-visible>path{stroke:#fff;stroke-width:5px;stroke-dasharray:7 4}
+#map [id^=route-].quiet>path,#map [id^=route-].quiet>polygon{opacity:.37}
+#map [id^=route-].quiet>text{fill:#979ba1}
+#compact{display:none}
+#compact svg{width:20px;height:20px;display:block}
+#compact button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;font-weight:550;font-size:.83rem;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+#compact button[aria-pressed=true]{border-color:var(--white);background:#2e3134}
+#compact button[data-near]{border-color:#82878c}
+#map [id^=route-].lit>path{stroke:#fff;stroke-width:3}
+#map [id^=route-].lit>text{fill:#fff;font-weight:700}
+#map .service[data-near]>path{stroke:#dbdcdf;stroke-width:2.3}
+figcaption{border-inline-start:1px solid var(--line);padding:28px 0 28px clamp(18px,2.1vw,36px)}
+figcaption select{font-size:1rem;max-width:100%;width:100%;margin-bottom:22px}
+#detail p{font-size:.94rem;line-height:1.55;margin-top:10px}
+#neighbors{margin-top:18px}
+.step{display:flex;flex-wrap:nowrap;gap:12px;border-top:1px solid var(--line);padding:13px 2px;justify-content:space-between;line-height:1.4}
+.step strong{display:block;font-weight:550}
+.step small{font-size:.78rem;display:block;margin-top:4px}
+.step:hover{background:#141618}
+.links{gap:20px;margin:12px 0 28px}
+#sizing{padding-top:4px}
+#sizing .toolbar{padding-block:28px 20px;align-items:flex-end}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-block:1px solid var(--line);padding:17px 0 20px}
+dt{font-size:.83rem;color:var(--mid)}
+dd{font-size:clamp(1.15rem,2.2vw,2.1rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:6px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:12px clamp(4px,1.2vw,18px) 12px 0}
+th{font-weight:500}
+thead th{color:var(--mid);font-size:.8rem}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+th code{display:block;font-size:.8rem;color:var(--mid);font-weight:400;letter-spacing:normal}
+input{width:95px;font-size:1rem;padding-inline:9px;text-align:center}
+input:invalid{border-style:dashed;border-color:white}
+#note{margin:16px 0;font-size:.91rem;max-width:86ch}
+#sizing .links{margin:16px 0}
+[hidden]{display:none!important}
+noscript p{padding:24px 0}
+@media (prefers-reduced-motion:no-preference){.service>path,#map [id^=route-],button,a{transition:stroke-width .16s,opacity .16s,background .16s,fill .16s}}
+@media(max-width:1080px){
+ figure{grid-template-columns:1fr}
+ figcaption{border-inline-start:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px 0}
+ #neighbors{margin:0}
+ .step:first-child{border:none;padding-top:4px}
+}
+@media(max-width:790px){
+ #map{display:none}
+ #compact{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(88px,auto));padding:12px 0}
+ #compact button{padding:9px 5px}
+ .options{gap:8px}
+ .options button{padding:8px 9px;font-size:.81rem}
+}
+@media(max-width:700px){
+ body{padding-bottom:32px}
+ header,header nav,.links{gap:14px}
+ header{padding-block:10px;min-height:56px}
+ header a,.links a,.toolbar a{font-size:.81rem;min-height:40px}
+ .toolbar{padding:24px 0 15px;gap:16px}
+ .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+ .tools button{font-size:.84rem;padding:7px 5px;gap:6px;justify-content:center}
+ .tools button svg{width:16px}
+ #map{padding:5px 0}
+ figcaption{display:block;padding:14px 0}
+ figcaption select{margin-bottom:16px}
+ #neighbors{margin-top:18px}
+ #neighbors .step{border-top:1px solid var(--line);padding:12px 1px}
+ .links{margin-block:9px;gap:14px}
+ table,tbody{display:block}
+ thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(100%)}
+ tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;gap:5px}
+ th,td{padding:2px 0;border:0;font-size:.9rem;overflow-wrap:anywhere}
+ th[scope=row]{grid-column:1/-1}
+ td::before{content:attr(data-label);display:block;font-size:.76rem;color:var(--mid)}
+ td:last-child{text-align:right;grid-column:2;grid-row:2/4}
+ input{width:88px;margin-top:4px}
+ dt{font-size:.75rem}
+ dd{font-size:1.15rem}
+ #sizing .toolbar{padding-top:24px}
+}
+@media(max-width:790px){ #map:only-child{display:block} }
+@media(max-width:390px){.tools button{flex-direction:column;gap:2px}header{gap:4px}header nav{gap:16px}header a svg.ui{width:16px}#compact button{font-size:.75rem}dd{font-size:1.03rem;letter-spacing:-.04em}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <path id="i-book" d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/>
+ <path id="i-map" d="M3 3h6v6H3zM3 15h6v6H3zM15 9h6v6h-6zM9 6h3v12H9M12 12h3"/>
+ <path id="i-ai" d="M4 6h16a2 2 0 0 1 2 2v10H2V8q0-2 2-2ZM8 11v2m8-2v2M12 6V2H9"/>
+ <path id="i-safe" d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/>
+ <path id="i-arrow" d="M4 12h16m-6-6 6 6-6 6"/>
+ <path id="i-cube" d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7 5l9 5"/>
+ <path id="i-text" d="M5 2h10l4 4v16H5zM9 11h6m-6 5h6M14 2v5h5"/>
+ <path id="i-image" d="M3 3h18v18H3zM3 17l5-6 3 3 3-4 7 7M8 7h.1"/>
+ <path id="i-scale" d="M3 9V3h6M3 3l7 7M15 3h6v6M21 3l-7 7M21 15v6h-6m6 0-7-7M9 21H3v-6m0 6 7-7"/>
+ <path id="i-restore" d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+ <path id="i-code" d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/>
+</defs>
+</svg>
+<header>
+  <a href="../explore.html?lang=en"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Product guide</a>
+  <nav aria-label="Architecture">
+    <a href="#diagram"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg>Map</a>
+    <a href="#sizing"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cube"/></svg>Kubernetes</a>
+    <a href="render.md"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg>Source</a>
+  </nav>
+</header>
+<main>
+<section id="diagram" aria-labelledby="heading">
+  <div class="toolbar">
+    <div><h1 id="heading">Trace a request</h1><p>Select a component to follow its connections, or choose a starting point.</p></div>
+    <div class="tools" role="group" aria-label="Starting point" hidden>
+      <button data-start="client"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg>Product</button>
+      <button data-start="assistant"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ai"/></svg>Copilot</button>
+      <button data-start="review"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-safe"/></svg>Approval</button>
+    </div>
+  </div>
+  <figure>
+    <div id="map"></div>
+    <div id="compact" role="group" aria-label="Components" hidden></div>
+    <figcaption hidden>
+      <div>
+        <label class="eyebrow" for="service">Selected component</label>
+        <select id="service"></select>
+        <div id="detail" aria-live="polite" aria-atomic="true"><h3></h3><p></p><p></p></div>
+      </div>
+      <div id="neighbors"></div>
+    </figcaption>
+  </figure>
+  <div class="links">
+    <a href="../images/system-design.svg"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg>Full SVG</a>
+    <a href="../images/system-design.png"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg>PNG</a>
+    <a href="system.json"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg>System data</a>
+    <a href="../guide/en/agents.md"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ai"/></svg>AI workflow</a>
+  </div>
+</section>
+<section id="sizing" aria-labelledby="size-title" hidden>
+  <div class="toolbar">
+    <div>
+      <span class="eyebrow" id="chart"></span>
+      <h2 id="size-title">Plan Kubernetes requests</h2>
+      <p>Change the replica counts to estimate CPU and memory. These changes stay on this page.</p>
+    </div>
+    <div class="options">
+      <button id="ceiling"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg>Scaling ceiling</button>
+      <button id="reset"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-restore"/></svg>Restore defaults</button>
+    </div>
+  </div>
+  <dl aria-live="polite" aria-atomic="true">
+    <div><dt>Replicas</dt><dd id="replicas"></dd></div>
+    <div><dt>CPU cores</dt><dd id="cpu"></dd></div>
+    <div><dt>Memory in GiB</dt><dd id="memory"></dd></div>
+  </dl>
+  <p id="note"></p>
+  <table aria-label="Requests per replica">
+    <thead><tr><th>Workload and values key</th><th>Default</th><th>CPU each</th><th>Memory each</th><th>Autoscaling</th><th>Replicas to plan</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="links">
+    <a id="values"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-text"/></svg>Chart values</a>
+    <a href="../guide/en/deployment.md"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cube"/></svg>Deploy and recover</a>
+  </div>
+</section>
+<noscript><style>#map{display:block}figure{display:block}</style><p>Open the <a href="render.md">component and route table</a> or the <a href="../guide/en/deployment.md">Kubernetes guide</a>. Activate JavaScript for the interactive map and replica planner.</p></noscript>
+</main>
+<script type="application/json" id="architecture">{}</script>
+<script>
+"use strict";
+const find = selector => document.querySelector(selector);
+const data = JSON.parse(find('#architecture').textContent);
+const guidance = {
+  client:"Check the signed-in person and the active workspace before opening a record.",
+  api:"Review the endpoint, caller and permissions in the interface guide. Read the saved result before retrying a write.",
+  store:"Confirm the record through the owning API. A completed request can still have pending background work.",
+  assistant:"Ask about one specific record. Read its source and review the proposed action before agreeing to a change.",
+  gateway:"A tool needs the current person's permission and the correct product context. Check both when a tool is unavailable.",
+  model:"Only eligible models can handle a request. Keep provider keys on the server. A generated draft is still a draft.",
+  review:"Check the person, destination and proposed change. A request awaiting review has no final decision.",
+  work:"Compare the saved record with the processing result. Check the event or task ID before replaying the operation.",
+  connection:"Confirm the outcome at the destination. A request leaving a product alone cannot prove completion."
+};
+const select = find('#service');
+const local = key => Object.hasOwn(data.nodes,key);
+const services = Object.keys(data.nodes);
+const diagram = find('#map>svg');
+diagram.setAttribute("role","group");
+const connect = (tag, text, target) => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  target.append(el);
+  return el;
+};
+function activate(key, focus = false) {
+  if (!local(key)) key = "client";
+  const node = data.nodes[key];
+  select.value = key;
+  find('#detail h3').textContent = node.title;
+  const [facts, tip] = document.querySelectorAll('#detail p');
+  facts.textContent = node.lines.join(" · ");
+  tip.textContent = guidance[key];
+  for (const start of document.querySelectorAll('[data-start]')) {
+    start.setAttribute('aria-pressed',String(start.dataset.start === key));
+  }
+  const list = find('#neighbors');
+  list.replaceChildren();
+  const near = new Set();
+  for (const edge of data.edges) {
+    const line = document.getElementById('route-' + edge.from + '-' + edge.to);
+    const along = key === edge.from;
+    const chosen = along || key === edge.to;
+    line.classList.toggle('quiet',!chosen);
+    line.classList.toggle('lit',chosen);
+    if (!chosen) continue;
+    const other = along ? edge.to : edge.from;
+    near.add(other);
+    const link = connect('a','',list);
+    link.className = 'step';
+    link.href = '#component-' + other;
+    const span = connect('span','',link);
+    const direction = edge.return ? 'Both ways' : along ? 'To' : 'From';
+    connect('strong',direction + ' · ' + data.nodes[other].title,span);
+    connect('small',edge.label + (edge.optional ? ' · Conditional' : ''),span);
+    const arrow=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    arrow.setAttribute("class","ui");
+    arrow.setAttribute("viewBox","0 0 24 24");
+    arrow.setAttribute("aria-hidden","true");
+    const use=document.createElementNS(arrow.namespaceURI,"use");
+    use.setAttribute("href","#i-arrow");
+    arrow.appendChild(use);link.appendChild(arrow);
+  }
+  for (const k of services) {
+    const shape = document.getElementById('node-' + k);
+    shape.setAttribute("aria-pressed",String(k===key));
+    shape.toggleAttribute("data-near",near.has(k));
+    const mini = document.getElementById('compact-' + k);
+    mini.setAttribute("aria-pressed",String(k===key));
+    mini.toggleAttribute("data-near",near.has(k));
+  }
+  if (focus) select.focus({preventScroll:true});
+}
+function visit(key) {
+  if (location.hash === '#component-' + key) activate(key);
+  else location.hash = 'component-' + key;
+}
+function restore() {
+  const k = location.hash.slice(11);
+  if (!location.hash || location.hash.startsWith("#component-")) {
+    activate(k,find('#neighbors').contains(document.activeElement));
+  }
+}
+for (const key of services) {
+  const node = data.nodes[key];
+  const shape = document.getElementById('node-'+key);
+  shape.setAttribute('role','button');
+  shape.addEventListener('click',()=>visit(key));
+  shape.addEventListener('keydown',event=>{
+    if (event.key === 'Enter' || event.key === ' ') {event.preventDefault();visit(key)}
+  });
+  const mini = document.createElement('button');
+  mini.id='compact-'+key;
+  mini.style.gridColumn=String(node.at[0]+1);
+  mini.style.gridRow=String(node.at[1]+1);
+  const symbol=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  symbol.setAttribute('viewBox','0 0 24 24');
+  symbol.setAttribute('aria-hidden','true');
+  const icon=shape.querySelector(':scope > g').cloneNode(true);
+  icon.removeAttribute('transform');
+  symbol.appendChild(icon);
+  mini.appendChild(symbol);
+  connect('span',node.title,mini);
+  mini.addEventListener('click',()=>visit(key));
+  find('#compact').appendChild(mini);
+  select.add(new Option(node.title,key));
+}
+select.addEventListener('change',()=>visit(select.value));
+for (const button of document.querySelectorAll('[data-start]')) {
+  button.addEventListener('click',()=>visit(button.dataset.start));
+}
+window.addEventListener('hashchange',restore);
+document.title = data.name + ' · Architecture explorer';
+find('#heading').textContent = data.name + ' architecture';
+activate("client");
+find('figcaption').hidden = false;
+find('#compact').hidden = false;
+find('.tools').hidden = false;
+restore();
+find('#values').href = '../../deploy/helm/' + data.chart + '/values.yaml';
+find('#chart').textContent = 'Helm chart / ' + data.chart;
+const plan = [];
+const display = new Intl.NumberFormat("en-US",{maximumFractionDigits:6});
+const table = find('tbody');
+for (const [name,config] of Object.entries(data.workloads)) {
+  const row = table.insertRow();
+  const title = connect('th',name,row);
+  title.scope='row';
+  if (config.key !== name) connect('code',config.key,title);
+  const initial = config.enabled ? config.replicas : 0;
+  const fields = {"Default":config.enabled ? (config.replicas ?? 'Unspecified') : 'Off',
+    "CPU each":config.cpu,"Memory each":config.memory,"Autoscaling":config.scaling ? config.controller+" "+config.minimum+"–"+config.maximum:"Off"};
+  for (const [key,value] of Object.entries(fields)) {
+    const cell=row.insertCell();
+    cell.dataset.label=key;
+    cell.textContent=value ?? 'Unspecified';
+  }
+  const last = row.insertCell();
+  last.dataset.label = 'Replicas';
+  const input = document.createElement('input');
+  input.type = 'number';input.min = '0';input.step = '1';input.max = '9999';
+  input.inputMode = 'numeric';input.required=true;
+  input.setAttribute('aria-label',name+' replicas');
+  input.setAttribute('aria-describedby','note');
+  input.defaultValue=initial ?? '';
+  last.append(input);
+  const cpu=/^([0-9]+(?:\.[0-9]+)?)(m?)$/.exec(config.cpu);
+  const mem=/^([0-9]+(?:\.[0-9]+)?)(Mi|Gi)$/.exec(config.memory);
+  const milli=cpu ? Number(cpu[1])*(cpu[2]==='m'?1:1000) : NaN;
+  const mib=mem ? Number(mem[1])*(mem[2]==='Mi'?1:1024) : NaN;
+  const ceiling=config.enabled && config.scaling ? config.maximum : initial;
+  plan.push({input,milli,mib,ceiling});
+  input.addEventListener('input',calculate);
+}
+function calculate() {
+  let total=0, cpu=0, memory=0, invalid=false, missing=false;
+  for (const {input,milli,mib} of plan) {
+    const n=input.valueAsNumber;
+    const ok=input.validity.valid && Number.isSafeInteger(n);
+    input.setAttribute("aria-invalid",String(!ok));
+    if (!ok) {invalid=true;continue}
+    if (!n) continue;
+    if (![milli,mib].every(Number.isFinite)) missing=true;
+    total+=n;cpu+=milli*n;memory+=mib*n;
+  }
+  const fmt=n=>invalid || missing ? '—' : display.format(n);
+  find('#replicas').textContent=fmt(total);
+  find('#cpu').textContent=fmt(cpu/1000);
+  find('#memory').textContent=fmt(memory/1024);
+  find('#note').textContent=invalid
+    ? 'Enter a whole replica count from 0 to 9,999 for every row. Use 0 to leave out a workload.'
+    : missing ? 'An included workload has missing or unsupported resource requests. Check the chart before sizing.'
+    : 'A zero omits a workload. Scaling ceiling uses the chart maximum for each enabled autoscaler and the original counts elsewhere. Allow extra capacity for databases, rolling updates and cluster services.';
+}
+find('#ceiling').hidden=!plan.some(({input,ceiling})=>ceiling>Number(input.defaultValue));
+find('#ceiling').addEventListener('click',()=>{
+  for (const {input,ceiling} of plan) input.value=ceiling ?? '';
+  calculate();
+});
+find('#reset').addEventListener('click',()=>{
+  for (const {input} of plan) input.value=input.defaultValue;
+  calculate();
+});
+calculate();
+find('#sizing').hidden=false;
+if (location.hash==="#sizing") find('#sizing').scrollIntoView();
+</script>
+</body>
+</html>
