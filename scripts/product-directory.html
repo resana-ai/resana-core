@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Resana product guides</title>
+<link rel="icon" href="static/img/resana-mark.svg">
+<link rel="stylesheet" href="static/section-art.css">
+<style>
+@font-face{font-family:Sora;src:url('static/fonts/Sora-Latin.woff2');font-weight:100 800;font-display:swap}
+@font-face{font-family:Estedad;src:url('static/fonts/Estedad.woff2');font-weight:100 900;font-display:swap}
+{{styles|safe}}
+</style>
+</head>
+<body>
+{% macro label(en,fa) -%}
+<span lang="en" class="en">{{en}}</span><span lang="fa" class="fa">{{fa}}</span>
+{%- endmacro %}
+<a class="skip" href="#browse">{{label('Browse the directory','فهرست محصولات')}}</a>
+<header>
+ <div class="bar">
+  <a class="brand" href="#top"><img alt="" width="36" height="36" src="static/img/resana-mark.svg"><b>{{label("Resana","رسانا")}}</b></a>
+  <a href="#browse" class="inline nav-link">{{label("Products","محصولات")}}</a>
+  <a href="core-en.html#setup" class="inline nav-link" id="start">{{label("Install Core","نصب هسته")}}</a>
+  <div class="utilities">
+   <button class="icon" id="theme" aria-label="Theme">
+     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+   </button>
+   <button id="language">{{label("FA","EN")}}</button>
+  </div>
+ </div>
+</header>
+<main id="top" tabindex="-1">
+ <section class="spread">
+  <div class="lead">
+   <div class="eyebrow">{{label("Resana documentation","مستندات رسانا")}}</div>
+   <h1>{{label("What are you working on?","می‌خواهید چه کاری انجام دهید؟")}}</h1>
+   <p class="summary">{{label("Choose a starting point or search all 18 guides for a task, agent tool or API route.","برای شروع یکی از بخش‌های تصویر را انتخاب کنید یا در ۱۸ راهنما به دنبال یک کار، ابزار دستیار یا مسیر API بگردید.")}}</p>
+   <form role="search" id="searchbox">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="lookup" type="search" maxlength="144" dir="auto" autocomplete="off" spellcheck="false">
+    <button id="go">{{label("Search","جست‌وجو")}}</button>
+   </form>
+   <div class="suggestions">
+    <button data-example>{{label("Interview","مصاحبه")}}</button>
+    <button data-example>{{label("Salary","حقوق")}}</button>
+    <button data-example>{{label("Résumé","رزومه")}}</button>
+    <button data-example>Kubernetes</button>
+    <button data-example>OpenTofu</button>
+   </div>
+  </div>
+  <div class="visual" id="art">
+   <div class="plot" dir="ltr">
+    <svg class="iso-scene" viewBox="0 0 480 372" aria-hidden="true" data-iso="agent board cardfile meeting"></svg>
+    {% for part in ["agent","board","cardfile","meeting"] %}<button data-pin="{{part}}" data-index="{{loop.index0}}">{{loop.index}}</button>{% endfor %}
+   </div>
+   <div class="caption">{{label("Drag to rotate. Choose a number to filter the directory.","برای چرخش بکشید. با انتخاب شماره، فهرست را فیلتر کنید.")}}</div>
+  </div>
+ </section>
+ <section id="browse" aria-labelledby="subtitle">
+   <div id="groups" role="group"></div>
+   <div class="section-head">
+     <h2 id="subtitle">{{label("Product guides","راهنمای محصولات")}}</h2>
+     <span role="status" id="total"></span>
+     <button id="reset" hidden>{{label("Reset","پاک کردن")}}</button>
+   </div>
+   <div id="results-list"></div>
+   <button id="more" hidden>{{label("More results","نتایج بیشتر")}}</button>
+   <noscript>{% for product in directory %}<p><a href="{{product.id}}-fa.html">{{product.name.fa}}</a> · <a href="{{product.id}}-en.html">{{product.name.en}}</a></p>{% endfor %}</noscript>
+ </section>
+ <footer><span>{{label("Resana · Offline documentation","رسانا · راهنمای آفلاین")}}</span><a href="#top">{{label("Back to top","بالای صفحه")}} ↑</a></footer>
+</main>
+<script id="directory-data" type="application/json">{{directory|tojson}}</script>
+<script src="static/iso.js"></script>
+<script>{{script|safe}}</script>
+</body>
+</html>
