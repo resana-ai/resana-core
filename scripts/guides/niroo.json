@@ -1,0 +1,227 @@
+[
+  {
+    "id": "project-review",
+    "en": [
+      "Review a project with Copilot",
+      "On Home, open Hire Copilot. Your business must be linked to a Resana organization. A project review also requires an active hire.",
+      "Choose Review a hiring project and select its role. Open Preview in Copilot, verify the organization and start the review in Resana. For a business-wide view, choose Hiring activity and a date range.",
+      "The project review reads the selected hire’s summary. Hiring activity works before your first project. Opening a preview sends no message to candidates."
+    ],
+    "fa": [
+      "بررسی پروژه با دستیار",
+      "در صفحهٔ خانه (Home) دستیار استخدام را باز کنید. کسب‌وکار باید به یک سازمان در رسانا متصل باشد. برای بررسی یک پروژه، استخدام فعالی هم لازم است.",
+      "«بررسی پروژهٔ استخدام» را انتخاب و عنوان شغل را مشخص کنید. «مرور در دستیار» را بزنید، سازمان را بررسی کنید و در رسانا اجرا را شروع کنید. برای دیدن کل کسب‌وکار، آمار جذب و بازهٔ زمانی را انتخاب کنید.",
+      "بررسی پروژه خلاصهٔ همان استخدام را می‌خواند. آمار جذب پیش از ساخت اولین پروژه هم در دسترس است. باز کردن پیش‌نمایش پیامی به متقاضیان نمی‌فرستد."
+    ]
+  },
+  {
+    "id": "new-hire",
+    "en": [
+      "Describe a new hire",
+      "Choose New hire after creating a business. The owner or a delegate with Start hires permission can begin. A hire credit may be required.",
+      "Describe the role, shift and location in one sentence, such as two cashiers for mornings in Shiraz. Answer the remaining questions about hours, pay and headcount. Check What I understood and choose Review the ad.",
+      "Niroo saves a project you can reopen in Hires. When a credit is required, check Billing before continuing. Reviewing the ad lets you inspect it before publishing."
+    ],
+    "fa": [
+      "شروع پروژهٔ استخدام",
+      "پس از ساخت کسب‌وکار، New hire را بزنید. مالک یا نماینده‌ای با مجوز شروع استخدام می‌تواند پروژه بسازد. ممکن است به اعتبار استخدام نیاز داشته باشید.",
+      "شغل، شیفت و محل کار را در یک جمله بگویید، مثلاً «برای شیفت صبح در شیراز دو صندوق‌دار می‌خواهم». به سؤال‌های باقی‌مانده دربارهٔ ساعت، حقوق و تعداد نیرو پاسخ دهید. برداشت نیرو را بررسی کنید و Review the ad را بزنید.",
+      "پروژه ذخیره می‌شود و از بخش Hires می‌توانید به آن برگردید. اگر اعتبار لازم بود، پیش از ادامه بخش Billing را بررسی کنید. با مرور آگهی، متن را پیش از انتشار می‌بینید."
+    ]
+  },
+  {
+    "id": "work-plan",
+    "en": [
+      "Plan today’s hiring work",
+      "Open Home with access to an active project. The work plan uses the projects currently loaded on the dashboard.",
+      "Select the priority view to find pending approvals, shortlists, decisions and projects ending within 72 hours. Follow a row to the relevant screen. Mark it reviewed or copy the action counts for a teammate.",
+      "Review marks are local to the page. Restore or reload clears them. The copied summary contains action names and totals without project or applicant details."
+    ],
+    "fa": [
+      "برنامهٔ پیگیری امروز",
+      "در صفحهٔ Home برنامهٔ پیگیری را باز کنید. باید دست‌کم یک پروژهٔ فعال در دسترس شما باشد. برنامه از پروژه‌های بارگیری‌شدهٔ همین صفحه استفاده می‌کند.",
+      "نمای اولویت‌ها را انتخاب کنید تا تأییدهای معطل، فهرست‌های منتخب، تصمیم‌ها و پروژه‌هایی را ببینید که تا ۷۲ ساعت دیگر پایان می‌یابند. با انتخاب هر ردیف به بخش مربوط بروید. آن را بررسی‌شده علامت بزنید یا تعداد کارها را برای همکار خود کپی کنید.",
+      "علامت‌ها فقط در همین صفحه می‌مانند و با بازنشانی یا تازه‌سازی پاک می‌شوند. متن کپی‌شده فقط نام کارها و تعداد آن‌ها را دارد و جزئیات پروژه یا متقاضیان را شامل نمی‌شود."
+    ]
+  },
+  {
+    "id": "vacancy-budget",
+    "en": [
+      "Estimate monthly hiring costs",
+      "On Home, open Hiring budget and choose a project. Search by role, city, manager or project ID.",
+      "Enter monthly pay and benefits per person in toman. You can enter Persian or English digits and one decimal place. Change between Monthly and Annual to check the totals for unfilled seats.",
+      "The estimate stays on this page. Check market pay uses available salary data. To submit a budget for every seat, open Plan all seats for this project and verify all amounts there."
+    ],
+    "fa": [
+      "برآورد هزینهٔ استخدام",
+      "در صفحهٔ اصلی، بخش بودجه استخدام را باز و پروژه را انتخاب کنید. جست‌وجو با عنوان شغل، شهر، مدیر یا شناسهٔ پروژه ممکن است.",
+      "حقوق و مزایای ماهانهٔ هر نفر را به تومان با رقم‌های فارسی یا انگلیسی و حداکثر یک رقم اعشار وارد کنید. با تغییر دوره به ماهانه یا سالانه هزینهٔ ظرفیت خالی را ببینید.",
+      "این برآورد در همین صفحه می‌ماند. بررسی حقوق بازار به داده‌های موجود وابسته است. برای درخواست بودجهٔ کل ظرفیت، «برنامه‌ریزی کل ظرفیت این پروژه» را باز و مبلغ‌ها را بررسی کنید."
+    ]
+  },
+  {
+    "id": "staffing",
+    "en": [
+      "Inspect shift coverage",
+      "Open Workforce planning as the business owner or a delegate with Project permission. You can use Ctrl+K or ⌘K to find it.",
+      "Select the branch, shift and date, then Apply. Choose Approved seats to read the budget and Active hires to open each person's record. Use Tab and Enter to reach both controls. Reset clears all filters.",
+      "Each project contributes its most recent effective approval once. Current hires count from their start date, or the decision date if no start date was supplied. The assistant can read aggregate counts with get_insights and staffing=true. It receives no pay or named roster in that summary."
+    ],
+    "fa": [
+      "بررسی ظرفیت شیفت‌ها",
+      "صاحب کسب‌وکار یا نماینده با دسترسی پروژه می‌تواند «برنامه‌ریزی نیرو» را باز کند. با Ctrl+K یا ⌘K هم می‌توانید صفحه را پیدا کنید.",
+      "شعبه، شیفت و تاریخ بررسی را انتخاب و «اعمال» را بزنید. با «ظرفیت مصوب» بودجه و با «نیروی فعال» پروندهٔ افراد را ببینید. با Tab و Enter هم می‌توانید این دو بخش را باز کنید. «پاک‌کردن» فیلترها را برمی‌دارد.",
+      "آخرین بودجهٔ مصوب و فعال هر پروژه فقط یک بار محاسبه می‌شود. تاریخ شروع استخدام و در نبود آن تاریخ تصمیم ملاک است. دستیار با get_insights و staffing=true فقط تعدادها را می‌گیرد. نام افراد و مبلغ حقوق در این خلاصه نیست."
+    ]
+  },
+  {
+    "id": "budget-approvals",
+    "en": [
+      "Submit or decide a staffing budget",
+      "Choose New budget in Workforce planning. Select an open project, branch, shift and effective date. One project can have one pending budget at a time.",
+      "Enter monthly pay and benefits per person in toman. Record what the costs include. Review all seats and the named approver, then Request approval. Each toman is ten rials. Annual totals use twelve months without adding taxes.",
+      "Only the owner can approve or reject. Open Approvals and Review staffing budgets. Check the amounts, add an optional note and confirm the decision. History keeps the decision. Rejected proposals leave existing coverage unchanged. If the role or target changed, reject and request a fresh budget."
+    ],
+    "fa": [
+      "ثبت و بررسی بودجهٔ نیرو",
+      "در «برنامه‌ریزی نیرو» گزینهٔ «بودجه جدید» را باز کنید. پروژهٔ باز، شعبه، شیفت و تاریخ شروع را مشخص کنید. برای هر پروژه فقط یک بودجه می‌تواند در انتظار تأیید باشد.",
+      "حقوق و مزایای ماهانهٔ هر نفر را به تومان وارد کنید. فرض‌های محاسبه را بنویسید. پس از بررسی کل ظرفیت و نام تأییدکننده، «درخواست تأیید» را بزنید. هر تومان ده ریال است. مبلغ سالانه برای دوازده ماه و بدون مالیات محاسبه می‌شود.",
+      "فقط صاحب کسب‌وکار می‌تواند بودجه را تأیید یا رد کند. در «تأییدها» بخش «تأیید بودجه نیرو» را باز کنید، مبلغ‌ها را ببینید و در صورت نیاز یادداشت بنویسید. تصمیم نهایی در «سابقه» می‌ماند. رد درخواست ظرفیت فعلی را تغییر نمی‌دهد. اگر شغل یا ظرفیت تغییر کرده، درخواست را رد و بودجهٔ تازه‌ای ثبت کنید."
+    ]
+  },
+  {
+    "id": "ad-versions",
+    "en": [
+      "Rewrite and publish an ad",
+      "In Hires, open a project and select Ad after the intake conversation. Publishing requires the owner or a delegate with Publish permission.",
+      "Check the confirmed pay, work hours, location and screening questions. Select a channel version and request a specific rewrite such as Make it shorter. Review the new version and any warnings before choosing Approve and publish.",
+      "Rewriting creates a new version. Approval queues publication. Check each channel’s status on Overview and open the public job page when available."
+    ],
+    "fa": [
+      "بازنویسی و انتشار آگهی",
+      "پس از تکمیل گفت‌وگو در Hires، پروژه را باز کنید و به Ad بروید. انتشار در اختیار مالک یا نماینده‌ای با مجوز انتشار است.",
+      "حقوق، ساعت کار، محل و سؤال‌های غربالگری را بررسی کنید. نسخهٔ یک کانال را انتخاب کنید و درخواست مشخصی مثل «کوتاه‌تر بنویس» بدهید. متن تازه و هشدارها را بخوانید و سپس Approve and publish را بزنید.",
+      "هر بازنویسی نسخه‌ای تازه می‌سازد. با تأیید، آگهی در صف انتشار قرار می‌گیرد. وضعیت هر کانال را در Overview ببینید و پس از آماده‌شدن، صفحهٔ عمومی آگهی را باز کنید."
+    ]
+  },
+  {
+    "id": "channel-setup",
+    "en": [
+      "Connect a messaging channel",
+      "As the owner, open Settings and choose Your channels. You need a configured Bale or Telegram bot and permission to manage a public channel.",
+      "Add the bot shown for your messenger as an administrator with posting permission. Select the messenger, enter the channel handle beginning with @ and provide a display name. Choose Connect.",
+      "Check that the bot is listed as an admin. If verification fails, correct the handle or bot permissions. Connecting a channel is separate from approving an ad for publication."
+    ],
+    "fa": [
+      "اتصال کانال پیام‌رسان",
+      "به‌عنوان مالک، در Settings بخش Your channels را باز کنید. باید ربات بله یا تلگرام راه‌اندازی شده باشد و اجازهٔ مدیریت کانال عمومی را داشته باشید.",
+      "ربات معرفی‌شده برای پیام‌رسان را با مجوز انتشار به مدیران کانال اضافه کنید. پیام‌رسان را انتخاب کنید و شناسهٔ کانال را با @ و نام نمایشی وارد کنید. Connect را بزنید.",
+      "وضعیت مدیر بودن ربات را بررسی کنید. اگر تأیید نشد، شناسه یا مجوز ربات را اصلاح کنید. پس از اتصال کانال همچنان برای انتشار هر آگهی به تأیید نیاز دارید."
+    ]
+  },
+  {
+    "id": "approval-controls",
+    "en": [
+      "Control automatic actions and approvals",
+      "The owner configures Settings, then Autonomy. Owners and delegates with the relevant power can decide on waiting cards in Approvals.",
+      "Choose Observe, Suggest, With your approval or Autonomous within limits. For automatic actions, pick eligible messages or invitations and set daily caps and quiet hours. In Approvals, open Details and approve or reject a waiting request.",
+      "Only the last mode enables automatic actions within those limits. Publishing and final hiring decisions still require a person. Check History for expired, replaced or completed requests."
+    ],
+    "fa": [
+      "اختیار نیرو و تأیید کارها",
+      "مالک از Settings وارد Autonomy می‌شود. مالک و نماینده‌ای که اختیار لازم را دارد می‌توانند در Approvals دربارهٔ درخواست‌های منتظر تصمیم بگیرند.",
+      "حالت مشاهده، پیشنهاد، اجرا با تأیید یا اجرای خودکار محدود را انتخاب کنید. برای اجرای خودکار، پیام‌ها یا دعوت‌های مجاز، سقف روزانه و ساعات سکوت را تعیین کنید. در Approvals جزئیات درخواست را بخوانید و آن را تأیید یا رد کنید.",
+      "فقط حالت آخر کارهای مجاز را در محدودهٔ تعیین‌شده خودکار می‌کند. انتشار و تصمیم نهایی استخدام همچنان با انسان است. درخواست‌های منقضی، جایگزین یا انجام‌شده را در History ببینید."
+    ]
+  },
+  {
+    "id": "shortlist",
+    "en": [
+      "Build and compare a shortlist",
+      "In Hires, open an active project and choose Shortlist. You need screened candidates and permission to make shortlist decisions.",
+      "If the list is pending, check the screened count and use Build it now when offered. Compare the top two or three profiles and inspect the evidence for each criterion. Mark each person Interview, Later or No.",
+      "Interview adds the person to the proposed invitation list. Review the recipients separately before sending result messages. Closed projects keep their shortlist for reference."
+    ],
+    "fa": [
+      "ساخت و مقایسهٔ فهرست منتخب",
+      "در Hires پروژهٔ فعال را باز کنید و به Shortlist بروید. باید متقاضی غربال‌شده داشته باشید و مجاز به انتخاب افراد باشید.",
+      "اگر فهرست آماده نیست، تعداد افراد غربال‌شده را ببینید و در صورت نمایش Build it now همان حالا فهرست را بسازید. دو یا سه نفر اول را مقایسه کنید و شواهد هر معیار را بخوانید. برای هر نفر مصاحبه، بررسی بعدی یا پاسخ منفی را انتخاب کنید.",
+      "گزینهٔ Interview فرد را به فهرست پیشنهادی دعوت اضافه می‌کند. پیش از ارسال پیام نتیجه، گیرندگان را جداگانه بررسی کنید. فهرست پروژه‌های بسته برای مراجعه باقی می‌ماند."
+    ]
+  },
+  {
+    "id": "interview-times",
+    "en": [
+      "Propose interview times",
+      "The owner sets weekly hours under Settings, Interview hours. Return to Shortlist with messaging permission and at least one person marked Interview.",
+      "Add available days, start and end times, interview length and gaps. In the shortlist planner, choose phone, in person or video. Supply the location or meeting URL as needed and choose Propose times.",
+      "Depending on the autonomy settings, this can send invitations or create an approval request. Check Approvals and then the project’s Interviews tab. If there are no suitable times, update the weekly plan."
+    ],
+    "fa": [
+      "پیشنهاد زمان مصاحبه",
+      "مالک در Settings بخش Interview hours زمان‌های آزاد هفتگی را تعیین می‌کند. با مجوز ارسال پیام و دست‌کم یک نفر که برای مصاحبه انتخاب شده است، به Shortlist برگردید.",
+      "روزها، ساعت شروع و پایان، مدت مصاحبه و فاصلهٔ جلسات را تنظیم کنید. در برنامه‌ریز فهرست منتخب، مصاحبهٔ تلفنی، حضوری یا ویدیویی را انتخاب کنید. اگر لازم بود آدرس یا لینک جلسه را وارد کنید و Propose times را بزنید.",
+      "بسته به تنظیمات اختیار نیرو، دعوت ارسال می‌شود یا درخواست تأیید می‌سازد. ابتدا Approvals و سپس تب Interviews پروژه را بررسی کنید. اگر زمان مناسبی وجود ندارد، برنامهٔ هفتگی را تغییر دهید."
+    ]
+  },
+  {
+    "id": "candidate-decisions",
+    "en": [
+      "Record a hiring decision",
+      "In Hires, choose a project, open Candidates and select a person. Final decisions require a signed-in person with decision authority.",
+      "Read the screening answers, assessment and interview history. For a screened person, choose Move to shortlist to advance them. To confirm a hire, check the name, add an optional start date and private note, then confirm.",
+      "A hire changes the filled count and may trigger a candidate message. The person who advanced a candidate can undo that move within ten minutes. Check Activity for other actions still eligible for Undo."
+    ],
+    "fa": [
+      "ثبت تصمیم استخدام",
+      "در Hires یک پروژه را انتخاب کنید، وارد Candidates شوید و پروندهٔ فرد را باز کنید. تصمیم نهایی باید با حساب شخصی دارای اختیار تصمیم‌گیری ثبت شود.",
+      "پاسخ‌های غربالگری، ارزیابی و سابقهٔ مصاحبه را بخوانید. برای ادامهٔ بررسی فرد غربال‌شده، Move to shortlist را انتخاب کنید. برای ثبت استخدام، نام را بررسی کنید و در صورت تمایل تاریخ شروع و یادداشت خصوصی را اضافه کنید و تأیید بزنید.",
+      "ثبت استخدام تعداد جایگاه‌های پرشده را تغییر می‌دهد و ممکن است برای متقاضی پیام بفرستد. کسی که فرد را به فهرست منتخب برده است تا ده دقیقه فرصت بازگرداندن همان حرکت را دارد. سایر کارهای قابل بازگشت در Activity مشخص‌اند."
+    ]
+  },
+  {
+    "id": "kadr-export",
+    "en": [
+      "Create a private Kadr draft",
+      "As the business owner, open a hire with vacancies in Hires. Both products must be connected and installed in the same Resana organization. You need Kadr draft access.",
+      "Choose Review Kadr draft. Check the organization, role, city, open positions and schedule, which defaults to full-time when unspecified. Confirm Create private draft and follow Open in Kadr.",
+      "If the project changed, review again. Retrying opens the existing job without overwriting edits. Niroo keeps its project. No applicants, compensation, notes, messages or publication are included."
+    ],
+    "fa": [
+      "ساخت پیش‌نویس خصوصی در کادر",
+      "به‌عنوان مالک کسب‌وکار، در Hires پروژه‌ای با ظرفیت خالی باز کنید. هر دو محصول باید به یک سازمان رسانا متصل و در آن نصب شده باشند. مجوز ساخت پیش‌نویس در کادر هم لازم است.",
+      "«بررسی پیش‌نویس کادر» را بزنید. سازمان، شغل، شهر، ظرفیت خالی و نوع همکاری را بررسی کنید. اگر نوع همکاری مشخص نباشد، تمام‌وقت پیشنهاد می‌شود. «ساخت پیش‌نویس خصوصی» و سپس «نمایش در کادر» را بزنید.",
+      "اگر پروژه تغییر کرده است، دوباره آن را بررسی کنید. تکرار عملیات همان شغل را بدون تغییر ویرایش‌ها باز می‌کند. پروژه در نیرو می‌ماند. متقاضیان، حقوق و یادداشت‌ها منتقل نمی‌شوند و هیچ پیام یا آگهی‌ای منتشر نمی‌شود."
+    ]
+  },
+  {
+    "id": "team-permissions",
+    "en": [
+      "Invite teammates and delegate work",
+      "As the owner, open Settings, then Team. View-only seats are available on all plans. Approver seats require Niroo Plus.",
+      "Choose Invite a teammate and enter the person’s name. Select View only or Approver and grant only the needed powers, such as starting hires, publishing or messaging. Create the invite link and share it privately.",
+      "The link works once. Viewers can inspect projects without changing them. Return to Team to adjust a delegate’s powers or remove access."
+    ],
+    "fa": [
+      "دعوت همکار و واگذاری اختیار",
+      "به‌عنوان مالک، در Settings بخش Team را باز کنید. نقش مشاهده‌گر در همهٔ پلن‌ها وجود دارد. برای تعیین نمایندهٔ تأییدکننده به نیرو پلاس نیاز دارید.",
+      "Invite a teammate را بزنید و نام همکار را وارد کنید. نقش مشاهده‌گر یا تأییدکننده را انتخاب کنید و فقط اختیارهای لازم مانند شروع استخدام، انتشار یا پیام‌رسانی را بدهید. لینک دعوت را بسازید و خصوصی برای او بفرستید.",
+      "لینک یک‌بار مصرف است. مشاهده‌گر می‌تواند پروژه‌ها را ببیند ولی امکان تغییر آن‌ها را ندارد. برای اصلاح اختیارهای نماینده یا حذف دسترسی دوباره به Team بروید."
+    ]
+  },
+  {
+    "id": "project-credits",
+    "en": [
+      "Choose a single project or Plus",
+      "Open Billing and check open projects, banked credits and the end of the current term. A first free project lasts 30 days. A purchased project lasts 60 days.",
+      "Use one project credit for a single hire, or Plus for up to three concurrent projects over a 30-day term. One-off credits remain available while Plus covers the active projects. A separate 30-day extension continues a chosen active project and retains consumption.",
+      "Check the project end date and remaining screening, text and transcription allowances. When Plus expires it creates no extra credits. A remaining trial is available only with no open project and after previously purchased credits are used."
+    ],
+    "fa": [
+      "انتخاب پروژهٔ تکی یا پلاس",
+      "در بخش پرداخت، پروژه‌های باز، اعتبار ذخیره‌شده و پایان دوره را ببینید. نخستین پروژهٔ رایگان ۳۰ روز و پروژهٔ خریداری‌شده ۶۰ روز مهلت دارد.",
+      "برای یک استخدام از اعتبار تکی استفاده کنید. پلاس برای حداکثر سه پروژهٔ هم‌زمان در دورهٔ ۳۰ روزه است. هنگام پوشش پروژه‌ها با پلاس، اعتبار تکی باقی می‌ماند. تمدید ۳۰ روزه مهلت پروژهٔ فعال را بیشتر می‌کند و مصرف را حفظ می‌کند.",
+      "تاریخ پایان و باقی‌ماندهٔ غربالگری، پیامک و تبدیل گفتار را بررسی کنید. انقضای پلاس اعتبار تازه نمی‌سازد. دورهٔ آزمایشی استفاده‌نشده تنها پس از مصرف اعتبار خریداری‌شده و وقتی پروژهٔ بازی ندارید در دسترس است."
+    ]
+  }
+]
