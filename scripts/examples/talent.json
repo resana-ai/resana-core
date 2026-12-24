@@ -1,0 +1,1514 @@
+{
+  "vitrin": {
+    "write-resume": {
+      "example": [
+        "Mina creates a résumé called Product design. She adds her work at Fieldstone Books starting in April 2023 and describes how she simplified the pickup calendar.",
+        "مینا رزومه‌ای به نام «طراحی محصول» می‌سازد. شروع کارش در «کتاب‌فروشی نارون» را ۲۰۲۳-۰۴ می‌نویسد و توضیح می‌دهد چطور انتخاب روز تحویل کتاب را ساده‌تر کرده است."
+      ],
+      "check": [
+        "Once Saved appears, reopen Product design. Check that the calendar work sits under Fieldstone Books and the start month is April.",
+        "وقتی «ذخیره شد» را دیدید، «طراحی محصول» را دوباره باز کنید. توضیح تقویم باید زیر نام «کتاب‌فروشی نارون» باشد و ماه شروع کار ۰۴ بماند."
+      ],
+      "api": [
+        "POST /v1/resumes",
+        "PATCH /v1/resumes/{resume_id}",
+        "GET /v1/resumes/{resume_id}"
+      ],
+      "tools": [
+        "create_resume",
+        "edit_resume"
+      ]
+    },
+    "import-file": {
+      "example": [
+        "A two-column PDF places Sam’s summer internship under the wrong employer. Sam selects only the correctly read design role and asks Vitrin to build a résumé from that selection.",
+        "در فایل دو ستونی سام، کارآموزی تابستان به شرکت دیگری نسبت داده شده است. سام فقط سابقهٔ طراحی را که درست خوانده شده انتخاب می‌کند و از همان رزومه می‌سازد."
+      ],
+      "check": [
+        "Open the new résumé. The design role should be there. Leave the internship in Waiting until the employer is corrected.",
+        "رزومهٔ تازه را باز کنید. سابقهٔ طراحی باید در آن باشد. کارآموزی را تا اصلاح نام شرکت در «در انتظار» نگه دارید."
+      ],
+      "api": [
+        "POST /v1/imports",
+        "GET /v1/imports/{import_id}",
+        "POST /v1/imports/{import_id}/apply"
+      ],
+      "tools": [
+        "get_import",
+        "get_import_status"
+      ]
+    },
+    "confirm-facts": {
+      "example": [
+        "A course certificate appears as two facts for Nika. One says she attended a Python course and the other says she taught it. She confirms attendance and rejects the teaching claim.",
+        "از گواهی دورهٔ نیکا دو مورد استخراج شده است. در یکی نوشته که در دورهٔ پایتون شرکت کرده و در دیگری مدرس بوده است. نیکا شرکت در دوره را تأیید و تدریس را رد می‌کند."
+      ],
+      "check": [
+        "Look for the Python course among confirmed facts. Only attendance should be available as evidence for a new draft.",
+        "دورهٔ پایتون را در موارد تأییدشده پیدا کنید. برای پیش‌نویس تازه فقط شرکت در دوره باید قابل استناد باشد."
+      ],
+      "api": [
+        "GET /v1/facts",
+        "POST /v1/facts/{fact_id}/confirm",
+        "POST /v1/facts/{fact_id}/reject"
+      ],
+      "tools": [
+        "list_career_facts",
+        "confirm_career_fact"
+      ]
+    },
+    "improve-line": {
+      "example": [
+        "Leila wants to improve “Helped with support.” Her records show that she wrote 12 troubleshooting articles, so she supplies that number when asked.",
+        "لیلا می‌خواهد جملهٔ «در پشتیبانی کمک کردم» را دقیق‌تر کند. طبق سوابقش ۱۲ راهنمای رفع اشکال نوشته و در پاسخ به پرسش دستیار همین عدد را وارد می‌کند."
+      ],
+      "check": [
+        "Accept a sentence about the 12 articles if it is accurate. Reject a claim that ticket volume fell unless Leila can verify the change.",
+        "اگر جملهٔ پیشنهادی نوشتن همان ۱۲ راهنما را درست توصیف می‌کند، آن را بپذیرید. ادعای کاهش تعداد درخواست‌ها را بدون مدرک رد کنید."
+      ],
+      "api": [
+        "POST /v1/ai/rewrite",
+        "POST /v1/suggestions/{suggestion_id}/apply",
+        "POST /v1/suggestions/{suggestion_id}/decision"
+      ],
+      "tools": [
+        "improve_line",
+        "decide_suggestion"
+      ]
+    },
+    "check-resume": {
+      "example": [
+        "Arman runs Check on his analyst résumé. A finding points to a consulting role with no start date. He checks his contract and adds September 2022.",
+        "آرمان رزومهٔ تحلیلگری‌اش را بررسی می‌کند. یکی از ایرادها به سابقهٔ مشاوره‌ای مربوط است که تاریخ شروع ندارد. تاریخ را از قرارداد پیدا می‌کند و ۲۰۲۲-۰۹ را وارد می‌کند."
+      ],
+      "check": [
+        "Run Check on that same résumé again and look for the missing date under the consulting role. A finding about contact details needs its own correction.",
+        "همان رزومه را دوباره بررسی کنید و ببینید هشدار تاریخ شروع مشاوره برطرف شده است یا نه. ایراد مشخصات تماس را باید جداگانه اصلاح کنید."
+      ],
+      "api": [
+        "POST /v1/ai/analyze",
+        "PATCH /v1/resumes/{resume_id}"
+      ],
+      "tools": [
+        "analyze_resume"
+      ]
+    },
+    "match-job": {
+      "example": [
+        "An analyst opening asks for SQL and Tableau. Nika has used SQL and Metabase, so she chooses the SQL project for the tailored copy and leaves Tableau out.",
+        "در آگهی تحلیلگر، SQL و Tableau خواسته‌اند. نیکا با SQL و Metabase کار کرده است. پروژهٔ SQL را برای نسخهٔ مخصوص این آگهی انتخاب می‌کند و Tableau را اضافه نمی‌کند."
+      ],
+      "check": [
+        "Compare the tailored résumé with the original. SQL should have a concrete example in the new copy. Keep Tableau as a gap if the match report flags it.",
+        "نسخهٔ مخصوص آگهی را با رزومهٔ اصلی مقایسه کنید. مثال پروژهٔ SQL را در نسخهٔ تازه ببینید. اگر گزارش Tableau را جزو کمبودها آورده، همان‌طور باقی بگذارید."
+      ],
+      "api": [
+        "POST /v1/ai/tasks/tailor",
+        "GET /v1/tailorings/{tailoring_id}",
+        "GET /v1/resumes/{resume_id}/base"
+      ],
+      "tools": [
+        "tailor_resume",
+        "compare_with_base"
+      ]
+    },
+    "write-letter": {
+      "example": [
+        "Kian selects the Python developer opening at Northline Maps, requests a short English letter and replaces the opening sentence with a detail about his route planner.",
+        "کیان آگهی برنامه‌نویس پایتون در «نقشهٔ شمال» را انتخاب می‌کند، نامه‌ای کوتاه به انگلیسی می‌خواهد و در جملهٔ اول از مسیریابی که ساخته می‌نویسد."
+      ],
+      "check": [
+        "Save the letter and reopen it in My letters. Check the employer and the new opening before copying it into an application.",
+        "نامه را ذخیره کنید و در «نامه‌های من» باز کنید. پیش از کپی کردن در فرم درخواست، نام کارفرما و جملهٔ اول را بخوانید."
+      ],
+      "api": [
+        "POST /v1/ai/tasks/letter",
+        "PUT /v1/cover-letters/{letter_id}",
+        "GET /v1/cover-letters/{letter_id}"
+      ],
+      "tools": [
+        "create_cover_letter",
+        "edit_cover_letter"
+      ]
+    },
+    "make-file": {
+      "example": [
+        "A recruiter wants a one-page English PDF on A4. Mina corrects the job title in Product design, then makes a fresh PDF of that résumé.",
+        "کارشناس استخدام یک صفحه رزومهٔ انگلیسی در قالب PDF روی کاغذ A4 خواسته است. مینا عنوان شغل را در «طراحی محصول» اصلاح می‌کند و فایل تازه‌ای می‌سازد."
+      ],
+      "check": [
+        "Open the newest download. Check the title and the bottom of the page. If the skills start on a second page, shorten the summary and generate another PDF.",
+        "تازه‌ترین فایل را باز کنید و عنوان شغل و انتهای صفحه را ببینید. اگر مهارت‌ها به صفحهٔ دوم رفته‌اند، خلاصه را کوتاه کنید و دوباره PDF بگیرید."
+      ],
+      "api": [
+        "GET /v1/resumes/{resume_id}/preview",
+        "POST /v1/exports",
+        "GET /v1/exports/{export_id}"
+      ],
+      "tools": [
+        "check_pages",
+        "export_resume"
+      ]
+    },
+    "share-link": {
+      "example": [
+        "Sam wants a mentor to download his résumé without seeing his phone number. He chooses an expiry, enables PDF downloads and keeps contact details hidden.",
+        "سام می‌خواهد راهنما فایل رزومه را بگیرد ولی شمارهٔ تلفنش را نبیند. تاریخ انقضا می‌گذارد، دریافت PDF را مجاز می‌کند و اطلاعات تماس را پنهان نگه می‌دارد."
+      ],
+      "check": [
+        "Check the recipient preview for both phone and email before copying the link. Revoke the link when the mentor finishes reviewing.",
+        "قبل از کپی کردن پیوند، در پیش‌نمایش گیرنده ببینید تلفن و ایمیل پنهان باشند. وقتی راهنما بررسی را تمام کرد، دسترسی پیوند را لغو کنید."
+      ],
+      "api": [
+        "GET /v1/resumes/{resume_id}/preview",
+        "POST /v1/share-links",
+        "DELETE /v1/share-links/{link_id}"
+      ],
+      "tools": [
+        "create_share_link",
+        "revoke_share_link"
+      ]
+    },
+    "send-by-email": {
+      "example": [
+        "Tara has separate résumés for research and design. In the email preview she notices the research résumé is selected for her design application. She goes back and selects the design version.",
+        "تارا برای پژوهش و طراحی دو رزومه دارد. در پیش‌نمایش ایمیل می‌بیند برای موقعیت طراحی، رزومهٔ پژوهش را انتخاب کرده است. برمی‌گردد و نسخهٔ طراحی را انتخاب می‌کند."
+      ],
+      "check": [
+        "Read the updated preview and check the address and design résumé together. Only confirm if both match the request. Look in Sent emails before trying a second time.",
+        "پیش‌نمایش تازه را بخوانید. فقط وقتی نشانی و رزومهٔ طراحی هر دو درست‌اند ارسال را تأیید کنید. پیش از تلاش دوباره، «ایمیل‌های ارسالی» را ببینید."
+      ],
+      "api": [
+        "POST /v1/sendings/draft",
+        "POST /v1/sendings",
+        "GET /v1/sendings"
+      ],
+      "tools": [
+        "preview_resume_email",
+        "list_sent_resumes"
+      ]
+    },
+    "publish-page": {
+      "example": [
+        "Before publishing her portfolio, Mina selects her design credential and leaves a language credential private. She saves the selection before browsing the next page of badges.",
+        "مینا پیش از انتشار نمونه‌کارهایش، نشان طراحی را انتخاب می‌کند و نشان زبان را خصوصی نگه می‌دارد. قبل از رفتن به صفحهٔ بعدی نشان‌ها انتخابش را ذخیره می‌کند."
+      ],
+      "check": [
+        "Return to the first page of badges and check that only the design credential is selected. Open the published page to verify what a visitor can see.",
+        "به صفحهٔ اول نشان‌ها برگردید و ببینید فقط نشان طراحی انتخاب شده باشد. پس از انتشار، صفحه را باز کنید و نتیجه را از دید بازدیدکننده ببینید."
+      ],
+      "api": [
+        "GET /v1/pages/badges",
+        "PATCH /v1/pages/badges",
+        "POST /v1/pages/publish"
+      ],
+      "tools": [
+        "list_badges",
+        "show_badges"
+      ]
+    },
+    "take-or-delete-data": {
+      "example": [
+        "Arman puts his English sales résumé in the trash by mistake. He still needs his other résumés and facts, so he opens the trash while the 30-day recovery period is active.",
+        "آرمان رزومهٔ انگلیسی فروش را اشتباهی به سطل زباله فرستاده است. هنوز به بقیهٔ رزومه‌ها و سوابقش نیاز دارد و در مهلت ۳۰ روزه سطل زباله را باز می‌کند."
+      ],
+      "check": [
+        "Restore the sales résumé and check it in the active list. If Arman wants a backup of everything, download the account export separately.",
+        "رزومهٔ فروش را بازگردانید و در فهرست فعال ببینید. اگر آرمان از همهٔ اطلاعاتش نسخهٔ پشتیبان می‌خواهد، خروجی حساب را جداگانه بگیرید."
+      ],
+      "api": [
+        "GET /v1/resumes",
+        "POST /v1/resumes/{resume_id}/undelete",
+        "GET /v1/me/export"
+      ],
+      "tools": [
+        "list_resumes",
+        "undelete_resume"
+      ]
+    },
+    "other-products": {
+      "example": [
+        "Kian has two PDF files in Files. He chooses the one made for Python roles and opens Send to Jooya, where he reviews the handoff.",
+        "کیان در «فایل‌ها» دو PDF دارد. نسخهٔ مخصوص شغل‌های پایتون را انتخاب می‌کند و با «فرستادن به جویا» مشخصات انتقال را می‌بیند."
+      ],
+      "check": [
+        "Check the file again in Jooya before accepting it. Keeping this file in Jooya still leaves the decision to apply for a job to Kian.",
+        "پیش از پذیرش، فایل را در جویا هم بررسی کنید. بعد از نگه‌داشتن فایل در جویا، تصمیم برای درخواست شغل همچنان با کیان است."
+      ],
+      "api": [
+        "GET /v1/exports",
+        "GET /v1/exports/{export_id}",
+        "POST /v1/exports/{export_id}/handoff"
+      ],
+      "tools": [
+        "list_exports",
+        "hand_over_export"
+      ]
+    },
+    "copilot-permissions": {
+      "example": [
+        "Copilot asks to confirm a fact saying Tara mentored three designers. She corrects the count to two in Vitrin while the request is still open.",
+        "دستیار برای تأیید این جمله اجازه می‌خواهد که تارا راهنمای سه طراح بوده است. تارا در حالی که درخواست باز است عدد را در ویترین به دو اصلاح می‌کند."
+      ],
+      "check": [
+        "Leave the old wording unapproved. Have Copilot read the fact again and approve only a fresh request that names two designers.",
+        "متن قبلی را تأیید نکنید. از دستیار بخواهید مورد را دوباره بخواند و فقط درخواست تازه‌ای را تأیید کنید که در آن از دو طراح نام برده شده است."
+      ],
+      "api": [
+        "GET /v1/facts",
+        "PATCH /v1/facts/{fact_id}",
+        "POST /v1/facts/{fact_id}/confirm"
+      ],
+      "tools": [
+        "list_career_facts",
+        "confirm_career_fact"
+      ]
+    }
+  },
+  "jooya": {
+    "start": {
+      "example": [
+        "Arman is looking for a remote Python role. He adds his current employer, Fieldstone Books, to Blocked employers so his search will skip that company.",
+        "آرمان دنبال شغل دورکاری با پایتون است. برای اینکه جست‌وجو شامل کارفرمای فعلی‌اش نشود، «کتاب‌فروشی نارون» را به فهرست کارفرماهای مسدود اضافه می‌کند."
+      ],
+      "check": [
+        "On Today, open What I look for and check that remote work is selected. Check the exact company name in Blocked employers before searching.",
+        "از صفحهٔ امروز، معیارهای جست‌وجو را باز کنید و انتخاب دورکاری را ببینید. پیش از جست‌وجو، املای نام شرکت را در فهرست مسدودها بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/seekers/onboard",
+        "GET /v1/seekers/me",
+        "GET /v1/seekers/me/blocked-employers"
+      ],
+      "tools": [
+        "get_my_profile",
+        "list_blocked_employers"
+      ]
+    },
+    "hunt": {
+      "example": [
+        "Leila dismisses three design openings together, then notices one was remote. She uses Undo on the group before changing any of those openings individually.",
+        "لیلا سه آگهی طراحی را با هم کنار می‌گذارد و بعد متوجه می‌شود یکی دورکاری بوده است. پیش از تغییر جداگانهٔ آگهی‌ها، کار گروهی را برمی‌گرداند."
+      ],
+      "check": [
+        "Find the remote opening in its previous list and save it on its own. The other two can now be dismissed together.",
+        "آگهی دورکاری را در فهرست قبلی پیدا کنید و به‌تنهایی ذخیره کنید. حالا می‌توانید دو آگهی دیگر را با هم کنار بگذارید."
+      ],
+      "api": [
+        "POST /v1/opportunities/several",
+        "POST /v1/opportunities/several/{receipt_id}/undo",
+        "POST /v1/opportunities/{opp_id}/save"
+      ],
+      "tools": [
+        "list_jooya_opportunities",
+        "save_opportunity"
+      ]
+    },
+    "score-posting": {
+      "example": [
+        "A job page for a transit data analyst opens only after sign-in. Nika pastes the posting itself, including the employer name and the SQL and Python requirements.",
+        "صفحهٔ آگهی تحلیلگر داده‌های حمل‌ونقل فقط بعد از ورود باز می‌شود. نیکا متن خود آگهی را همراه نام کارفرما و نیاز به SQL و پایتون وارد می‌کند."
+      ],
+      "check": [
+        "Open the result and compare the employer and both requirements with the original. If Python is missing from Nika’s profile, decide whether she can document it before drafting.",
+        "نتیجه را باز کنید و نام کارفرما و هر دو مهارت را با آگهی بسنجید. اگر پایتون در مشخصات نیکا نیست، پیش از نوشتن نامه ببینید چه سابقه‌ای برای آن دارد."
+      ],
+      "api": [
+        "POST /v1/opportunities/evaluate-external",
+        "GET /v1/opportunities/{opp_id}"
+      ],
+      "tools": [
+        "check_job_posting",
+        "explain_match"
+      ]
+    },
+    "letter": {
+      "example": [
+        "A library asks about Kian’s experience building search tools. In Write from my facts he chooses his catalogue project. He leaves a separate question about his start date for himself.",
+        "کتابخانه از تجربهٔ کیان در ساخت ابزار جست‌وجو پرسیده است. کیان برای نوشتن از روی سوابق، پروژهٔ فهرست کتاب‌ها را انتخاب می‌کند و پاسخ به سؤال تاریخ شروع کار را به خودش می‌سپارد."
+      ],
+      "check": [
+        "Read the draft and look for the catalogue example. Leave the start date blank until Kian knows it. The letter should still be waiting for his decision.",
+        "در پیش‌نویس دنبال مثال فهرست کتاب‌ها بگردید. تا وقتی کیان تاریخ شروع را نمی‌داند، پاسخش را خالی بگذارید. نامه باید همچنان منتظر تصمیم او باشد."
+      ],
+      "api": [
+        "POST /v1/opportunities/{opp_id}/prepare",
+        "GET /v1/approvals/pending",
+        "PUT /v1/approvals/{card_id}/letter"
+      ],
+      "tools": [
+        "prepare_application",
+        "get_waiting_approval"
+      ]
+    },
+    "approve": {
+      "example": [
+        "Tara reviews a designer application in Resana. She chooses the portfolio résumé and approves the exact version shown. Her connection drops as she confirms.",
+        "تارا برای موقعیت طراحی در رسانا رزومهٔ نمونه‌کارها را انتخاب می‌کند. همان نسخه‌ای را که دیده تأیید می‌کند و درست همان لحظه اینترنتش قطع می‌شود."
+      ],
+      "check": [
+        "Use Check application status. If a receipt exists for this designer role, open it and check the employer and timing before taking any further action.",
+        "«بررسی وضعیت درخواست» را بزنید. اگر برای همان موقعیت طراحی رسیدی ثبت شده، پیش از هر اقدام دیگری نام کارفرما و زمان ارسال را در رسید ببینید."
+      ],
+      "api": [
+        "POST /v1/approvals/{card_id}/decision",
+        "GET /v1/approvals/{card_id}/summary",
+        "GET /v1/submissions"
+      ],
+      "tools": [
+        "get_application"
+      ]
+    },
+    "cancel": {
+      "example": [
+        "During the cancellation window, Sam learns a role has moved to a different city. He opens that application and cancels before the deadline.",
+        "سام در مهلت لغو متوجه می‌شود محل کار به شهر دیگری منتقل شده است. همان درخواست را باز و پیش از پایان مهلت لغو می‌کند."
+      ],
+      "check": [
+        "Check that the application now shows cancellation. If the receipt already shows submission, use the Resana withdrawal option and review the data-sharing choice separately.",
+        "وضعیت درخواست را ببینید تا از لغو آن مطمئن شوید. اگر رسید نشان می‌دهد درخواست ارسال شده، در رسانا انصراف دهید و وضعیت اشتراک اطلاعات را جداگانه بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/submissions",
+        "POST /v1/submissions/{submission_id}/veto-cancel"
+      ],
+      "tools": [
+        "get_application",
+        "cancel_application"
+      ]
+    },
+    "send-yourself": {
+      "example": [
+        "A bookshop asks for applications by email. Mina approves her letter, checks the shop’s contact and sends the letter from her own mailbox.",
+        "یک کتاب‌فروشی درخواست‌ها را با ایمیل می‌پذیرد. مینا نامه را تأیید می‌کند، نشانی کتاب‌فروشی را می‌سنجد و از ایمیل خودش می‌فرستد."
+      ],
+      "check": [
+        "After the message appears in Sent, mark the application as sent by Mina in Jooya. Look for the bookshop’s reply in her mailbox.",
+        "بعد از دیدن پیام در پوشهٔ ارسالی، در جویا ثبت کنید که مینا خودش آن را فرستاده است. برای پاسخ کتاب‌فروشی، صندوق ایمیلش را ببینید."
+      ],
+      "api": [
+        "GET /v1/submissions/{submission_id}/package",
+        "POST /v1/submissions/{submission_id}/mark-sent"
+      ],
+      "tools": [
+        "get_application",
+        "mark_application_sent"
+      ]
+    },
+    "stop": {
+      "example": [
+        "With one application still waiting and another already sent, Reza decides to stop his search for a week. He selects Stop everything and reviews what will be cancelled.",
+        "رضا یک درخواست در انتظار و یکی ارسال‌شده دارد. تصمیم می‌گیرد جست‌وجو را یک هفته متوقف کند. «توقف همه» را انتخاب می‌کند و مواردی را که لغو خواهند شد می‌خواند."
+      ],
+      "check": [
+        "After confirmation, check the stop notice and both applications. On resuming, revisit any opening Reza still wants because cancelled applications stay cancelled.",
+        "بعد از تأیید، پیام توقف و وضعیت هر دو درخواست را ببینید. هنگام ازسرگیری، آگهی‌های مورد علاقهٔ رضا را دوباره باز کنید چون درخواست‌های لغوشده برنمی‌گردند."
+      ],
+      "api": [
+        "POST /v1/emergency/stop",
+        "GET /v1/emergency/status",
+        "POST /v1/emergency/resume"
+      ],
+      "tools": [
+        "pause_jooya",
+        "get_jooya_status"
+      ]
+    },
+    "chat": {
+      "example": [
+        "While setting up her profile by chat, Leila says she wants remote design roles in Shiraz. The transcript shows a different city, so she types the correct city.",
+        "لیلا موقع تنظیم مشخصات در گفت‌وگو می‌گوید دنبال شغل طراحی دورکاری در شیراز است. متن تشخیص‌داده‌شده شهر دیگری را نشان می‌دهد، پس نام درست را تایپ می‌کند."
+      ],
+      "check": [
+        "Read the final summary before confirming the profile. If the location still differs, restart the questions and give the corrected details.",
+        "خلاصهٔ پایانی را پیش از تأیید مشخصات بخوانید. اگر شهر هنوز اشتباه است، پرسش‌ها را از ابتدا شروع و مشخصات درست را وارد کنید."
+      ],
+      "api": [
+        "POST /v1/chat/voice",
+        "POST /v1/chat/turns",
+        "POST /v1/chat/confirm"
+      ],
+      "tools": []
+    },
+    "data": {
+      "example": [
+        "Arman wants to keep a record of his spring search before removing his Jooya data. He downloads his file and opens it while he can still check the application list.",
+        "آرمان پیش از حذف داده‌های جویا می‌خواهد سابقهٔ جست‌وجوی بهارش را نگه دارد. فایلش را می‌گیرد و تا هنوز فهرست درخواست‌ها در دسترس است، آن را باز می‌کند."
+      ],
+      "check": [
+        "Find the spring application he needs in the download. If it is missing, postpone deletion. Deleting Jooya data cannot retrieve an application already sent to an employer.",
+        "در فایل دنبال درخواست بهاری موردنیازش بگردید. اگر آن را پیدا نکردید، حذف را به بعد موکول کنید. با حذف داده‌های جویا نمی‌شود درخواست ارسال‌شده را از کارفرما پس گرفت."
+      ],
+      "api": [
+        "GET /v1/me/export",
+        "GET /v1/submissions",
+        "DELETE /v1/me"
+      ],
+      "tools": [
+        "export_my_data"
+      ]
+    },
+    "history": {
+      "example": [
+        "Two searches for mobile developers give Sam very different results. In Last searches he compares how many postings each search excluded for pay.",
+        "دو جست‌وجوی برنامه‌نویس موبایل برای سام نتیجه‌های خیلی متفاوتی داشته‌اند. در جست‌وجوهای اخیر، تعداد آگهی‌های حذف‌شده به دلیل حقوق را مقایسه می‌کند."
+      ],
+      "check": [
+        "If the minimum pay explains the difference, change only that setting if Sam agrees. Compare the next search with the previous one using the same job title.",
+        "اگر علت تفاوت حداقل حقوق است، فقط با موافقت سام همان معیار را تغییر دهید. نتیجهٔ جست‌وجوی بعدی را برای همان عنوان شغلی با قبلی بسنجید."
+      ],
+      "api": [
+        "GET /v1/opportunities/hunts",
+        "GET /v1/opportunities/hunts/{run_id}",
+        "PUT /v1/seekers/me/criteria"
+      ],
+      "tools": [
+        "list_job_searches",
+        "get_job_search"
+      ]
+    },
+    "copilot-permissions": {
+      "example": [
+        "Nika wants Copilot to explain why her saved search missed a remote role. She allows it to read her search settings and leaves permission to change them off.",
+        "نیکا می‌خواهد بداند چرا جست‌وجوی ذخیره‌شده یک آگهی دورکاری را پیدا نکرده است. به دستیار اجازهٔ خواندن تنظیمات می‌دهد و اجازهٔ تغییرشان را خاموش می‌گذارد."
+      ],
+      "check": [
+        "Compare the reported city with the saved search. If it needs correction, Nika can edit the search herself in Jooya without granting permission to change other settings.",
+        "شهر گفته‌شده در پاسخ را با جست‌وجوی ذخیره‌شده بسنجید. اگر اصلاح لازم است، نیکا می‌تواند خودش در جویا آن را تغییر دهد و اجازهٔ تغییر بقیهٔ تنظیمات را ندهد."
+      ],
+      "api": [
+        "GET /v1/searches",
+        "GET /v1/rules"
+      ],
+      "tools": [
+        "list_saved_searches",
+        "list_rules"
+      ]
+    }
+  },
+  "jaryan": {
+    "search-jobs": {
+      "example": [
+        "Sam searches for Python developer roles in Shiraz and limits the results to remote work posted this week. He finds only one opening.",
+        "سام برای برنامه‌نویسی پایتون در شیراز جست‌وجو می‌کند و فقط آگهی‌های دورکاری همین هفته را می‌خواهد. یک نتیجه پیدا می‌شود."
+      ],
+      "check": [
+        "Remove the date filter first. Compare the posting dates and sources of the extra results before deciding whether to widen the location.",
+        "اول محدودیت تاریخ را بردارید. پیش از گسترش محدودهٔ مکانی، تاریخ و منبع آگهی‌های اضافه را مقایسه کنید."
+      ],
+      "api": [
+        "GET /v1/jobs",
+        "POST /v1/jobs/search"
+      ],
+      "tools": [
+        "search_jobs"
+      ]
+    },
+    "check-posting": {
+      "example": [
+        "The same job appears with two different locations. Nika checks the original source, selects a reporting reason and describes the conflicting cities without mentioning her own address.",
+        "محل کار یک آگهی در دو منبع متفاوت است. نیکا منبع اصلی را بررسی می‌کند، دلیل گزارش را برمی‌گزیند و بدون ذکر نشانی خودش، اختلاف دو شهر را توضیح می‌دهد."
+      ],
+      "check": [
+        "Review the anonymity choice before sending. If another report is already pending, check the recorded choice before leaving. A second submission cannot replace it.",
+        "پیش از ارسال، انتخاب ناشناس بودن را بازبینی کنید. اگر گزارشی از قبل در انتظار بررسی است، تنظیم ثبت‌شده را ببینید. ارسال دوباره گزارش قبلی را جایگزین نمی‌کند."
+      ],
+      "api": [
+        "GET /v1/jobs/{job_id}",
+        "POST /v1/jobs/{job_id}/reports"
+      ],
+      "tools": [
+        "get_job",
+        "report_job"
+      ]
+    },
+    "save-jobs": {
+      "example": [
+        "Mina saves a design opening she wants to discuss with her mentor. By the next meeting, the posting has closed at its source.",
+        "مینا آگهی طراحی را برای گفت‌وگو با راهنمایش ذخیره می‌کند. تا زمان جلسهٔ بعد، آگهی در منبع اصلی بسته شده است."
+      ],
+      "check": [
+        "Open Saved jobs and find the company and title. Keep the entry as a reference or remove it once the discussion is over. Check that a posting is open before applying.",
+        "در ذخیره‌شده‌ها نام شرکت و عنوان شغل را پیدا کنید. آگهی را برای مراجعهٔ بعد نگه دارید یا پس از گفت‌وگو بردارید. پیش از درخواست شغل، باز بودن آگهی را بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/me/saved",
+        "GET /v1/me/saved",
+        "DELETE /v1/me/saved/{job_id}"
+      ],
+      "tools": [
+        "save_job",
+        "list_saved_jobs"
+      ]
+    },
+    "create-alert": {
+      "example": [
+        "Kian previews an alert for backend positions. The count includes unrelated Java roles, so he adds Python to his search and chooses daily delivery in Resana.",
+        "کیان پیش‌نمایش اعلان شغل‌های بک‌اند را می‌بیند. چون شغل‌های نامرتبط جاوا هم آمده‌اند، پایتون را به جست‌وجو اضافه می‌کند و اعلان روزانه در رسانا را برمی‌گزیند."
+      ],
+      "check": [
+        "Preview the narrower search before saving. Check the alert list for Python, the daily schedule and the chosen destination.",
+        "پیش‌نمایش جست‌وجوی دقیق‌تر را پیش از ذخیره ببینید. در فهرست اعلان‌ها وجود پایتون، برنامهٔ روزانه و محل دریافت اعلان را بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/alerts/preview",
+        "POST /v1/alerts",
+        "GET /v1/alerts"
+      ],
+      "tools": [
+        "preview_alert",
+        "list_alerts"
+      ]
+    },
+    "track-applications": {
+      "example": [
+        "After a design interview is arranged, Tara moves the Fieldstone card from Applied to Interview. Another tab already holds a newer note about the portfolio review.",
+        "بعد از هماهنگی مصاحبهٔ طراحی، تارا کارت نارون را از مرحلهٔ درخواست به مصاحبه می‌برد. در زبانهٔ دیگری یادداشت تازه‌تری دربارهٔ بررسی نمونه‌کار ثبت شده است."
+      ],
+      "check": [
+        "If the card changed, read the latest note and move that version. Reopen it to check that Interview and the portfolio note both remain.",
+        "اگر کارت عوض شده، یادداشت تازه را بخوانید و همان نسخه را جابه‌جا کنید. با باز کردن دوبارهٔ کارت، هم مرحلهٔ مصاحبه و هم یادداشت نمونه‌کار را ببینید."
+      ],
+      "api": [
+        "GET /v1/me/tracker/{item_id}",
+        "PATCH /v1/me/tracker/{item_id}",
+        "GET /v1/me/tracker/{item_id}/history"
+      ],
+      "tools": [
+        "get_application",
+        "update_application"
+      ]
+    },
+    "set-reminder": {
+      "example": [
+        "Leila has a Thursday interview at 11 in the morning, Tehran time. She adds the interview time to its card and wants a separate Tuesday reminder to rehearse her presentation.",
+        "لیلا پنجشنبه ساعت ۱۱ صبح به وقت تهران مصاحبه دارد. ساعت مصاحبه را روی کارت می‌گذارد و برای تمرین ارائه در سه‌شنبه یادآوری جداگانه می‌خواهد."
+      ],
+      "check": [
+        "Keep the automatic interview reminders at 24 and two hours before the meeting. Add the rehearsal under its own subject so it is easy to distinguish.",
+        "یادآوری‌های خودکار ۲۴ ساعت و دو ساعت مانده به مصاحبه را نگه دارید. برای تمرین، موضوع جداگانه‌ای مثل «تمرین ارائه» بنویسید تا با مصاحبه اشتباه نشود."
+      ],
+      "api": [
+        "PATCH /v1/me/tracker/{item_id}",
+        "POST /v1/me/reminders",
+        "GET /v1/me/reminders"
+      ],
+      "tools": [
+        "create_reminder",
+        "list_reminders"
+      ]
+    },
+    "other-sites": {
+      "example": [
+        "Arman finds a short illustration project under Freelance projects. He opens it on the source site to check the budget, then adds a card for the project to his board.",
+        "آرمان در بخش پروژه‌های آزادکاری یک سفارش کوتاه تصویرسازی پیدا می‌کند. بودجه را در سایت اصلی می‌بیند و برای پروژه کارتی به تابلوی خودش اضافه می‌کند."
+      ],
+      "check": [
+        "Look for the project title on the tracker. Use that card for notes because the external search results themselves are temporary.",
+        "عنوان پروژه را در پیگیری درخواست‌ها پیدا کنید. یادداشت‌هایتان را روی همان کارت بگذارید چون نتایج جست‌وجوی بیرونی ماندگار نیستند."
+      ],
+      "api": [
+        "GET /v1/wider-jobs",
+        "POST /v1/me/tracker",
+        "GET /v1/me/tracker"
+      ],
+      "tools": [
+        "search_other_sites",
+        "track_application"
+      ]
+    },
+    "bring-board": {
+      "example": [
+        "Sam imports a CSV with five job applications. Four rows appear on the board and the import summary identifies a missing title on the last one.",
+        "سام فایل CSV پنج درخواست شغلی را وارد می‌کند. چهار ردیف روی تابلو می‌آید و گزارش ورود فایل، خالی بودن عنوان ردیف آخر را نشان می‌دهد."
+      ],
+      "check": [
+        "Supply the title and import just the corrected row. Open the list and check for five distinct cards before exporting the board.",
+        "عنوان را کامل کنید و فقط ردیف اصلاح‌شده را دوباره وارد کنید. قبل از گرفتن خروجی از تابلو، در نمای فهرست پنج کارت جداگانه را ببینید."
+      ],
+      "api": [
+        "POST /v1/me/tracker/import",
+        "GET /v1/me/tracker",
+        "GET /v1/me/tracker.csv"
+      ],
+      "tools": [
+        "list_tracked_applications"
+      ]
+    },
+    "calendar-feed": {
+      "example": [
+        "Nika once pasted her private calendar address into a shared document. She chooses to replace the address and reads the warning that the old subscription will stop.",
+        "نیکا قبلاً نشانی خصوصی تقویمش را در یک سند مشترک گذاشته است. گزینهٔ جایگزینی نشانی را می‌زند و هشدار توقف اشتراک قبلی را می‌خواند."
+      ],
+      "check": [
+        "After confirming, replace the subscription in her own calendar app. Verify a known interview appears after refresh and keep the new address private.",
+        "پس از تأیید، اشتراک را در برنامهٔ تقویم خودش جایگزین کنید. پس از تازه‌سازی ببینید مصاحبه‌ای که زمانش را می‌دانید نمایش داده می‌شود و نشانی تازه را خصوصی نگه دارید."
+      ],
+      "api": [
+        "GET /v1/me/calendar-feed",
+        "POST /v1/me/calendar-feed"
+      ],
+      "tools": []
+    },
+    "connect-products": {
+      "example": [
+        "Kian has two engineering interviews this week. He connects Vaght and links the Wednesday meeting to the Northline card using the employer and time to identify it.",
+        "کیان این هفته دو مصاحبهٔ مهندسی دارد. وقت را وصل می‌کند و با توجه به نام کارفرما و ساعت، جلسهٔ چهارشنبه را به کارت «نقشهٔ شمال» پیوند می‌دهد."
+      ],
+      "check": [
+        "When that meeting moves to Thursday in Vaght, check the new time on the Northline card. The other employer’s card should still show its original appointment.",
+        "وقتی جلسه در وقت به پنجشنبه منتقل شد، زمان تازه را روی کارت «نقشهٔ شمال» بررسی کنید. کارت کارفرمای دیگر باید همان قرار قبلی را نشان دهد."
+      ],
+      "api": [
+        "PUT /v1/me/integrations/{kind}",
+        "GET /v1/me/outside",
+        "PUT /v1/me/tracker/{item_id}/meeting"
+      ],
+      "tools": [
+        "list_linked_events",
+        "link_interview"
+      ]
+    },
+    "browser-extension": {
+      "example": [
+        "On a publisher’s careers page, Tara opens the extension for an editor vacancy. The page title includes the whole site name, so she shortens the card title to Copy editor.",
+        "تارا در صفحهٔ استخدام یک ناشر، افزونه را برای فرصت ویراستاری باز می‌کند. چون عنوان صفحه نام کامل سایت را هم دارد، عنوان کارت را به «ویراستار» کوتاه می‌کند."
+      ],
+      "check": [
+        "Check the employer and source address before choosing Add card. Find the corrected title on the board after saving.",
+        "پیش از «افزودن کارت» نام کارفرما و نشانی منبع را بررسی کنید. پس از ذخیره، عنوان اصلاح‌شده را روی تابلو پیدا کنید."
+      ],
+      "api": [
+        "POST /v1/me/tracker",
+        "GET /v1/me/tracker"
+      ],
+      "tools": [
+        "list_tracked_applications"
+      ]
+    },
+    "own-source": {
+      "example": [
+        "An editor responsible for a publisher’s hiring site starts a claim and chooses verification through email at that domain.",
+        "مسئول سایت استخدام یک ناشر درخواست مالکیت منبع می‌دهد و تأیید با ایمیل دامنه را انتخاب می‌کند."
+      ],
+      "check": [
+        "Check the domain and expiry shown on the request. Use the code for that request and look for confirmed ownership in My sources before managing the listing.",
+        "دامنه و مهلت نوشته‌شده روی درخواست را ببینید. کد همان درخواست را وارد کنید و پیش از مدیریت منبع، تأیید مالکیت را در «منابع من» بررسی کنید."
+      ],
+      "api": [],
+      "tools": []
+    },
+    "leave-jaryan": {
+      "example": [
+        "A publisher is retiring an old careers site while keeping a separate hiring channel. Its verified owner locates the old site in My sources.",
+        "ناشری سایت قدیمی استخدام را کنار می‌گذارد ولی کانال جداگانهٔ استخدام را نگه می‌دارد. مالک تأییدشده، سایت قدیمی را در «منابع من» پیدا می‌کند."
+      ],
+      "check": [
+        "Compare the exact site address with the channel before confirming removal. The selected site’s postings close and its saved texts cannot be recovered.",
+        "قبل از تأیید خروج، نشانی دقیق سایت را با کانال مقایسه کنید. آگهی‌های سایت انتخاب‌شده بسته می‌شوند و متن ذخیره‌شدهٔ آن‌ها قابل بازیابی نیست."
+      ],
+      "api": [],
+      "tools": []
+    },
+    "your-data": {
+      "example": [
+        "After accepting an offer, Mina wants to keep her interview notes. She downloads her Jaryan data before deciding whether to delete anything.",
+        "مینا پس از پذیرفتن یک پیشنهاد می‌خواهد یادداشت‌های مصاحبه را نگه دارد. قبل از تصمیم به حذف، داده‌های جریان را دریافت می‌کند."
+      ],
+      "check": [
+        "Open the exported file and find a note from the design interview. If the aim was to keep a copy, leave the account data in place.",
+        "فایل خروجی را باز کنید و یکی از یادداشت‌های مصاحبهٔ طراحی را پیدا کنید. اگر فقط می‌خواستید نسخه‌ای داشته باشید، اطلاعات حساب را نگه دارید."
+      ],
+      "api": [
+        "GET /v1/me/export.json",
+        "DELETE /v1/me"
+      ],
+      "tools": []
+    }
+  },
+  "masir": {
+    "choose-goal": {
+      "example": [
+        "Nika can study eight hours each week. She selects Data Analyst, sets a readiness target of 80% and rates her current SQL skills.",
+        "نیکا هر هفته هشت ساعت وقت مطالعه دارد. «تحلیلگر داده» را انتخاب می‌کند، آمادگی هدف را روی ۸۰ درصد می‌گذارد و به مهارت فعلی SQL خودش امتیاز می‌دهد."
+      ],
+      "check": [
+        "Open the goal and compare current readiness with the 80% target. If a familiar skill shows zero, check whether Nika has rated it yet.",
+        "هدف را باز کنید و آمادگی فعلی را با هدف ۸۰ درصدی مقایسه کنید. اگر مهارتی آشنا امتیاز صفر دارد، ببینید نیکا برایش سطح تعیین کرده است یا نه."
+      ],
+      "api": [
+        "GET /api/v1/roles/{slug}",
+        "POST /api/v1/goals",
+        "GET /api/v1/goals/{goal_id}/readiness"
+      ],
+      "tools": [
+        "get_role",
+        "get_readiness"
+      ]
+    },
+    "rate-skills": {
+      "example": [
+        "Kian imports Python from his Resana profile. He can write a short script independently, so he compares that experience with the five statements before choosing a level.",
+        "کیان نام پایتون را از نمایهٔ رسانا می‌آورد. می‌تواند به‌تنهایی یک برنامهٔ کوتاه بنویسد. این تجربه را با پنج عبارت خودسنجی مقایسه می‌کند و سطحش را برمی‌گزیند."
+      ],
+      "check": [
+        "Find Python in My skills and check the chosen level. If it appears only among suggestions, complete the rating before checking progress.",
+        "پایتون را در «مهارت‌های من» پیدا کنید و سطح انتخابی را ببینید. اگر هنوز فقط در پیشنهادهاست، قبل از بررسی پیشرفت امتیازدهی را تمام کنید."
+      ],
+      "api": [
+        "POST /api/v1/me/skills/import-profile",
+        "GET /api/v1/skills/{skill_id}/assessment",
+        "POST /api/v1/me/skills"
+      ],
+      "tools": [
+        "get_skill_levels",
+        "rate_my_skills"
+      ]
+    },
+    "read-gap": {
+      "example": [
+        "Nika’s analyst goal lists a reporting skill as essential. She opens the row to compare her current level with the level required to build dashboards.",
+        "در هدف تحلیلگری نیکا، مهارت گزارش‌سازی ضروری است. نیکا ردیف آن را باز می‌کند تا سطح فعلی‌اش را با سطح لازم برای ساخت داشبورد مقایسه کند."
+      ],
+      "check": [
+        "If there are no market figures yet, use the skill requirement to decide what to practice. The missing figure says nothing about how often employers ask for it.",
+        "اگر هنوز آمار بازار موجود نیست، تمرین بعدی را از روی سطح لازم انتخاب کنید. خالی بودن آمار نشان نمی‌دهد چند کارفرما این مهارت را می‌خواهند."
+      ],
+      "api": [
+        "GET /api/v1/goals/{goal_id}/gaps",
+        "GET /api/v1/roles/{role_id}/market"
+      ],
+      "tools": [
+        "get_skill_gaps",
+        "get_market_demand"
+      ]
+    },
+    "make-roadmap": {
+      "example": [
+        "Arman has six weeks before a frontend interview. He requests a roadmap with English material and a practice project, then reads the order of the milestones.",
+        "آرمان شش هفته تا مصاحبهٔ فرانت‌اند فرصت دارد. نقشهٔ راهی با منابع انگلیسی و یک پروژهٔ تمرینی می‌خواهد و ترتیب گام‌ها را می‌خواند."
+      ],
+      "check": [
+        "Check where the project fits among its prerequisites before starting. If another roadmap is active for this goal, decide whether to set that one aside.",
+        "قبل از شروع ببینید پروژه نسبت به پیش‌نیازهایش کجا قرار دارد. اگر برای همین هدف نقشهٔ راه فعالی هست، دربارهٔ کنار گذاشتن آن تصمیم بگیرید."
+      ],
+      "api": [
+        "POST /api/v1/roadmaps",
+        "GET /api/v1/roadmaps/{roadmap_id}",
+        "POST /api/v1/roadmaps/{roadmap_id}/activate"
+      ],
+      "tools": [
+        "make_roadmap",
+        "get_roadmap"
+      ]
+    },
+    "finish-milestone": {
+      "example": [
+        "Mina completes a prototype for a booking form. She records the project, checks that its prerequisite is complete and marks the prototyping milestone done.",
+        "مینا نمونهٔ اولیهٔ فرم رزرو را می‌سازد. پروژه را ثبت می‌کند، پایان پیش‌نیاز را می‌سنجد و گام نمونه‌سازی را انجام‌شده علامت می‌زند."
+      ],
+      "check": [
+        "Reopen the roadmap and check the milestone and the new skill level. If she marked the wrong step, reopen it and review the resulting level change.",
+        "نقشهٔ راه را دوباره باز کنید و وضعیت گام و سطح تازهٔ مهارت را ببینید. اگر گام اشتباهی را تمام کرده، آن را بازگشایی کنید و تغییر سطح را بررسی کنید."
+      ],
+      "api": [
+        "PUT /api/v1/practice-projects/{project_id}",
+        "POST /api/v1/roadmaps/{roadmap_id}/milestones/{milestone_id}/complete",
+        "GET /api/v1/me/skills"
+      ],
+      "tools": [
+        "save_project_work",
+        "complete_milestone"
+      ]
+    },
+    "weekly-plan": {
+      "example": [
+        "Sam schedules a one-hour SQL exercise for Sunday. It takes 75 minutes, and he still needs to practice grouping the results.",
+        "سام تمرینی یک‌ساعته برای SQL در روز یکشنبه می‌گذارد. تمرین ۷۵ دقیقه طول می‌کشد و هنوز باید گروه‌بندی نتایج را تمرین کند."
+      ],
+      "check": [
+        "Record 75 minutes on the completed task. Add grouping as its own task so the original time stays accurate.",
+        "برای تمرین انجام‌شده ۷۵ دقیقه ثبت کنید. گروه‌بندی را در کار تازه‌ای بگذارید تا زمان ثبت‌شدهٔ تمرین اول دقیق بماند."
+      ],
+      "api": [
+        "POST /api/v1/weekly-plans/{year}/{week}/tasks",
+        "POST /api/v1/weekly-plans/{year}/{week}/tasks/{task_id}/complete",
+        "GET /api/v1/weekly-plans/{year}/{week}"
+      ],
+      "tools": [
+        "add_weekly_task",
+        "log_progress"
+      ]
+    },
+    "busy-week": {
+      "example": [
+        "During exams, Tara can spare only two of her usual eight study hours. She marks the exam week busy and chooses 25% capacity.",
+        "تارا در هفتهٔ امتحان‌ها از هشت ساعت همیشگی فقط دو ساعت وقت دارد. هفته را شلوغ علامت می‌زند و ظرفیت ۲۵ درصدی را برمی‌گزیند."
+      ],
+      "check": [
+        "Compare the lighter week with the rest of the plan. Check the adjusted end date before agreeing to a new project deadline.",
+        "برنامهٔ سبک‌تر این هفته را با هفته‌های دیگر مقایسه کنید. قبل از پذیرفتن موعد تازهٔ پروژه، تاریخ پایان به‌روزشده را ببینید."
+      ],
+      "api": [
+        "POST /api/v1/weekly-plans/{year}/{week}/busy",
+        "GET /api/v1/goals/{goal_id}/busy-periods"
+      ],
+      "tools": [
+        "list_busy_weeks"
+      ]
+    },
+    "adapt-plan": {
+      "example": [
+        "Two weeks of late shifts leave Kian behind on practice. Masir suggests reducing the time set aside for the next week. Kian reviews that change against his new rota.",
+        "کیان بعد از دو هفته شیفت شب از تمرین‌ها عقب افتاده است. مسیر پیشنهاد می‌دهد زمان هفتهٔ بعد را کمتر کند. کیان پیشنهاد را با برنامهٔ تازهٔ شیفت‌ها می‌سنجد."
+      ],
+      "check": [
+        "If the shorter week fits, accept that suggestion and check the new weekly target. Leave unrelated suggestions undecided until Kian has reviewed them.",
+        "اگر هفتهٔ سبک‌تر مناسب است، همان پیشنهاد را بپذیرید و هدف هفتگی تازه را ببینید. تصمیم دربارهٔ بقیهٔ پیشنهادها را تا بررسی کیان عقب بیندازید."
+      ],
+      "api": [
+        "GET /api/v1/weekly-plans/adaptive-review",
+        "GET /api/v1/goals/{goal_id}/plan-changes",
+        "POST /api/v1/plan-changes/{change_id}/decision"
+      ],
+      "tools": [
+        "list_plan_changes",
+        "decide_plan_change"
+      ]
+    },
+    "find-resources": {
+      "example": [
+        "Leila wants a free written introduction to accessibility she can read on the train. She filters by topic, text format and price, then saves a suitable guide.",
+        "لیلا برای مطالعه در قطار دنبال راهنمای متنی و رایگان آشنایی با دسترس‌پذیری است. موضوع، قالب متنی و قیمت را انتخاب می‌کند و راهنمای مناسبی را ذخیره می‌کند."
+      ],
+      "check": [
+        "Find that guide under saved courses. If the original page fails to open, report that link and check the alternatives for the same topic.",
+        "راهنما را در ذخیره‌شده‌ها ببینید. اگر صفحهٔ اصلی باز نمی‌شود، همان پیوند را گزارش کنید و منابع جایگزین همان موضوع را ببینید."
+      ],
+      "api": [
+        "GET /api/v1/resources",
+        "POST /api/v1/resources/{resource_id}/save",
+        "GET /api/v1/me/resources"
+      ],
+      "tools": [
+        "find_courses",
+        "save_course"
+      ]
+    },
+    "compare-courses": {
+      "example": [
+        "Nika selects two Python courses and turns on the view that shows only differences. One is shorter and the other has no stated price.",
+        "نیکا دو دورهٔ پایتون را انتخاب می‌کند و نمایش تفاوت‌ها را روشن می‌کند. یکی کوتاه‌تر است و قیمت دیگری اعلام نشده است."
+      ],
+      "check": [
+        "Compare the duration and the date each page was read. Check the missing price with the course site before treating it as a free option.",
+        "مدت دوره‌ها و تاریخ خواندن هر صفحه را مقایسه کنید. قبل از اینکه دورهٔ بدون قیمت را رایگان بدانید، هزینه را در سایت دوره ببینید."
+      ],
+      "api": [
+        "GET /api/v1/resources/compare",
+        "GET /api/v1/resources/{resource_id}"
+      ],
+      "tools": [
+        "compare_courses",
+        "get_course"
+      ]
+    },
+    "own-library": {
+      "example": [
+        "Arman adds a database book to his library. After the chapter on indexes he sets progress to 30% and notes a query he wants to try.",
+        "آرمان کتابی دربارهٔ پایگاه داده به کتابخانه‌اش اضافه می‌کند. پس از فصل نمایه‌ها پیشرفت را روی ۳۰ درصد می‌گذارد و پرس‌وجویی را که می‌خواهد امتحان کند یادداشت می‌کند."
+      ],
+      "check": [
+        "Reopen the book to check the note and progress, then add it to this week for the query exercise.",
+        "کتاب را دوباره باز کنید و یادداشت و میزان پیشرفت را ببینید. بعد آن را برای تمرین پرس‌وجو به برنامهٔ این هفته اضافه کنید."
+      ],
+      "api": [
+        "POST /api/v1/me/library",
+        "PATCH /api/v1/me/library/{item_id}",
+        "POST /api/v1/weekly-plans/{year}/{week}/tasks"
+      ],
+      "tools": [
+        "add_library_item",
+        "update_library_item"
+      ]
+    },
+    "review-cards": {
+      "example": [
+        "From her database notes Nika makes a card asking which SQL clause filters grouped results. She checks that the answer is HAVING before adding it.",
+        "نیکا از یادداشت‌های پایگاه داده یک کارت می‌سازد و می‌پرسد کدام بند SQL نتایج گروه‌بندی‌شده را فیلتر می‌کند. پیش از افزودن کارت، درستی پاسخ HAVING را بررسی می‌کند."
+      ],
+      "check": [
+        "Answer the card when it comes due and record whether you knew it. A correct first review should schedule the next one for the following day.",
+        "وقتی نوبت کارت رسید، پاسخ دهید و ثبت کنید که جواب را می‌دانستید یا نه. بعد از نخستین مرور موفق، نوبت بعد باید برای فردا باشد."
+      ],
+      "api": [
+        "POST /api/v1/me/library/{item_id}/cards",
+        "GET /api/v1/me/cards",
+        "POST /api/v1/me/cards/{card_id}/answer"
+      ],
+      "tools": [
+        "add_card",
+        "answer_card"
+      ]
+    },
+    "join-cohort": {
+      "example": [
+        "Sam enters the invitation code for his employer’s analyst cohort. He wants to participate while keeping individual progress private, so he leaves sharing off.",
+        "سام کد دعوت گروه تحلیلگران شرکتش را وارد می‌کند. می‌خواهد در گروه باشد ولی پیشرفت فردی‌اش خصوصی بماند، پس اشتراک‌گذاری را خاموش می‌گذارد."
+      ],
+      "check": [
+        "After joining, open the sharing preview. Check what the organization can see before deciding whether to share any more information.",
+        "بعد از عضویت، پیش‌نمایش اشتراک‌گذاری را باز کنید. پیش از تصمیم برای اشتراک اطلاعات بیشتر، ببینید سازمان چه چیزهایی را می‌بیند."
+      ],
+      "api": [
+        "POST /api/v1/org/join",
+        "GET /api/v1/me/cohorts/{cohort_id}/sharing-preview",
+        "PATCH /api/v1/me/cohorts/{cohort_id}"
+      ],
+      "tools": [
+        "list_my_cohorts",
+        "change_cohort_sharing"
+      ]
+    },
+    "study-group": {
+      "example": [
+        "Three friends form a study group for SQL interviews. Leila adds joins as a topic and schedules practice for Monday in her own week.",
+        "سه دوست برای مصاحبه‌های SQL گروه مطالعه می‌سازند. لیلا موضوع پیوند جدول‌ها را اضافه می‌کند و برای تمرین در برنامهٔ شخصی روز دوشنبه وقت می‌گذارد."
+      ],
+      "check": [
+        "The topic should appear on the group plan. Check Monday on Leila’s personal plan to find the task and record her own progress there.",
+        "موضوع باید در برنامهٔ گروه دیده شود. برای دیدن کار و ثبت پیشرفت شخصی لیلا، دوشنبه را در برنامهٔ خودش باز کنید."
+      ],
+      "api": [
+        "POST /api/v1/me/study-groups",
+        "POST /api/v1/me/study-groups/{group_id}/topics",
+        "POST /api/v1/weekly-plans/{year}/{week}/tasks"
+      ],
+      "tools": [
+        "create_study_group",
+        "add_group_topic"
+      ]
+    },
+    "run-cohort": {
+      "example": [
+        "A training lead creates an analyst cohort with 15 places. Nine members have an active goal, and the lead wants to see the group’s progress.",
+        "مسئول آموزش برای تحلیلگران گروهی با ۱۵ جای خالی می‌سازد. نه نفر هدف فعال دارند و مسئول آموزش می‌خواهد پیشرفت گروه را ببیند."
+      ],
+      "check": [
+        "Check how many members have an active goal. Totals become available at ten qualifying members. A hidden subgroup with fewer than five people does not mean zero progress.",
+        "تعداد اعضای دارای هدف فعال را ببینید. آمار کلی از ده عضو واجد شرایط در دسترس است. پنهان بودن زیرگروه کمتر از پنج نفر به معنی پیشرفت صفر نیست."
+      ],
+      "api": [
+        "POST /api/v1/org/cohorts",
+        "GET /api/v1/org/cohorts/{cohort_id}/analytics"
+      ],
+      "tools": [
+        "create_cohort",
+        "get_cohort_progress"
+      ]
+    },
+    "set-reminders": {
+      "example": [
+        "Mina studies on Sunday and Tuesday evenings. She sets an earlier reminder on those days and quiet hours for the rest of the night.",
+        "مینا عصرهای یکشنبه و سه‌شنبه مطالعه می‌کند. برای همان روزها یادآوری زودتری می‌گذارد و باقی شب را ساعت سکوت تعیین می‌کند."
+      ],
+      "check": [
+        "Reopen the settings and check that both reminders fall outside quiet hours. If notifications are paused, decide whether to resume them.",
+        "تنظیمات را دوباره باز کنید و ببینید هر دو یادآوری بیرون از ساعت سکوت باشند. اگر اعلان‌ها متوقف شده‌اند، دربارهٔ ازسرگیری آن‌ها تصمیم بگیرید."
+      ],
+      "api": [
+        "GET /api/v1/me/settings/notifications",
+        "PUT /api/v1/me/settings/notifications"
+      ],
+      "tools": [
+        "get_reminder_settings",
+        "update_reminder_settings"
+      ]
+    },
+    "ask-assistant": {
+      "example": [
+        "Kian asks Copilot to add a book called Practical Data Models to his private library. He supplies the author and checks the proposed entry.",
+        "کیان از دستیار می‌خواهد کتاب «مدل‌سازی کاربردی داده» را به کتابخانهٔ شخصی‌اش اضافه کند. نام نویسنده را می‌دهد و مشخصات پیشنهادی را می‌خواند."
+      ],
+      "check": [
+        "Look for the title and author in the library after the action finishes. If the reply was interrupted, check the list before asking again.",
+        "پس از پایان کار، نام کتاب و نویسنده را در کتابخانه پیدا کنید. اگر پاسخ قطع شد، پیش از تکرار درخواست فهرست را بررسی کنید."
+      ],
+      "api": [
+        "POST /api/v1/me/library",
+        "GET /api/v1/me/library"
+      ],
+      "tools": [
+        "add_library_item",
+        "list_my_library"
+      ]
+    },
+    "your-data": {
+      "example": [
+        "Tara sees a skill record from Tavan and wants a copy before disconnecting that product. She downloads her Masir data and checks the evidence entry.",
+        "تارا سابقهٔ مهارتی از توان می‌بیند و قبل از قطع اتصال آن محصول نسخه‌ای برای خودش می‌خواهد. داده‌های مسیر را می‌گیرد و سابقهٔ موردنظر را بررسی می‌کند."
+      ],
+      "check": [
+        "Disconnect Tavan only if she wants its imported evidence removed. Reopen Connections to confirm the change and check the remaining sources.",
+        "فقط اگر تارا می‌خواهد شواهد واردشده از توان حذف شود، اتصال را قطع کنید. بخش اتصال‌ها را دوباره باز کنید و تغییر و منابع باقی‌مانده را ببینید."
+      ],
+      "api": [
+        "GET /api/v1/me/export",
+        "GET /api/v1/me/connections",
+        "PUT /api/v1/me/connections/{kind}"
+      ],
+      "tools": [
+        "list_connections",
+        "list_skill_evidence"
+      ]
+    }
+  },
+  "separ": {
+    "review-contract": {
+      "example": [
+        "Tara creates a case for her bakery contract and uploads the signed PDF. A finding mentions working hours, but the scan cuts off the last line of the clause.",
+        "تارا برای قرارداد کار در نانوایی پرونده می‌سازد و PDF امضاشده را بارگذاری می‌کند. یکی از موارد بررسی به ساعت کار اشاره دارد ولی خط آخر بند در تصویر نیفتاده است."
+      ],
+      "check": [
+        "Upload a complete scan. Open the working-hours finding in the new review and compare its quoted line with the document before relying on it.",
+        "تصویر کامل را بارگذاری کنید. در بررسی تازه، مورد مربوط به ساعات کار را باز کنید و پیش از اتکا به آن، نقل‌قول را با متن سند بسنجید."
+      ],
+      "api": [
+        "POST /v1/cases",
+        "POST /v1/cases/{case_id}/documents",
+        "GET /v1/cases/{case_id}/review"
+      ],
+      "tools": [
+        "create_case",
+        "get_case"
+      ]
+    },
+    "negotiate": {
+      "example": [
+        "An employer clarifies the work location but leaves the shift schedule unresolved. Arman marks the location finding settled and creates a message from the remaining findings.",
+        "کارفرما محل کار را روشن کرده ولی زمان‌بندی شیفت‌ها هنوز معلوم نیست. آرمان مورد محل کار را حل‌شده علامت می‌زند و از موارد باقی‌مانده پیام می‌سازد."
+      ],
+      "check": [
+        "Read the draft for a question about shifts. If it still asks about location, check the status of that finding and generate a fresh draft.",
+        "در متن به دنبال پرسش دربارهٔ شیفت‌ها بگردید. اگر هنوز دربارهٔ محل کار هم سؤال شده، وضعیت آن مورد را ببینید و پیش‌نویس تازه‌ای بسازید."
+      ],
+      "api": [
+        "PATCH /v1/reviews/{review_id}/flags/{flag_id}",
+        "POST /v1/reviews/{review_id}/negotiation-drafts"
+      ],
+      "tools": [
+        "update_review_finding",
+        "create_negotiation_draft"
+      ]
+    },
+    "compare-offers": {
+      "example": [
+        "Leila compares two design offers. Northline allows four remote days per week and Fieldstone allows two. She enters each figure in its own case and selects both offers.",
+        "لیلا دو پیشنهاد طراحی را مقایسه می‌کند. «نقشهٔ شمال» چهار روز و «نارون» دو روز در هفته دورکاری دارند. لیلا عدد هرکدام را در پروندهٔ خودش وارد می‌کند و هر دو پیشنهاد را برمی‌گزیند."
+      ],
+      "check": [
+        "Check which column shows four remote days. If net pay is unavailable, compare the written gross amounts and hours without treating the missing result as zero.",
+        "ببینید چهار روز دورکاری در کدام ستون است. اگر دریافتی خالص در دسترس نیست، حقوق ناخالص و ساعات نوشته‌شده را مقایسه کنید و جای خالی را صفر نگیرید."
+      ],
+      "api": [
+        "PUT /v1/cases/{case_id}/terms",
+        "POST /v1/offers/search",
+        "GET /v1/offers/compare"
+      ],
+      "tools": [
+        "update_offer_terms",
+        "compare_offers"
+      ]
+    },
+    "ask-for-more": {
+      "example": [
+        "Kian wants to ask for 65 million toman a month. He enters 60 million as his private minimum and explains that the proposed role includes weekend support.",
+        "کیان می‌خواهد ماهانه ۶۵ میلیون تومان درخواست کند. حداقل شخصی‌اش را ۶۰ میلیون می‌گذارد و مسئولیت پشتیبانی آخر هفته را در دلایلش می‌نویسد."
+      ],
+      "check": [
+        "Read the outgoing wording. It should ask for 65 million and mention weekend work. Keep the 60 million minimum out of any text you copy.",
+        "متنی را که می‌خواهید بفرستید بخوانید. درخواست ۶۵ میلیون و دلیل کار آخر هفته باید در آن باشد. حداقل ۶۰ میلیون را وارد متن ارسالی نکنید."
+      ],
+      "api": [
+        "PUT /v1/cases/{case_id}/negotiation",
+        "POST /v1/cases/{case_id}/negotiation/message"
+      ],
+      "tools": [
+        "save_negotiation_plan",
+        "write_negotiation_message"
+      ]
+    },
+    "compare-versions": {
+      "example": [
+        "A revised offer changes the trial period and the notice clause. Nika selects the first and revised files in the same case and asks which changes to read first.",
+        "در پیشنهاد تازه، دورهٔ آزمایشی و بند اطلاع قبلی تغییر کرده‌اند. نیکا هر دو فایل قبلی و جدید را در همان پرونده انتخاب می‌کند و می‌پرسد اول کدام تغییرها را بخواند."
+      ],
+      "check": [
+        "Open each highlighted change and find its exact clause in both files. If a duration is unclear, carry that question to a lawyer before deciding.",
+        "هر تغییر برجسته را باز کنید و بند دقیقش را در هر دو فایل پیدا کنید. اگر مدتی مبهم است، پیش از تصمیم‌گیری همان سؤال را با وکیل مطرح کنید."
+      ],
+      "api": [
+        "GET /v1/cases/{case_id}/changes",
+        "POST /v1/cases/{case_id}/changes/highlights",
+        "GET /v1/cases/{case_id}/clauses"
+      ],
+      "tools": []
+    },
+    "letters": {
+      "example": [
+        "Mina drafts a request for an employment certificate. She notices she has changed her final working date in another tab while reviewing the email.",
+        "مینا پیش‌نویس درخواست گواهی کار را آماده کرده است. حین بررسی ایمیل یادش می‌افتد آخرین روز کاری را در زبانهٔ دیگری اصلاح کرده است."
+      ],
+      "check": [
+        "Reload the saved letter and check the corrected date before reviewing the message again. If an earlier attempt is queued, check its delivery status before sending another.",
+        "نامهٔ ذخیره‌شده را دوباره باز کنید و تاریخ اصلاح‌شده را پیش از بازبینی ایمیل ببینید. اگر تلاش قبلی در صف است، قبل از ارسال دوباره وضعیت تحویل را بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/letters/{letter_id}",
+        "PUT /v1/letters/{letter_id}",
+        "POST /v1/letters/{letter_id}/send"
+      ],
+      "tools": [
+        "get_letter",
+        "edit_letter"
+      ]
+    },
+    "reminders": {
+      "example": [
+        "Fieldstone extends the deadline for an offer from Tuesday to Thursday. Sam finds the open deadline under Fieldstone, selects Thursday and confirms the new date.",
+        "نارون مهلت پاسخ به پیشنهاد را از سه‌شنبه تا پنجشنبه تمدید می‌کند. سام مهلت باز را با نام نارون پیدا می‌کند، پنجشنبه را انتخاب و تاریخ جدید را تأیید می‌کند."
+      ],
+      "check": [
+        "Filter for that week in Tehran time. Thursday should be the active deadline and the earlier Tuesday should appear in its history.",
+        "همان هفته را به وقت تهران انتخاب کنید. موعد فعال باید پنجشنبه باشد و سه‌شنبهٔ قبلی در سابقهٔ آن دیده شود."
+      ],
+      "api": [
+        "POST /v1/reminders/search",
+        "POST /v1/reminders/{reminder_id}/reschedule",
+        "GET /v1/reminders/calendar"
+      ],
+      "tools": [
+        "list_reminders"
+      ]
+    },
+    "calculate-pay": {
+      "example": [
+        "Arman has an offer of 48 million toman a month. In the net pay calculator he enters 48,000,000 and checks the number of children used in the calculation.",
+        "آرمان پیشنهاد ماهانهٔ ۴۸ میلیون تومان دارد. در محاسبهٔ حقوق خالص، ۴۸٬۰۰۰٬۰۰۰ وارد می‌کند و تعداد فرزندان را هم بررسی می‌کند."
+      ],
+      "check": [
+        "Check the input unit and the year on the calculation table before saving. If no approved table covers the year, leave the net amount undecided.",
+        "پیش از ذخیره، واحد مبلغ و سال جدول محاسبه را بررسی کنید. اگر برای آن سال جدول تأییدشده‌ای وجود ندارد، مبلغ خالص را نامشخص بگذارید."
+      ],
+      "api": [
+        "GET /v1/rule-sets",
+        "POST /v1/calculations/net-pay",
+        "POST /v1/calculations"
+      ],
+      "tools": [
+        "show_pay_tables",
+        "calculate_rights"
+      ]
+    },
+    "ask-question": {
+      "example": [
+        "Before a shift change, Tara asks one question about overtime for her employment arrangement. She leaves colleagues’ names and phone numbers out of the question.",
+        "تارا پیش از تغییر شیفت، یک سؤال دربارهٔ اضافه‌کاری در نوع همکاری خودش می‌نویسد. نام و تلفن همکاران را در متن نمی‌آورد."
+      ],
+      "check": [
+        "Open the cited provision and compare its wording with Tara’s circumstances. If Separ cannot find an approved provision, take the question to a qualified adviser.",
+        "مادهٔ ارجاع‌شده را باز کنید و عبارت آن را با شرایط تارا بسنجید. اگر سپر متن تأییدشده‌ای پیدا نکرد، سؤال را با مشاور متخصص مطرح کنید."
+      ],
+      "api": [
+        "POST /v1/questions",
+        "GET /v1/questions",
+        "POST /v1/questions/search"
+      ],
+      "tools": [
+        "ask_labor_law",
+        "list_questions"
+      ]
+    },
+    "book-lawyer": {
+      "example": [
+        "Leila wants an initial conversation about a work schedule. She requests a Tuesday appointment without attaching her full contract case.",
+        "لیلا برای گفت‌وگویی اولیه دربارهٔ برنامهٔ کار، وقت سه‌شنبه درخواست می‌کند و پروندهٔ کامل قراردادش را پیوست نمی‌کند."
+      ],
+      "check": [
+        "Find the lawyer in Consultations and check the response. Wait for confirmation before treating Tuesday as booked, then agree on the fee directly.",
+        "در «مشاوره‌ها» نام وکیل را پیدا کنید و پاسخ را ببینید. سه‌شنبه را بعد از تأیید قطعی بدانید و دربارهٔ هزینه مستقیماً توافق کنید."
+      ],
+      "api": [
+        "GET /v1/lawyers/{lawyer_id}",
+        "POST /v1/consultations",
+        "GET /v1/consultations"
+      ],
+      "tools": [
+        "find_lawyers",
+        "list_consultations"
+      ]
+    },
+    "share-case": {
+      "example": [
+        "Sam wants a lawyer to review the findings in his warehouse case until Friday. He chooses the material the lawyer can see, sets the end date and leaves downloads off.",
+        "سام می‌خواهد وکیل تا جمعه گزارش پروندهٔ انبار را ببیند. بخش‌های قابل مشاهده و تاریخ پایان را مشخص می‌کند و مجوز دریافت فایل را خاموش می‌گذارد."
+      ],
+      "check": [
+        "Check the lawyer, expiry and download setting in the case. If the review finishes on Wednesday, end access then and inspect the access log.",
+        "در پرونده نام وکیل، زمان انقضا و مجوز دریافت فایل را ببینید. اگر بررسی چهارشنبه تمام شد، همان موقع دسترسی را ببندید و سابقهٔ مشاهده را بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/cases/{case_id}/shares",
+        "GET /v1/cases/{case_id}/shares",
+        "DELETE /v1/shares/{share_id}"
+      ],
+      "tools": [
+        "list_case_shares",
+        "stop_sharing_case"
+      ]
+    },
+    "lawyer-desk": {
+      "example": [
+        "A lawyer receives a consultation request and a shared case concerning the same employer. She remembers previously advising that employer.",
+        "وکیلی درخواست مشاوره و پرونده‌ای مشترک دربارهٔ یک کارفرما دریافت می‌کند. به یاد می‌آورد که قبلاً به همان کارفرما مشاوره داده است."
+      ],
+      "check": [
+        "Leave the case unopened and do not declare the absence of a conflict. Review the consultation request separately and decline it if necessary.",
+        "پرونده را باز نکنید و نبود تعارض منافع را تأیید نکنید. درخواست مشاوره را جداگانه بررسی کنید و در صورت لزوم نپذیرید."
+      ],
+      "api": [
+        "GET /v1/shared-cases",
+        "GET /v1/lawyers/me/consultations",
+        "POST /v1/consultations/{consultation_id}/decline"
+      ],
+      "tools": [
+        "list_consultation_requests",
+        "decline_consultation"
+      ]
+    },
+    "approve-reference": {
+      "example": [
+        "A reviewer spots a missing paragraph in a draft provision while comparing it with the official publication. The editor restores the paragraph in the draft.",
+        "بازبین هنگام تطبیق پیش‌نویس یک ماده با متن رسمی متوجه افتادن یک بند می‌شود. ویراستار بند را به پیش‌نویس برمی‌گرداند."
+      ],
+      "check": [
+        "Compare the corrected wording again. Keep the item in review until both required checks have been recorded for that version.",
+        "عبارت اصلاح‌شده را دوباره با اصل سند تطبیق دهید. تا ثبت هر دو تأیید لازم برای همین نسخه، مورد را در مرحلهٔ بررسی نگه دارید."
+      ],
+      "api": [
+        "GET /v1/console/provisions",
+        "PUT /v1/console/provisions/{provision_id}",
+        "POST /v1/console/provisions/{provision_id}/sign-off"
+      ],
+      "tools": []
+    },
+    "your-data": {
+      "example": [
+        "After a settlement, Nika wants a copy of her cases and letters. She downloads the JSON export and looks for the settlement by the title she gave it.",
+        "پس از تسویه، نیکا نسخه‌ای از پرونده‌ها و نامه‌هایش می‌خواهد. خروجی JSON را می‌گیرد و پروندهٔ تسویه را با عنوانی که خودش گذاشته پیدا می‌کند."
+      ],
+      "check": [
+        "Check that the file opens and contains the record she needs. If she only wanted a copy, stop there and leave the delete control untouched.",
+        "مطمئن شوید فایل باز می‌شود و سابقهٔ موردنیاز در آن است. اگر هدف فقط گرفتن نسخه بوده، همین‌جا تمام کنید و گزینهٔ حذف را نزنید."
+      ],
+      "api": [
+        "GET /v1/me/export",
+        "GET /v1/cases"
+      ],
+      "tools": [
+        "list_my_cases"
+      ]
+    }
+  },
+  "tajrobe": {
+    "find-mentor": {
+      "example": [
+        "Mina has a design interview next week and wants feedback on one portfolio project. In Help me choose she describes that goal and sets the most she can spend.",
+        "مینا هفتهٔ آینده مصاحبهٔ طراحی دارد و برای یک نمونه‌کار بازخورد می‌خواهد. در بخش کمک برای انتخاب منتور، هدفش و سقف بودجه‌اش را می‌نویسد."
+      ],
+      "check": [
+        "Read the reasons beside the suggestions. Open a mentor who reviews portfolios and check for an available time before the interview.",
+        "دلیل هر پیشنهاد را بخوانید. صفحهٔ منتوری را که نمونه‌کار بررسی می‌کند باز کنید و ببینید قبل از مصاحبه وقت آزاد دارد یا نه."
+      ],
+      "api": [
+        "POST /v1/mentors/guided-match",
+        "GET /v1/mentors/{mentor_id}",
+        "GET /v1/mentors/{mentor_id}/availability"
+      ],
+      "tools": [
+        "match_mentors",
+        "get_mentor_slots"
+      ]
+    },
+    "book-session": {
+      "example": [
+        "Sam chooses a free 30-minute session on Tuesday to practice explaining a career change. He holds the time, enters that goal and completes the free booking.",
+        "سام برای تمرین توضیح تغییر شغلش یک جلسهٔ رایگان ۳۰ دقیقه‌ای در روز سه‌شنبه انتخاب می‌کند. زمان را نگه می‌دارد، هدف را می‌نویسد و رزرو رایگان را کامل می‌کند."
+      ],
+      "check": [
+        "Look for the Tuesday session under Sessions. If only the ten-minute hold was created and expired, check availability again before making other plans.",
+        "در «جلسه‌ها» دنبال وقت سه‌شنبه بگردید. اگر فقط مهلت ده‌دقیقه‌ای گرفته‌اید و آن هم گذشته، پیش از برنامه‌ریزی دوباره وقت‌های آزاد را ببینید."
+      ],
+      "api": [
+        "POST /v1/holds",
+        "POST /v1/bookings",
+        "GET /v1/bookings"
+      ],
+      "tools": [
+        "book_session",
+        "list_my_sessions"
+      ]
+    },
+    "prepare-session": {
+      "example": [
+        "Before her portfolio review, Mina writes that her redesign is live but she has no usage figures yet. She puts “How can I show what changed?” first in her list of questions.",
+        "مینا پیش از بررسی نمونه‌کار می‌نویسد که طراحی جدید اجرا شده ولی هنوز آمار استفاده ندارد. سؤال «چطور نشان بدهم چه چیزی تغییر کرده؟» را اول فهرست می‌گذارد."
+      ],
+      "check": [
+        "Save the preparation and reopen the session. The first question should still cover the redesign. Remove any suggested question about figures she does not have.",
+        "آمادگی جلسه را ذخیره کنید و جلسه را دوباره باز کنید. سؤال اول باید دربارهٔ تغییر طراحی باشد. پرسش‌های پیشنهادی دربارهٔ آماری را که مینا ندارد کنار بگذارید."
+      ],
+      "api": [
+        "GET /v1/bookings/{booking_id}",
+        "POST /v1/bookings/{booking_id}/preparation/draft",
+        "PUT /v1/bookings/{booking_id}/preparation"
+      ],
+      "tools": [
+        "suggest_session_questions",
+        "prepare_session"
+      ]
+    },
+    "join-session": {
+      "example": [
+        "Nika and her mentor both join, but they cannot hear each other. They use Connection problem and choose another available time that works for both.",
+        "نیکا و منتور هر دو وارد جلسه شده‌اند ولی صدای هم را نمی‌شنوند. با گزینهٔ مشکل اتصال، وقت آزاد دیگری را که برای هر دو مناسب است انتخاب می‌کنند."
+      ],
+      "check": [
+        "Check the new date on the same booking before opening a meeting. The free move is available once, so avoid reporting either participant as absent.",
+        "قبل از ورود به تماس، زمان تازه را روی همان رزرو ببینید. جابه‌جایی رایگان یک بار ممکن است و چون هر دو حاضر بوده‌اند، غیبت ثبت نکنید."
+      ],
+      "api": [
+        "POST /v1/bookings/{booking_id}/join",
+        "POST /v1/bookings/{booking_id}/connection-problem",
+        "GET /v1/bookings/{booking_id}"
+      ],
+      "tools": [
+        "join_session",
+        "report_connection_problem"
+      ]
+    },
+    "cancel-refund": {
+      "example": [
+        "Arman’s session starts Friday at noon. On Wednesday morning he realizes he has a shift at work and cancels the session, giving that reason.",
+        "جلسهٔ آرمان جمعه ظهر است. صبح چهارشنبه می‌فهمد همان ساعت شیفت کاری دارد و با ذکر دلیل جلسه را لغو می‌کند."
+      ],
+      "check": [
+        "More than 24 hours remained, so check for a full refund amount on the cancelled booking. Check the bank transfer separately before counting the money as received.",
+        "بیش از ۲۴ ساعت مانده بوده، پس مبلغ بازگشت را در رزرو لغوشده با کل مبلغ مقایسه کنید. برای اطمینان از دریافت پول، واریز بانکی را هم جداگانه بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/bookings/{booking_id}/cancel",
+        "GET /v1/bookings/{booking_id}"
+      ],
+      "tools": [
+        "cancel_session",
+        "get_session"
+      ]
+    },
+    "ask-question": {
+      "example": [
+        "Tara needs one answer before revising her portfolio. She asks a mentor who accepts written questions, “Which part of this case study should I explain first?”",
+        "تارا پیش از بازبینی نمونه‌کارش یک سؤال دارد. از منتوری که پرسش متنی می‌پذیرد می‌پرسد «کدام قسمت این مطالعهٔ موردی را اول توضیح بدهم؟»"
+      ],
+      "check": [
+        "Open that question in Questions to read or play the reply. For a paid question left unanswered after 72 hours, check its refund status.",
+        "همان مورد را در «پرسش‌ها» باز کنید و پاسخ را بخوانید یا پخش کنید. اگر پرسش پولی پس از ۷۲ ساعت بی‌پاسخ مانده، وضعیت بازگشت هزینه را ببینید."
+      ],
+      "api": [
+        "POST /v1/questions",
+        "GET /v1/questions",
+        "GET /v1/questions/{question_id}"
+      ],
+      "tools": [
+        "ask_question",
+        "get_question"
+      ]
+    },
+    "group-session": {
+      "example": [
+        "Kian filters group sessions for Python and available seats. He opens a code review session, checks the start time and reserves one seat.",
+        "کیان جلسه‌های گروهی پایتون را به موارد دارای جای خالی محدود می‌کند. جلسهٔ بازبینی کد را باز می‌کند، زمان شروع را می‌بیند و یک جا می‌گیرد."
+      ],
+      "check": [
+        "Return to the same session and check the seat before booking again. If the meeting link is missing, check back after the mentor adds it.",
+        "پیش از رزرو دوباره، به همان جلسه برگردید و وضعیت جای خود را ببینید. اگر پیوند تماس هنوز نیست، بعد از اینکه منتور آن را اضافه کرد دوباره به صفحه سر بزنید."
+      ],
+      "api": [
+        "GET /v1/office-hours",
+        "POST /v1/office-hours/{office_hour_id}/register",
+        "GET /v1/office-hours/{office_hour_id}/seat"
+      ],
+      "tools": [
+        "list_group_sessions",
+        "get_my_group_seat"
+      ]
+    },
+    "become-mentor": {
+      "example": [
+        "Tara offers a free 30-minute portfolio review on Monday evenings. She chooses to show her industry and keep her employer’s name private, then enters the offer and hours.",
+        "تارا برای عصرهای دوشنبه بررسی رایگان ۳۰ دقیقه‌ای نمونه‌کار تعریف می‌کند. نمایش صنعت را انتخاب می‌کند تا نام کارفرمایش خصوصی بماند و بعد خدمت و ساعت‌ها را وارد می‌کند."
+      ],
+      "check": [
+        "View her profile as a visitor. Check that the industry is visible, the employer is absent and the review shows the intended length and price.",
+        "صفحهٔ تارا را از دید مراجعه‌کننده باز کنید. باید صنعت دیده شود، نام کارفرما پنهان باشد و مدت و هزینهٔ بررسی مطابق انتخاب تارا باشد."
+      ],
+      "api": [
+        "POST /v1/mentors/me",
+        "POST /v1/offerings",
+        "PUT /v1/mentors/me/availability"
+      ],
+      "tools": [
+        "get_my_mentor_profile",
+        "get_my_mentor_hours"
+      ]
+    },
+    "mentor-hours-earnings": {
+      "example": [
+        "Before travelling, Reza turns on I am away and sets a return date. He already has a Thursday booking and finished a paid session yesterday.",
+        "رضا پیش از سفر حالت «در مرخصی هستم» را روشن می‌کند و تاریخ بازگشت می‌گذارد. از قبل یک رزرو برای پنجشنبه دارد و دیروز یک جلسهٔ پولی را تمام کرده است."
+      ],
+      "check": [
+        "The Thursday booking still needs his attention. After the 24-hour dispute period, look up yesterday’s session in Earnings and compare his share with the transfer status.",
+        "رضا هنوز باید برای رزرو پنجشنبه برنامه‌ریزی کند. پس از مهلت ۲۴ ساعتهٔ اعتراض، جلسهٔ دیروز را در درآمدها پیدا کنید و سهم رضا و وضعیت واریز را ببینید."
+      ],
+      "api": [
+        "PUT /v1/mentors/me",
+        "GET /v1/bookings",
+        "GET /v1/mentors/me/earnings"
+      ],
+      "tools": [
+        "list_my_sessions",
+        "list_my_earnings"
+      ]
+    },
+    "privacy-safety": {
+      "example": [
+        "A mentor sends Sam an unwelcome request. From the mentor’s profile Sam describes what happened, reports it and also chooses to block the mentor.",
+        "منتوری از سام درخواست نامناسبی کرده است. سام در صفحهٔ منتور اتفاق را شرح می‌دهد، گزارش می‌فرستد و مسدود کردن را هم انتخاب می‌کند."
+      ],
+      "check": [
+        "Reopen that profile. Unblock should appear where booking controls used to be. If Sam later unblocks the mentor, the original report remains with staff.",
+        "صفحهٔ همان منتور را دوباره باز کنید. به جای گزینه‌های رزرو باید «رفع مسدودی» دیده شود. اگر سام بعداً مسدودی را بردارد، گزارش قبلی برای بررسی کارکنان باقی می‌ماند."
+      ],
+      "api": [
+        "POST /v1/reports",
+        "GET /v1/blocks/{mentor_id}",
+        "DELETE /v1/blocks/{mentor_id}"
+      ],
+      "tools": [
+        "report_person",
+        "unblock_mentor"
+      ]
+    }
+  }
+}
