@@ -1,0 +1,182 @@
+[
+  {
+    "id": "sourcing-review",
+    "en": [
+      "Plan the next sourcing step",
+      "Recruiters open the Ahanroba home page with an organization linked to Resana and Copilot enabled.",
+      "Open the ready-made task for sourcing and review the proposed steps. Confirm the organization before opening the plan in Resana. Review its pool list against the role you need to fill.",
+      "Opening the plan sends no messages. If the organization is missing, ask an administrator to verify the shared Resana organization link."
+    ],
+    "fa": [
+      "برنامه‌ریزی برای جست‌وجوی نیرو",
+      "کارشناس جذب از صفحهٔ اصلی آهنربا شروع می‌کند. سازمان باید به رسانا متصل و دستیار فعال باشد.",
+      "کار آمادهٔ جست‌وجوی نیرو را در دستیار انتخاب و مراحل را مرور کنید. پیش از باز کردن برنامه در رسانا، سازمان را بررسی کنید. فهرست گروه‌های پیشنهادی را با نیاز شغلی بسنجید.",
+      "باز کردن برنامه پیامی به کسی نمی‌فرستد. اگر سازمان دیده نمی‌شود، از مدیر بخواهید اتصال سازمان به رسانا را بررسی کند."
+    ]
+  },
+  {
+    "id": "profile-capture",
+    "en": [
+      "Save a profile from the browser",
+      "Recruiters use Settings → Companion with the browser companion installed and connected to the correct workspace.",
+      "Open a LinkedIn, X or GitHub profile you are allowed to use. Review the visible details in the companion, choose a pool and explicitly save the profile.",
+      "The record keeps its source. Check contact permission separately before outreach. An open profile alone does not establish consent."
+    ],
+    "fa": [
+      "ذخیرهٔ پروفایل از مرورگر",
+      "کارشناس جذب در «تنظیمات ← همراه مرورگر» افزونه را به سازمان درست وصل می‌کند.",
+      "پروفایلی را که مجاز به استفاده از آن هستید در لینکدین، ایکس یا گیت‌هاب باز کنید. اطلاعات قابل مشاهده را در افزونه مرور کنید، گروه را انتخاب کنید و ذخیره را تأیید کنید.",
+      "منبع در پرونده می‌ماند. پیش از پیام دادن، اجازهٔ تماس را جداگانه بررسی کنید. عمومی بودن پروفایل به‌تنهایی به معنی رضایت نیست."
+    ]
+  },
+  {
+    "id": "resume-import",
+    "en": [
+      "Import existing records",
+      "Recruiters open Imports → New import with authorized files and information about their source.",
+      "Name the import and specify the collection source, date range and contact basis. Add the files, review the attestation and start the upload. Open the import to follow its progress.",
+      "Review the result before placing people in a campaign. Leave uncertain contact permissions on hold until they are verified."
+    ],
+    "fa": [
+      "ورود گروهی سوابق",
+      "کارشناس جذب با فایل‌های مجاز و اطلاعات منبع به «ورود داده‌ها ← ورود جدید» می‌رود.",
+      "برای ورود داده‌ها نامی بگذارید و منبع، بازهٔ جمع‌آوری و مبنای تماس را مشخص کنید. فایل‌ها را اضافه کنید و پس از خواندن تعهد، آپلود را شروع کنید. از صفحهٔ همان ورودی روند را ببینید.",
+      "نتیجه را پیش از افزودن افراد به کمپین بررسی کنید. تا روشن شدن وضعیت مجوز تماس، ارسال را متوقف نگه دارید."
+    ]
+  },
+  {
+    "id": "search-and-save",
+    "en": [
+      "Find qualified profiles",
+      "Recruiters open Search with access to their own records. The Resana network requires separate availability.",
+      "Enter a role or skill and refine the filters. Compare your own records with the network tab where available. Save the search or select results to add to a pool.",
+      "A saved search preserves your criteria. Review source and contact restrictions before moving from research to outreach."
+    ],
+    "fa": [
+      "جست‌وجو و ذخیرهٔ معیارها",
+      "کارشناس جذب در بخش «جست‌وجو» به سوابق سازمان دسترسی دارد. شبکهٔ رسانا باید جداگانه فعال باشد.",
+      "عنوان شغلی یا مهارت را وارد و فیلترها را تنظیم کنید. در صورت دسترسی، نتایج بانک خودتان را با شبکه مقایسه کنید. جست‌وجو را ذخیره کنید یا افراد منتخب را به یک گروه اضافه کنید.",
+      "جست‌وجوی ذخیره‌شده معیارها را نگه می‌دارد. پیش از تماس، منبع و محدودیت‌های هر فرد را مرور کنید."
+    ]
+  },
+  {
+    "id": "agent-mission",
+    "en": [
+      "Run a sourcing mission",
+      "Recruiters start in Missions → New mission when the search agent is available.",
+      "Give the mission a title and brief. Separate required skills from preferences, set source limits, exclusions and how many people to assess. Review the agent’s interpretation before approving the search.",
+      "Follow progress in the mission detail. Rewrite a rejected brief using job-related criteria and remove sensitive personal attributes."
+    ],
+    "fa": [
+      "مأموریت جست‌وجوی هوشمند",
+      "اگر دستیار جست‌وجو فعال باشد، کارشناس جذب به «مأموریت‌ها ← مأموریت جدید» می‌رود.",
+      "عنوان و شرح نیاز را بنویسید. مهارت‌های ضروری را از ترجیحات جدا کنید و منابع، موارد مستثنا و سقف ارزیابی را تعیین کنید. برداشت دستیار را پیش از تأیید جست‌وجو بخوانید.",
+      "روند کار در همان مأموریت دیده می‌شود. اگر شرح نیاز رد شد آن را بر پایهٔ معیارهای شغلی بازنویسی و ویژگی‌های شخصی حساس را حذف کنید."
+    ]
+  },
+  {
+    "id": "talent-pools",
+    "en": [
+      "Organize a shortlist",
+      "Recruiters open Pools with a role and a list of possible candidates.",
+      "Create a pool, enter its name and description, and choose private or team visibility. Add selected profiles from Search. Review each person’s stage before sharing with hiring managers.",
+      "The home page summarizes progress by pool and stage. Check visibility before sharing a shortlist outside the recruiting team."
+    ],
+    "fa": [
+      "سامان‌دهی فهرست منتخب",
+      "کارشناس جذب با یک موقعیت شغلی و چند گزینهٔ اولیه، بخش «گروه‌ها» را باز می‌کند.",
+      "یک گروه بسازید، نام و توضیح بدهید و دسترسی خصوصی یا تیمی را انتخاب کنید. افراد منتخب را از جست‌وجو اضافه کنید. پیش از اشتراک با مدیران استخدام، مرحلهٔ هر نفر را مرور کنید.",
+      "صفحهٔ اصلی پیشرفت را به تفکیک گروه و مرحله نشان می‌دهد. پیش از اشتراک‌گذاری، دامنهٔ دسترسی را کنترل کنید."
+    ]
+  },
+  {
+    "id": "campaign-draft",
+    "en": [
+      "Prepare an outreach campaign",
+      "Recruiters begin in Campaigns → New campaign with a pool and an available sender.",
+      "Choose a goal, role title and audience pool. Select the sender and message language, then create the draft. Write the steps and inspect personalized samples and exclusions.",
+      "Submitting the preview requests approval. Review contact restrictions and unsubscribe exclusions before proceeding."
+    ],
+    "fa": [
+      "آماده‌سازی کمپین ارتباطی",
+      "کارشناس جذب برای ساخت کمپین به یک گروه مخاطب و فرستندهٔ فعال نیاز دارد.",
+      "در «کمپین‌ها ← کمپین جدید» هدف، عنوان شغلی و گروه مخاطبان را انتخاب کنید. فرستنده و زبان پیام را مشخص و پیش‌نویس را بسازید. مراحل پیام را بنویسید و نمونه‌های شخصی‌سازی‌شده و موارد حذف‌شده را ببینید.",
+      "ارسال پیش‌نمایش، درخواست تأیید ثبت می‌کند. محدودیت‌های تماس و انصراف مخاطبان را پیش از ادامه بررسی کنید."
+    ]
+  },
+  {
+    "id": "campaign-approval",
+    "en": [
+      "Review a campaign for release",
+      "Authorized reviewers open Approvals after a recruiter submits a campaign.",
+      "Check the sender, audience counts, exclusions and sample messages. Review the sequence and any SMS cost. Approve, reject or request changes with a note.",
+      "The decision is recorded against the request. Request changes when the audience or wording needs correction before release."
+    ],
+    "fa": [
+      "بررسی کمپین پیش از اجرا",
+      "بازبین مجاز پس از ثبت درخواست کارشناس جذب، بخش «تأییدها» را باز می‌کند.",
+      "فرستنده، شمار مخاطبان، موارد حذف‌شده و نمونهٔ پیام‌ها را بررسی کنید. ترتیب ارسال و هزینهٔ احتمالی پیامک را ببینید. درخواست را تأیید یا رد کنید یا با یادداشت برای اصلاح برگردانید.",
+      "تصمیم روی همان درخواست ثبت می‌شود. اگر متن یا مخاطبان نیاز به تغییر دارند، پیش از اجرا درخواست اصلاح بدهید."
+    ]
+  },
+  {
+    "id": "reply-triage",
+    "en": [
+      "Review incoming replies",
+      "Recruiters open Inbox with access to incoming messages and campaign replies.",
+      "Filter by campaign or replies needing review. Read the original step and the reply together. Correct the classification or select the responsible recruiter and a follow-up time.",
+      "The revised classification and assignment guide the next review. Check consent again before initiating further contact."
+    ],
+    "fa": [
+      "رسیدگی به پاسخ‌ها",
+      "کارشناس جذب با دسترسی به پیام‌های دریافتی وارد «صندوق ورودی» می‌شود.",
+      "پاسخ‌ها را بر اساس کمپین یا نیاز به بررسی فیلتر کنید. پیام اولیه و پاسخ را کنار هم بخوانید. دسته‌بندی را اصلاح کنید یا مسئول و زمان پیگیری را تعیین کنید.",
+      "دسته‌بندی و مسئول جدید مبنای پیگیری خواهند بود. پیش از تماس دوباره وضعیت رضایت را بررسی کنید."
+    ]
+  },
+  {
+    "id": "daily-follow-ups",
+    "en": [
+      "Clear overdue follow-ups",
+      "Recruiters open Tasks or the daily action list on the home page.",
+      "Choose Overdue or Today and filter to your assignments. Open the person’s record, review the context and mark the task complete after the actual follow-up. Create another task with a title, assignee and due date if needed.",
+      "Completed work moves to Done. Reopen a task when further action is necessary."
+    ],
+    "fa": [
+      "پیگیری کارهای عقب‌افتاده",
+      "کارشناس جذب از «کارها» یا فهرست اقدام‌های روزانه در صفحهٔ اصلی شروع می‌کند.",
+      "کارهای عقب‌افتاده یا امروز را انتخاب و فهرست را به کارهای خودتان محدود کنید. پروندهٔ فرد را ببینید و پس از پیگیری واقعی، کار را تکمیل کنید. اگر لازم بود کار جدیدی با عنوان، مسئول و مهلت بسازید.",
+      "کار تکمیل‌شده به فهرست انجام‌شده‌ها می‌رود. اگر هنوز اقدامی لازم است، آن را دوباره باز کنید."
+    ]
+  },
+  {
+    "id": "kadr-handoff",
+    "en": [
+      "Send a candidate to Kadr",
+      "Recruiters open a candidate record with consent to transfer, a usable contact and a linked Kadr workspace.",
+      "Choose Send to Kadr and select an open job. Check who receives it and review the response before trying again.",
+      "A successful transfer places the candidate in the job pipeline. An existing application is reported separately. Without a connection, use the manual handoff task."
+    ],
+    "fa": [
+      "معرفی متقاضی به کادر",
+      "کارشناس جذب پرونده‌ای با رضایت انتقال، راه تماس معتبر و سازمان متصل به کادر را باز می‌کند.",
+      "«ارسال به کادر» را بزنید و یک شغل باز انتخاب کنید. گیرنده را نگاه و انتقال را تأیید کنید. پیش از تکرار، پاسخ را بخوانید.",
+      "با انتقال موفق، متقاضی وارد فرایند همان موقعیت می‌شود. وجود درخواست قبلی جداگانه اعلام می‌شود. اگر اتصال برقرار نیست، کار تحویل دستی بسازید."
+    ]
+  },
+  {
+    "id": "seat-allowance",
+    "en": [
+      "Estimate sourcing capacity",
+      "Open the organization’s Ahanroba plan in Core. Recruiter starts at one seat. Agency requires at least three. Prices are per seat for the selected term.",
+      "Compare the record limit, monthly network views, contact requests and campaign emails with your intended workload. Recruiter includes 20,000 records, 200 views, 50 requests and 2,000 emails. Agency includes 200,000 records, 1,000 views, 200 requests and 10,000 emails.",
+      "Check the quoted seat total and the expiry date. When the subscription has expired, renew it and verify active entitlements before planning another campaign."
+    ],
+    "fa": [
+      "برآورد ظرفیت جذب",
+      "طرح آهنربا را در هسته، برای سازمان خود باز کنید. طرح کارشناس جذب از یک صندلی شروع می‌شود. طرح آژانس حداقل سه صندلی می‌خواهد. قیمت برای هر صندلی در دورهٔ انتخابی است.",
+      "ظرفیت پرونده و سهمیهٔ ماهانهٔ مشاهده، درخواست تماس و ایمیل را با حجم کار مقایسه کنید. طرح کارشناس ۲۰٬۰۰۰ پرونده، ۲۰۰ مشاهده، ۵۰ درخواست و ۲٬۰۰۰ ایمیل دارد. ظرفیت آژانس به‌ترتیب ۲۰۰٬۰۰۰، ۱٬۰۰۰، ۲۰۰ و ۱۰٬۰۰۰ است.",
+      "جمع مبلغ صندلی‌ها و تاریخ انقضا را ببینید. اگر اشتراک پایان یافته، پس از تمدید، فعال شدن سهمیه را پیش از پویش بعدی بررسی کنید."
+    ]
+  }
+]
