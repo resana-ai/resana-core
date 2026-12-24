@@ -1,0 +1,167 @@
+[
+  {
+    "id": "compare-plans",
+    "en": [
+      "Compare assessment plans",
+      "Recruiters open Assessments → Compare plans in the hiring workspace.",
+      "Choose a role template or a saved assessment. Set 5–180 minutes and 1–10 tests. Compare the reference, suggestion and your draft, then apply a suggestion or choose tests manually.",
+      "The suggestion covers distinct skills within the limits. Review missing skills, coding requirements and question count. Custom and unavailable parts cannot be copied."
+    ],
+    "fa": [
+      "مقایسهٔ طرح‌های ارزیابی",
+      "در سازمان، مسئول استخدام از ارزیابی‌ها به مقایسهٔ طرح‌ها می‌رود.",
+      "یک الگوی شغلی یا ارزیابی ذخیره‌شده را انتخاب کنید. زمان را بین ۵ تا ۱۸۰ دقیقه و تعداد آزمون‌ها را بین ۱ تا ۱۰ تعیین کنید. پس از مقایسه، پیشنهاد را اعمال کنید یا آزمون‌ها را خودتان انتخاب کنید.",
+      "پیشنهاد با توجه به محدودیت‌ها مهارت‌های متفاوتی را پوشش می‌دهد. مهارت‌های باقی‌مانده، نیاز به اجرای کد و تعداد سؤال‌ها را بررسی کنید. بخش‌های سفارشی یا ناموجود قابل کپی نیستند."
+    ]
+  },
+  {
+    "id": "job-brief",
+    "en": [
+      "Turn a job brief into a draft",
+      "Recruiters use Import a job brief in Assessments → Compare plans.",
+      "Paste 20–20,000 characters or load a TXT or Markdown file. Remove personal details and select Suggest tests. Review the matches, adjust their order, enter a new title and save as draft.",
+      "Only an explicit request sends the brief to Resana. Keyword matching works without AI. Saving creates a separate draft and sends no invitations. Refresh if test versions changed."
+    ],
+    "fa": [
+      "از شرح شغل تا پیش‌نویس",
+      "مسئول استخدام در ارزیابی‌ها ← مقایسهٔ طرح‌ها، بخش وارد کردن شرح شغل را باز می‌کند.",
+      "متنی بین ۲۰ تا ۲۰٬۰۰۰ کاراکتر بنویسید یا فایل متنی یا مارک‌داون را باز کنید. اطلاعات شخصی را حذف کنید و پیشنهاد آزمون را بزنید. آزمون‌ها و ترتیب آن‌ها را مرور کنید، نام جدیدی بدهید و پیش‌نویس را ذخیره کنید.",
+      "متن فقط با درخواست شما به رسانا فرستاده می‌شود. بدون هوش مصنوعی هم پیشنهاد از روی کلمه‌ها کار می‌کند. ذخیرهٔ طرح دعوت‌نامه‌ای نمی‌فرستد. اگر نسخهٔ آزمونی عوض شده، صفحه را تازه کنید."
+    ]
+  },
+  {
+    "id": "publish-assessment",
+    "en": [
+      "Preview and publish",
+      "A recruiter opens a draft from Assessments.",
+      "Review the parts, set the deadline in days and reminder intervals in hours, then save settings. Preview as a candidate before confirming publication.",
+      "Publishing locks the parts and question versions. The deadline and reminders remain editable. Copy to a new version for content changes."
+    ],
+    "fa": [
+      "پیش‌نمایش و انتشار",
+      "مسئول استخدام یک پیش‌نویس را از فهرست ارزیابی‌ها باز می‌کند.",
+      "بخش‌ها را بررسی کنید، مهلت را به روز و فاصلهٔ یادآوری‌ها را به ساعت وارد کنید و تنظیمات را ذخیره کنید. پیش از تأیید انتشار، آزمون را از دید کاندید ببینید.",
+      "پس از انتشار، بخش‌ها و نسخهٔ سؤال‌ها ثابت می‌مانند. هنوز می‌توانید مهلت و یادآوری‌ها را تغییر دهید. برای تغییر محتوا نسخهٔ جدیدی بسازید."
+    ]
+  },
+  {
+    "id": "invite-candidates",
+    "en": [
+      "Invite candidates",
+      "Recruiters open a published assessment and select Invite.",
+      "Choose a delivery channel or Link only. Add one person per line with name, email or mobile and an optional ATS reference. Review the deadline and message before submitting.",
+      "Use CSV for more than 50 rows. Each candidate can have one active invitation per assessment. Delivery depends on the configured channel."
+    ],
+    "fa": [
+      "دعوت کاندیدها",
+      "مسئول استخدام در یک ارزیابی منتشرشده گزینهٔ دعوت را انتخاب می‌کند.",
+      "روش ارسال یا فقط لینک را انتخاب کنید. نام، ایمیل یا شمارهٔ همراه و اگر لازم بود کد سیستم استخدام هر نفر را در سطری جدا بنویسید. پیش از تأیید، مهلت و پیام را بخوانید.",
+      "برای بیش از ۵۰ ردیف از فایل CSV استفاده کنید. هر کاندید در هر ارزیابی فقط یک دعوت فعال دارد. تحویل پیام به تنظیمات کانال بستگی دارد."
+    ]
+  },
+  {
+    "id": "compare-results",
+    "en": [
+      "Compare results",
+      "Workspace members with results access open Assessments → an assessment → Results.",
+      "Sort by score, time or recency. Select two to five completed attempts and compare sections. Open the individual report for a closer look.",
+      "Read score ranges alongside integrity signals and provisional status. Wait for pending reviews before interpreting results. Hiring decisions stay with people."
+    ],
+    "fa": [
+      "مقایسهٔ نتایج",
+      "اعضای مجاز به مشاهدهٔ نتایج، یک ارزیابی را باز می‌کنند و به نتایج می‌روند.",
+      "فهرست را بر اساس نمره، زمان یا تازگی مرتب کنید. دو تا پنج آزمون تکمیل‌شده را انتخاب کنید و بخش‌ها را کنار هم ببینید. برای جزئیات، گزارش هر نفر را باز کنید.",
+      "بازهٔ نمره، نشانه‌های مربوط به سلامت آزمون و وضعیت موقت را با هم ببینید. تا پایان بررسی صبر کنید. تصمیم استخدام بر عهدهٔ انسان است."
+    ]
+  },
+  {
+    "id": "review-queue",
+    "en": [
+      "Review a written answer",
+      "Authorized reviewers open the Review queue and filter by Essay grade.",
+      "Claim an available task. Read the answer against each criterion, enter the human grade and give a reason for any correction. Save the grade.",
+      "An AI suggestion requires human review. Release a claimed task if another reviewer needs to take it."
+    ],
+    "fa": [
+      "بررسی پاسخ تشریحی",
+      "بازبین مجاز در صف بررسی، نوع نمره‌دهی پاسخ تشریحی را انتخاب می‌کند.",
+      "یک مورد آزاد را به خود اختصاص دهید. پاسخ را با معیارها بسنجید، نمرهٔ خود را وارد کنید و برای هر اصلاح دلیل بنویسید. سپس نمره را ذخیره کنید.",
+      "پیشنهاد هوش مصنوعی به تأیید بازبین نیاز دارد. اگر همکار دیگری باید رسیدگی کند، مورد را آزاد کنید."
+    ]
+  },
+  {
+    "id": "practice-progress",
+    "en": [
+      "Plan your next practice",
+      "A signed-in learner opens the test catalogue and chooses a test.",
+      "Read its sections, allowed tools and recorded signals. Start practice if attempts remain, then revisit My progress after completing a few attempts.",
+      "Practice does not change a badge. Your private trend and weak spots from the latest three attempts help you choose what to practise next."
+    ],
+    "fa": [
+      "برنامهٔ تمرین بعدی",
+      "پس از ورود، از کتابخانهٔ آزمون‌ها یک آزمون انتخاب کنید.",
+      "بخش‌ها، ابزارهای مجاز و موارد ثبت‌شده را بخوانید. اگر سهمیه دارید تمرین را شروع کنید. پس از چند نوبت، به بخش پیشرفت من برگردید.",
+      "تمرین روی نشان شما اثری ندارد. روند شخصی و نقاط ضعف سه نوبت اخیر کمک می‌کنند تمرین بعدی را انتخاب کنید."
+    ]
+  },
+  {
+    "id": "resume-attempt",
+    "en": [
+      "Continue an attempt",
+      "A candidate with an unfinished test opens My attempts and selects the attempt.",
+      "Check the current status. Use Continue in the exam player on the device you want to keep using.",
+      "Continuing locks the previous device and keeps saved answers. A provisional score can still change during review."
+    ],
+    "fa": [
+      "ادامهٔ آزمون",
+      "کاندید از بخش آزمون‌های من، نوبت ناتمام را باز می‌کند.",
+      "وضعیت آزمون را ببینید. روی دستگاهی که می‌خواهید با آن ادامه دهید، گزینهٔ ادامه در محیط آزمون را بزنید.",
+      "با ادامهٔ آزمون، دسترسی دستگاه قبلی بسته می‌شود و پاسخ‌های ذخیره‌شده باقی می‌مانند. نمرهٔ موقت ممکن است در بررسی تغییر کند."
+    ]
+  },
+  {
+    "id": "badge-privacy",
+    "en": [
+      "Control badge visibility",
+      "Badge holders open My badges after passing a badge exam.",
+      "Choose Public, Link only or Private for the badge. Share the verification link or QR only with the intended recipient.",
+      "Private closes the verification page. If a recipient cannot open it, check the badge status and visibility before sharing again."
+    ],
+    "fa": [
+      "حریم خصوصی نشان",
+      "پس از قبولی در آزمون نشان، بخش نشان‌های من را باز کنید.",
+      "برای نشان، نمایش عمومی، فقط با لینک یا خصوصی را انتخاب کنید. لینک تأیید یا کد QR را فقط به گیرندهٔ موردنظر بدهید.",
+      "حالت خصوصی صفحهٔ تأیید را می‌بندد. اگر گیرنده به صفحه دسترسی ندارد، پیش از ارسال دوباره وضعیت نشان و تنظیمات نمایش آن را بررسی کنید."
+    ]
+  },
+  {
+    "id": "workspace-roles",
+    "en": [
+      "Assign reviewers and authors",
+      "Workspace administrators open Settings → Members and Tavan roles.",
+      "Find the member and check their Resana role. Add Author or Reviewer according to their responsibilities. Remove the grant when it is no longer needed.",
+      "Tavan manages these product roles. Organization-wide roles are administered in Resana."
+    ],
+    "fa": [
+      "تعیین بازبین و طراح سؤال",
+      "مدیر سازمان از تنظیمات به بخش اعضا و نقش‌های توان می‌رود.",
+      "عضو را پیدا کنید و نقش او را در رسانا ببینید. بر اساس مسئولیتش دسترسی طراح سؤال یا بازبین بدهید. وقتی نیازی به دسترسی نبود آن را بردارید.",
+      "این دو نقش در توان مدیریت می‌شوند. تغییر نقش‌های سراسری سازمان در رسانا انجام می‌شود."
+    ]
+  },
+  {
+    "id": "badge-study-plan",
+    "en": [
+      "Plan time and badge fees",
+      "A learner opens the public Tests catalogue and finds relevant tests.",
+      "Add tests from the current results and choose a daily time budget. Compare total minutes, question count and badge fees. Remove a test or increase the daily allowance when one sitting is too long.",
+      "Download the plan before changing filters. The estimate does not book an exam or charge a fee."
+    ],
+    "fa": [
+      "زمان و هزینهٔ دریافت نشان",
+      "یادگیرنده در فهرست عمومی آزمون‌ها، آزمون‌های موردنظرش را پیدا می‌کند.",
+      "از نتایج همین صفحه آزمون اضافه کنید و زمان روزانه را انتخاب کنید. مجموع زمان، تعداد سؤال‌ها و هزینهٔ نشان‌ها را مقایسه کنید. اگر یک نوبت طولانی است، آزمونی را حذف کنید یا زمان بیشتری بگذارید.",
+      "پیش از تغییر فیلترها برنامه را دریافت کنید. این برآورد آزمونی را رزرو نمی‌کند و مبلغی از شما نمی‌گیرد."
+    ]
+  }
+]
