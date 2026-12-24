@@ -1,0 +1,92 @@
+{
+  "ahanroba": {
+    "campaign-approval": "Read the exact message and audience. Send it back for changes if either is wrong.",
+    "search-and-save": "Reopen the saved search and check its filters and each profile’s source.",
+    "talent-pools": "Compare the pool count with the shortlist and check who can view it."
+  },
+  "core": {
+    "publish": "Open the listing as an applicant and confirm the title, location and closing date.",
+    "screening": "Leave a required answer blank, then complete it. Check the answer on the application.",
+    "waiting": "Compare the proposed change with the saved record. A different person must decide your request."
+  },
+  "fori": {
+    "branch-capacity": "Compare open interview slots with the bookings under Today.",
+    "multi-branch-hiring": "Add up the branch allocations and resolve any warnings before opening the role.",
+    "shift-follow-up": "Check the counts for each shift. Use Copy counts only to leave contact details out."
+  },
+  "jaryan": {
+    "check-posting": "Follow the source link. Report a mismatch without including personal details.",
+    "save-jobs": "Reopen Saved jobs. The entry stays there even if the original posting closes.",
+    "search-jobs": "Open a result and check when and where the employer posted it."
+  },
+  "jooya": {
+    "approve": "Check the application receipt after a lost response before trying to submit again.",
+    "hunt": "Check the city, pay and match criteria on one result before drafting a letter.",
+    "letter": "Read the rewrite against your original. Restore the previous text if it adds a claim."
+  },
+  "kadr": {
+    "applicant-inbox": "Check whether a transfer already exists before scheduling another follow-up.",
+    "job-drafts": "Review the salary range and the proposed criteria in Edit while the job is a draft.",
+    "screening-review": "Compare the recorded evidence with the confirmed criteria. Correct a mismatch in the assessment."
+  },
+  "masir": {
+    "choose-goal": "Check the readiness estimate. A missing skill starts at level zero.",
+    "finish-milestone": "Finish or skip each prerequisite, then check the change in the skill level.",
+    "make-roadmap": "Read the order of milestones and the time commitment before starting the plan."
+  },
+  "moaref": {
+    "program-terms": "Open the published terms as a member and check which version you’re accepting.",
+    "referral-pipeline": "Match the hiring decision to the referral and clear review flags before payment.",
+    "share-link": "Check the attribution on the personal link. Creating a link alone earns no reward."
+  },
+  "niroo": {
+    "ad-versions": "Review the new version, then check delivery separately for each channel.",
+    "new-hire": "Reopen the project in Hires and confirm the role and team size.",
+    "vacancy-budget": "Compare the monthly estimate with the budget you plan to submit for review."
+  },
+  "pazira": {
+    "document-review": "Check the latest review status for every required document.",
+    "hire-intake": "Find the new hire and confirm that the right tasks appear for their start date.",
+    "week-one": "Follow a waiting task back to its prerequisite and identify who can unblock it."
+  },
+  "separ": {
+    "ask-for-more": "Read the draft for the requested amount and keep your private minimum out of the message.",
+    "compare-offers": "Compare net pay only when the applicable rules have been reviewed.",
+    "review-contract": "Open the clause behind a finding. Replace an unreadable page before relying on it."
+  },
+  "shafaf": {
+    "offer-comparison": "Compare annual totals after commuting costs and the one-time bonus.",
+    "pay-calculator": "Check the year, source and review status of the rules used for deductions.",
+    "salary-distribution": "Read the location label. A wider region may supply the range for a city with too few reports."
+  },
+  "sohbat": {
+    "interview-invitations": "Check the invitation list. After rotating a public link, verify the previous one has expired.",
+    "interview-round": "Confirm the locked kit version and question order before inviting anyone.",
+    "structured-kit": "Review every suggested question and remove any that ask about sensitive personal traits."
+  },
+  "tajrobe": {
+    "book-session": "Reopen Sessions and check confirmation. A paid booking requires a confirmed payment.",
+    "find-mentor": "Compare match reasons, availability and price before choosing a mentor.",
+    "prepare-session": "Save your agenda and reopen it before the session starts to check the questions."
+  },
+  "tavan": {
+    "job-brief": "Check the draft against the role and the skills you want to assess.",
+    "publish-assessment": "Preview the candidate view and check the question versions before publishing.",
+    "review-queue": "Compare any proposed score with the rubric and record your own decision."
+  },
+  "tik": {
+    "check-packages": "Check the evidence requested in the saved package before using it again.",
+    "manage-consent": "Confirm the running checks have stopped and the employer can no longer open the report.",
+    "read-report": "Review the latest version after a dispute and distinguish the evidence from a hiring decision."
+  },
+  "vaght": {
+    "availability": "Open the public booking page and check one expected time against your calendar.",
+    "event-types": "Check the duration, notice period and meeting location from the guest’s perspective.",
+    "guest-changes": "Reopen the reservation after a change and confirm its time and status."
+  },
+  "vitrin": {
+    "confirm-facts": "Compare the résumé with your approved facts. Removing a fact leaves existing text intact.",
+    "share-link": "Preview the link as a recipient. Revoke it and confirm that the page is no longer available.",
+    "write-resume": "Look for Saved next to the language switch before moving to another section."
+  }
+}
