@@ -1,0 +1,1457 @@
+{
+  "kadr": {
+    "copilot-review": {
+      "example": [
+        "Mina wants a 30-day review of the open Product Designer role. She selects its public title and chooses Review Kadr only.",
+        "مینا می‌خواهد روند جذب طراح محصول را در ۳۰ روز گذشته ببیند. عنوان منتشرشدهٔ این موقعیت باز را انتخاب می‌کند و «فقط کادر» را می‌زند."
+      ],
+      "check": [
+        "The preview should show Product Designer and 30 days. If it includes other roles, Mina corrects the selection before starting.",
+        "در پیش‌نمایش باید «طراح محصول» و بازهٔ ۳۰ روزه دیده شود. اگر شغل دیگری هم آمده، مینا پیش از شروع انتخابش را اصلاح می‌کند."
+      ],
+      "api": [
+        "GET /v1/jobs",
+        "GET /v1/reports/jobs"
+      ],
+      "tools": [
+        "list_open_roles",
+        "get_jobs_overview"
+      ]
+    },
+    "job-drafts": {
+      "example": [
+        "A workshop needs two quality inspectors in Qazvin. Navid removes the manager’s internal budget note and drafts the role as on-site with a headcount of two.",
+        "کارگاهی در قزوین دو بازرس کیفیت می‌خواهد. نوید یادداشت داخلی مدیر دربارهٔ بودجه را حذف و پیش‌نویس یک موقعیت حضوری با ظرفیت دو نفر را ثبت می‌کند."
+      ],
+      "check": [
+        "Jobs should show one private draft for two openings. Navid checks that the budget note is absent from the description.",
+        "در فهرست شغل‌ها باید یک پیش‌نویس خصوصی با ظرفیت دو نفر باشد. نوید متن را می‌خواند تا یادداشت بودجه در آن نمانده باشد."
+      ],
+      "api": [
+        "POST /v1/jobs",
+        "GET /v1/jobs/{job_id}"
+      ],
+      "tools": [
+        "create_job",
+        "prepare_job_draft"
+      ]
+    },
+    "application-form": {
+      "example": [
+        "The support form has 18 ordinary questions and one knock-out question. Laleh adds a required choice between morning and evening shifts.",
+        "فرم پشتیبانی ۱۸ پرسش عادی و یک پرسش حذفی دارد. لاله یک پرسش اجباری برای انتخاب شیفت صبح یا عصر اضافه می‌کند."
+      ],
+      "check": [
+        "Reopen the saved form. Both shifts should appear and the question count should be 20. Replace an existing question if one more is needed.",
+        "فرم ذخیره‌شده را باز کنید. باید هر دو شیفت را ببینید و تعداد پرسش‌ها به ۲۰ برسد. برای افزودن پرسشی دیگر یکی از پرسش‌های قبلی را جایگزین کنید."
+      ],
+      "api": [
+        "GET /v1/jobs/{job_id}/application-form",
+        "PUT /v1/jobs/{job_id}/application-form"
+      ],
+      "tools": [
+        "set_application_form"
+      ]
+    },
+    "publish-jobs": {
+      "example": [
+        "The Dispatch Lead ad is live on the company careers site. Its outside job board still shows a waiting status.",
+        "آگهی سرپرست توزیع روی سایت استخدام شرکت منتشر شده ولی وضعیت آن در سایت کاریابی بیرونی هنوز «در انتظار» است."
+      ],
+      "check": [
+        "Open the careers listing to verify the title. Follow up only on the waiting board and leave the live publication in place.",
+        "عنوان آگهی را در سایت شرکت بررسی کنید. انتشار فعال را دست‌نخورده بگذارید و فقط وضعیت آگهی در سایت کاریابی را پیگیری کنید."
+      ],
+      "api": [
+        "GET /v1/jobs/{job_id}/publications",
+        "GET /v1/public/sites/{slug}/jobs/{job_ref}"
+      ],
+      "tools": [
+        "get_job"
+      ]
+    },
+    "applicant-inbox": {
+      "example": [
+        "Roya expects a referral for Warehouse Assistant from Fori. In Applicant inbox she chooses Transfers and searches for Arman.",
+        "رویا منتظر معرفی آرمان برای موقعیت کمک‌انباردار از فوری است. در صندوق درخواست‌ها «انتقال‌ها» را انتخاب می‌کند و نام آرمان را جست‌وجو می‌کند."
+      ],
+      "check": [
+        "Check the job and source on Arman’s row before opening his pipeline. If two people share his name, compare their applications individually.",
+        "پیش از باز کردن مسیر جذب، موقعیت و منبع ردیف آرمان را ببینید. اگر دو نفر هم‌نام هستند، درخواست‌هایشان را جداگانه بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/applications",
+        "GET /v1/applications/{application_id}"
+      ],
+      "tools": [
+        "search_applications",
+        "get_application"
+      ]
+    },
+    "application-pipeline": {
+      "example": [
+        "After a phone screen, Nima focuses Tara’s card for the Accountant role, presses M and selects the interview stage.",
+        "نیما پس از گفت‌وگوی تلفنی، کارت تارا را در موقعیت حسابدار انتخاب می‌کند، کلید M را می‌زند و مرحلهٔ مصاحبه را برمی‌گزیند."
+      ],
+      "check": [
+        "Tara should appear once in the interview column. If another recruiter moved her first, read the latest activity before trying again.",
+        "کارت تارا باید یک بار در ستون مصاحبه دیده شود. اگر استخدام‌کنندهٔ دیگری زودتر کارت را جابه‌جا کرده، پیش از تلاش دوباره آخرین رویداد را بخوانید."
+      ],
+      "api": [
+        "GET /v1/jobs/{job_id}/pipeline",
+        "POST /v1/applications/{application_id}/move",
+        "GET /v1/applications/{application_id}/activity"
+      ],
+      "tools": [
+        "move_candidate",
+        "get_application"
+      ]
+    },
+    "screening-review": {
+      "example": [
+        "Two applicants mention inventory software. Hana’s résumé says she trained 12 operators. Amir’s says his department adopted it. Leadership is a confirmed requirement.",
+        "دو متقاضی به نرم‌افزار انبار اشاره کرده‌اند. هانا نوشته به ۱۲ کاربر آموزش داده و امیر نوشته واحدش نرم‌افزار را به کار گرفته است. توان رهبری از معیارهای تأییدشده است."
+      ],
+      "check": [
+        "Hana gives evidence of training. Ask Amir what he led before changing his band. A correction should explain which quotation supports it.",
+        "هانا برای آموزش دادن شاهد آورده است. پیش از تغییر سطح امیر بپرسید خودش هدایت کدام بخش را بر عهده داشته است. برای هر اصلاح به شاهد مشخصی از متن اشاره کنید."
+      ],
+      "api": [
+        "GET /v1/review-queue",
+        "GET /v1/jobs/{job_id}/compare",
+        "POST /v1/applications/{application_id}/screening/review"
+      ],
+      "tools": [
+        "compare_candidates",
+        "decide_screening"
+      ]
+    },
+    "import-candidates": {
+      "example": [
+        "A permitted CSV for the technician role has 24 rows. Preview shows the leading zero missing from three mobile numbers. Parisa restores those numbers from the source and exports the column as text.",
+        "فایل مجاز CSV برای موقعیت تکنسین ۲۴ ردیف دارد. در پیش‌نمایش صفر اول سه شمارهٔ همراه افتاده است. پریسا شماره‌ها را از منبع اصلی برمی‌گرداند و ستون را به صورت متن خروجی می‌گیرد."
+      ],
+      "check": [
+        "Preview the three rows again, then reconcile the imported rows and errors against 24. Open any proposed match before deciding whether to merge.",
+        "سه ردیف را دوباره در پیش‌نمایش ببینید. مجموع ردیف‌های واردشده و خطادار را با ۲۴ بسنجید. پیش از ادغام، مشخصات هر تطبیق پیشنهادی را باز کنید."
+      ],
+      "api": [
+        "POST /v1/imports",
+        "GET /v1/imports/{batch_id}"
+      ],
+      "tools": [
+        "import_applicants",
+        "list_duplicate_candidates"
+      ]
+    },
+    "browser-profiles": {
+      "example": [
+        "A sourcer has permission to save a designer’s public profile to the open UX Researcher job. She checks the profile in the paired browser and selects Kadr as the destination.",
+        "کارشناس جذب اجازه دارد نمایهٔ عمومی یک طراح را برای موقعیت باز پژوهشگر تجربهٔ کاربری ذخیره کند. نمایه را در مرورگر متصل بررسی می‌کند و مقصد را کادر می‌گذارد."
+      ],
+      "check": [
+        "Look for the application under UX Researcher before adding it again. The saved profile alone gives no permission to send a message.",
+        "پیش از ثبت دوباره، فهرست متقاضیان موقعیت پژوهشگر تجربهٔ کاربری را بررسی کنید. ذخیرهٔ نمایه به‌تنهایی اجازهٔ پیام دادن نمی‌دهد."
+      ],
+      "api": [
+        "POST /v1/candidates/lookup",
+        "POST /v1/jobs/{job_id}/applications"
+      ],
+      "tools": [
+        "list_open_roles",
+        "import_candidate"
+      ]
+    },
+    "interview-scorecards": {
+      "example": [
+        "Sara rates troubleshooting 4 out of 4 after Leila isolates a failed relay and verifies the repair with a meter. She records those two observations and her recommendation.",
+        "لیلا در مصاحبه خرابی یک رله را تشخیص می‌دهد و با اندازه‌گیری از درستی تعمیر مطمئن می‌شود. سارا برای عیب‌یابی امتیاز ۴ از ۴ می‌گذارد و این دو مشاهده و نظر نهایی‌اش را ثبت می‌کند."
+      ],
+      "check": [
+        "After submitting, Sara can compare available panel feedback in the debrief. Her own scorecard should still show the evidence for the 4.",
+        "سارا پس از ثبت می‌تواند در جمع‌بندی، نظرهای موجود گروه را مقایسه کند. در فرم خودش باید دلیل امتیاز ۴ هم ثبت شده باشد."
+      ],
+      "api": [
+        "POST /v1/interviews/{interview_id}/scorecards",
+        "GET /v1/applications/{application_id}/debrief"
+      ],
+      "tools": [
+        "submit_scorecard",
+        "get_debrief"
+      ]
+    },
+    "offer-approval": {
+      "example": [
+        "The hiring manager agreed to a 1 May start for the logistics lead, but the draft letter says 15 May. Reza corrects the letter before requesting approval.",
+        "مدیر جذب برای سرپرست لجستیک با شروع کار در اول مه موافقت کرده ولی در پیش‌نویس نامه ۱۵ مه آمده است. رضا پیش از درخواست تأیید، نامه را اصلاح می‌کند."
+      ],
+      "check": [
+        "Compare the start date in the preview and the offer record. The assigned approver should see the corrected proposal. Sending it to the candidate is a separate decision.",
+        "تاریخ شروع را در پیش‌نمایش و پروندهٔ پیشنهاد مقایسه کنید. تأییدکننده باید پیشنهاد اصلاح‌شده را ببیند. فرستادن آن برای متقاضی تصمیمی جداگانه است."
+      ],
+      "api": [
+        "GET /v1/offers/{offer_id}/preview",
+        "POST /v1/offers/{offer_id}/submit",
+        "GET /v1/offers/{offer_id}"
+      ],
+      "tools": [
+        "get_offer",
+        "submit_offer"
+      ]
+    },
+    "careers-site": {
+      "example": [
+        "The design team replaces an old benefits paragraph with a mentoring program on the English careers page. Yas saves the draft and opens Private preview.",
+        "تیم طراحی در صفحهٔ انگلیسی استخدام، متن قدیمی مزایا را با توضیح برنامهٔ راهنمایی شغلی جایگزین می‌کند. یاس پیش‌نویس را ذخیره می‌کند و پیش‌نمایش خصوصی را باز می‌کند."
+      ],
+      "check": [
+        "The mentoring paragraph should appear in preview. Until an owner or administrator publishes, the public page should keep its former wording.",
+        "متن برنامهٔ راهنمایی باید در پیش‌نمایش باشد. تا وقتی مالک یا مدیر آن را منتشر نکرده، صفحهٔ عمومی باید متن قبلی را نشان بدهد."
+      ],
+      "api": [
+        "PUT /v1/careers-site",
+        "POST /v1/careers-site/preview",
+        "GET /v1/careers-site/versions"
+      ],
+      "tools": [
+        "get_careers_site",
+        "update_careers_site"
+      ]
+    },
+    "screening-quota": {
+      "example": [
+        "On the Free plan, 92 screenings have finished and five more are reserved this month. A recruiter wants to screen six additional applications.",
+        "این ماه در طرح رایگان ۹۲ غربالگری تمام شده و پنج مورد دیگر رزرو شده است. کارشناس جذب می‌خواهد شش درخواست دیگر را غربال کند."
+      ],
+      "check": [
+        "Only three of the six fit within 100. If a reservation is released, check the new balance before starting any of the remaining three.",
+        "از سقف ۱۰۰ مورد فقط برای سه درخواست جا مانده است. اگر رزروی آزاد شد، پیش از شروع هر یک از سه درخواست باقی‌مانده، موجودی جدید را بررسی کنید."
+      ],
+      "api": [],
+      "tools": []
+    }
+  },
+  "niroo": {
+    "project-review": {
+      "example": [
+        "Shirin runs two cashier projects in Isfahan. She chooses the evening project for the Jolfa branch and opens its Copilot preview.",
+        "شیرین در اصفهان دو پروژهٔ جذب صندوقدار دارد. پروژهٔ شیفت عصر شعبهٔ جلفا را انتخاب می‌کند و پیش‌نمایش دستیار را باز می‌کند."
+      ],
+      "check": [
+        "Confirm the business before starting. Compare the returned applicant count with the Jolfa project, keeping the morning project separate.",
+        "پیش از شروع، نام کسب‌وکار را ببینید. تعداد متقاضیان گزارش را با پروژهٔ جلفا بسنجید و آمار شیفت صبح را جدا نگه دارید."
+      ],
+      "api": [
+        "GET /v1/hires",
+        "GET /v1/hires/{hire_id}/summary"
+      ],
+      "tools": [
+        "list_hires",
+        "get_hire_summary"
+      ]
+    },
+    "new-hire": {
+      "example": [
+        "A Rasht bakery needs two packers from 6 am to noon. The owner enters both openings in one project, answers the pay question and reviews the summary.",
+        "یک نانوایی در رشت برای ساعت ۶ صبح تا ظهر دو نیروی بسته‌بندی می‌خواهد. مالک هر دو جای خالی را در یک پروژه می‌آورد، دربارهٔ حقوق پاسخ می‌دهد و خلاصه را می‌خواند."
+      ],
+      "check": [
+        "The summary should say Rasht, two people and a six-hour shift. If it says one person, correct the brief before reviewing the ad.",
+        "خلاصه باید رشت، دو نفر و شیفت شش‌ساعته را نشان دهد. اگر ظرفیت یک نفر است، پیش از بررسی آگهی مشخصات را اصلاح کنید."
+      ],
+      "api": [
+        "POST /v1/hires",
+        "POST /v1/hires/{hire_id}/intake",
+        "GET /v1/hires/{hire_id}"
+      ],
+      "tools": [
+        "get_hire"
+      ]
+    },
+    "work-plan": {
+      "example": [
+        "Neda’s dashboard includes a kitchen project ending in 48 hours and a cashier ad awaiting approval. She filters her work plan to Priority.",
+        "در داشبورد ندا پروژهٔ آشپزخانه ۴۸ ساعت دیگر تمام می‌شود و آگهی صندوقدار منتظر تأیید است. ندا برنامهٔ کار را روی «اولویت‌دار» می‌گذارد."
+      ],
+      "check": [
+        "Open the cashier request. Marking its row reviewed only tracks Neda’s reading on this page. A pending approval still needs a decision.",
+        "درخواست صندوقدار را باز کنید. علامت مرور فقط نشان می‌دهد ندا ردیف را در همین صفحه خوانده است. درخواست معطل هنوز تصمیم می‌خواهد."
+      ],
+      "api": [
+        "GET /v1/hires",
+        "GET /v1/approvals"
+      ],
+      "tools": [
+        "list_hires",
+        "list_approvals"
+      ]
+    },
+    "vacancy-budget": {
+      "example": [
+        "A café still needs two baristas. For each person, Arash enters monthly pay of 24 million toman and benefits of 3 million toman.",
+        "کافه‌ای هنوز دو باریستا کم دارد. آرش برای هر نفر حقوق ماهانهٔ ۲۴ میلیون تومان و مزایای ۳ میلیون تومان را وارد می‌کند."
+      ],
+      "check": [
+        "Two unfilled seats should total 54 million toman a month or 648 million a year. Changing the period leaves the per-person amounts intact.",
+        "هزینهٔ دو جای خالی باید ماهانه ۵۴ میلیون و سالانه ۶۴۸ میلیون تومان باشد. با تغییر دوره، مبلغ هر نفر ثابت می‌ماند."
+      ],
+      "api": [
+        "GET /v1/hires/{hire_id}"
+      ],
+      "tools": [
+        "get_hire"
+      ]
+    },
+    "staffing": {
+      "example": [
+        "A new cashier starts at the Karaj branch on Tuesday. Maryam compares Monday and Tuesday with the same branch and morning shift selected.",
+        "صندوقدار تازه‌وارد سه‌شنبه در شعبهٔ کرج شروع می‌کند. مریم با فیلتر ثابت شعبه و شیفت صبح، دوشنبه و سه‌شنبه را مقایسه می‌کند."
+      ],
+      "check": [
+        "With no other change, Tuesday has one more active hire. The approved seat count stays the same. Check the recorded start if both days match.",
+        "اگر تغییر دیگری رخ نداده باشد، سه‌شنبه یک نیروی فعال بیشتر دارد و تعداد جایگاه‌های مصوب ثابت می‌ماند. اگر آمار دو روز برابر است، تاریخ شروع را ببینید."
+      ],
+      "api": [
+        "GET /v1/workforce"
+      ],
+      "tools": [
+        "get_insights"
+      ]
+    },
+    "budget-approvals": {
+      "example": [
+        "The warehouse lead requests three night-shift seats at 28 million toman in monthly pay and 2 million in benefits per person. One seat is already filled.",
+        "سرپرست انبار برای سه جایگاه شب‌کار بودجه می‌خواهد. حقوق ماهانهٔ هر نفر ۲۸ میلیون تومان و مزایای او ۲ میلیون تومان است. یک جایگاه پر شده است."
+      ],
+      "check": [
+        "The owner should review 90 million toman a month for all three seats. A 60 million estimate covers just the two vacancies.",
+        "مالک باید مبلغ ماهانهٔ ۹۰ میلیون تومان را برای هر سه جایگاه بررسی کند. برآورد ۶۰ میلیون تومانی فقط دو جای خالی را پوشش می‌دهد."
+      ],
+      "api": [
+        "POST /v1/hires/{hire_id}/budgets",
+        "GET /v1/workforce",
+        "POST /v1/workforce/{plan_id}/decision"
+      ],
+      "tools": []
+    },
+    "ad-versions": {
+      "example": [
+        "The short channel version of a driver ad omits the required Saturday shift. Before publication, Pouya restores Saturday and compares the revised copy with the original.",
+        "در نسخهٔ کوتاه آگهی راننده برای کانال، شیفت اجباری شنبه جا افتاده است. پویا پیش از انتشار، شنبه را برمی‌گرداند و متن جدید را با اصل آگهی می‌سنجد."
+      ],
+      "check": [
+        "Check that the selected version names Saturday and keeps the agreed pay. Approval can queue distribution, so leave it pending until both details match.",
+        "در نسخهٔ انتخابی باید شنبه و حقوق توافق‌شده آمده باشد. چون تأیید می‌تواند انتشار را در صف بگذارد، تا درست شدن هر دو مورد دست نگه دارید."
+      ],
+      "api": [
+        "GET /v1/hires/{hire_id}/ad/versions",
+        "PUT /v1/hires/{hire_id}/ad"
+      ],
+      "tools": [
+        "get_ad",
+        "update_ad"
+      ]
+    },
+    "channel-setup": {
+      "example": [
+        "The store owner enters the public handle for her Bale channel, but the displayed Niroo bot can only read posts. Connection verification fails.",
+        "مالک فروشگاه شناسهٔ عمومی کانال بله را وارد می‌کند، اما ربات معرفی‌شدهٔ نیرو فقط می‌تواند مطالب را بخواند. بررسی اتصال ناموفق است."
+      ],
+      "check": [
+        "Verify the handle and the bot’s posting permission in that channel. After connecting, confirm it appears under Your channels before deciding which ad to approve.",
+        "شناسه و مجوز ارسال ربات را در همان کانال بررسی کنید. پس از اتصال، پیش از تصمیم دربارهٔ آگهی، کانال را در فهرست کانال‌های خود ببینید."
+      ],
+      "api": [
+        "GET /v1/channels",
+        "POST /v1/channels"
+      ],
+      "tools": [
+        "change_channel"
+      ]
+    },
+    "approval-controls": {
+      "example": [
+        "Farid uses With your approval for interview invitations. Two receptionists are on the invitation list, and a request is waiting in Approvals.",
+        "فرید برای دعوت به مصاحبه حالت «با تأیید شما» را گذاشته است. نام دو پذیرشگر در فهرست دعوت است و یک درخواست منتظر تصمیم مانده است."
+      ],
+      "check": [
+        "Read the recipients in Details. If one has already withdrawn, reject this request and correct the list before considering a new invitation.",
+        "گیرندگان را در جزئیات ببینید. اگر یکی انصراف داده است، این درخواست را رد کنید و پیش از بررسی دعوت تازه فهرست را اصلاح کنید."
+      ],
+      "api": [
+        "GET /v1/settings/autonomy",
+        "GET /v1/approvals/{approval_id}",
+        "POST /v1/approvals/{approval_id}/decision"
+      ],
+      "tools": [
+        "get_settings",
+        "list_approvals"
+      ]
+    },
+    "shortlist": {
+      "example": [
+        "For a stock clerk opening, Roya compares how two people counted returns. Hamed describes a daily reconciliation. Behzad’s answer is missing.",
+        "رویا برای موقعیت انباردار، روش شمارش مرجوعی دو نفر را مقایسه می‌کند. حامد از تطبیق روزانه گفته و پاسخ بهزاد ثبت نشده است."
+      ],
+      "check": [
+        "Roya marks Hamed for interview and Behzad for later review. Only Hamed belongs on the proposed invitation list from this pair.",
+        "رویا حامد را برای مصاحبه و بهزاد را برای بررسی بعدی علامت می‌زند. از این دو نفر فقط حامد باید در فهرست پیشنهادی دعوت باشد."
+      ],
+      "api": [
+        "GET /v1/hires/{hire_id}/shortlist",
+        "POST /v1/shortlist-items/{item_id}/choice"
+      ],
+      "tools": [
+        "get_shortlist",
+        "set_shortlist_choice"
+      ]
+    },
+    "interview-times": {
+      "example": [
+        "The branch manager has only 30 minutes free on Monday morning. Each phone interview takes 30 minutes and the weekly plan requires a 10-minute gap.",
+        "مدیر شعبه دوشنبه صبح فقط ۳۰ دقیقه وقت آزاد دارد. هر مصاحبهٔ تلفنی ۳۰ دقیقه طول می‌کشد و برنامهٔ هفتگی ۱۰ دقیقه فاصله می‌خواهد."
+      ],
+      "check": [
+        "Widen the window to an hour before proposing a time. Check Approvals and Interviews to distinguish a waiting proposal from a booked conversation.",
+        "پیش از پیشنهاد زمان، بازه را به یک ساعت افزایش دهید. در تأییدها و مصاحبه‌ها ببینید پیشنهاد هنوز منتظر تصمیم است یا گفت‌وگو رزرو شده است."
+      ],
+      "api": [
+        "GET /v1/settings/availability",
+        "PUT /v1/settings/availability",
+        "POST /v1/hires/{hire_id}/interview-slots/propose"
+      ],
+      "tools": [
+        "get_availability",
+        "list_interviews"
+      ]
+    },
+    "candidate-decisions": {
+      "example": [
+        "The café has two open seats. After reviewing Pari’s interview, the owner confirms her hire with a start date next Saturday.",
+        "کافه دو جای خالی دارد. مالک پس از بررسی مصاحبهٔ پری، استخدام او را با تاریخ شروع شنبهٔ آینده تأیید می‌کند."
+      ],
+      "check": [
+        "One vacancy should remain. Check next Saturday in Workforce planning to see when Pari starts counting as active.",
+        "باید یک جای خالی بماند. در برنامه‌ریزی نیرو، شنبهٔ آینده را ببینید تا زمان اضافه شدن پری به نیروهای فعال روشن شود."
+      ],
+      "api": [
+        "GET /v1/candidates/{candidate_id}",
+        "POST /v1/candidates/{candidate_id}/decisions",
+        "GET /v1/workforce"
+      ],
+      "tools": [
+        "get_candidate"
+      ]
+    },
+    "kadr-export": {
+      "example": [
+        "Two of four service-desk seats are still open in Yazd. The owner reviews the Kadr draft for the connected organization and checks the work schedule.",
+        "از چهار جایگاه میز خدمت در یزد دو جایگاه هنوز باز است. مالک پیش‌نویس کادر را برای سازمان متصل باز می‌کند و برنامهٔ کار را می‌سنجد."
+      ],
+      "check": [
+        "The private job should have two openings. Reopening the handoff should lead to the same draft with its edits intact and no copied applicants.",
+        "آگهی خصوصی باید ظرفیت دو نفر داشته باشد. باز کردن دوبارهٔ انتقال باید همان پیش‌نویس را با ویرایش‌هایش و بدون کپی متقاضیان نشان دهد."
+      ],
+      "api": [
+        "GET /v1/hires/{hire_id}/export-to-kadr",
+        "POST /v1/hires/{hire_id}/export-to-kadr",
+        "GET /v1/hires/{hire_id}/kadr-status"
+      ],
+      "tools": []
+    },
+    "team-permissions": {
+      "example": [
+        "The owner asks Tara to monitor a bakery project without messaging candidates or publishing ads. Tara joins through a private, one-use View only invitation.",
+        "مالک از تارا می‌خواهد پروژهٔ نانوایی را زیر نظر بگیرد، بی‌آنکه به متقاضیان پیام بدهد یا آگهی منتشر کند. تارا با دعوت خصوصی و یک‌بارمصرف «فقط مشاهده» وارد می‌شود."
+      ],
+      "check": [
+        "Team should list Tara as a viewer. If she later needs approval powers, review the Plus requirement and grant only the needed powers.",
+        "در فهرست تیم باید نقش تارا مشاهده‌گر باشد. اگر بعداً اختیار تأیید لازم شد، شرط طرح پلاس را بررسی کنید و فقط اختیارهای لازم را بدهید."
+      ],
+      "api": [
+        "POST /v1/business/members/invitation",
+        "GET /v1/business/members"
+      ],
+      "tools": [
+        "invite_colleague",
+        "get_business"
+      ]
+    },
+    "project-credits": {
+      "example": [
+        "Cypress Café has three active Plus projects and one banked project purchase. A fourth manager wants to start hiring today.",
+        "کافهٔ سرو سه پروژهٔ فعال در پلاس و یک اعتبار خریداری‌شدهٔ ذخیره دارد. مدیر چهارم می‌خواهد امروز جذب را شروع کند."
+      ],
+      "check": [
+        "The banked credit stays unused while Plus covers three projects. Wait for a place to open or review the balance after the term ends. Expiry creates no extra trial.",
+        "تا وقتی پلاس سه پروژه را پوشش می‌دهد، اعتبار ذخیره مصرف نمی‌شود. صبر کنید یک جایگاه آزاد شود یا پس از پایان دوره موجودی را ببینید. پایان دوره فرصت آزمایشی تازه‌ای نمی‌سازد."
+      ],
+      "api": [
+        "GET /v1/billing/plan",
+        "GET /v1/hires"
+      ],
+      "tools": [
+        "get_plan",
+        "list_hires"
+      ]
+    }
+  },
+  "fori": {
+    "branch-review": {
+      "example": [
+        "Two outlets on Azadi Street share a name. Sahar checks the poster at the east outlet and matches branch code AZ12 before previewing its hiring review.",
+        "دو فروشگاه هم‌نام در خیابان آزادی هستند. سحر پوستر فروشگاه شرقی را بررسی می‌کند و پیش از دیدن پیش‌نمایش گزارش، کد شعبهٔ AZ12 را تطبیق می‌دهد."
+      ],
+      "check": [
+        "If the preview shows the west outlet, change branches first. For AZ12, compare interview bookings with the available seats for the same period.",
+        "اگر پیش‌نمایش فروشگاه غربی را نشان داد، ابتدا شعبه را عوض کنید. برای AZ12 تعداد رزروهای مصاحبه را با ظرفیت همان بازه بسنجید."
+      ],
+      "api": [
+        "GET /v1/branches",
+        "GET /v1/reports/funnel",
+        "GET /v1/slots"
+      ],
+      "tools": [
+        "get_branch_funnel",
+        "list_slots"
+      ]
+    },
+    "branch-capacity": {
+      "example": [
+        "The Valiasr branch plans two group interviews with four seats each at 10 am. Only one shift lead is available to interview.",
+        "شعبهٔ ولیعصر برای ساعت ۱۰ صبح دو مصاحبهٔ گروهی چهارنفره در نظر گرفته است. فقط یک سرشیفت برای مصاحبه حضور دارد."
+      ],
+      "check": [
+        "Check who can lead each session before treating all eight seats as usable. Ask the scheduling team to stagger the groups if nobody can cover the second.",
+        "پیش از حساب کردن هر هشت جایگاه، مسئول هر جلسه را مشخص کنید. اگر کسی برای گروه دوم نیست، از مسئول برنامه‌ریزی بخواهید زمان دو گروه را از هم جدا کند."
+      ],
+      "api": [
+        "GET /v1/branches/{branch_id}/capacity-templates",
+        "GET /v1/slots",
+        "GET /v1/bookings"
+      ],
+      "tools": [
+        "list_slots",
+        "list_bookings"
+      ]
+    },
+    "multi-branch-hiring": {
+      "example": [
+        "HQ is hiring cashiers for the holiday rush. Sadaf assigns three evening positions to Saadatabad and two to Vanak on one draft requisition.",
+        "دفتر مرکزی برای شلوغی تعطیلات صندوقدار می‌خواهد. صدف در یک پیش‌نویس درخواست، سه جایگاه عصر به سعادت‌آباد و دو جایگاه به ونک اختصاص می‌دهد."
+      ],
+      "check": [
+        "Check the allocation totals five and both branches use the same pay period. Keep the draft private while either branch is correcting hours.",
+        "جمع سهمیه‌ها باید پنج نفر و دورهٔ پرداخت دو شعبه یکسان باشد. تا وقتی یکی از شعبه‌ها مشغول اصلاح ساعت کار است، پیش‌نویس را خصوصی نگه دارید."
+      ],
+      "api": [
+        "POST /v1/requisitions",
+        "GET /v1/requisitions/{requisition_id}/allocations"
+      ],
+      "tools": [
+        "list_requisitions"
+      ]
+    },
+    "branch-ad-preview": {
+      "example": [
+        "The Vanak opening runs from 2 pm to 10 pm. Kamran requests a shorter version of the branch ad and compares it with the original preview.",
+        "ساعت کار موقعیت ونک از ۱۴ تا ۲۲ است. کامران نسخهٔ کوتاه‌تری از آگهی شعبه می‌خواهد و آن را با پیش‌نمایش اصلی می‌سنجد."
+      ],
+      "check": [
+        "Use the original if the alternative omits 10 pm or gives another branch address. Neither preview changes the live posting.",
+        "اگر نسخهٔ دوم ساعت پایان ۲۲ را ندارد یا نشانی شعبهٔ دیگری آمده، از متن اصلی استفاده کنید. هیچ‌یک از دو پیش‌نمایش آگهی منتشرشده را تغییر نمی‌دهد."
+      ],
+      "api": [
+        "POST /v1/requisitions/{requisition_id}/ad-preview"
+      ],
+      "tools": [
+        "preview_ad"
+      ]
+    },
+    "posting-tasks": {
+      "example": [
+        "Zahra has a manual posting task for the Tabriz branch. The external board saved the ad as a draft and asks for another sign-in.",
+        "زهرا برای شعبهٔ تبریز وظیفهٔ انتشار دستی دارد. سایت کاریابی آگهی را به شکل پیش‌نویس ذخیره کرده و دوباره ورود می‌خواهد."
+      ],
+      "check": [
+        "If access cannot be restored today, defer the task to tomorrow. Mark it done only after the published ad opens at the intended branch address.",
+        "اگر امروز دسترسی برنمی‌گردد، کار را به فردا موکول کنید. وقتی آگهی منتشرشده با نشانی درست شعبه باز شد، کار را انجام‌شده علامت بزنید."
+      ],
+      "api": [
+        "GET /v1/tasks",
+        "POST /v1/tasks/{task_id}/snooze",
+        "POST /v1/tasks/{task_id}/complete"
+      ],
+      "tools": [
+        "snooze_task",
+        "complete_task"
+      ]
+    },
+    "resume-application": {
+      "example": [
+        "You can work mornings at the east branch but need to check your Friday availability. Save the morning shift, then return on a different device with the same phone number.",
+        "شیفت صبح شعبهٔ شرق برایتان مناسب است اما باید برنامهٔ جمعه را بررسی کنید. شیفت صبح را ذخیره کنید و بعد با همان شماره در دستگاه دیگری ادامه دهید."
+      ],
+      "check": [
+        "Before phone verification, the link reveals no saved answers. After verification, check the selected branch and shift. The API returns private answers only with a matching X-Fori-Verification proof. Keep that proof out of links and logs.",
+        "پیش از تأیید شماره، پیوند هیچ پاسخ ذخیره‌شده‌ای نشان نمی‌دهد. پس از تأیید، شعبه و شیفت را بررسی کنید. برای خواندن پاسخ‌های خصوصی از API، مدرک معتبر همان شماره در سرآیند X-Fori-Verification لازم است. آن را در پیوند یا گزارش ثبت نکنید."
+      ],
+      "api": [
+        "POST /v1/public/otp",
+        "POST /v1/public/otp/verify",
+        "POST /v1/public/apply-sessions",
+        "PATCH /v1/public/apply-sessions/{session_id}",
+        "GET /v1/public/apply-sessions/{session_id}"
+      ],
+      "tools": []
+    },
+    "staffing-gaps": {
+      "example": [
+        "The port branch needs six loaders. Two have started and just three applicants remain in progress. No interview seats are free.",
+        "شعبهٔ بندر شش باربر لازم دارد. دو نفر شروع به کار کرده‌اند و فقط سه متقاضی در فرایند مانده‌اند. هیچ ظرفیت مصاحبه‌ای آزاد نیست."
+      ],
+      "check": [
+        "Four vacancies exceed the three people in progress, so the branch is short. Check interviewer availability before spending on another ad.",
+        "چهار جای خالی بیش از سه متقاضی در جریان است و شعبه کمبود دارد. پیش از هزینه برای آگهی بعدی، زمان آزاد مصاحبه‌گران را بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/staffing",
+        "GET /v1/reports/funnel",
+        "GET /v1/slots"
+      ],
+      "tools": [
+        "get_staffing_board",
+        "get_branch_funnel"
+      ]
+    },
+    "saved-applicant-views": {
+      "example": [
+        "Mina clears an old name search, selects Interviewed, sorts newest first and saves “Interviewed · newest” for her own use.",
+        "مینا جست‌وجوی قبلی نام را پاک می‌کند، وضعیت «مصاحبه‌شده» و ترتیب جدیدترین را می‌گذارد و نما را برای خودش با نام «مصاحبه‌شده‌ها، جدیدترین» ذخیره می‌کند."
+      ],
+      "check": [
+        "After reload, the bookmark should restore the status and order with a blank name filter. Newly interviewed people may now appear at the top.",
+        "پس از بارگذاری دوباره، نشانک باید وضعیت و ترتیب را برگرداند و کادر نام خالی باشد. افراد تازه‌مصاحبه‌شده می‌توانند ابتدای فهرست باشند."
+      ],
+      "api": [
+        "GET /v1/applications",
+        "POST /v1/saved-views",
+        "GET /v1/saved-views"
+      ],
+      "tools": [
+        "save_view",
+        "list_saved_views"
+      ]
+    },
+    "shift-follow-up": {
+      "example": [
+        "The day lead sees three upcoming interviews and one pending decision on the current page. She prepares a handover for the night lead.",
+        "مسئول شیفت روز در صفحهٔ فعلی سه مصاحبهٔ پیش رو و یک تصمیم معطل می‌بیند. او برای تحویل کار به مسئول شیفت شب خلاصه تهیه می‌کند."
+      ],
+      "check": [
+        "The copied counts should include the two action totals and omit names and phone numbers. The night lead checks the decision in the actual application.",
+        "خلاصهٔ کپی‌شده باید شمار هر دو نوع کار را بدون نام و تلفن افراد نشان دهد. مسئول شب وضعیت تصمیم را در خود درخواست بررسی می‌کند."
+      ],
+      "api": [
+        "GET /v1/applications",
+        "GET /v1/applications/{application_id}"
+      ],
+      "tools": [
+        "list_applications",
+        "get_application"
+      ]
+    },
+    "branch-calls": {
+      "example": [
+        "The store manager opens a call for a 3 pm interview in Tehran. An interruption lasts two minutes before she can dial.",
+        "مدیر فروشگاه برای مصاحبهٔ ساعت ۱۵ به وقت تهران تماس را آماده می‌کند. پیش از شماره‌گیری دو دقیقه وقفه پیش می‌آید."
+      ],
+      "check": [
+        "The one-minute dial link has expired. Check whether another manager already reached the person before preparing a new call. Leave attendance unchanged.",
+        "اعتبار یک‌دقیقه‌ای پیوند شماره‌گیری تمام شده است. پیش از آماده کردن تماس تازه، ببینید مدیر دیگری با متقاضی صحبت کرده است یا نه. وضعیت حضور را تغییر ندهید."
+      ],
+      "api": [
+        "GET /v1/slots/{slot_id}",
+        "POST /v1/applications/{application_id}/call"
+      ],
+      "tools": [
+        "list_slots"
+      ]
+    },
+    "reserve-interview": {
+      "example": [
+        "Two applicants choose the last seat for Thursday morning. One receives a hold. The other can choose a different time without submitting another application.",
+        "دو متقاضی آخرین جای صبح پنجشنبه را انتخاب می‌کنند. جا برای یکی نگه داشته می‌شود و نفر دوم می‌تواند بدون ثبت درخواست تازه، زمان دیگری انتخاب کند."
+      ],
+      "check": [
+        "Refresh once and match the reference to the original time. API clients send the slot ID first and the returned hold token second. Give each step its own Idempotency-Key and reuse that key only to replay the identical step.",
+        "یک بار وضعیت را به‌روز کنید و شناسه را با وقت اصلی تطبیق دهید. در API ابتدا شناسهٔ وقت و سپس توکن نگه‌داشتن جا را بفرستید. هر مرحله یک Idempotency-Key جدا دارد. فقط برای تکرار همان مرحله با داده‌های یکسان از کلید قبلی استفاده کنید."
+      ],
+      "api": [
+        "GET /v1/public/applications/{token}/slots",
+        "POST /v1/public/applications/{token}/bookings",
+        "GET /v1/public/bookings/{token}",
+        "POST /v1/public/applications/{token}/waitlist"
+      ],
+      "tools": []
+    },
+    "interview-attendance": {
+      "example": [
+        "Two people named Ali have bookings at Tajrish, one at 9 am and one at 11 am. The earlier visitor shows the code in his message.",
+        "دو نفر به نام علی در شعبهٔ تجریش وقت دارند، یکی ساعت ۹ و دیگری ساعت ۱۱. مراجعه‌کنندهٔ اول کد پیامکش را نشان می‌دهد."
+      ],
+      "check": [
+        "Use the four-digit code in the 9 am slot. Verify that only that booking changes to Arrived and that the 11 am appointment remains booked.",
+        "کد چهاررقمی را در نوبت ساعت ۹ وارد کنید. فقط همان رزرو باید به «حاضر» تغییر کند و نوبت ساعت ۱۱ همچنان رزرو باشد."
+      ],
+      "api": [
+        "GET /v1/slots/{slot_id}/attendance",
+        "POST /v1/slots/{slot_id}/check-in"
+      ],
+      "tools": [
+        "get_attendance"
+      ]
+    },
+    "applicant-decisions": {
+      "example": [
+        "Reza can work evenings only. The manager has a morning opening, and a second branch on Reza’s list may have an evening position.",
+        "رضا فقط عصرها می‌تواند کار کند. مدیر برای شیفت صبح نیرو می‌خواهد و در یکی دیگر از شعبه‌های انتخابی رضا شاید موقعیتی برای شیفت عصر باشد."
+      ],
+      "check": [
+        "Record the shift constraint and choose Hold while checking the second branch. The application should show the reason without a rejection or offer being issued.",
+        "محدودیت شیفت را یادداشت و تا بررسی شعبهٔ دوم، درخواست را در انتظار نگه دارید. دلیل باید در پرونده مشخص باشد و رد یا پیشنهادی صادر نشود."
+      ],
+      "api": [
+        "GET /v1/applications/{application_id}",
+        "POST /v1/applications/{application_id}/notes",
+        "POST /v1/applications/{application_id}/decisions"
+      ],
+      "tools": [
+        "add_application_note",
+        "decide_application"
+      ]
+    },
+    "kadr-referral": {
+      "example": [
+        "With current permission for other roles, the HQ recruiter searches Kadr for a Warehouse Lead opening for Ava. Two similar titles appear.",
+        "با وجود رضایت معتبر آوا برای موقعیت‌های دیگر، کارشناس جذب دفتر مرکزی در کادر دنبال موقعیت سرپرست انبار می‌گردد. دو عنوان مشابه پیدا می‌شود."
+      ],
+      "check": [
+        "Match the receiving team and job before sharing Ava’s name and phone. Reload the application and check the saved confirmation before considering a second transfer.",
+        "پیش از به‌اشتراک‌گذاشتن نام و تلفن آوا، تیم گیرنده و شغل را تطبیق دهید. صفحهٔ درخواست را تازه کنید و پیش از تکرار انتقال، تأیید ثبت‌شده را ببینید."
+      ],
+      "api": [
+        "GET /v1/applications/{application_id}/kadr-job-search",
+        "POST /v1/applications/{application_id}/kadr-transfer",
+        "GET /v1/applications/{application_id}"
+      ],
+      "tools": [
+        "search_kadr_jobs",
+        "propose_kadr_transfer"
+      ]
+    },
+    "offers-and-starts": {
+      "example": [
+        "Two applicants accepted offers at the mall branch for Wednesday. Only Samira appears on the branch roster that morning.",
+        "دو متقاضی برای روز چهارشنبه پیشنهاد کار شعبهٔ مرکز خرید را پذیرفته‌اند. آن صبح فقط سمیرا در فهرست حضور شعبه است."
+      ],
+      "check": [
+        "Confirm Samira’s start. Verify the second person’s absence before recording Did not start, then check the resulting vacancy review task.",
+        "شروع به کار سمیرا را تأیید کنید. پیش از ثبت «شروع نکرد» غیبت نفر دوم را بررسی کنید و بعد وظیفهٔ بازبینی جای خالی را ببینید."
+      ],
+      "api": [
+        "GET /v1/offers",
+        "POST /v1/offers/{offer_id}/confirm-start",
+        "POST /v1/offers/{offer_id}/no-start"
+      ],
+      "tools": [
+        "list_offers",
+        "list_tasks"
+      ]
+    },
+    "offer-review": {
+      "example": [
+        "A two-person batch lists Nika’s pay per hour and Ladan’s per month. The reviewer spots a monthly figure beside the hourly label.",
+        "در یک دستهٔ دونفره، دستمزد نیکا ساعتی و حقوق لادن ماهانه است. بازبین کنار برچسب ساعتی مبلغی ماهانه می‌بیند."
+      ],
+      "check": [
+        "Stop the send and correct the affected terms. Each authorized reviewer must read both revised messages before confirming. A queued message still needs delivery confirmation.",
+        "ارسال را متوقف کنید و شرایط اشتباه را اصلاح کنید. هر بازبین مجاز باید پیش از تأیید هر دو پیام اصلاح‌شده را بخواند. برای پیام در صف هنوز تأیید تحویل لازم است."
+      ],
+      "api": [
+        "GET /v1/offer-batches/{batch_id}",
+        "GET /v1/offers/{offer_id}"
+      ],
+      "tools": [
+        "get_offer_batch",
+        "get_offer"
+      ]
+    },
+    "action-review": {
+      "example": [
+        "Kian edited a requisition and asked the assistant to publish it. Two other eligible administrators, Shadi and Amin, review the exact request.",
+        "کیان درخواست جذب را ویرایش کرده و از دستیار خواسته آن را منتشر کند. شادی و امین، دو مدیر دیگر با اختیار لازم، همان درخواست را بررسی می‌کنند."
+      ],
+      "check": [
+        "After Shadi’s approval, the request should remain pending with one vote. Kian cannot supply the second. If the allocation changes before Amin votes, request a fresh review.",
+        "پس از تأیید شادی، درخواست باید با یک رأی منتظر بماند. کیان نمی‌تواند رأی دوم را بدهد. اگر پیش از رأی امین سهمیه تغییر کرد، بررسی تازه بخواهید."
+      ],
+      "api": [
+        "GET /v1/agent-actions/{action_id}",
+        "POST /v1/agent-actions/{action_id}/approve",
+        "POST /v1/agent-actions/{action_id}/reject"
+      ],
+      "tools": [
+        "get_agent_action"
+      ]
+    }
+  },
+  "ahanroba": {
+    "sourcing-review": {
+      "example": [
+        "Northwind is hiring a mobile designer. Leyla sees pools called Product design and Brand design in her sourcing review.",
+        "شرکت نورث‌ویند برای برنامهٔ موبایل طراح می‌خواهد. لیلا در گزارش جست‌وجوی نیرو دو بانک «طراحی محصول» و «طراحی برند» را می‌بیند."
+      ],
+      "check": [
+        "Check the role descriptions. If Product design covers mobile interfaces, inspect those members first. Opening the review should leave the campaign list unchanged.",
+        "شرح کار هر بانک را بخوانید. اگر طراحی رابط موبایل در حوزهٔ «طراحی محصول» است، ابتدا اعضای همان بانک را ببینید. باز کردن گزارش نباید فهرست کمپین‌ها را تغییر دهد."
+      ],
+      "api": [
+        "GET /v1/pools",
+        "GET /v1/pools/{pool_id}/members"
+      ],
+      "tools": [
+        "list_pools",
+        "list_pool_members"
+      ]
+    },
+    "profile-capture": {
+      "example": [
+        "With permission to record the details, Darya saves a developer’s GitHub profile to the Platform engineering pool. His profile lists an older consulting role above his current work.",
+        "دریا با اجازهٔ ثبت اطلاعات، نمایهٔ گیت‌هاب یک برنامه‌نویس را در بانک مهندسی زیرساخت ذخیره می‌کند. در نمایه، یک سابقهٔ قدیمی مشاوره بالاتر از کار فعلی آمده است."
+      ],
+      "check": [
+        "Confirm the current role, source and pool membership. If the contact status is unclear, keep the record out of outreach.",
+        "نقش فعلی، منبع و عضویت در بانک را بررسی کنید. تا زمانی که وضعیت مجوز تماس روشن نشده، فرد را وارد کمپین نکنید."
+      ],
+      "api": [
+        "GET /v1/talent/{talent_id}/provenance",
+        "GET /v1/talent/{talent_id}/contactability",
+        "GET /v1/pools/{pool_id}/members"
+      ],
+      "tools": [
+        "get_talent",
+        "list_pool_members"
+      ]
+    },
+    "resume-import": {
+      "example": [
+        "An exhibition organizer supplies 18 authorized résumés. Twelve came from the April event and six from the June event under different contact terms.",
+        "برگزارکنندهٔ نمایشگاه ۱۸ رزومهٔ مجاز می‌فرستد. ۱۲ مورد مربوط به رویداد آوریل و شش مورد مربوط به رویداد ژوئن با شرایط تماس متفاوت است."
+      ],
+      "check": [
+        "Create separate imports for the two events. Reconcile results against 12 and six individually, then inspect errors in the affected batch.",
+        "برای هر رویداد یک دستهٔ جدا بسازید. نتایج را جداگانه با اعداد ۱۲ و شش تطبیق دهید و خطای هر ردیف را در دستهٔ خودش بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/imports",
+        "GET /v1/imports/{batch_id}",
+        "GET /v1/imports/{batch_id}/errors"
+      ],
+      "tools": []
+    },
+    "search-and-save": {
+      "example": [
+        "Omid looks for data analysts in Tehran. He searches his organization’s records first for “Data Analyst” and then for the Persian title.",
+        "امید در تهران تحلیلگر داده می‌خواهد. یک بار «Data Analyst» و بار دیگر «تحلیلگر داده» را در سوابق سازمان خودش جست‌وجو می‌کند."
+      ],
+      "check": [
+        "Compare the people returned before adding both lists to a pool. Reopen the saved search to verify the chosen title and Tehran filter.",
+        "پیش از افزودن نتایج هر دو جست‌وجو به یک بانک، افراد مشترک را بررسی کنید. جست‌وجوی ذخیره‌شده را باز کنید و عنوان انتخابی و فیلتر تهران را ببینید."
+      ],
+      "api": [
+        "POST /v1/search",
+        "POST /v1/saved-searches",
+        "GET /v1/saved-searches"
+      ],
+      "tools": [
+        "search_talent",
+        "save_search"
+      ]
+    },
+    "agent-mission": {
+      "example": [
+        "For an analytics engineer, Raha requires SQL and treats experience with one reporting vendor as optional. She caps the search at 50 assessments.",
+        "رها برای مهندس تحلیل داده تسلط به SQL را الزامی و تجربه با یک ابزار تهیهٔ گزارش را امتیاز می‌داند. سقف بررسی را روی ۵۰ نفر می‌گذارد."
+      ],
+      "check": [
+        "If the interpreted brief makes that vendor mandatory, revise it before confirming. The assessment ceiling should still be 50.",
+        "اگر برداشت دستیار کار با آن ابزار را اجباری نشان می‌دهد، پیش از تأیید شرح مأموریت را اصلاح کنید. سقف بررسی باید همچنان ۵۰ نفر باشد."
+      ],
+      "api": [
+        "POST /v1/missions",
+        "GET /v1/missions/{mission_id}",
+        "POST /v1/missions/{mission_id}/brief/confirm"
+      ],
+      "tools": [
+        "get_mission"
+      ]
+    },
+    "talent-pools": {
+      "example": [
+        "Sophia collects ten product designers in a private pool. Two colleagues are ready to review the list, but the pool also contains profiles intended for her eyes only.",
+        "سوفیا ده طراح محصول را در بانک خصوصی خود گرد آورده است. دو همکار آمادهٔ بررسی فهرست هستند ولی بعضی نمایه‌ها فقط برای بررسی شخصی سوفیا هستند."
+      ],
+      "check": [
+        "Keep the original private. If team sharing is permitted, create a separate team pool and confirm it contains only the profiles cleared for review.",
+        "بانک اصلی را خصوصی نگه دارید. اگر اشتراک با تیم مجاز است، بانک تیمی جداگانه بسازید و مطمئن شوید فقط نمایه‌های مجاز در آن هستند."
+      ],
+      "api": [
+        "POST /v1/pools",
+        "POST /v1/pools/{pool_id}/members",
+        "GET /v1/pools/{pool_id}/members"
+      ],
+      "tools": [
+        "create_pool",
+        "list_pool_members"
+      ]
+    },
+    "campaign-draft": {
+      "example": [
+        "A draft for backend engineers opens with “I saw your work at” followed by the current employer. One sample has no employer on file.",
+        "متن اولیهٔ کمپین مهندسان بک‌اند با عبارت «کار شما را در» و نام شرکت فعلی آغاز می‌شود. در یکی از نمونه‌ها نام شرکت ثبت نشده است."
+      ],
+      "check": [
+        "Replace that line with a verified detail about the role. Preview the same person again and check for a complete sentence before submitting for review.",
+        "آن جمله را با نکته‌ای درست دربارهٔ موقعیت شغلی جایگزین کنید. پیش از درخواست بررسی، نمونهٔ همان فرد را دوباره ببینید و از کامل بودن جمله مطمئن شوید."
+      ],
+      "api": [
+        "PUT /v1/campaigns/{campaign_id}/steps",
+        "POST /v1/campaigns/{campaign_id}/preview"
+      ],
+      "tools": [
+        "write_campaign_messages",
+        "preview_campaign"
+      ]
+    },
+    "campaign-approval": {
+      "example": [
+        "A service-team campaign starts with 40 people. The preview excludes four who opted out and three more without a usable contact channel.",
+        "کمپین تیم خدمات با ۴۰ نفر آغاز می‌شود. پیش‌نمایش چهار نفر را به دلیل انصراف و سه نفر دیگر را به دلیل نبود راه تماس معتبر کنار می‌گذارد."
+      ],
+      "check": [
+        "The eligible audience should be 33. If the request still lists 40 recipients, ask for changes and explain the discrepancy in the review note.",
+        "تعداد مخاطبان مجاز باید ۳۳ نفر باشد. اگر درخواست هنوز ۴۰ گیرنده دارد، اصلاح بخواهید و اختلاف را در یادداشت بررسی بنویسید."
+      ],
+      "api": [
+        "GET /v1/approvals",
+        "GET /v1/campaigns/{campaign_id}",
+        "POST /v1/approvals/{approval_id}/decision"
+      ],
+      "tools": [
+        "list_approvals",
+        "get_campaign"
+      ]
+    },
+    "reply-triage": {
+      "example": [
+        "A candidate replies “After June” to a question about when it would be convenient to talk. The recruiter sees the message among replies needing review.",
+        "متقاضی در جواب پرسش دربارهٔ زمان مناسب گفت‌وگو نوشته است «بعد از ژوئن». کارشناس پاسخ را در میان پیام‌های نیازمند بررسی می‌بیند."
+      ],
+      "check": [
+        "Read the original question and assign a later follow-up to the recruiter. The reply leaves willingness to interview undecided.",
+        "پرسش اصلی را بخوانید و پیگیری را برای زمانی بعد به کارشناس بسپارید. این پاسخ هنوز نشان نمی‌دهد که فرد با مصاحبه موافق است."
+      ],
+      "api": [
+        "GET /v1/inbox/{reply_id}",
+        "POST /v1/inbox/{reply_id}/assign"
+      ],
+      "tools": [
+        "list_replies"
+      ]
+    },
+    "daily-follow-ups": {
+      "example": [
+        "Armin’s overdue list shows a reminder to check on Yara. Her latest reply asks the team to stop contacting her.",
+        "در فهرست کارهای عقب‌افتادهٔ آرمین یادآوری پیگیری یارا دیده می‌شود. یارا در آخرین پاسخ خواسته دیگر با او تماس نگیرند."
+      ],
+      "check": [
+        "Review the contact restriction first. Record that the request was handled and close the reminder without initiating another conversation.",
+        "ابتدا محدودیت تماس را بررسی کنید. رسیدگی به درخواست را ثبت و یادآوری را بدون آغاز گفت‌وگویی تازه ببندید."
+      ],
+      "api": [
+        "GET /v1/tasks",
+        "GET /v1/talent/{talent_id}/contactability",
+        "PATCH /v1/tasks/{task_id}"
+      ],
+      "tools": [
+        "list_tasks",
+        "complete_task"
+      ]
+    },
+    "kadr-handoff": {
+      "example": [
+        "Niloofar agrees to be considered for the open Data Engineer job. With her permission and a usable contact on file, the recruiter selects the linked Kadr role. The browser loses the transfer response.",
+        "نیلوفر با بررسی برای موقعیت باز مهندس داده موافق است. کارشناس با داشتن رضایت و راه تماس معتبر او، موقعیت را در کادر انتخاب می‌کند. پاسخ انتقال به مرورگر نمی‌رسد."
+      ],
+      "check": [
+        "Check the transfer status and the job’s pipeline. If Niloofar already has an application there, use that record and avoid another handoff.",
+        "وضعیت انتقال و مسیر جذب شغل را ببینید. اگر نیلوفر از قبل در این موقعیت درخواست دارد، همان پرونده را دنبال کنید و انتقال را تکرار نکنید."
+      ],
+      "api": [
+        "GET /v1/kadr/jobs",
+        "POST /v1/talent/{talent_id}/kadr-transfer",
+        "POST /v1/talent/{talent_id}/kadr-status"
+      ],
+      "tools": [
+        "list_kadr_jobs",
+        "check_kadr_status"
+      ]
+    },
+    "seat-allowance": {
+      "example": [
+        "Three recruiters share an Agency workspace. They have used 930 of its 1,000 monthly network views and want to open 90 more profiles.",
+        "سه کارشناس در یک فضای کاری با طرح آژانس کار می‌کنند. از ۱۰۰۰ بازدید ماهانهٔ شبکه ۹۳۰ مورد مصرف شده و می‌خواهند ۹۰ نمایهٔ دیگر ببینند."
+      ],
+      "check": [
+        "Only 70 views remain across the team. Select 70 profiles or fewer and defer the rest until the workspace has a renewed allowance.",
+        "کل تیم فقط ۷۰ بازدید دیگر دارد. حداکثر ۷۰ نمایه انتخاب کنید و بقیه را تا زمان تجدید سهمیهٔ فضای کاری کنار بگذارید."
+      ],
+      "api": [
+        "GET /v1/usage"
+      ],
+      "tools": [
+        "get_usage"
+      ]
+    }
+  },
+  "moaref": {
+    "program-rules": {
+      "example": [
+        "The workshop sets a 180-day referral period, a 60-day probation period and a default reward of 5 million toman. HR compares two otherwise eligible referrals, one 170 days old and one 190 days old.",
+        "کارگاه برای معرفی، مهلت ۱۸۰روزه، دورهٔ آزمایشی ۶۰روزه و پاداش پایهٔ پنج میلیون تومان تعیین می‌کند. دو پرونده به‌جز تاریخ ثبت شرایط یکسانی دارند. یکی ۱۷۰ روز پیش ثبت شده و دیگری ۱۹۰ روز پیش."
+      ],
+      "check": [
+        "Only the 170-day referral falls within this window. Check the probation rule separately before treating a reward as due.",
+        "فقط معرفی ۱۷۰ روز قبل در این بازه است. پیش از سررسید دانستن پاداش، شرط دورهٔ آزمایشی را جداگانه بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/programs",
+        "GET /v1/programs/{program_id}",
+        "GET /v1/programs/{program_id}/reward-rules"
+      ],
+      "tools": [
+        "get_program",
+        "list_reward_rules"
+      ]
+    },
+    "program-terms": {
+      "example": [
+        "After a policy change, HR publishes version three of the workshop terms and requires members to accept again. Sina previously accepted version two.",
+        "پس از تغییر مقررات، منابع انسانی نسخهٔ سوم شرایط برنامهٔ کارگاه را با الزام پذیرش دوباره منتشر می‌کند. سینا قبلاً نسخهٔ دوم را پذیرفته است."
+      ],
+      "check": [
+        "Sina should see the current wording and its change summary. Check that his acceptance is recorded against version three before he shares a job.",
+        "سینا باید متن تازه و خلاصهٔ تغییراتش را ببیند. پیش از اشتراک شغل، ثبت پذیرش او برای نسخهٔ سوم را بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/programs/{program_id}/terms",
+        "POST /v1/me/terms/accept",
+        "GET /v1/programs/{program_id}/acceptances"
+      ],
+      "tools": [
+        "get_program_terms"
+      ]
+    },
+    "referable-jobs": {
+      "example": [
+        "A precision machinist in Arak qualifies for a 7 million toman reward under a job-specific rule. The workshop’s default remains 5 million.",
+        "پاداش معرفی تراشکار دقیق در اراک طبق قاعدهٔ ویژهٔ همین شغل هفت میلیون تومان است. پاداش پایهٔ کارگاه پنج میلیون تومان می‌ماند."
+      ],
+      "check": [
+        "After opening the job, confirm an eligible member sees 7 million on its card. Check the job’s program and override if the default appears.",
+        "پس از باز کردن موقعیت، بررسی کنید که عضو مجاز روی کارت شغل هفت میلیون تومان می‌بیند. اگر مبلغ پایه آمده، برنامه و پاداش ویژهٔ شغل را بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/jobs",
+        "GET /v1/jobs/{job_id}/preview",
+        "GET /v1/me/jobs"
+      ],
+      "tools": [
+        "get_job",
+        "list_referable_jobs"
+      ]
+    },
+    "share-link": {
+      "example": [
+        "Leila and Amir both share the Arak machinist opening. Leila wants her own link for the spring referral campaign.",
+        "لیلا و امیر هر دو موقعیت تراشکاری اراک را به اشتراک می‌گذارند. لیلا برای کمپین معرفی بهار لینک خودش را می‌خواهد."
+      ],
+      "check": [
+        "Verify the campaign and role in Leila’s list of links. Copy her link from there. Creating the link leaves the hire and reward undecided.",
+        "در فهرست لینک‌های لیلا، کمپین و شغل را تطبیق دهید و لینک او را از همان‌جا بردارید. ساخت لینک هنوز به معنی استخدام یا تعلق پاداش نیست."
+      ],
+      "api": [
+        "GET /v1/me/jobs",
+        "POST /v1/me/share-links",
+        "GET /v1/me/share-links"
+      ],
+      "tools": [
+        "get_share_link",
+        "list_my_share_links"
+      ]
+    },
+    "direct-referral": {
+      "example": [
+        "With permission from her former teammate Reza, Mona selects Production Planner and explains that they worked together on weekly machine schedules.",
+        "مونا با اجازهٔ همکار سابقش رضا، موقعیت برنامه‌ریز تولید را انتخاب می‌کند و توضیح می‌دهد که با هم برنامهٔ هفتگی دستگاه‌ها را تنظیم می‌کردند."
+      ],
+      "check": [
+        "Check Reza’s mobile number before submitting. Track his response under My referrals. A waiting invitation still needs his confirmation.",
+        "پیش از ثبت، شمارهٔ همراه رضا را بررسی کنید. پاسخ او را در «معرفی‌های من» دنبال کنید. دعوت در انتظار هنوز تأیید رضا را لازم دارد."
+      ],
+      "api": [
+        "POST /v1/me/referrals",
+        "GET /v1/me/referrals/{referral_id}"
+      ],
+      "tools": [
+        "refer_candidate",
+        "get_my_referrals"
+      ]
+    },
+    "referral-pipeline": {
+      "example": [
+        "A new starter’s first day moves from 1 July to 8 July. The recruiter opens the existing referral and checks the replacement probation end date with HR.",
+        "روز شروع به کار نیروی تازه از اول ژوئیه به هشتم ژوئیه منتقل می‌شود. کارشناس همان معرفی قبلی را باز می‌کند و تاریخ جدید پایان دورهٔ آزمایشی را با منابع انسانی تطبیق می‌دهد."
+      ],
+      "check": [
+        "Before evaluating the reward, compare the hire and probation dates in the referral history with the revised employment record.",
+        "پیش از ارزیابی پاداش، تاریخ استخدام و پایان دورهٔ آزمایشی در سابقهٔ معرفی را با پروندهٔ اصلاح‌شدهٔ استخدام مقایسه کنید."
+      ],
+      "api": [
+        "GET /v1/referrals/{referral_id}",
+        "POST /v1/referrals/{referral_id}/status",
+        "GET /v1/rewards"
+      ],
+      "tools": [
+        "get_referral_timeline",
+        "get_referral"
+      ]
+    },
+    "review-queue": {
+      "example": [
+        "Neda registered a referral on Monday and Bahram registered the same person on Tuesday. Both were confirmed inside the ownership window, but Bahram’s confirmation arrived first.",
+        "ندا دوشنبه فردی را معرفی کرد و بهرام همان فرد را سه‌شنبه معرفی کرد. هر دو معرفی در مهلت مقرر تأیید شدند اما تأیید معرفی بهرام زودتر رسید."
+      ],
+      "check": [
+        "Use the earliest eligible registration, Neda’s Monday record. Explain both dates in the duplicate decision. Review any separate relationship flag on its own evidence.",
+        "مبنای تصمیم، نخستین ثبت واجد شرایط یعنی معرفی دوشنبهٔ نداست. دلیل تصمیم دربارهٔ تکرار را با هر دو تاریخ بنویسید. اگر هشداری دربارهٔ رابطهٔ افراد هم هست، آن را با شواهد خودش بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/review-queue",
+        "GET /v1/referrals/{referral_id}",
+        "POST /v1/referrals/{referral_id}/duplicate-decision"
+      ],
+      "tools": [
+        "list_review_queue",
+        "get_referral_timeline"
+      ]
+    },
+    "reward-triage": {
+      "example": [
+        "Kian’s probation has ended, but his current employment status is missing from the HR record. His referrer’s reward appears in Due.",
+        "دورهٔ آزمایشی کیان تمام شده ولی وضعیت فعلی اشتغالش در پروندهٔ منابع انسانی نیامده است. پاداش معرف او در فهرست سررسیدهاست."
+      ],
+      "check": [
+        "Place a hold with the missing evidence as the reason. Keep this reward out of payroll until continued employment has been verified.",
+        "با ذکر مدرک ناقص به‌عنوان دلیل، پرداخت را متوقف کنید. تا احراز ادامهٔ اشتغال، این پاداش را وارد فهرست حقوق نکنید."
+      ],
+      "api": [
+        "GET /v1/rewards/{reward_id}",
+        "POST /v1/rewards/{reward_id}/hold",
+        "POST /v1/rewards/{reward_id}/confirm-employment"
+      ],
+      "tools": [
+        "list_rewards",
+        "get_reward"
+      ]
+    },
+    "reward-approval": {
+      "example": [
+        "A referral earned a 7 million toman reward before the machinist incentive changed to 6 million. The approver sees the earlier amount on the eligible reward.",
+        "پیش از آنکه پاداش ویژهٔ تراشکار به شش میلیون تومان تغییر کند، برای یک معرفی هفت میلیون تومان ثبت شده بود. تأییدکننده مبلغ قبلی را روی پاداش واجد شرایط می‌بیند."
+      ],
+      "check": [
+        "Check the applicable terms and any recorded correction. If they support 7 million and no hold remains, the reviewer can approve that amount for payroll.",
+        "شرایط حاکم بر آن معرفی و هر اصلاح ثبت‌شده را بررسی کنید. اگر مبلغ هفت میلیون تأیید می‌شود و مانعی نمانده است، بازبین می‌تواند همان مبلغ را برای پرداخت تأیید کند."
+      ],
+      "api": [
+        "GET /v1/rewards/{reward_id}",
+        "GET /v1/programs/{program_id}/terms/{version}",
+        "POST /v1/rewards/{reward_id}/approve"
+      ],
+      "tools": [
+        "get_reward",
+        "get_program_terms"
+      ]
+    },
+    "payroll-batch": {
+      "example": [
+        "Payroll exported 12 rewards for the month. Its processing report lists failures for two lines in that batch.",
+        "واحد حقوق برای این ماه ۱۲ پاداش خروجی گرفته است. گزارش پرداخت دو ردیف ناموفق در همان دسته نشان می‌دهد."
+      ],
+      "check": [
+        "Match the batch identifier and mark those two lines as unpaid exceptions. Only ten should be recorded as paid. Keep the failed lines for reconciliation.",
+        "شناسهٔ دسته را تطبیق دهید و دو ردیف را در فهرست پرداخت‌نشده‌ها قرار دهید. فقط ده ردیف باید پرداخت‌شده ثبت شود. دو ردیف ناموفق را برای پیگیری نگه دارید."
+      ],
+      "api": [
+        "GET /v1/payroll-batches/{batch_id}",
+        "POST /v1/payroll-batches/{batch_id}/export",
+        "POST /v1/payroll-batches/{batch_id}/mark-paid"
+      ],
+      "tools": [
+        "list_payroll_batches"
+      ]
+    },
+    "appeals": {
+      "example": [
+        "Sara expected the job-specific reward of 7 million toman and sees 5 million. She appeals with the role, registration date and a reference to the original terms.",
+        "سارا انتظار پاداش ویژهٔ هفت میلیون تومانی شغل را داشته اما پنج میلیون می‌بیند. در اعتراضش عنوان شغل، تاریخ ثبت و ارجاع به شرایط اولیه را می‌آورد."
+      ],
+      "check": [
+        "The reviewer should explain which rule governs the 2 million difference. Verify any correction on Sara’s reward before the next payroll export.",
+        "بازبین باید توضیح دهد کدام قاعده تکلیف اختلاف دو میلیون تومانی را روشن می‌کند. پیش از خروجی بعدی حقوق، هر اصلاح را روی پاداش سارا بررسی کنید."
+      ],
+      "api": [
+        "POST /v1/me/appeals",
+        "GET /v1/appeals",
+        "POST /v1/appeals/{appeal_id}/decide"
+      ],
+      "tools": [
+        "list_appeals",
+        "get_reward"
+      ]
+    }
+  },
+  "pazira": {
+    "hire-intake": {
+      "example": [
+        "Two incoming Kadr drafts say Arman Mousavi. The accepted offer is for a design lead starting Saturday. The other draft is for a sales role starting Monday.",
+        "دو پیش‌نویس ورودی کادر به نام آرمان موسوی است. پیشنهاد پذیرفته‌شده برای سرپرست طراحی با شروع شنبه است. پیش‌نویس دیگر به شغلی در فروش با شروع دوشنبه مربوط می‌شود."
+      ],
+      "check": [
+        "Verify the identity against the accepted offer and confirm only the design record. Check its generated tasks before deciding when to invite Arman.",
+        "هویت فرد را با پیشنهاد پذیرفته‌شده تطبیق دهید و فقط پروندهٔ طراحی را تأیید کنید. پیش از تعیین زمان دعوت آرمان، کارهای ایجادشده برای او را ببینید."
+      ],
+      "api": [
+        "GET /v1/drafts",
+        "POST /v1/new-hires/{new_hire_id}/confirm",
+        "GET /v1/tasks"
+      ],
+      "tools": [
+        "list_drafts",
+        "list_onboarding_tasks"
+      ]
+    },
+    "manual-hire": {
+      "example": [
+        "An external agency hired Maryam as a lab coordinator. HR finds no incoming record, verifies her contact details and enters her first day, manager and workplace.",
+        "مریم از طریق یک مؤسسهٔ بیرونی برای هماهنگی آزمایشگاه استخدام شده است. منابع انسانی پروندهٔ ورودی پیدا نمی‌کند، اطلاعات تماس را می‌سنجد و روز شروع، مدیر و محل کارش را وارد می‌کند."
+      ],
+      "check": [
+        "Search New hires for Maryam. Confirm there is one lab record with the right manager, then review outstanding work before sending her portal invitation.",
+        "نام مریم را در نیروهای جدید جست‌وجو کنید. باید یک پروندهٔ آزمایشگاه با مدیر درست باشد. پیش از دعوت به پرتال، کارهای باقی‌مانده را بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/drafts",
+        "POST /v1/new-hires",
+        "GET /v1/new-hires/{new_hire_id}/team"
+      ],
+      "tools": [
+        "list_new_hires",
+        "get_new_hire_team"
+      ]
+    },
+    "first-week-assistant": {
+      "example": [
+        "Nazanin will start remotely. HR previews the engineering onboarding template and notices it assigns a desk collection task to the office manager.",
+        "نازنین قرار است دورکار باشد. منابع انسانی در پیش‌نمایش الگوی ورود تیم مهندسی می‌بیند که تحویل میز به مسئول دفتر سپرده شده است."
+      ],
+      "check": [
+        "Compare the preview with Nazanin’s tasks. Identify the owner and due date for laptop delivery and account access before changing her plan.",
+        "پیش‌نمایش را با کارهای نازنین مقایسه کنید. پیش از تغییر برنامه، مسئول و مهلت ارسال لپ‌تاپ و برقراری دسترسی به حساب را مشخص کنید."
+      ],
+      "api": [
+        "GET /v1/onboarding-templates",
+        "GET /v1/onboarding-templates/{template_id}",
+        "GET /v1/tasks"
+      ],
+      "tools": [
+        "get_onboarding_template",
+        "list_onboarding_tasks"
+      ]
+    },
+    "week-one": {
+      "example": [
+        "Kamran starts on Wednesday. His Friday access check falls inside the first week, while a follow-up scheduled for the next Wednesday falls on day eight.",
+        "کامران چهارشنبه شروع می‌کند. بررسی دسترسی روز جمعه در هفتهٔ اول قرار می‌گیرد ولی پیگیری چهارشنبهٔ بعد، روز هشتم است."
+      ],
+      "check": [
+        "Week one should include the open Friday task and exclude day eight. If the office is closed on Friday, agree a handover date with the assignee.",
+        "نمای هفتهٔ اول باید کار باز جمعه را نشان دهد و کار روز هشتم را کنار بگذارد. اگر دفتر جمعه تعطیل است، با مسئول کار برای تاریخ تحویل هماهنگ کنید."
+      ],
+      "api": [
+        "GET /v1/tasks",
+        "GET /v1/tasks/{task_id}"
+      ],
+      "tools": [
+        "list_onboarding_tasks"
+      ]
+    },
+    "task-follow-up": {
+      "example": [
+        "Ali creates a reminder for Thursday to check that Hasti can sign in to the support desk. IT has issued her account, but she still cannot sign in.",
+        "علی برای پنجشنبه یادآوری می‌گذارد تا ورود هستی به سامانهٔ پشتیبانی را بررسی کند. واحد فناوری حساب را ساخته اما هستی هنوز نمی‌تواند وارد شود."
+      ],
+      "check": [
+        "Ali should find the reminder in My tasks. Leave it open with a note about the failed sign-in and close it only after Hasti verifies access.",
+        "علی باید یادآوری را در «کارهای من» ببیند. با یادداشت مشکل ورود، کار را باز بگذارید و تنها پس از تأیید دسترسی از سوی هستی ببندید."
+      ],
+      "api": [
+        "POST /v1/new-hires/{new_hire_id}/tasks",
+        "GET /v1/tasks/{task_id}",
+        "PATCH /v1/tasks/{task_id}"
+      ],
+      "tools": [
+        "add_onboarding_task",
+        "update_onboarding_task"
+      ]
+    },
+    "day-one-agenda": {
+      "example": [
+        "A Monday start moves to Tuesday. The existing first-day agenda still lists a 9 am welcome and a noon team lunch on Monday.",
+        "شروع کار از دوشنبه به سه‌شنبه منتقل شده است. در برنامهٔ روز اول هنوز خوشامدگویی ساعت ۹ و ناهار گروهی ظهر دوشنبه ثبت شده است."
+      ],
+      "check": [
+        "Move both events to Tuesday and check the recipients before publishing. After publication, verify the Tuesday times in the portal.",
+        "هر دو رویداد را به سه‌شنبه ببرید و پیش از انتشار گیرندگان را بررسی کنید. پس از انتشار، ساعت‌های سه‌شنبه را در پرتال ببینید."
+      ],
+      "api": [
+        "GET /v1/new-hires/{new_hire_id}/agenda",
+        "PATCH /v1/agenda-items/{item_id}",
+        "POST /v1/new-hires/{new_hire_id}/agenda/publish"
+      ],
+      "tools": [
+        "get_first_week_plan",
+        "update_first_week_item"
+      ]
+    },
+    "document-review": {
+      "example": [
+        "The second page of a required certificate is cut off. The authorized reviewer opens that submission and requests a replacement showing all four corners of page two.",
+        "صفحهٔ دوم یک گواهی الزامی ناقص اسکن شده است. بازبین مجاز همان مدرک را باز می‌کند و تصویر تازه‌ای می‌خواهد که هر چهار گوشهٔ صفحهٔ دوم را نشان دهد."
+      ],
+      "check": [
+        "The certificate should remain unresolved until a readable replacement is reviewed. The correction note should identify the page without repeating its private numbers.",
+        "تا بررسی نسخهٔ خوانا، وضعیت گواهی باید باز بماند. در یادداشت اصلاح، شمارهٔ صفحه را بنویسید و شماره‌های محرمانهٔ مدرک را تکرار نکنید."
+      ],
+      "api": [
+        "GET /v1/new-hires/{new_hire_id}/documents",
+        "GET /v1/documents/{document_id}/view-url",
+        "POST /v1/documents/{document_id}/review"
+      ],
+      "tools": [
+        "list_documents"
+      ]
+    },
+    "contract-review": {
+      "example": [
+        "The employment letter for Nima specifies a six-month term. The draft PDF was generated from a version with a different end date.",
+        "در نامهٔ استخدام نیما مدت کار شش ماه آمده است. فایل پیش‌نویس قرارداد از نسخه‌ای با تاریخ پایان متفاوت ساخته شده است."
+      ],
+      "check": [
+        "Pause signature collection. Confirm the approved template version and end date, run validation and read the corrected PDF before seeking the required approval.",
+        "فعلاً قرارداد را برای امضا نفرستید. نسخهٔ تأییدشدهٔ الگو و تاریخ پایان را تطبیق دهید، اعتبارسنجی را اجرا کنید و پیش از درخواست تأیید نهایی، فایل اصلاح‌شده را بخوانید."
+      ],
+      "api": [
+        "GET /v1/contracts/{contract_id}",
+        "POST /v1/contracts/{contract_id}/validate",
+        "GET /v1/contracts/{contract_id}/pdf"
+      ],
+      "tools": [
+        "list_contract_templates",
+        "check_contract"
+      ]
+    },
+    "equipment": {
+      "example": [
+        "Two identical laptops arrive for Aida and Milad. Aida’s allocation lists serial L204, but the device at her desk reads L240.",
+        "دو لپ‌تاپ یکسان برای آیدا و میلاد رسیده است. در پروندهٔ آیدا شمارهٔ سریال L204 ثبت شده ولی دستگاه روی میز او L240 است."
+      ],
+      "check": [
+        "Match the device to the correct allocation before recording handover. Afterward, check whether Aida has acknowledged receipt as well.",
+        "پیش از ثبت تحویل، دستگاه را با تخصیص درست تطبیق دهید. پس از تحویل جداگانه ببینید آیا آیدا دریافت دستگاه را هم تأیید کرده است."
+      ],
+      "api": [
+        "GET /v1/new-hires/{new_hire_id}/equipment",
+        "PATCH /v1/equipment/{item_id}"
+      ],
+      "tools": [
+        "list_equipment",
+        "update_equipment"
+      ]
+    },
+    "check-ins": {
+      "example": [
+        "On day 30, Reza’s response is complete. His manager’s check-in for the same milestone is still waiting.",
+        "در روز سی‌ام رضا پاسخ خود را ثبت کرده ولی گفت‌وگوی مدیرش برای همین مقطع هنوز منتظر پاسخ است."
+      ],
+      "check": [
+        "If a reminder is available, address it only to the manager. The manager’s status should stay pending until a response is recorded.",
+        "اگر امکان یادآوری وجود دارد، فقط برای مدیر یادآوری بفرستید. تا زمان ثبت پاسخ، وضعیت مدیر باید در انتظار بماند."
+      ],
+      "api": [
+        "GET /v1/new-hires/{new_hire_id}/check-ins",
+        "POST /v1/check-ins/{checkin_id}/remind"
+      ],
+      "tools": [
+        "list_check_ins",
+        "remind_check_in"
+      ]
+    },
+    "probation": {
+      "example": [
+        "The sales manager recommends retaining Zahra at the end of probation. This review requires decisions from both the manager and HR, and only the manager has voted.",
+        "مدیر فروش در پایان دورهٔ آزمایشی ادامهٔ همکاری با زهرا را پیشنهاد کرده است. این بررسی به نظر مدیر و منابع انسانی نیاز دارد و تاکنون فقط مدیر رأی داده است."
+      ],
+      "check": [
+        "Check which role is missing. Keep the case open for HR and verify the recorded final outcome after the required human decisions.",
+        "نقش بی‌پاسخ را مشخص کنید. پرونده را تا نظر منابع انسانی باز بگذارید و پس از تصمیم افراد لازم، نتیجهٔ نهایی ثبت‌شده را بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/probation-reviews/{review_id}",
+        "PUT /v1/probation-reviews/{review_id}/form",
+        "POST /v1/probation-reviews/{review_id}/decision"
+      ],
+      "tools": [
+        "list_probation_reviews"
+      ]
+    },
+    "template-votes": {
+      "example": [
+        "Saba edited and submitted template version four. Two eligible legal reviewers, Roya and Mehran, were uninvolved in editing it. Roya approves and Mehran spots an incorrect clause.",
+        "صبا نسخهٔ چهارم الگو را ویرایش و برای بررسی ارسال کرده است. رویا و مهران دو بازبین حقوقی مجاز هستند که در ویرایش نقشی نداشته‌اند. رویا تأیید می‌کند و مهران متوجه ایرادی در یک بند می‌شود."
+      ],
+      "check": [
+        "One approval leaves the version pending. Mehran should return it with the clause number. After correction and resubmission the count starts again at zero, and Saba remains ineligible.",
+        "با یک تأیید، نسخه همچنان منتظر بررسی است. مهران باید آن را با ذکر شمارهٔ بند برگرداند. پس از اصلاح و ارسال دوباره، شمار تأییدها از صفر آغاز می‌شود و صبا همچنان حق رأی ندارد."
+      ],
+      "api": [
+        "GET /v1/template-versions/{version_id}",
+        "POST /v1/template-versions/{version_id}/approve",
+        "POST /v1/template-versions/{version_id}/request-changes"
+      ],
+      "tools": []
+    }
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "core": {
+    "waiting": {
+      "example": [
+        "Two people named Sara applied for a support role. Open the assistant’s invitation request and follow the application link before reading the proposed message.",
+        "دو نفر به نام سارا برای پشتیبانی درخواست داده‌اند. از کارت دعوت پیشنهادی دستیار اول پیوند پرونده را باز کنید و بعد متن پیام را بخوانید."
+      ],
+      "check": [
+        "Compare the application ID with the shortlist and check the recipient. If they differ, decline the request and ask for a new invitation for the correct record.",
+        "شناسهٔ پرونده را با فهرست منتخب و نام گیرنده را با پرونده تطبیق دهید. اگر سازگار نیستند، درخواست را رد کنید و برای پروندهٔ درست دعوت تازه‌ای بخواهید."
+      ],
+      "api": [
+        "GET /platform/v1/approvals",
+        "GET /platform/v1/approvals/{approval_id}",
+        "POST /platform/v1/approvals/{approval_id}/decision"
+      ],
+      "tools": [
+        "list_approvals"
+      ]
+    },
+    "publish": {
+      "example": [
+        "A design team has one hybrid opening in Shiraz. Give the vacancy a clear title, add the two on-site days to the description and enter the agreed salary band in the unit shown on the form.",
+        "تیم طراحی برای یک موقعیت ترکیبی در شیراز نیرو می‌خواهد. عنوان دقیق را بنویسید، دو روز حضور در شرکت را در شرح شغل بیاورید و بازهٔ حقوق را با واحدی که فرم نشان می‌دهد وارد کنید."
+      ],
+      "check": [
+        "Open the public job link in a private window. A reader should see the city, the days on site and the same pay range before starting an application.",
+        "پیوند عمومی آگهی را در پنجره‌ای خصوصی باز کنید. خواننده باید پیش از درخواست، شهر، روزهای حضور و همان بازهٔ حقوق را ببیند."
+      ],
+      "api": [
+        "POST /platform/v1/jobs",
+        "GET /platform/v1/jobs/{job_id}",
+        "PATCH /platform/v1/jobs/{job_id}"
+      ],
+      "tools": [
+        "hiring_overview"
+      ]
+    },
+    "screening": {
+      "example": [
+        "For a support position, ask applicants to describe a time they diagnosed a recurring complaint. Ask separately which shifts they can work so a reviewer can assess each answer on its own.",
+        "برای نقش پشتیبانی بخواهید متقاضی از تجربهٔ پیدا کردن علت یک شکایت تکراری بنویسد. شیفت‌های قابل قبول را جدا بپرسید تا ارزیاب پاسخ‌ها را مستقل بسنجد."
+      ],
+      "check": [
+        "Preview the form as a candidate. The two questions should have distinct answers, and the form should clearly mark which ones are required.",
+        "فرم را در نمای متقاضی ببینید. برای دو پرسش باید جای پاسخ جدا وجود داشته باشد و اجباری بودن هر کدام روشن باشد."
+      ],
+      "api": [
+        "GET /platform/v1/jobs/{job_id}",
+        "GET /platform/v1/applications/{application_id}"
+      ],
+      "tools": []
+    },
+    "pipeline": {
+      "example": [
+        "Use the existing analyst opening as a starting point for a senior analyst role. Keep the work sample, add a team interview and remove the introductory test before asking anyone to confirm a check.",
+        "مراحل شغل تحلیلگر را برای موقعیت تحلیلگر ارشد کپی کنید. نمونه‌کار را نگه دارید، مصاحبهٔ تیمی را اضافه کنید و پیش از تأیید بررسی‌ها آزمون مقدماتی را بردارید."
+      ],
+      "check": [
+        "Reopen both jobs. The senior role should show the new stages in order, and the original analyst opening should still include its introductory test.",
+        "هر دو شغل را دوباره باز کنید. نقش ارشد باید مراحل جدید را به‌ترتیب نشان دهد و شغل قبلی همچنان آزمون مقدماتی را داشته باشد."
+      ],
+      "api": [
+        "GET /platform/v1/jobs/{job_id}"
+      ],
+      "tools": [
+        "hiring_overview",
+        "open_page"
+      ]
+    },
+    "plan-assistant": {
+      "example": [
+        "Ask Copilot to suggest a two-stage evaluation for a warehouse coordinator. Give it the shift pattern and the job’s safety requirements. Leave names and personal details out of the request.",
+        "از دستیار برای سرپرست انبار یک ارزیابی دومرحله‌ای بخواهید. الگوی شیفت و الزامات ایمنی کار را بگویید. نام و مشخصات فردی لازم نیست."
+      ],
+      "check": [
+        "Read each suggested check and name the person who can verify it. Drop any stage that repeats a check already in the plan, then save the draft.",
+        "هر بررسی پیشنهادی را بخوانید و مشخص کنید چه کسی می‌تواند آن را تأیید کند. مرحلهٔ تکراری را کنار بگذارید و بعد پیش‌نویس را ذخیره کنید."
+      ],
+      "api": [
+        "POST /platform/v1/ai/assist",
+        "GET /platform/v1/jobs/{job_id}"
+      ],
+      "tools": [
+        "hiring_overview"
+      ]
+    },
+    "checklist": {
+      "example": [
+        "An applicant completed the technical exercise yesterday. Open the attempt in Tavan and compare its job, participant and completion time with the application before confirming the check.",
+        "متقاضی دیروز تمرین فنی را تمام کرده است. نوبت آزمون را در توان باز کنید و پیش از تأیید، شغل، شرکت‌کننده و زمان پایان را با پرونده بسنجید."
+      ],
+      "check": [
+        "If the score is still under review, leave this check open. Once the result is final, confirm it in the correct application and reopen the checklist.",
+        "اگر نمره هنوز در دست بررسی است، این مورد را باز بگذارید. پس از قطعی شدن نتیجه، آن را در پروندهٔ درست تأیید کنید و فهرست را دوباره ببینید."
+      ],
+      "api": [
+        "GET /platform/v1/applications/{application_id}"
+      ],
+      "tools": [
+        "open_page"
+      ]
+    },
+    "invitations": {
+      "example": [
+        "For the second interview, copy the guest booking link from Vaght and prepare a short invitation with the duration and the time zone. Preview it beside the intended applicant’s name.",
+        "برای مصاحبهٔ دوم، پیوند رزرو مهمان را از وقت بردارید. مدت مصاحبه و منطقهٔ زمانی را در دعوتی کوتاه بنویسید و پیش‌نمایش را کنار نام متقاضی ببینید."
+      ],
+      "check": [
+        "Inspect the preview before sending. The link should lead to a choice of guest times for this interview and reveal no other candidate’s booking.",
+        "پیش از ارسال، پیش‌نمایش را بررسی کنید. پیوند باید انتخاب زمان همین مصاحبه را به مهمان نشان دهد و رزرو متقاضی دیگری در آن دیده نشود."
+      ],
+      "api": [
+        "POST /platform/v1/approvals/{approval_id}/invitation-preview",
+        "GET /platform/v1/approvals/{approval_id}"
+      ],
+      "tools": [
+        "list_approvals"
+      ]
+    },
+    "followups": {
+      "example": [
+        "A candidate replies that the test link expired. Take the follow-up, check the original deadline in Tavan and agree on a new window with the recruiter before sending another invitation.",
+        "متقاضی نوشته که پیوند آزمون منقضی شده است. پیگیری را به عهده بگیرید، مهلت قبلی را در توان ببینید و پیش از دعوت دوباره، زمان جدید را با کارشناس جذب هماهنگ کنید."
+      ],
+      "check": [
+        "Check the newest reply on the same application. Mark the follow-up resolved once the candidate can continue, so another recruiter does not repeat the invitation.",
+        "تازه‌ترین پاسخ را در همان پرونده ببینید. وقتی متقاضی توانست ادامه دهد، پیگیری را حل‌شده ثبت کنید تا کارشناس دیگری دعوت را تکرار نکند."
+      ],
+      "api": [
+        "GET /platform/v1/applications/{application_id}",
+        "GET /platform/v1/messages/{message_id}"
+      ],
+      "tools": [
+        "my_work"
+      ]
+    },
+    "handoff": {
+      "example": [
+        "A new designer has accepted the offer. Ask them to open their own application, review the contact details to be shared and decide whether to let the onboarding team in Pazira use them.",
+        "طراح تازه‌استخدام پیشنهاد را پذیرفته است. از او بخواهید پروندهٔ خودش را باز کند، مشخصات تماس قابل انتقال را ببیند و دربارهٔ استفادهٔ تیم ورود به کار در پذیرا تصمیم بگیرد."
+      ],
+      "check": [
+        "Check the existing handoff status before creating another file. If consent is missing, wait for the applicant instead of entering their mobile number on their behalf.",
+        "پیش از ساخت پروندهٔ تازه، وضعیت انتقال قبلی را بخوانید. اگر رضایت ثبت نشده، منتظر تصمیم متقاضی بمانید و شمارهٔ همراه را به جای او وارد نکنید."
+      ],
+      "api": [
+        "POST /platform/v1/products/{product}/handoffs",
+        "GET /platform/v1/handoffs/{handoff_id}"
+      ],
+      "tools": [
+        "hiring_overview"
+      ]
+    },
+    "broadcast": {
+      "example": [
+        "The recruiting team wants to share one published opening in its own channel. Select the vacancy, check which bot owns the connection and read the message with the public application link.",
+        "تیم جذب می‌خواهد یک آگهی منتشرشده را در کانال خودش بگذارد. شغل را انتخاب کنید، ربات متصل را بشناسید و متن پیام را همراه پیوند عمومی درخواست بخوانید."
+      ],
+      "check": [
+        "After the authorized send, check delivery for that channel. If it failed, check the bot’s posting rights and the saved receipt before attempting another post.",
+        "پس از ارسال مجاز، رسید همان کانال را ببینید. اگر ناموفق بود، پیش از ارسال دوباره اجازهٔ انتشار ربات و رسید ثبت‌شده را بررسی کنید."
+      ],
+      "api": [
+        "POST /platform/v1/connectors/{connection_id}/messages",
+        "GET /platform/v1/workspace/deliveries"
+      ],
+      "tools": [
+        "show_connection_health",
+        "list_deliveries"
+      ]
+    },
+    "bot": {
+      "example": [
+        "A recruiter handles referrals in Bale and uses a separate Telegram bot for general questions. Choose the correct connection in Moaref and use a private test conversation to check the reply path.",
+        "یک کارشناس معرفی‌ها را در بله می‌گیرد و برای پرسش‌های عمومی ربات جداگانه‌ای در تلگرام دارد. در معرف اتصال درست را برگزینید و مسیر پاسخ را با گفت‌وگوی خصوصی آزمایشی بسنجید."
+      ],
+      "check": [
+        "Verify the reply appears in the same conversation. If the other bot receives the update, pause further replies and check which connection owns the incoming event.",
+        "مطمئن شوید پاسخ در همان گفت‌وگو دیده می‌شود. اگر به ربات دیگری رسیده، فرستادن پاسخ را متوقف و اتصال صاحب رویداد ورودی را پیدا کنید."
+      ],
+      "api": [
+        "POST /platform/v1/connectors/{connection_id}/replies",
+        "POST /platform/v1/messenger/hook/ping"
+      ],
+      "tools": [
+        "list_connections"
+      ]
+    },
+    "notice": {
+      "example": [
+        "You are waiting for a response to one application and prefer email for the next step. Verify your address, turn on that notice and keep unrelated preferences unchanged.",
+        "منتظر پاسخ یک درخواست شغلی هستید و می‌خواهید خبر مرحلهٔ بعد را با ایمیل بگیرید. نشانی را تأیید و همان اعلان را روشن کنید. لازم نیست بقیهٔ تنظیمات را تغییر دهید."
+      ],
+      "check": [
+        "Reopen preferences and compare the saved channel with the address you verified. When a notice arrives, open the application to check the requested action and deadline.",
+        "تنظیمات را دوباره ببینید و کانال ذخیره‌شده را با نشانی تأییدشده مقایسه کنید. وقتی اعلان رسید، کار خواسته‌شده و مهلت را در پرونده بخوانید."
+      ],
+      "api": [
+        "GET /platform/v1/me/notice-settings",
+        "PUT /platform/v1/me/notice-settings",
+        "GET /platform/v1/notifications"
+      ],
+      "tools": [
+        "show_notice_settings",
+        "change_notice_settings"
+      ]
+    },
+    "calendar": {
+      "example": [
+        "A panelist has a private appointment on Thursday from 10 to 11 in Tehran. Connect their Google calendar in Vaght and compare that hour with the booking page a guest sees.",
+        "یکی از مصاحبه‌گران پنجشنبه از ساعت ۱۰ تا ۱۱ به وقت تهران قرار شخصی دارد. تقویم گوگل او را در وقت وصل کنید و همان ساعت را با صفحهٔ رزرو مهمان بسنجید."
+      ],
+      "check": [
+        "The blocked hour should be absent. Check that an adjacent free slot is available and the appointment title is never exposed on the guest page.",
+        "ساعت گرفته‌شده نباید قابل انتخاب باشد. در دسترس بودن یک زمان آزاد کناری را هم ببینید و مطمئن شوید عنوان قرار شخصی در صفحهٔ مهمان نیامده است."
+      ],
+      "api": [
+        "POST /platform/v1/connectors/calendar/free_busy",
+        "GET /platform/v1/calendar/availability"
+      ],
+      "tools": [
+        "show_free_hours",
+        "show_connection_health"
+      ]
+    },
+    "meetings": {
+      "example": [
+        "Two interviewers share a 30-minute slot. Choose one connected service for that interview, make a single guest booking and compare the join links on the host and guest views.",
+        "دو مصاحبه‌گر در یک جلسهٔ نیم‌ساعته شرکت دارند. برای این مصاحبه یک سرویس متصل انتخاب کنید، یک بار به‌عنوان مهمان رزرو کنید و پیوندهای ورود میزبان و مهمان را بسنجید."
+      ],
+      "check": [
+        "Check that both views refer to the same meeting and time. A guest should receive the participant link. Keep any host controls with the organizer.",
+        "هر دو نما باید برای یک جلسه و یک زمان باشند. مهمان پیوند شرکت در جلسه را می‌گیرد و اختیار میزبانی نزد برگزارکننده می‌ماند."
+      ],
+      "api": [
+        "POST /platform/v1/connectors/zoom/availability",
+        "POST /platform/v1/connectors/zoom/create_meeting",
+        "POST /platform/v1/connectors/zoom/cancel_meeting"
+      ],
+      "tools": [
+        "list_connections"
+      ]
+    },
+    "copilot": {
+      "example": [
+        "Choose a hiring workflow for the support team and open its first step. Check the selected organization and job before entering the application reference. Inspect the proposed write when the workflow pauses.",
+        "یک گردش کار استخدام برای تیم پشتیبانی برگزینید و گام اول را باز کنید. پیش از ورود شناسهٔ پرونده، سازمان و شغل را بررسی کنید. پس از توقف، تغییر پیشنهادی را بخوانید."
+      ],
+      "check": [
+        "If the proposal targets a different vacancy, decline it. Reopen the run to see which steps produced results and which still need a decision.",
+        "اگر مقصد پیشنهاد آگهی دیگری است، آن را رد کنید. اجرای قبلی را باز کنید و ببینید کدام گام‌ها نتیجه داده‌اند و کدام هنوز تصمیم می‌خواهند."
+      ],
+      "api": [
+        "POST /platform/v1/copilot/runs",
+        "GET /platform/v1/copilot/runs/{run_id}",
+        "POST /platform/v1/copilot/runs/{run_id}/decisions"
+      ],
+      "tools": [
+        "find_tools",
+        "list_agent_runs"
+      ]
+    },
+    "checks": {
+      "example": [
+        "Before a weekly recruiting meeting, ask for separate checks of work waiting for you and outstanding approvals. Keep the organization and date range the same in both requests.",
+        "پیش از جلسهٔ هفتگی جذب، دو بررسی جدا برای کارهای منتظر شما و تأییدهای معوق بخواهید. سازمان و بازهٔ زمانی در هر دو یکسان باشد."
+      ],
+      "check": [
+        "Open a record behind each count. If a request appears in both results, mention the overlap in your summary instead of counting it twice.",
+        "از پشت هر عدد یک مورد را باز کنید. اگر درخواستی در هر دو فهرست هست، هم‌پوشانی را در خلاصه بنویسید تا دوبار شمرده نشود."
+      ],
+      "api": [
+        "GET /platform/v1/agents/runs/{run_id}/steps",
+        "GET /platform/v1/approvals"
+      ],
+      "tools": [
+        "my_work",
+        "list_approvals"
+      ]
+    },
+    "destinations": {
+      "example": [
+        "The recruiting lead wants an internal alert when work needs review. Select one authorized team channel and choose only the relevant event. Keep candidate details out of the channel description.",
+        "سرپرست جذب برای کارهای نیازمند بررسی یک خبر داخلی می‌خواهد. یک کانال مجاز تیم را برگزینید و فقط رویداد مرتبط را روشن کنید. توضیح کانال را بدون مشخصات متقاضی بنویسید."
+      ],
+      "check": [
+        "Inspect the delivery record and the destination after the first event. Check the channel before using Retry so a delayed message is not sent twice.",
+        "پس از اولین رویداد، رسید و مقصد را بررسی کنید. پیش از تلاش دوباره کانال را ببینید تا پیام دیررس دو بار فرستاده نشود."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/deliveries",
+        "POST /platform/v1/workspace/deliveries/{delivery_id}/retry"
+      ],
+      "tools": [
+        "list_deliveries",
+        "show_connection_health"
+      ]
+    },
+    "vacancy-search": {
+      "example": [
+        "Look for remote support jobs at a chosen company with a minimum monthly salary of 35 million toman. Apply the employer and work-mode filters first, then add the pay floor.",
+        "برای پیدا کردن شغل پشتیبانی دورکار در یک شرکت مشخص با حداقل حقوق ماهانهٔ ۳۵ میلیون تومان، اول نام شرکت و شیوهٔ کار را انتخاب کنید و بعد کف حقوق را وارد کنید."
+      ],
+      "check": [
+        "Clear just the pay floor and compare the totals. A job without a published salary may reappear. Ask for the range before treating it as a match.",
+        "فقط کف حقوق را پاک کنید و تعداد نتایج را بسنجید. آگهی بدون حقوق اعلام‌شده ممکن است دوباره ظاهر شود. پیش از انتخاب، بازهٔ حقوقش را بپرسید."
+      ],
+      "api": [
+        "GET /platform/v1/search/jobs",
+        "GET /platform/v1/job-search"
+      ],
+      "tools": [
+        "find_jobs",
+        "search_jobs"
+      ]
+    },
+    "applicant-views": {
+      "example": [
+        "Save a view for applications in review or interview that still have an open required check. Give it a recognizable name such as Interview follow-up and return to the full list.",
+        "پرونده‌های مرحلهٔ بررسی یا مصاحبه را که هنوز بررسی الزامی باز دارند در نمایی به نام «پیگیری مصاحبه» ذخیره کنید و به فهرست کامل برگردید."
+      ],
+      "check": [
+        "Reopen the saved view. Pick one record from each selected stage and check for an unfinished requirement on both. A completed application should disappear when the view is refreshed.",
+        "نمای ذخیره‌شده را باز کنید. از هر مرحله یک پرونده انتخاب و مورد الزامی ناتمام را در هر دو پیدا کنید. پرونده‌ای که همهٔ بررسی‌هایش تمام شده باید پس از تازه‌سازی از این نما بیرون برود."
+      ],
+      "api": [
+        "GET /platform/v1/applications/{application_id}"
+      ],
+      "tools": [
+        "hiring_overview"
+      ]
+    },
+    "queue-filter": {
+      "example": [
+        "You cover interview scheduling this afternoon. Narrow the queue to Vaght, replies asking for help and deadlines due today. Take one item and open the underlying booking.",
+        "امروز بعدازظهر مسئول زمان‌بندی مصاحبه‌ها هستید. صف را به وقت، پاسخ‌های نیازمند کمک و مهلت امروز محدود کنید. یک مورد را بردارید و رزرو مرتبط را باز کنید."
+      ],
+      "check": [
+        "Return from the booking and verify the filters stayed in place. Find the item in your own list, then clear the product filter to check other deadlines.",
+        "از رزرو به صف برگردید و فیلترها را بررسی کنید. مورد انتخابی را در کارهای خود پیدا کنید و بعد فیلتر محصول را بردارید تا مهلت‌های دیگر را هم ببینید."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/home"
+      ],
+      "tools": [
+        "my_work"
+      ]
+    },
+    "execution-history": {
+      "example": [
+        "An invitation draft was prepared yesterday but the conversation is no longer at the top. Filter by product and run state, then open the matching history entry before asking for another draft.",
+        "پیش‌نویس دعوت دیروز آماده شده و گفت‌وگو دیگر بالای فهرست نیست. بر اساس محصول و وضعیت اجرا فیلتر کنید و پیش از ساخت پیش‌نویس دیگری، مورد مرتبط را باز کنید."
+      ],
+      "check": [
+        "Read the step that made the draft and the latest decision. A saved draft, an approved action and a delivery receipt are three separate points to check.",
+        "گام ساخت پیش‌نویس و آخرین تصمیم را بخوانید. ذخیرهٔ متن، تأیید اقدام و رسید تحویل را جداگانه بررسی کنید."
+      ],
+      "api": [
+        "GET /platform/v1/agents/runs",
+        "GET /platform/v1/agents/runs/{run_id}/steps"
+      ],
+      "tools": [
+        "list_agent_runs",
+        "list_agent_actions"
+      ]
+    },
+    "automations": {
+      "example": [
+        "A team wants a weekday reminder to review unanswered applications. Check which triggers are available, choose a supported schedule and run a trial with one matching record and one outside the conditions.",
+        "تیم می‌خواهد در روزهای کاری یادآور بررسی درخواست‌های بی‌پاسخ داشته باشد. شروع‌کننده‌های موجود را ببینید، زمان‌بندی قابل استفاده را انتخاب و قاعده را با یک پروندهٔ مشمول و یک مورد خارج از شرط امتحان کنید."
+      ],
+      "check": [
+        "Read the trial result for each record. If both match, narrow the conditions and repeat the trial before activating the rule or raising its daily limit.",
+        "نتیجهٔ آزمایش هر پرونده را بخوانید. اگر هر دو مشمول شده‌اند، پیش از فعال کردن قاعده یا افزایش سقف روزانه، شرط‌ها را دقیق‌تر و آزمایش را تکرار کنید."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/automations/triggers",
+        "POST /platform/v1/workspace/automations/trial",
+        "GET /platform/v1/workspace/automations/{automation_id}/runs"
+      ],
+      "tools": [
+        "list_automation_triggers",
+        "try_automation"
+      ]
+    },
+    "own-agents": {
+      "example": [
+        "Create a recruiting assistant named Morning review. Give it read access to the workspace summary and approvals list. Ask a recruiter to try the same task as a manager on a private test case.",
+        "دستیاری به نام «مرور صبح» برای تیم جذب بسازید. ابزار خواندن خلاصهٔ کارها و فهرست تأییدها را در اختیارش بگذارید. از یک کارشناس و یک مدیر بخواهید یک کار را روی پروندهٔ آزمایشی امتحان کنند."
+      ],
+      "check": [
+        "Compare the lists with each person’s own access. A teammate should never gain a new record just because the assistant’s creator could see it.",
+        "فهرست هر نفر را با دسترسی خودش بسنجید. اگر سازندهٔ دستیار پرونده‌ای را می‌بیند، این به‌تنهایی نباید آن را برای همکار دیگر باز کند."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/agents",
+        "POST /platform/v1/workspace/agents",
+        "POST /platform/v1/workspace/agents/{agent_id}/status"
+      ],
+      "tools": [
+        "list_company_agents",
+        "show_access_rules"
+      ]
+    },
+    "ai-guide": {
+      "example": [
+        "Your team writes interview invitations in plain language and signs them with the team name. Save a short tone example and list the facts the assistant must not promise, such as a guaranteed start date.",
+        "تیم شما دعوت‌نامه را ساده می‌نویسد و با نام تیم امضا می‌کند. نمونه‌ای کوتاه از لحن دلخواه ذخیره کنید و قول‌هایی مانند تاریخ شروع قطعی را که نباید در متن بیاید مشخص کنید."
+      ],
+      "check": [
+        "Generate a fresh draft and read it against the example. If it promises an unconfirmed date, revise the guide and request a new draft before sending anything.",
+        "یک پیش‌نویس تازه بگیرید و با نمونه بسنجید. اگر متن وعدهٔ تاریخ تأییدنشده می‌دهد، راهنما را اصلاح کنید و پیش از هر ارسال، متن تازه‌ای بخواهید."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/ai-guide",
+        "PUT /platform/v1/workspace/ai-guide"
+      ],
+      "tools": [
+        "company_guide"
+      ]
+    },
+    "home-brief": {
+      "example": [
+        "You start today with two interview replies and an approval waiting for you. Move the work list above the other sections and ask for a short briefing about deadlines.",
+        "صبح دو پاسخ مصاحبه و یک تأیید منتظر شماست. فهرست کارها را بالاتر از بخش‌های دیگر بگذارید و خلاصه‌ای کوتاه از مهلت‌ها بخواهید."
+      ],
+      "check": [
+        "Open the first urgent item and compare its deadline with the briefing. Refresh the page to check the layout was saved for your account.",
+        "اولین کار فوری را باز کنید و مهلت را با خلاصه بسنجید. با تازه‌سازی صفحه، ذخیره شدن چیدمان را برای حساب خودتان بررسی کنید."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/home",
+        "GET /platform/v1/workspace/briefs"
+      ],
+      "tools": [
+        "my_work",
+        "list_briefs"
+      ]
+    },
+    "keys-webhooks": {
+      "example": [
+        "An internal reporting service only needs news about hiring changes. Register a private test receiver, select a supported hiring event and create a short-lived key with just the permissions that service needs.",
+        "سامانهٔ گزارش داخلی فقط از تغییرهای استخدام خبر می‌خواهد. گیرندهٔ آزمایشی خصوصی را ثبت و یک رویداد پشتیبانی‌شدهٔ استخدام را انتخاب کنید. برای سرویس، کلیدی کوتاه‌مدت با دسترسی ضروری بسازید."
+      ],
+      "check": [
+        "Send a test event, check the subscription’s delivery history and match its ID to the receiver log. Store secrets separately from logs and screenshots.",
+        "یک رویداد آزمایشی بفرستید. شناسهٔ تحویل در سابقهٔ اشتراک را با گزارش گیرنده بسنجید. اطلاعات محرمانه را از گزارش‌ها و تصویر صفحه دور نگه دارید."
+      ],
+      "api": [
+        "POST /platform/v1/webhook-subscriptions",
+        "POST /platform/v1/webhook-subscriptions/{sub_id}/test",
+        "GET /platform/v1/webhook-subscriptions/{sub_id}/deliveries"
+      ],
+      "tools": [
+        "show_access_rules"
+      ]
+    },
+    "ai-limits": {
+      "example": [
+        "Transcription usage increased this month. Compare the current period with the previous one, identify the requesting product and review its volume before changing the team’s budget.",
+        "مصرف تبدیل گفتار به متن این ماه بالا رفته است. دورهٔ جاری را با قبلی بسنجید، محصول درخواست‌دهنده را پیدا کنید و پیش از تغییر بودجهٔ تیم، حجم کارش را ببینید."
+      ],
+      "check": [
+        "Read the displayed units alongside the model name. Check the next request after an authorized limit change, then verify the team can still work on existing records without AI.",
+        "واحد مصرف را کنار نام مدل بخوانید. پس از تغییر مجاز سقف، درخواست بعدی را بررسی کنید و ببینید تیم همچنان می‌تواند بدون هوش مصنوعی روی پرونده‌های موجود کار کند."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/ai-usage"
+      ],
+      "tools": [
+        "show_ai_usage"
+      ]
+    },
+    "member-change": {
+      "example": [
+        "In the North team, ask Hire Copilot to change Mina from viewer to interviewer. Open the proposal as the named decision maker and verify Mina’s account, team and current role.",
+        "در تیم شمال، از دستیار استخدام بخواهید نقش مینا را از مشاهده‌گر به مصاحبه‌گر تغییر دهد. با حساب تصمیم‌گیرندهٔ مشخص‌شده پیشنهاد را باز و حساب مینا، تیم و نقش فعلی را بررسی کنید."
+      ],
+      "check": [
+        "A proposal alone should leave Mina as a viewer. After approval, check Members for interviewer access. If her role has already changed, request a fresh proposal.",
+        "با ثبت پیشنهاد، مینا هنوز مشاهده‌گر است. پس از تأیید، نقش مصاحبه‌گر را در اعضا ببینید. اگر نقش او در این فاصله عوض شده، پیشنهاد تازه بخواهید."
+      ],
+      "api": [
+        "GET /platform/v1/orgs/{org_id}/members",
+        "GET /platform/v1/approvals/{approval_id}",
+        "POST /platform/v1/approvals/{approval_id}/decision"
+      ],
+      "tools": [
+        "list_members",
+        "change_member_role"
+      ]
+    },
+    "workspace-search": {
+      "example": [
+        "Search for the backend hiring round in the active organization. Select Sohbat as the source, restrict the date range and open a matching interview round from the results.",
+        "در سازمان فعال، دور مصاحبهٔ برنامه‌نویس سمت سرور را جست‌وجو کنید. منبع را روی صحبت بگذارید، بازهٔ تاریخ را محدود و یکی از دورها را از نتیجه‌ها باز کنید."
+      ],
+      "check": [
+        "On return, compare the selected filters and total. An authorized recruiter can see a title and status, while the search result keeps candidate responses and recordings private.",
+        "پس از بازگشت، فیلترهای انتخابی و تعداد کل را بسنجید. کارشناس مجاز عنوان و وضعیت را می‌بیند و پاسخ‌ها و فایل‌های ضبط‌شدهٔ متقاضی وارد نتیجهٔ جست‌وجو نمی‌شوند."
+      ],
+      "api": [
+        "GET /platform/v1/workspace/search"
+      ],
+      "tools": [
+        "search_workspace"
+      ]
+    },
+    "network-profile": {
+      "example": [
+        "You want to show a new portfolio to potential employers while keeping your preferred notification address unchanged. Review the existing profile and choose the details you are comfortable sharing.",
+        "می‌خواهید نمونه‌کار تازه را به کارفرماها نشان دهید و نشانی دریافت اعلان‌ها را نگه دارید. نمایهٔ فعلی را بخوانید و اطلاعاتی را که مایلید به اشتراک بگذارید انتخاب کنید."
+      ],
+      "check": [
+        "Reload your own employer-facing profile and separately reopen notification preferences. An app with permission to edit ordinary account settings cannot use that permission to change your network profile.",
+        "نمایهٔ قابل نمایش به کارفرما را تازه کنید و تنظیمات اعلان را جدا باز کنید. مجوز عادی ویرایش حساب به یک برنامه اجازه نمی‌دهد نمایهٔ شبکه را تغییر دهد."
+      ],
+      "api": [
+        "GET /platform/v1/me/network-profile",
+        "PUT /platform/v1/me/network-profile",
+        "GET /platform/v1/me/notice-settings"
+      ],
+      "tools": [
+        "show_talent_profile",
+        "show_notice_settings"
+      ]
+    },
+    "hire-usage": {
+      "example": [
+        "A Kadr team has reserved 99 out of 100 screenings this calendar month. Before screening a large batch, read the remaining allowance and compare it with the Team plan for the same organization.",
+        "یک تیم در کادر این ماه ۹۹ مورد از ۱۰۰ غربالگری را رزرو کرده است. پیش از شروع بررسی گروهی، ظرفیت باقی‌مانده را بخوانید و با طرح تیمی همان سازمان بسنجید."
+      ],
+      "check": [
+        "One more reservation fills the free allowance. After an authorized Team upgrade, the first 100 still count toward 1,000. The remaining allowance is 900 for the current month.",
+        "یک رزرو دیگر سهمیهٔ رایگان را پر می‌کند. پس از ارتقای مجاز به طرح تیمی، همان ۱۰۰ مورد از ۱۰۰۰ مورد حساب می‌شود و برای ماه جاری ۹۰۰ مورد باقی می‌ماند."
+      ],
+      "api": [
+        "GET /platform/v1/plans",
+        "GET /platform/v1/entitlements",
+        "POST /platform/v1/usage/reservations"
+      ],
+      "tools": []
+    }
+  }
+}
