@@ -1,0 +1,329 @@
+# Shared English and Persian copy for the product manuals and English repository guides.
+# Each example starts from an existing, authorized workspace or a private personal account.
+core:
+  hook:
+    - Give every hiring decision a trail your team can follow.
+    - هر تصمیم استخدامی را از اولین درخواست تا تأیید نهایی دنبال کنید.
+  example:
+    - A support team has one opening, applicants from two channels and an offer waiting for review. Open the organization, confirm which hiring products are connected and compare the channel report with the original applications before assigning the next step.
+    - تیم پشتیبانی یک موقعیت باز دارد. متقاضیان از دو مسیر آمده‌اند و یک پیشنهاد منتظر تأیید است. در فضای سازمان، محصولات متصل را ببینید، گزارش کانال‌ها را با پرونده‌ها تطبیق دهید و اقدام بعدی را به همکارتان بسپارید.
+  prompt:
+    - Compare the hiring channels I can access. Identify any source that did not respond and give me a 30-minute follow-up plan. Leave all applications unchanged.
+    - مسیرهای جذب در دسترس من را مقایسه کن. نام منبع‌هایی را که پاسخ ندادند بیاور و برای نیم ساعت آینده برنامه بده. هیچ پرونده‌ای را تغییر نده.
+  checkpoint:
+    - Open a source row before trusting a total. A disconnected app produces a coverage gap. Reconnect it and run the report again before treating an empty result as zero.
+    - پیش از اتکا به جمع کل، سطر منبع را باز کنید. اگر برنامه‌ای قطع است، گزارش ناقص است. اتصال را برقرار و گزارش را تکرار کنید تا نتیجهٔ خالی را با عدد صفر اشتباه نگیرید.
+  connect:
+    - Kadr owns applications, Moaref tracks referrals and Pazira runs onboarding. Core records identity, consent, approved tool use and the transfer between workspaces.
+    - کادر پروندهٔ درخواست، معرف معرفی‌ها و پذیرا شروع همکاری را نگه می‌دارند. هویت، رضایت، اجرای ابزار و انتقال بین فضاها در هسته ثبت می‌شود.
+  flow: channel_review
+  peers: [kadr, moaref, pazira]
+kadr:
+  hook:
+    - Follow every application from a private draft to a reviewed offer.
+    - از پیش‌نویس آگهی تا پیشنهاد همکاری، مسیر هر درخواست را روشن ببینید.
+  example:
+    - Hire two support engineers. Draft the opening, add one essential screening question and inspect the form as a candidate. After the first application arrives, compare the evidence with the same criteria used for the next person.
+    - دو کارشناس پشتیبانی جذب کنید. آگهی را بنویسید، یک سؤال ضروری بگذارید و فرم را از نگاه متقاضی ببینید. برای اولین پرونده و پرونده‌های بعدی، شواهد را با معیارهای یکسان بسنجید.
+  prompt:
+    - Show the open roles in Kadr. Which applications need my review? Give the source for each number and leave the pipeline where it is.
+    - موقعیت‌های باز کادر را نشان بده. کدام درخواست‌ها منتظر بررسی من هستند؟ منبع هر عدد را بیاور و مرحلهٔ پرونده‌ها را تغییر نده.
+  checkpoint:
+    - Check the résumé excerpt against the original file. A missing date is a question to resolve with the applicant. A screening suggestion never substitutes for an accountable decision.
+    - بخش استخراج‌شده را با اصل رزومه تطبیق دهید. تاریخ نامشخص را از متقاضی بپرسید. پیشنهاد غربالگری به بررسی و تصمیم مسئول پرونده نیاز دارد.
+  connect:
+    - Review referrals from Moaref and consented transfers from Fori. A recorded hire can start a Pazira checklist. Compare the vacancy and person on both sides before repeating a transfer.
+    - معرفی‌های معرف و انتقال‌های مجاز از فوری را بررسی کنید. ثبت استخدام می‌تواند شروع کار در پذیرا را فعال کند. پیش از تکرار انتقال، موقعیت و فرد را در دو طرف تطبیق دهید.
+  flow: kadr_roles
+  peers: [moaref, fori, pazira]
+niroo:
+  hook:
+    - Turn a staffing need into a hiring plan you can afford.
+    - نیاز به نیروی تازه را به برنامه‌ای متناسب با بودجه تبدیل کنید.
+  example:
+    - A café needs a morning supervisor in three weeks. Enter the hours and headcount, compare the project budget with the available allowance, then review the advertisement before choosing a channel.
+    - یک کافه سه هفتهٔ دیگر سرپرست شیفت صبح می‌خواهد. ساعت و تعداد نیرو را وارد کنید، هزینهٔ پروژه را با سهمیه بسنجید و پیش از انتخاب کانال متن آگهی را بخوانید.
+  prompt:
+    - List my active hiring projects in Niroo. Which projects have a deadline or budget decision coming up? Flag anything the records do not show.
+    - پروژه‌های فعال جذب من در نیرو را فهرست کن. کدام پروژه به مهلت یا تصمیم بودجه نزدیک است؟ مواردی را که در پرونده مشخص نیست جدا بنویس.
+  checkpoint:
+    - Treat a prepared post and a delivered post separately. Check the channel receipt. If no delivery is recorded, check authorization and the remaining project allowance before trying again.
+    - آماده‌شدن پیام و انتشار آن دو مرحله‌اند. رسید کانال را ببینید. اگر تحویل ثبت نشده، پیش از تلاش دوباره دسترسی و سهمیهٔ باقی‌مانده را بررسی کنید.
+  connect:
+    - Compare a project with Fori staffing needs in Core. Use the Kadr export only after confirming the target opening and the candidates eligible for transfer.
+    - در هسته، پروژه را با نیاز شعبه‌های فوری مقایسه کنید. پیش از فرستادن به کادر، موقعیت مقصد و مجاز بودن انتقال هر متقاضی را بررسی کنید.
+  flow: niroo_hires
+  peers: [core, fori, kadr]
+fori:
+  hook:
+    - See which branch needs help before the next shift.
+    - پیش از شروع شیفت بعدی، کمبود هر شعبه را ببینید.
+  example:
+    - Two branches share a weekend shift. Enter the required headcount for each branch, compare booked interviews with open slots and record attendance before making an offer or referring someone to Kadr.
+    - دو شعبه برای آخر هفته نیرو می‌خواهند. نیاز هر شعبه را ثبت کنید، وقت‌های مصاحبه را با ظرفیت مقایسه کنید و پیش از پیشنهاد همکاری یا معرفی به کادر، حضور فرد را ثبت کنید.
+  prompt:
+    - Review my branches in Fori. Show staffing gaps by branch and separate a scheduled interview from a confirmed start. Do not contact anyone.
+    - شعبه‌های من در فوری را مرور کن. کمبود نیرو را برای هر شعبه نشان بده و مصاحبهٔ رزروشده را از شروع کار قطعی جدا کن. به کسی پیام نده.
+  checkpoint:
+    - Check the branch, shift and recipient on the approval card. Two independent eligible reviewers must agree on a high-impact local action. A first approval alone leaves it pending.
+    - شعبه، شیفت و گیرندهٔ کارت تأیید را ببینید. اقدام حساس دستیار محلی به نظر دو مدیر مجاز و مستقل نیاز دارد. با تأیید نفر اول درخواست در انتظار می‌ماند.
+  connect:
+    - Review project capacity alongside Niroo. An applicant with transfer consent can move to a selected Kadr opening. Verify the destination receipt before retrying.
+    - ظرفیت جذب را کنار پروژه‌های نیرو ببینید. متقاضی با رضایت انتقال را به موقعیت مشخصی در کادر معرفی کنید. پیش از تکرار، رسید مقصد را ببینید.
+  flow: fori_branches
+  peers: [niroo, kadr]
+ahanroba:
+  hook:
+    - Build a talent pool you can return to with confidence.
+    - بانک استعداد بسازید و دلیل هر ارتباط را به خاطر بسپارید.
+  example:
+    - Find people with customer support experience. Save the filters, inspect duplicate profiles and create a small pool. Draft a message for one recipient first and review both the source and permission to contact them.
+    - افراد با سابقهٔ پشتیبانی را پیدا کنید. فیلترها را ذخیره کنید، پرونده‌های تکراری را بسنجید و یک فهرست کوچک بسازید. ابتدا برای یک نفر پیام بنویسید و منبع اطلاعات و اجازهٔ تماس را ببینید.
+  prompt:
+    - Compare the talent pools I can see in Ahanroba. Suggest which pool to review for a support role and show missing evidence. Keep outreach paused.
+    - فهرست‌های استعداد در دسترس من در آهنربا را مقایسه کن. برای نقش پشتیبانی یک فهرست پیشنهاد بده و شواهد ناقص را مشخص کن. پیامی نفرست.
+  checkpoint:
+    - Confirm the selected pool and exclusions after every import. Check prior replies and unsubscribes before approving any outreach. When the allocation is exhausted, wait for renewal or review the plan.
+    - پس از ورود هر فایل، فهرست مقصد و افراد کنارگذاشته‌شده را ببینید. پیش از تأیید پیام، پاسخ‌های قبلی و لغو عضویت را بررسی کنید. با پایان سهمیه، تمدید یا طرح را بررسی کنید.
+  connect:
+    - Kadr receives selected profiles for a specific opening. Compare pool activity and Moaref referrals through Core while keeping each source's contact rules.
+    - کادر پرونده‌های منتخب را برای موقعیت مشخص دریافت می‌کند. در هسته فعالیت فهرست‌ها و معرفی‌های معرف را با رعایت قواعد تماس هر منبع مقایسه کنید.
+  flow: ahanroba_pools
+  peers: [kadr, moaref]
+moaref:
+  hook:
+    - Give employees a clear way to refer someone and follow the outcome.
+    - معرفی همکار تازه را از اولین لینک تا نتیجه و پاداش پیگیری کنید.
+  example:
+    - Open referrals for one role. Set eligibility and the reward milestone, then preview the invitation an employee will share. Follow the first referral from receipt through review to a recorded reward decision.
+    - برای یک موقعیت برنامهٔ معرفی باز کنید. شرایط و زمان استحقاق پاداش را بنویسید و دعوت‌نامهٔ همکار را پیش‌نمایش کنید. نخستین معرفی را تا بررسی و تصمیم پاداش دنبال کنید.
+  prompt:
+    - List roles accepting referrals in Moaref. Highlight deadlines and tell me which reward terms need a human check. Do not share a link.
+    - موقعیت‌های قابل معرفی در معرف را فهرست کن. مهلت‌ها و شرط‌های پاداش نیازمند بررسی را مشخص کن. لینکی ارسال نکن.
+  checkpoint:
+    - Match the referral to the correct job and program version. A hire and an approved reward have separate evidence. Resolve duplicates and appeals before preparing a payroll batch.
+    - معرفی را با موقعیت و نسخهٔ درست برنامه تطبیق دهید. استخدام و تأیید پاداش هرکدام مدرک خود را دارند. پیش از ساخت فهرست پرداخت، موارد تکراری و اعتراض‌ها را رسیدگی کنید.
+  connect:
+    - Kadr supplies hiring progress for linked roles. In Core, compare referrals with direct applications and Ahanroba pools while retaining each source's own totals.
+    - کادر پیشرفت جذب را برای موقعیت‌های متصل نشان می‌دهد. در هسته، معرفی‌ها، درخواست‌های مستقیم و فهرست‌های آهنربا را با جمع جداگانهٔ هر منبع مقایسه کنید.
+  flow: moaref_roles
+  peers: [kadr, ahanroba]
+pazira:
+  hook:
+    - Give every new hire a first week with clear owners and dates.
+    - برای هفتهٔ اول هر همکار، مسئول و موعد مشخص کنید.
+  example:
+    - A new colleague starts on Saturday. Import the confirmed hire or enter it once, select the onboarding journey and assign equipment, paperwork and the first check-in to named owners.
+    - همکار تازه شنبه شروع می‌کند. استخدام قطعی را دریافت کنید یا یک بار دستی بسازید. مسیر شروع همکاری را انتخاب کنید و مسئول تجهیزات، مدارک و نخستین گفت‌وگو را تعیین کنید.
+  prompt:
+    - Find first-week tasks at risk in Pazira. Group them by owner, show dates and leave the contracts and reminders untouched.
+    - کارهای در خطر تأخیر هفتهٔ اول پذیرا را به تفکیک مسئول با تاریخ بیاور. قرارداد و یادآوری‌ها را تغییر نده.
+  checkpoint:
+    - Verify the start date and outstanding documents in the employee view. Publishing a contract template requires two independent legal reviewers on that version. An edit starts a new review.
+    - در نمای همکار تازه، تاریخ شروع و مدارک باقی‌مانده را ببینید. انتشار الگوی قرارداد به نظر دو بازبین حقوقی مستقل روی همان نسخه نیاز دارد. ویرایش، بررسی تازه‌ای می‌خواهد.
+  connect:
+    - A confirmed Kadr hire can enter Pazira through Core. Match the hire reference before creating a manual record. Check the employee portal separately from the HR view.
+    - استخدام قطعی کادر از راه هسته وارد پذیرا می‌شود. پیش از ثبت دستی، شناسهٔ استخدام را تطبیق دهید. نمای همکار را جدا از نمای منابع انسانی بررسی کنید.
+  flow: first_week
+  peers: [kadr, core]
+
+vaght:
+  hook:
+    - Turn availability into an interview both people can keep.
+    - زمان آزاد را به قراری تبدیل کنید که برای هر دو طرف مناسب است.
+  example:
+    - Set a 30-minute portfolio review with a ten-minute buffer. Check the time zone as a guest, reserve one slot and verify that rescheduling releases the original time.
+    - برای مرور نمونه‌کار ۳۰ دقیقه وقت و ده دقیقه فاصله بگذارید. منطقهٔ زمانی را از دید مهمان ببینید، یک وقت بگیرید و پس از جابه‌جایی آزاد شدن زمان قبلی را بررسی کنید.
+  prompt:
+    - List my Vaght event types and their durations. Which one fits a half-hour portfolio review? Keep the booking page unchanged.
+    - انواع جلسه و مدت آن‌ها را در وقت نشان بده. کدام برای مرور نیم‌ساعتهٔ نمونه‌کار مناسب است؟ صفحهٔ رزرو را تغییر نده.
+  checkpoint:
+    - A meeting link depends on the chosen provider. If calendar access was revoked, reconnect the host account and check conflicts again. Verify the guest link before sharing the invitation.
+    - لینک جلسه به سرویس انتخابی وابسته است. اگر مجوز تقویم لغو شده، حساب میزبان را دوباره متصل کنید و تداخل‌ها را بسنجید. پیش از دعوت، لینک مهمان را بررسی کنید.
+  connect:
+    - Use Vaght for availability, Sohbat for the interview structure and Tavan for assessments. The Core interview guide lists what each connected service can provide.
+    - زمان‌بندی را به وقت، ساختار مصاحبه را به صحبت و ارزیابی را به توان بسپارید. راهنمای مصاحبه در هسته اطلاعات هر سرویس متصل را جدا نشان می‌دهد.
+  flow: vaght_calendar
+  peers: [sohbat, tavan]
+shafaf:
+  hook:
+    - Put the numbers behind an offer in context.
+    - پیش از مقایسهٔ پیشنهادها، ببینید هر عدد از کجا آمده است.
+  example:
+    - Compare two offers for the same role and city. Enter a consistent pay period, separate fixed compensation from variable benefits and inspect how much evidence supports the local market estimate.
+    - دو پیشنهاد برای یک شغل و شهر را با دورهٔ پرداخت یکسان مقایسه کنید. حقوق ثابت و مزایای متغیر را جدا ثبت کنید و تعداد داده‌های پشت برآورد بازار را ببینید.
+  prompt:
+    - Check the monthly pay data available for a support specialist. Identify the location, period, currency and sample limits. If the sample is too small, tell me what is missing.
+    - داده‌های حقوق ماهانهٔ کارشناس پشتیبانی را بررسی کن. شهر، دوره، واحد پول و محدودیت نمونه را بگو. اگر نمونه کوچک است توضیح بده چه داده‌ای کم است.
+  checkpoint:
+    - Check the units before comparing two amounts. If the source or applicable period is missing, leave the estimate unresolved. Keep anonymous submissions free of identifying detail.
+    - پیش از مقایسه واحد دو مبلغ را ببینید. نبود منبع یا دورهٔ معتبر را مشخص کنید و نتیجه را قطعی ندانید. نشانه‌های هویتی را از گزارش ناشناس حذف کنید.
+  connect:
+    - Core can combine the available market facts with offer checks. Review contractual wording separately in Separ and return to Shafaf for the underlying comparison.
+    - هسته می‌تواند داده‌های در دسترس بازار را کنار بررسی پیشنهاد قرار دهد. متن قرارداد را جداگانه در سپر بخوانید و برای مقایسهٔ اعداد به شفاف برگردید.
+  flow: shafaf_salary
+  peers: [core, separ]
+tik:
+  hook:
+    - Let candidates see what will be checked before they consent.
+    - پیش از رضایت متقاضی، موضوع و دامنهٔ استعلام را روشن کنید.
+  example:
+    - Choose a verification package for one role. Read the candidate notice and identify the requested fields. Check the consent state before following a request through to the report and any dispute.
+    - برای یک موقعیت بستهٔ استعلام انتخاب کنید. اطلاعیهٔ متقاضی و اطلاعات درخواستی را بخوانید. وضعیت رضایت را بسنجید و درخواست را تا گزارش و رسیدگی به اعتراض پیگیری کنید.
+  prompt:
+    - Show the verification packages available to my team in Tik. Summarize the stated scope of each package without opening a candidate request.
+    - بسته‌های استعلام در دسترس تیم من را در تیک نشان بده. دامنهٔ هر بسته را خلاصه کن و برای متقاضی درخواستی نساز.
+  checkpoint:
+    - Check the issuer, timestamp and scope on each finding. An unavailable source remains unresolved. A disputed item needs review before it can inform a hiring decision.
+    - برای هر نتیجه، صادرکننده، زمان و دامنه را بررسی کنید. اگر منبع پاسخ نداده نتیجه باز می‌ماند. پیش از اثر دادن مورد اعتراضی در تصمیم جذب، آن را رسیدگی کنید.
+  connect:
+    - Core can include package availability in an offer review alongside Shafaf. Verification requests and consent records remain in Tik with their own access rules.
+    - هسته در بررسی پیشنهاد، بسته‌های موجود را کنار داده‌های شفاف نشان می‌دهد. استعلام و رضایت در تیک و با مجوزهای همان محصول نگهداری می‌شود.
+  flow: tik_packages
+  peers: [core, shafaf]
+tavan:
+  hook:
+    - Assess the work a role actually asks someone to do.
+    - مهارتی را بسنجید که فرد در همان شغل به کار می‌گیرد.
+  example:
+    - Build a short assessment from a job brief. Inspect every question, time allowance and scoring rule in the candidate view. Follow an attempt into the human review queue before comparing results.
+    - از شرح شغل یک آزمون کوتاه بسازید. پرسش‌ها، زمان و شیوهٔ نمره‌دهی را از نگاه متقاضی ببینید. یک پاسخ را پیش از مقایسهٔ نتایج تا صف بررسی انسانی دنبال کنید.
+  prompt:
+    - Review the assessments I can access in Tavan. List the skills they cover and highlight any scoring rule that needs an expert review. Leave drafts unpublished.
+    - آزمون‌های در دسترس من در توان را مرور کن. مهارت‌های هرکدام و قواعد نیازمند بازبینی تخصصی را فهرست کن. پیش‌نویس‌ها را منتشر نکن.
+  checkpoint:
+    - Confirm that reviewers assessed the same question versions and pass mark as the test. Until that evidence exists, keep the item in review. An AI suggestion cannot certify a question.
+    - نسخهٔ پرسش‌ها و حد نصاب را با نسخه‌ای که متخصصان بررسی کرده‌اند تطبیق دهید. تا زمان ثبت مدرک، مورد را در صف بررسی نگه دارید. پیشنهاد دستیار جای نظر متخصص را نمی‌گیرد.
+  connect:
+    - With Core, compare available assessments and Sohbat interview rounds. Coordinate times in Vaght and record the human review separately from a candidate attempt.
+    - با هسته، آزمون‌ها و دورهای مصاحبهٔ صحبت را کنار هم ببینید. زمان را در وقت هماهنگ و نظر بازبین را جدا از پاسخ متقاضی ثبت کنید.
+  flow: tavan_library
+  peers: [sohbat, vaght]
+sohbat:
+  hook:
+    - Give every conversation a clear question and a fair review.
+    - برای هر گفت‌وگو، سؤال روشن و معیار بررسی یکسان داشته باشید.
+  example:
+    - Prepare a support interview with a published kit and a text round. Inspect instructions and the human alternative before inviting anyone. After the interview, compare the evidence with the published rubric.
+    - برای مصاحبهٔ پشتیبانی یک مجموعه‌سؤال منتشرشده و دور متنی انتخاب کنید. پیش از دعوت، دستورالعمل و گزینهٔ مصاحبهٔ انسانی را ببینید. سپس پاسخ‌ها را با معیارهای منتشرشده بسنجید.
+  prompt:
+    - List open interview rounds in Sohbat with their titles and duration. Identify any missing fields. Do not retrieve candidate responses or send invitations.
+    - دورهای باز مصاحبه در صحبت را با عنوان و مدت نشان بده. موارد ناقص را مشخص کن. پاسخ متقاضیان را نخوان و دعوت‌نامه‌ای نفرست.
+  checkpoint:
+    - A recruiter can search permitted interview and kit metadata. Candidate answers, recordings and evaluation text stay out of workspace search. Review those materials only on the authorized record.
+    - مسئول جذب می‌تواند مشخصات مجاز دور و مجموعه‌سؤال را پیدا کند. پاسخ، فایل ضبط و متن ارزیابی در جست‌وجوی سراسری نمی‌آیند. برای بررسی آن‌ها پروندهٔ مجاز را باز کنید.
+  connect:
+    - Combine available rounds with Vaght event types and Tavan assessments through Core. Confirm the correct kit version before using a booking link.
+    - در هسته، دورها را کنار نوع جلسهٔ وقت و آزمون‌های توان ببینید. پیش از استفاده از لینک رزرو، نسخهٔ مجموعه‌سؤال را بررسی کنید.
+  flow: sohbat_interviews
+  peers: [vaght, tavan]
+
+jaryan:
+  hook:
+    - Turn an open tab into a job you can follow up on.
+    - موقعیت‌های پراکنده را به فهرستی برای پیگیری تبدیل کنید.
+  example:
+    - Search for remote support roles. Compare the posting date, employer and original source before saving one opening. Set a reminder and check its position on the board when the employer replies.
+    - موقعیت‌های پشتیبانی دورکار را جست‌وجو کنید. پیش از ذخیرهٔ یک موقعیت، تاریخ، کارفرما و منبع اصلی را ببینید. یادآوری بگذارید و بعد از پاسخ کارفرما، وضعیت را روی تابلو بررسی کنید.
+  prompt:
+    - Check my saved jobs in Jaryan. Which postings have a deadline in the next seven days? Separate unknown deadlines and keep all cards unchanged.
+    - شغل‌های ذخیره‌شدهٔ من در جریان را بررسی کن. مهلت کدام آگهی‌ها تا هفت روز آینده است؟ آگهی‌های بدون تاریخ را جدا کن و وضعیت کارت‌ها را تغییر نده.
+  checkpoint:
+    - Reopen the source before applying. A saved card can outlive a posting. If a source needs a separate account, check its connection and search the other authorized sources in the meantime.
+    - پیش از ارسال درخواست، منبع را دوباره باز کنید. ممکن است کارت بماند ولی مهلت آگهی گذشته باشد. اگر منبع به حساب جداگانه نیاز دارد، اتصال آن را بررسی و فعلاً منابع مجاز دیگر را جست‌وجو کنید.
+  connect:
+    - Reuse the selected opening when tailoring a résumé in Vitrin or preparing an application in Jooya. Check the employer and source address before approving the next step.
+    - هنگام تنظیم رزومه در ویترین یا آماده‌سازی درخواست در جویا، آگهی انتخاب‌شده را به کار ببرید. پیش از تأیید مرحلهٔ بعد کارفرما و نشانی منبع را بررسی کنید.
+  flow: jaryan_saved
+  peers: [vitrin, jooya]
+vitrin:
+  hook:
+    - Tell a stronger career story without inventing a single fact.
+    - با همان تجربه‌های واقعی، روایت روشن‌تری از کارتان بسازید.
+  example:
+    - Make a copy of your résumé for a support lead opening. Compare each suggested edit with the source, keep one measurable example and preview the recipient view before creating a time-limited link.
+    - برای موقعیت سرپرست پشتیبانی از رزومه یک نسخه بسازید. هر ویرایش پیشنهادی را با منبع بسنجید، یک نمونهٔ قابل‌اندازه‌گیری نگه دارید و پیش از ساخت لینک زمان‌دار نمای گیرنده را ببینید.
+  prompt:
+    - Show my résumé versions in Vitrin. Help me decide which one to adapt for a support role. Keep the original private and do not publish a page.
+    - نسخه‌های رزومهٔ من در ویترین را نشان بده. برای انتخاب نسخهٔ مناسب موقعیت پشتیبانی کمکم کن. اصل رزومه خصوصی بماند و هیچ صفحه‌ای منتشر نشود.
+  checkpoint:
+    - PDF download and contact visibility are separate choices. Preview them independently. Closing a link prevents future access through that link. Files already downloaded remain with the recipient.
+    - اجازهٔ دانلود و نمایش اطلاعات تماس دو انتخاب جدا هستند. هرکدام را در پیش‌نمایش بسنجید. بستن لینک، دسترسی بعدی از همان لینک را قطع می‌کند. فایل‌های قبلی نزد گیرنده می‌مانند.
+  connect:
+    - Compare a Jaryan posting with the selected version. Jooya can reuse that version for a reviewed application. Check completed Masir work before adding it to career facts.
+    - آگهی جریان را با نسخهٔ منتخب بسنجید. جویا می‌تواند از همان نسخه برای درخواست بازبینی‌شده استفاده کند. پیش از افزودن دستاوردهای مسیر، سابقهٔ انجام آن‌ها را ببینید.
+  flow: vitrin_resumes
+  peers: [jaryan, jooya, masir]
+separ:
+  hook:
+    - Find the clause worth asking about before you sign.
+    - پیش از امضا، بندی را که نیاز به پرسش دارد پیدا کنید.
+  example:
+    - Compare two offer versions. Highlight a changed notice period and the date it takes effect. Preserve the original wording, draft a clarification and choose exactly what to share with an adviser.
+    - دو نسخهٔ پیشنهاد را مقایسه کنید. تغییر مهلت اطلاع قبلی و تاریخ اجرا را علامت بزنید. متن اصلی را نگه دارید، پرسشی برای رفع ابهام بنویسید و بخش‌های مجاز برای مشاور را انتخاب کنید.
+  prompt:
+    - Review the case list I can access in Separ. Group the questions I still need to resolve and flag missing dates. Keep the documents private.
+    - فهرست پرونده‌های در دسترس من در سپر را ببین. پرسش‌های باز را گروه‌بندی کن و تاریخ‌های نامشخص را بگو. اسناد خصوصی بمانند.
+  checkpoint:
+    - Compare every cited passage with the uploaded version. An automated note can miss context. Ask a qualified adviser to review unclear terms before making a legal decision.
+    - هر نقل‌قول را با نسخهٔ بارگذاری‌شده تطبیق دهید. ممکن است خلاصهٔ خودکار بخشی از زمینه را از دست بدهد. پیش از تصمیم حقوقی، بندهای مبهم را با مشاور متخصص مرور کنید.
+  connect:
+    - Check the numbers in Shafaf and retain the agreement text in Separ. Use a separate consent step when sharing a case with a reviewer.
+    - رقم‌ها را در شفاف بسنجید و متن توافق را در سپر نگه دارید. برای اشتراک پرونده با بازبین، رضایت جداگانه ثبت کنید.
+  flow: separ_cases
+  peers: [shafaf, core]
+jooya:
+  hook:
+    - Prepare a personal application and decide exactly when it leaves.
+    - درخواست شغلی را با لحن خودتان بسازید و زمان ارسال را خودتان تعیین کنید.
+  example:
+    - Review a saved opening, compare the job description with a selected résumé and prepare a short application. Check the employer, recipient, document version and letter before making the final decision.
+    - یک آگهی ذخیره‌شده را باز کنید، شرح کار را با رزومهٔ منتخب بسنجید و متن کوتاهی آماده کنید. پیش از تصمیم نهایی، کارفرما، گیرنده، نسخهٔ رزومه و نامه را بررسی کنید.
+  prompt:
+    - List my applications in Jooya and identify which ones are waiting for me. Show the next manual step for each. Do not submit any application.
+    - درخواست‌های من در جویا را فهرست کن و مواردی را که منتظر تصمیم من هستند جدا کن. قدم دستی بعدی هر مورد را بگو. هیچ درخواستی نفرست.
+  checkpoint:
+    - A draft can be ready while submission is still pending. Look for the recorded outcome before retrying a delayed job. If a source opens an external form, finish that step on the named site.
+    - آماده بودن پیش‌نویس به معنی ارسال نیست. پیش از تکرار کار معطل، نتیجهٔ ثبت‌شده را ببینید. اگر منبع فرم بیرونی باز می‌کند، آن مرحله را در همان سایت کامل کنید.
+  connect:
+    - Choose a Jaryan opening and a Vitrin résumé. Jooya keeps the application history. The signed-in person checks the final version and any destination-specific instructions.
+    - یک موقعیت از جریان و یک رزومه از ویترین انتخاب کنید. سابقهٔ درخواست در جویا می‌ماند. نسخهٔ نهایی و دستورالعمل مقصد را صاحب حساب بررسی می‌کند.
+  flow: jooya_applications
+  peers: [jaryan, vitrin]
+masir:
+  hook:
+    - Build a week of practice around the skill you need next.
+    - تمرین‌های این هفته را بر اساس مهارت مورد نیازتان بچینید.
+  example:
+    - Choose one target role and rate the skills you already use. Reserve two short sessions for a specific gap. Finish a milestone, record the evidence and revise the next week when your schedule changes.
+    - یک نقش هدف انتخاب کنید و مهارت‌های فعلی را بسنجید. برای یک فاصلهٔ مهارتی دو نوبت تمرین کوتاه بگذارید. با تکمیل یک مرحله، مدرک کار را ثبت و هفتهٔ بعد را با زمان آزاد خود هماهنگ کنید.
+  prompt:
+    - Review my Masir library. Suggest two 25-minute practice sessions using resources I already saved. Leave the roadmap unchanged until I choose.
+    - کتابخانهٔ من در مسیر را مرور کن. با منابعی که ذخیره کرده‌ام دو تمرین ۲۵ دقیقه‌ای پیشنهاد بده. تا انتخاب من نقشهٔ راه را تغییر نده.
+  checkpoint:
+    - Check that the milestone reflects work you completed. A course in the library is a resource. Mark progress only when the activity is done and preserve the evidence you would show a mentor.
+    - پیشرفت را با کار انجام‌شده بسنجید. ذخیرهٔ دوره در کتابخانه فقط یک منبع به شما می‌دهد. بعد از انجام تمرین پیشرفت را ثبت و نمونهٔ کار را برای گفت‌وگو با راهنما نگه دارید.
+  connect:
+    - Use Tajrobe to find a mentor for a specific gap. Completed work can inform a Vitrin fact after you check the wording and evidence.
+    - برای یک فاصلهٔ مشخص در تجربه راهنما پیدا کنید. پس از بررسی متن و شواهد، کار تکمیل‌شده را به سوابق ویترین اضافه کنید.
+  flow: masir_library
+  peers: [tajrobe, vitrin]
+tajrobe:
+  hook:
+    - Bring one real question to the right mentor.
+    - با یک پرسش واقعی سراغ راهنمای مناسب بروید.
+  example:
+    - Find a mentor who has led a transition into your target role. Compare available slots in your time zone, review the session conditions and prepare one example to discuss.
+    - راهنمایی پیدا کنید که تجربهٔ ورود به نقش هدف شما را دارد. ساعت‌ها را با منطقهٔ زمانی خود بسنجید، شرایط جلسه را بخوانید و یک نمونه برای گفت‌وگو آماده کنید.
+  prompt:
+    - Find mentors for a first team lead role. Show available times and explain what I need to confirm before booking. Leave the booking to me.
+    - برای نخستین تجربهٔ سرپرستی تیم راهنما پیدا کن. ساعت‌های آزاد و موارد نیازمند تأیید پیش از رزرو را بگو. رزرو را به من بسپار.
+  checkpoint:
+    - Verify the date, time zone, mentor and payment state on the session record. A held slot can expire. Reopen availability before starting a second payment.
+    - در پروندهٔ جلسه تاریخ، منطقهٔ زمانی، راهنما و وضعیت پرداخت را ببینید. زمان نگه‌داشته‌شده ممکن است منقضی شود. پیش از پرداخت دوباره، وقت‌های آزاد را بررسی کنید.
+  connect:
+    - Bring a Masir skill gap to the session. Write the agreed practice task in your plan and decide which results you want to show in Vitrin.
+    - یک فاصلهٔ مهارتی از مسیر را به جلسه بیاورید. تمرین توافق‌شده را در برنامه ثبت کنید و نتیجه‌هایی را که می‌خواهید در ویترین نشان دهید انتخاب کنید.
+  flow: tajrobe_choose_mentor
+  peers: [masir, vitrin]
+
