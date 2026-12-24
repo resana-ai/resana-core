@@ -1,0 +1,342 @@
+{
+  "vitrin": {
+    "write-resume": [
+      "If a job date won’t save, remove the day and use a two-digit month, such as 2024-03.",
+      "اگر تاریخ شغل ذخیره نمی‌شود، روز را حذف کنید و ماه را دو رقمی بنویسید، مثل 2024-03."
+    ],
+    "import-file": [
+      "If two columns were read as one job, paste the entries in order, one job at a time, and check the employer beside each date.",
+      "اگر دو ستون را یک شغل تشخیص داده، متن شغل‌ها را به‌ترتیب و جداگانه وارد کنید و نام کارفرما را کنار هر تاریخ بررسی کنید."
+    ],
+    "confirm-facts": [
+      "If a corrected job title still looks wrong in a résumé, edit that résumé too. Check its tailored copies separately.",
+      "اگر عنوان شغلی را اصلاح کرده‌اید و هنوز در رزومه اشتباه است، متن همان رزومه را هم ویرایش کنید. نسخه‌های مخصوص آگهی‌ها را جداگانه ببینید."
+    ],
+    "improve-line": [
+      "If a rewrite adds a result you can’t verify, reject it. Describe what you delivered in your own words before trying again.",
+      "اگر پیشنهاد نتیجه‌ای دارد که نمی‌توانید تأیید کنید، آن را رد کنید. پیش از تلاش دوباره با کلمات خودتان بنویسید چه چیزی تحویل دادید."
+    ],
+    "check-resume": [
+      "If a finding keeps coming back, open it from the report and check which job it points to. Similar entries may need separate corrections.",
+      "اگر هشداری تکرار می‌شود، آن را در گزارش باز کنید و ببینید به کدام شغل مربوط است. شاید چند سابقهٔ مشابه را باید جداگانه اصلاح کنید."
+    ],
+    "match-job": [
+      "If the match looks unrelated, check that you pasted one complete posting. Remove similar jobs and navigation text copied from the same page.",
+      "اگر نتیجه بی‌ربط است، ببینید متن یک آگهی کامل را وارد کرده‌اید یا نه. آگهی‌های مشابه و متن منوهایی را که همراهش کپی شده حذف کنید."
+    ],
+    "write-letter": [
+      "Before editing a letter for a new employer, check the selected posting and résumé. A saved match may still point to your previous application.",
+      "پیش از ویرایش نامه برای کارفرمای جدید، آگهی و رزومهٔ انتخاب‌شده را بررسی کنید. شاید تطبیق ذخیره‌شده هنوز مربوط به درخواست قبلی باشد."
+    ],
+    "make-file": [
+      "If a section looks empty in the PDF, open that résumé in the export language and check the section text before creating another file.",
+      "اگر بخشی از فایل PDF خالی است، همان رزومه را به زبان فایل باز کنید و پیش از ساخت دوباره، متن آن بخش را بررسی کنید."
+    ],
+    "share-link": [
+      "If a recipient needs a PDF but you want to keep your number private, allow downloads, leave contact details hidden and preview the link.",
+      "اگر گیرنده فایل PDF می‌خواهد و نمی‌خواهید شماره‌تان را ببیند، دانلود را فعال کنید، اطلاعات تماس را پنهان نگه دارید و پیش‌نمایش لینک را ببینید."
+    ],
+    "send-by-email": [
+      "If a newer edit prevents sending, reopen the review and check the new version. After a network interruption, check Sent emails before sending again.",
+      "اگر ویرایش جدید مانع ارسال شد، دوباره نسخه را بازبینی کنید. پس از قطع ارتباط، پیش از ارسال دوباره بخش ایمیل‌های فرستاده‌شده را ببینید."
+    ],
+    "publish-page": [
+      "If an older page still appears after editing, check which résumé is linked and publish the reviewed version again.",
+      "اگر پس از ویرایش هنوز صفحهٔ قدیمی را می‌بینید، رزومهٔ متصل به صفحه را بررسی کنید و نسخهٔ بازبینی‌شده را دوباره منتشر کنید."
+    ],
+    "take-or-delete-data": [
+      "To remove a single outdated résumé, move only that résumé to the trash. The account deletion option also removes your other work.",
+      "برای کنار گذاشتن یک رزومهٔ قدیمی، فقط همان رزومه را به زباله‌دان ببرید. گزینهٔ حذف اطلاعات حساب، بقیهٔ کارهایتان را هم پاک می‌کند."
+    ],
+    "other-products": [
+      "If the file hasn’t appeared in Jooya, open the handoff and finish the import there. Check the file name before confirming.",
+      "اگر فایل در جویا دیده نمی‌شود، پیوند انتقال را باز کنید و ورود فایل را در جویا کامل کنید. پیش از تأیید، نام فایل را بررسی کنید."
+    ],
+    "copilot-permissions": [
+      "If a fact changed while you were reviewing it, dismiss the old proposal and ask Copilot to show the current wording before you decide.",
+      "اگر سابقه هنگام بازبینی تغییر کرد، پیشنهاد قبلی را کنار بگذارید و از دستیار بخواهید پیش از تصمیم شما متن فعلی را نشان دهد."
+    ]
+  },
+  "jooya": {
+    "start": [
+      "If setup won’t finish, enter a role and a skill in their own fields. Putting both in the job title leaves the skill list empty.",
+      "اگر راه‌اندازی کامل نمی‌شود، عنوان شغل و مهارت را در دو بخش جداگانه وارد کنید. نوشتن هر دو در عنوان شغل، فهرست مهارت‌ها را خالی می‌گذارد."
+    ],
+    "hunt": [
+      "If Undo skips one opening, check its current status. A later change to that opening takes precedence over the earlier group edit.",
+      "اگر واگرد روی یک فرصت اثر نکرد، وضعیت فعلی آن را ببینید. تغییر جدیدتر آن فرصت بر ویرایش گروهی قبلی اولویت دارد."
+    ],
+    "score-posting": [
+      "If the score includes skills from unrelated roles, paste just one vacancy, including its responsibilities and requirements.",
+      "اگر در امتیازدهی مهارت‌های شغل‌های دیگر را می‌بینید، فقط متن یک آگهی را با شرح وظایف و شرایط آن وارد کنید."
+    ],
+    "letter": [
+      "If a rewrite misses your strongest example, check About me and select that fact yourself. Review the opening sentence before applying the change.",
+      "اگر نمونهٔ مهمی در بازنویسی نیامده، بخش «دربارهٔ من» را ببینید و خودتان همان سابقه را انتخاب کنید. پیش از اعمال تغییر، جملهٔ آغازین را بخوانید."
+    ],
+    "approve": [
+      "If the confirmation no longer matches the résumé, reopen the waiting application and compare the file and answers before approving.",
+      "اگر نسخهٔ رزومه با آنچه تأیید کرده‌اید فرق دارد، درخواست در انتظار را دوباره باز کنید و پیش از تأیید فایل و پاسخ‌ها را مقایسه کنید."
+    ],
+    "cancel": [
+      "If the cancellation button is gone, read the latest delivery status first. Use withdrawal in Resana for an application already delivered.",
+      "اگر دکمهٔ لغو را نمی‌بینید، ابتدا وضعیت ارسال را بررسی کنید. برای درخواست تحویل‌شده، در رسانا گزینهٔ پس گرفتن درخواست را انتخاب کنید."
+    ],
+    "send-yourself": [
+      "If you copied a letter but can’t find it in your email’s Sent folder, check Drafts before marking it sent in Jooya.",
+      "اگر نامه را کپی کرده‌اید و آن را در ایمیل‌های ارسال‌شده نمی‌بینید، پیش از ثبت ارسال در جویا، پوشهٔ پیش‌نویس‌ها را بررسی کنید."
+    ],
+    "stop": [
+      "If an application is missing after you restart, check for a cancellation in its history. Review the opening again before preparing a replacement.",
+      "اگر پس از شروع دوباره درخواستی را پیدا نمی‌کنید، سابقهٔ لغو آن را ببینید. پیش از آماده‌کردن درخواست تازه، آگهی را دوباره مرور کنید."
+    ],
+    "chat": [
+      "If voice input changes a salary or company name, type those details and verify them against the posting before you continue.",
+      "اگر گفتار به متن مبلغ حقوق یا نام شرکت را اشتباه نوشت، همان جزئیات را تایپ کنید و پیش از ادامه با آگهی تطبیق دهید."
+    ],
+    "data": [
+      "To take a break from daily searches without losing your history, use Stop. Reserve deletion for when you no longer need your Jooya records.",
+      "برای وقفه در جست‌وجوهای روزانه و حفظ سابقه، از «توقف» استفاده کنید. فقط وقتی دیگر به سوابق جویا نیاز ندارید، اطلاعات را پاک کنید."
+    ],
+    "history": [
+      "If results fell after several rule changes, compare two search reports. Adjust the rule that excluded the most suitable postings first.",
+      "اگر با تغییر چند شرط، نتیجه‌ها کمتر شد، دو گزارش جست‌وجو را مقایسه کنید. اول شرطی را اصلاح کنید که بیشترین آگهی‌های مناسب را حذف کرده است."
+    ],
+    "copilot-permissions": [
+      "If Copilot can read a rule but can’t edit it, review your search-settings permission or make that one change yourself in Jooya.",
+      "اگر دستیار شرط را می‌خواند ولی نمی‌تواند آن را تغییر دهد، دسترسی تغییر تنظیمات جست‌وجو را بررسی کنید یا همان مورد را خودتان در جویا اصلاح کنید."
+    ]
+  },
+  "jaryan": {
+    "search-jobs": [
+      "If exact titles miss relevant roles, search for a required skill first, then narrow the results by city or work arrangement.",
+      "اگر عنوان دقیق شغل نتیجهٔ مناسبی ندارد، اول یک مهارت ضروری را جست‌وجو کنید و بعد شهر یا شیوهٔ کار را انتخاب کنید."
+    ],
+    "check-posting": [
+      "If a second report is declined, check the anonymity choice on your existing report. Changing the checkbox won’t replace a pending submission.",
+      "اگر گزارش دوم پذیرفته نشد، وضعیت ناشناس بودن گزارش قبلی را ببینید. تغییر گزینهٔ ناشناس، گزارش در انتظار را جایگزین نمی‌کند."
+    ],
+    "save-jobs": [
+      "If the saved posting no longer accepts applications, check its source and date before looking for a newer opening from that employer.",
+      "اگر آگهی ذخیره‌شده دیگر درخواست نمی‌پذیرد، منبع و تاریخ آن را ببینید و آگهی تازه‌تری از همان کارفرما پیدا کنید."
+    ],
+    "create-alert": [
+      "If instant alerts are unavailable, choose a daily alert for the same search. Check the result count before saving.",
+      "اگر هشدار فوری در دسترس نیست، برای همان جست‌وجو هشدار روزانه بسازید. پیش از ذخیره تعداد نتیجه‌ها را بررسی کنید."
+    ],
+    "track-applications": [
+      "If a card won’t drag on your phone, use its menu to change the stage. Check the destination column before adding another card.",
+      "اگر روی گوشی نمی‌توانید کارت را بکشید، مرحله را از منوی کارت تغییر دهید. پیش از ساخت کارت دوم، ستون مقصد را ببینید."
+    ],
+    "set-reminder": [
+      "If an interview reminder is early or late, compare the time on the card in Tehran with the time zone on your device.",
+      "اگر یادآور مصاحبه زود یا دیر می‌رسد، ساعت تهران را روی کارت با منطقهٔ زمانی دستگاهتان مقایسه کنید."
+    ],
+    "other-sites": [
+      "If a project is missing when you return to the board, reopen the original site and add a card with the project link.",
+      "اگر هنگام بازگشت به تخته پروژه را نمی‌بینید، سایت اصلی را دوباره باز کنید و کارتی با پیوند پروژه بسازید."
+    ],
+    "bring-board": [
+      "If a few rows fail, keep the header and retry only the corrected rows. Importing the entire file again can duplicate cards.",
+      "اگر چند ردیف وارد نشد، سطر عنوان را نگه دارید و فقط ردیف‌های اصلاح‌شده را دوباره وارد کنید تا کارت تکراری نسازید."
+    ],
+    "calendar-feed": [
+      "If interviews stopped updating after you replaced the private address, update your calendar subscription too. The old address stops working immediately.",
+      "اگر پس از تعویض نشانی خصوصی دیگر زمان مصاحبه‌ها به‌روز نمی‌شود، نشانی اشتراک تقویم را هم تغییر دهید. نشانی قبلی فوراً از کار می‌افتد."
+    ],
+    "connect-products": [
+      "If an interview is missing from a card, check the matching connection in Account and attach the meeting to the correct card.",
+      "اگر مصاحبه روی کارت نیست، در حساب کاربری اتصال همان محصول را بررسی کنید و جلسه را به کارت درست پیوند دهید."
+    ],
+    "browser-extension": [
+      "If the extension picks up a list title, open the individual posting first. Check the employer and title before saving the card.",
+      "اگر افزونه عنوان فهرست را برداشت، اول خود آگهی را باز کنید. پیش از ذخیرهٔ کارت، کارفرما و عنوان را بررسی کنید."
+    ],
+    "own-source": [
+      "If a DNS check fails, compare the record name and value with the current request. An expired request needs a fresh code.",
+      "اگر بررسی DNS ناموفق بود، نام و مقدار رکورد را با درخواست فعلی تطبیق دهید. پس از انقضای درخواست، کد تازه بگیرید."
+    ],
+    "leave-jaryan": [
+      "If only one posting is wrong, report that posting. Removing the source closes every posting from it.",
+      "اگر فقط یک آگهی اشتباه است، همان آگهی را گزارش کنید. خارج کردن منبع، همهٔ آگهی‌های آن را می‌بندد."
+    ],
+    "your-data": [
+      "If you need to keep a record of past applications, download and open the file before confirming deletion.",
+      "اگر سابقهٔ درخواست‌های قبلی را لازم دارید، پیش از تأیید حذف، فایل اطلاعات را دانلود و باز کنید."
+    ]
+  },
+  "masir": {
+    "choose-goal": [
+      "If you can’t start a second goal on the free plan, pause your current goal first. You can keep its history.",
+      "اگر در طرح رایگان نمی‌توانید هدف دوم را شروع کنید، ابتدا هدف فعلی را متوقف کنید تا سابقهٔ آن باقی بماند."
+    ],
+    "rate-skills": [
+      "If an imported skill still shows level zero, open it and choose the statement that matches what you can do independently.",
+      "اگر سطح مهارتی که از نمایه آورده‌اید هنوز صفر است، آن را باز کنید و عبارتی را انتخاب کنید که توانایی شما در کار مستقل را توصیف می‌کند."
+    ],
+    "read-gap": [
+      "If a skill has no market figures, check the role’s required level instead. Too few recent postings can leave the chart empty.",
+      "اگر آماری برای یک مهارت نمی‌بینید، سطح موردنیاز شغل را بررسی کنید. کم بودن آگهی‌های تازه می‌تواند باعث خالی ماندن نمودار شود."
+    ],
+    "make-roadmap": [
+      "If a reworded milestone still takes too long, review your weekly hours and week limit before starting the plan.",
+      "اگر پس از بازنویسی هنوز زمان گام طولانی است، پیش از شروع برنامه ساعت‌های هفتگی و سقف تعداد هفته‌ها را بررسی کنید."
+    ],
+    "finish-milestone": [
+      "If the completion button is unavailable, inspect earlier milestones for an unfinished prerequisite. A missing project link alone won’t block you.",
+      "اگر دکمهٔ پایان گام فعال نیست، گام‌های قبلی را برای یافتن پیش‌نیاز ناتمام بررسی کنید. خالی بودن پیوند پروژه به‌تنهایی مانع نیست."
+    ],
+    "weekly-plan": [
+      "If a task seems missing on Saturday, check the previous week. Only three unfinished tasks can carry over.",
+      "اگر شنبه کاری را پیدا نکردید، هفتهٔ قبل را هم ببینید. حداکثر سه کار ناتمام به هفتهٔ بعد منتقل می‌شود."
+    ],
+    "busy-week": [
+      "If the lighter schedule ended too soon, check the dates you selected. Leaving them blank limits the change to one week.",
+      "اگر برنامه زودتر از انتظار به حالت عادی برگشت، تاریخ‌ها را بررسی کنید. با خالی گذاشتن آن‌ها فقط یک هفته سبک‌تر می‌شود."
+    ],
+    "adapt-plan": [
+      "If your schedule still looks the same, open Suggestions and check whether the change is waiting for your decision. Review the new end date before accepting.",
+      "اگر برنامه تغییری نکرده، در بخش پیشنهادها ببینید تغییر هنوز منتظر تصمیم شماست یا نه. پیش از پذیرش، تاریخ پایان تازه را بررسی کنید."
+    ],
+    "find-resources": [
+      "If a skill has no results, try removing the format filter first. You can keep your language and price preferences.",
+      "اگر برای مهارتی نتیجه‌ای ندارید، ابتدا فیلتر نوع منبع را بردارید. می‌توانید زبان و محدودهٔ قیمت را حفظ کنید."
+    ],
+    "compare-courses": [
+      "If the same course costs more on the provider’s site, check the date beside its price. A missing price doesn’t mean the course is free.",
+      "اگر قیمت همان دوره در سایت برگزارکننده بیشتر است، تاریخ کنار قیمت را ببینید. نبودن قیمت به معنی رایگان بودن دوره نیست."
+    ],
+    "own-library": [
+      "If a course link fills in the wrong title, correct it in the form before adding your notes. This helps you choose the right item for your week.",
+      "اگر پیوند دوره عنوان نادرستی وارد کرد، پیش از افزودن یادداشت آن را در فرم اصلاح کنید تا موقع برنامه‌ریزی هفتگی منبع درست را انتخاب کنید."
+    ],
+    "review-cards": [
+      "If a suggested card doesn’t appear in review, return to the draft and check that you added it. Saved cards appear when they are due.",
+      "اگر کارت پیشنهادی را در مرور نمی‌بینید، به پیش‌نویس برگردید و ببینید آن را افزوده‌اید یا نه. کارت ذخیره‌شده در موعد مرور ظاهر می‌شود."
+    ],
+    "join-cohort": [
+      "If your coordinator can’t see your progress, check your personal sharing choice. You can stay in the cohort without sharing individual details.",
+      "اگر مسئول گروه پیشرفت شما را نمی‌بیند، انتخاب خودتان برای اشتراک‌گذاری را بررسی کنید. بدون نمایش جزئیات فردی هم می‌توانید عضو بمانید."
+    ],
+    "study-group": [
+      "If the group’s topic is missing from your weekly plan, open the shared plan and add that topic to your own week.",
+      "اگر موضوع گروه در برنامهٔ هفتگی شما نیست، برنامهٔ مشترک را باز کنید و همان موضوع را به هفتهٔ خودتان بیفزایید."
+    ],
+    "run-cohort": [
+      "If a cohort has ten members but no totals, check how many have active goals. Invites alone don’t count.",
+      "اگر گروه ده عضو دارد ولی آمار کلی دیده نمی‌شود، تعداد اعضای دارای هدف فعال را بررسی کنید. دعوت‌نامه به‌تنهایی شمرده نمی‌شود."
+    ],
+    "set-reminders": [
+      "If a calendar stops syncing after you create a new link, replace the address in your calendar app. Avoid posting either address in a group chat.",
+      "اگر پس از ساخت پیوند تازه تقویم دیگر به‌روز نمی‌شود، نشانی را در برنامهٔ تقویم جایگزین کنید. هیچ‌یک از دو نشانی را در گفت‌وگوی گروهی نفرستید."
+    ],
+    "ask-assistant": [
+      "If two books have similar titles, ask for the title and author first. Check both before asking Copilot to update progress.",
+      "اگر دو کتاب عنوان مشابه دارند، اول نام کتاب و نویسنده را از دستیار بخواهید. پیش از درخواست ثبت پیشرفت، هر دو را بررسی کنید."
+    ],
+    "your-data": [
+      "If you want to keep a copy of information from another product, download your data before disconnecting it.",
+      "اگر می‌خواهید از اطلاعاتی که از محصول دیگری آمده نسخه‌ای داشته باشید، پیش از قطع اتصال اطلاعات خود را دانلود کنید."
+    ]
+  },
+  "separ": {
+    "review-contract": [
+      "If a finding cites text you can’t locate, compare that page with the original scan. Upload a clearer page before relying on the result.",
+      "اگر متن یک هشدار را پیدا نمی‌کنید، همان صفحه را با تصویر اصلی مقایسه کنید. پیش از اتکا به نتیجه، تصویر خواناتری بفرستید."
+    ],
+    "negotiate": [
+      "If a point is missing from the negotiation draft, check its status in the review. Settled points are left out of the message.",
+      "اگر موضوعی در پیش‌نویس مذاکره نیامده، وضعیتش را در نتیجهٔ بررسی ببینید. موارد حل‌شده در پیام نمی‌آیند."
+    ],
+    "compare-offers": [
+      "If an offer is missing from the comparison, check its case title and saved terms. You can select offers from different result pages.",
+      "اگر پیشنهادی در مقایسه نیست، عنوان پرونده و شرایط ذخیره‌شدهٔ آن را بررسی کنید. می‌توانید پیشنهادها را از صفحه‌های مختلف نتایج انتخاب کنید."
+    ],
+    "ask-for-more": [
+      "If a pay proposal is rejected, compare the amounts with the figures you entered. Keep your private minimum out of the message when editing it.",
+      "اگر پیشنهاد مبلغ پذیرفته نشد، عددها را با مقادیر واردشده تطبیق دهید. هنگام ویرایش پیام هم حداقل مورد قبولتان را در متن ننویسید."
+    ],
+    "compare-versions": [
+      "If a revised contract isn’t available for comparison, check that both files belong to the same case and both reviews have finished.",
+      "اگر قرارداد اصلاح‌شده را برای مقایسه نمی‌بینید، مطمئن شوید هر دو فایل در یک پرونده‌اند و بررسی هر دو تمام شده است."
+    ],
+    "letters": [
+      "If a letter is still queued, check its status before sending another copy. Reopen the saved text if you edited it in a second tab.",
+      "اگر نامه هنوز در صف است، پیش از ارسال دوباره وضعیتش را بررسی کنید. اگر در زبانهٔ دیگری ویرایشش کرده‌اید، متن ذخیره‌شده را دوباره بخوانید."
+    ],
+    "reminders": [
+      "If a Friday or Saturday deadline seems missing, clear the week filter and search by date. The displayed week starts on Saturday in Tehran.",
+      "اگر مهلت جمعه یا شنبه را نمی‌بینید، فیلتر هفته را بردارید و تاریخ را جست‌وجو کنید. هفتهٔ نمایش‌داده‌شده از شنبه به وقت تهران آغاز می‌شود."
+    ],
+    "calculate-pay": [
+      "If the result looks ten times too large, check whether you entered rials in the toman field. Confirm the year shown beside the calculation.",
+      "اگر نتیجه ده برابر انتظار است، ببینید مبالغ ریالی را در کادر تومان ننوشته‌اید. سال کنار محاسبه را هم بررسی کنید."
+    ],
+    "ask-question": [
+      "If no approved source fits, split a multi-part question into separate topics. Leave out names, contact details and case numbers.",
+      "اگر منبع تأییدشده‌ای پیدا نشد، سؤال چندبخشی را به چند موضوع جدا تقسیم کنید. نام، اطلاعات تماس و شمارهٔ پرونده را ننویسید."
+    ],
+    "book-lawyer": [
+      "If you want to discuss just one issue, leave the case unattached when booking. After confirmation you can choose what to share separately.",
+      "اگر فقط دربارهٔ یک موضوع مشورت می‌خواهید، هنگام رزرو پرونده را پیوست نکنید. پس از تأیید می‌توانید موارد اشتراک‌گذاری را جداگانه انتخاب کنید."
+    ],
+    "share-case": [
+      "If your lawyer can’t open a shared item, check the consultation status, access expiry and which documents you selected.",
+      "اگر وکیل موردی را باز نمی‌کند، وضعیت تأیید مشاوره، زمان پایان دسترسی و فهرست مدارک انتخابی را بررسی کنید."
+    ],
+    "lawyer-desk": [
+      "If a confirmed consultation has no visible case, check whether the client shared one. A booking alone doesn’t give document access.",
+      "اگر در مشاورهٔ تأییدشده پرونده‌ای نمی‌بینید، بررسی کنید آیا موکل آن را به اشتراک گذاشته است. رزرو به‌تنهایی دسترسی به مدارک نمی‌دهد."
+    ],
+    "approve-reference": [
+      "If a corrected text returned to draft, compare the new wording with its source. Approvals for the previous wording don’t carry over.",
+      "اگر متن اصلاح‌شده به پیش‌نویس برگشت، نسخهٔ جدید را با منبع آن مقایسه کنید. تأییدهای متن قبلی به نسخهٔ تازه منتقل نمی‌شود."
+    ],
+    "your-data": [
+      "If the download lacks an expected case, verify which account you used before requesting deletion.",
+      "اگر در فایل دانلودشده پرونده‌ای را نمی‌بینید، پیش از درخواست حذف، حسابی را که با آن وارد شده‌اید بررسی کنید."
+    ]
+  },
+  "tajrobe": {
+    "find-mentor": [
+      "If you found the right mentor but see no times, request an availability alert on that profile. The alert doesn’t reserve a session.",
+      "اگر منتور مناسب را پیدا کرده‌اید اما زمانی نمی‌بینید، در همان نمایه درخواست اطلاع‌رسانی زمان‌های تازه را ثبت کنید. این درخواست جلسه‌ای رزرو نمی‌کند."
+    ],
+    "book-session": [
+      "If checkout appears to stall after payment, open Sessions and check the booking status before paying again.",
+      "اگر بعد از پرداخت صفحه جلو نرفت، پیش از پرداخت دوباره، در بخش جلسه‌ها وضعیت رزرو را بررسی کنید."
+    ],
+    "prepare-session": [
+      "If a question you chose is missing, reopen your preparation notes and make sure it was saved among your seven questions before the session starts.",
+      "اگر سؤال انتخابی را نمی‌بینید، پیش از شروع جلسه بخش آمادگی را باز کنید و ببینید آیا آن سؤال در میان هفت سؤال شما ذخیره شده است."
+    ],
+    "join-session": [
+      "If you opened an old meeting link directly, return to the session page and use Join the session so your attendance is recorded.",
+      "اگر مستقیماً پیوند قدیمی جلسه را باز کردید، به صفحهٔ همان جلسه برگردید و از دکمهٔ ورود استفاده کنید تا حضورتان ثبت شود."
+    ],
+    "cancel-refund": [
+      "If a mentor’s proposed times don’t fit, choose None of these work on the session page. Check the updated status and refund amount there.",
+      "اگر زمان‌های پیشنهادی منتور مناسب نیست، در صفحهٔ جلسه گزینهٔ «هیچ‌کدام مناسب نیست» را بزنید. وضعیت تازه و مبلغ بازگشت را همان‌جا بررسی کنید."
+    ],
+    "ask-question": [
+      "If a mentor’s profile has no question button, check whether they offer short answers. Choose a mentor who accepts questions for a single follow-up.",
+      "اگر دکمهٔ سؤال در نمایهٔ منتور نیست، ببینید آیا پاسخ کوتاه ارائه می‌دهد. برای یک پرسش کوتاه، منتوری را انتخاب کنید که سؤال می‌پذیرد."
+    ],
+    "group-session": [
+      "If a session disappeared from your results, clear the available-seats filter and check whether the session has started or filled up.",
+      "اگر جلسه‌ای دیگر در نتیجه‌ها نیست، فیلتر ظرفیت آزاد را بردارید و ببینید جلسه شروع شده یا ظرفیت آن پر شده است."
+    ],
+    "become-mentor": [
+      "If your profile is ready but visitors can’t book, check that an offering fits inside your weekly hours, including the break between sessions.",
+      "اگر نمایه آماده است اما مراجعان نمی‌توانند رزرو کنند، بررسی کنید مدت خدمت انتخابی همراه با فاصلهٔ میان جلسه‌ها در ساعت‌های هفتگی جا شود."
+    ],
+    "mentor-hours-earnings": [
+      "If you switched on away mode, review upcoming bookings separately. Sessions people already booked remain on your calendar.",
+      "اگر حالت غیبت را فعال کرده‌اید، رزروهای آینده را جداگانه مرور کنید. جلسه‌هایی که پیش‌تر رزرو شده‌اند در تقویم شما باقی می‌مانند."
+    ],
+    "privacy-safety": [
+      "If you see Unblock instead of booking options, you previously blocked this mentor. Unblocking restores access and leaves your report on record.",
+      "اگر به‌جای گزینه‌های رزرو «رفع مسدودی» را می‌بینید، این منتور را قبلاً مسدود کرده‌اید. با رفع مسدودی دسترسی برمی‌گردد و گزارش شما باقی می‌ماند."
+    ]
+  }
+}
