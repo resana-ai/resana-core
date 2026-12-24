@@ -1,0 +1,668 @@
+{
+  "core": [
+    "Identity, delegated tools and decisions across 17 products",
+    [
+      "users",
+      "Workspace",
+      "Sign-in and membership",
+      "Hiring and career workspaces"
+    ],
+    [
+      "api",
+      "Core API",
+      "Sessions and OAuth clients",
+      "Permissions and approvals"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Accounts and memberships",
+      "Runs, approvals and events"
+    ],
+    [
+      "worker",
+      "Core worker",
+      "Reads the event outbox",
+      "Delivers notifications"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Core and product topics",
+      "Retry and dead-letter events"
+    ],
+    "Read changes",
+    "Publish events",
+    "Confirm scope, target and role",
+    "Check the authorized reviewer"
+  ],
+  "kadr": [
+    "From an application to a recorded hiring decision",
+    [
+      "users",
+      "Hiring and careers",
+      "Recruiter workspace",
+      "Careers site and applications"
+    ],
+    [
+      "api",
+      "Kadr API",
+      "Job and candidate records",
+      "Pipeline and evidence review"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Applications and status history",
+      "Screening reservations, outbox"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Intake and screening events",
+      "Job publishing requests"
+    ],
+    [
+      "worker",
+      "Hiring workers",
+      "Parse, screen and publish",
+      "Return results to the API"
+    ],
+    "Relay outbox",
+    "Process jobs",
+    "Review the evidence first",
+    "Confirm stage changes"
+  ],
+  "niroo": [
+    "From a hiring budget to a reviewed vacancy",
+    [
+      "users",
+      "Business workspace",
+      "Hiring projects and budget",
+      "Owner and delegate actions"
+    ],
+    [
+      "api",
+      "Niroo API",
+      "Hiring plans and candidates",
+      "Budget and usage checks"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Projects and job ad versions",
+      "Chat history and decisions"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Project and candidate events",
+      "Service outboxes"
+    ],
+    [
+      "worker",
+      "Niroo services",
+      "Chat and hiring agent",
+      "Sourcing and shortlist tasks"
+    ],
+    "Relay changes",
+    "Exchange events",
+    "Check the allowance",
+    "Review the ad before release"
+  ],
+  "fori": [
+    "From branch capacity to a confirmed appointment",
+    [
+      "users",
+      "Branch and apply",
+      "Manager dashboard",
+      "Public form and booking"
+    ],
+    [
+      "api",
+      "Fori API",
+      "Shift needs and availability",
+      "Atomic seat reservations"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Branches and time slots",
+      "Applicant records and outbox"
+    ],
+    [
+      "worker",
+      "Scheduling and relay",
+      "Process reminders and holds",
+      "Relay committed updates"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Branch hiring events",
+      "Core events for the consumer"
+    ],
+    "Read pending work",
+    "Relay events",
+    "Confirm the branch and slot",
+    "Apply the local review policy"
+  ],
+  "ahanroba": [
+    "From a permitted source to a reviewed campaign",
+    [
+      "users",
+      "Sourcing desk",
+      "Search and talent pools",
+      "Campaign and mission review"
+    ],
+    [
+      "api",
+      "Ahanroba API",
+      "Prospect and campaign access",
+      "Consent and usage checks"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Profiles, pools and consent",
+      "Outbox and campaign state"
+    ],
+    [
+      "search",
+      "Hybrid search",
+      "Run search and index jobs",
+      "Check workspace filters"
+    ],
+    [
+      "search",
+      "Search indexes",
+      "OpenSearch text matching",
+      "Qdrant vector retrieval"
+    ],
+    "Search queries",
+    "Update indexes",
+    "Check recipients and sender",
+    "Review the proposed outreach"
+  ],
+  "moaref": [
+    "From a referral link to a reward decision",
+    [
+      "users",
+      "Program and links",
+      "Employee referral workspace",
+      "Shared link service"
+    ],
+    [
+      "api",
+      "Moaref API",
+      "Program terms and attribution",
+      "Candidate and referrer rights"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Personal referrals and stages",
+      "Reward eligibility and outbox"
+    ],
+    [
+      "worker",
+      "Moaref worker",
+      "Check referral milestones",
+      "Process the event outbox"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Referral status and updates",
+      "Connected product events"
+    ],
+    "Read changes",
+    "Relay events",
+    "Check program eligibility",
+    "Review reward decisions"
+  ],
+  "pazira": [
+    "From a new hire to a documented first week",
+    [
+      "users",
+      "HR and hire portal",
+      "HR workspace and templates",
+      "New hire portal"
+    ],
+    [
+      "api",
+      "Pazira API",
+      "Onboarding and permissions",
+      "Contract review and checklists"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Hire records and task owners",
+      "Document decisions and outbox"
+    ],
+    [
+      "worker",
+      "Journeys",
+      "Advance onboarding tasks",
+      "Prepare approved reminders"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Onboarding milestones",
+      "Connected hiring events"
+    ],
+    "Process tasks",
+    "Relay events",
+    "Check the current template",
+    "Apply the reviewer policy"
+  ],
+  "vaght": [
+    "From available hours to an interview booking",
+    [
+      "calendar",
+      "Booking screens",
+      "Organizer availability",
+      "Guest booking and changes"
+    ],
+    [
+      "api",
+      "Vaght API",
+      "Availability and slot engine",
+      "Bookings and guest changes"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Schedules and bookings",
+      "Calendar connection state"
+    ],
+    [
+      "calendar",
+      "Calendar sync",
+      "Read busy intervals",
+      "Create or cancel events"
+    ],
+    [
+      "link",
+      "Core calendar API",
+      "Authorized account connection",
+      "Free time and event changes"
+    ],
+    "Sync bookings",
+    "Connected only",
+    "Inspect guests and time zone",
+    "Confirm a booking change"
+  ],
+  "shafaf": [
+    "From a salary contribution to a useful comparison",
+    [
+      "users",
+      "Salary workspace",
+      "Market data and offers",
+      "Employer and interview reports"
+    ],
+    [
+      "api",
+      "Shafaf API",
+      "Contribution and privacy rules",
+      "Market queries and calculators"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Contributions and decisions",
+      "Salary aggregates and outbox"
+    ],
+    [
+      "worker",
+      "Shafaf relay",
+      "Process committed updates",
+      "Consume authorized events"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Contribution events",
+      "Core integration topics"
+    ],
+    "Read changes",
+    "Publish events",
+    "Review the submitted fields",
+    "Keep personal details private"
+  ],
+  "tik": [
+    "From candidate consent to an evidence report",
+    [
+      "shield",
+      "Checks and portal",
+      "Employer check packages",
+      "Candidate consent portal"
+    ],
+    [
+      "api",
+      "Tik API",
+      "Consent and report access",
+      "Credential status and shares"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Requests and consent records",
+      "Check evidence and outbox"
+    ],
+    [
+      "worker",
+      "Check processing",
+      "Run eligible checks",
+      "Retain evidence status"
+    ],
+    [
+      "link",
+      "Check providers",
+      "Configured services only",
+      "Provider-specific results"
+    ],
+    "Check jobs",
+    "When enabled",
+    "Verify consent and purpose",
+    "Review disclosure permissions"
+  ],
+  "tavan": [
+    "From a submitted attempt to reviewed evidence",
+    [
+      "users",
+      "Assessment and player",
+      "Employer assessment builder",
+      "Candidate exam session"
+    ],
+    [
+      "api",
+      "Tavan API",
+      "Attempts and submissions",
+      "Reviews, scores and badges"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Attempt records and outbox",
+      "Scoring and review state"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Completed attempt events",
+      "Score updates from the grader"
+    ],
+    [
+      "worker",
+      "Grader",
+      "Evaluate eligible answers",
+      "Record score and review flags"
+    ],
+    "Relay outbox",
+    "Score attempts",
+    "Review proposed assessment",
+    "Inspect the evidence and mark"
+  ],
+  "sohbat": [
+    "From a structured interview to a reviewed scorecard",
+    [
+      "camera",
+      "Interview and room",
+      "Recruiter workspace",
+      "Participant interview room"
+    ],
+    [
+      "api",
+      "Sohbat API",
+      "Kits, rounds and session access",
+      "Scorecards and invitations"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Interview state and events",
+      "Scorecards and reviewer input"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Interview lifecycle events",
+      "Shared event transport"
+    ],
+    [
+      "worker",
+      "Interview evaluator",
+      "Scorecards and feedback",
+      "Review evidence and quotes"
+    ],
+    "Relay events",
+    "Process events",
+    "Review participants and kit",
+    "Check before sending invites"
+  ],
+  "jaryan": [
+    "From an authorized feed to a saved opportunity",
+    [
+      "users",
+      "Job search",
+      "Browse openings and sources",
+      "Save jobs and manage alerts"
+    ],
+    [
+      "api",
+      "Jaryan API",
+      "Search and personal tracking",
+      "Saved jobs and alert rules"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Openings and saved items",
+      "Source records and outbox"
+    ],
+    [
+      "search",
+      "Normalizer",
+      "Standardize and deduplicate",
+      "Check risk and expiry"
+    ],
+    [
+      "link",
+      "Source service",
+      "Authorized feeds and policies",
+      "Raw postings in PostgreSQL"
+    ],
+    "Store jobs",
+    "Raw postings",
+    "Confirm the saved job",
+    "Review personal alert changes"
+  ],
+  "vitrin": [
+    "From a private résumé to a controlled share link",
+    [
+      "users",
+      "Résumé workspace",
+      "Editor and private previews",
+      "Recipient link settings"
+    ],
+    [
+      "api",
+      "Vitrin API",
+      "Résumé versions and access",
+      "Facts and import requests"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Versions and facts",
+      "Share permissions and outbox"
+    ],
+    [
+      "worker",
+      "Relay and consumer",
+      "Publish local changes",
+      "Read connected achievements"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Career and learning events",
+      "Credentials and earned badges"
+    ],
+    "Read outbox",
+    "Exchange events",
+    "Inspect suggested changes",
+    "Confirm facts before sharing"
+  ],
+  "separ": [
+    "From a private document to a reviewed comparison",
+    [
+      "shield",
+      "Document workspace",
+      "Case file and contract terms",
+      "Private offer comparison"
+    ],
+    [
+      "api",
+      "Separ API",
+      "Owner and case permissions",
+      "Reviews and reminders"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Private cases and reminders",
+      "Review records and outbox"
+    ],
+    [
+      "worker",
+      "Separ worker",
+      "Process reviews and deadlines",
+      "Handle account cleanup"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Connected product events",
+      "Outbox retained if offline"
+    ],
+    "Read cases",
+    "When enabled",
+    "Inspect each source clause",
+    "Confirm any shared document"
+  ],
+  "jooya": [
+    "From a job match to a controlled application",
+    [
+      "users",
+      "Application desk",
+      "Opportunity inbox and letters",
+      "Application review"
+    ],
+    [
+      "api",
+      "Jooya API",
+      "Applications and agent rules",
+      "Review and delivery state"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Drafts and decisions",
+      "Delivery attempts and outbox"
+    ],
+    [
+      "worker",
+      "Apply worker",
+      "Release after the veto period",
+      "Recheck application permission"
+    ],
+    [
+      "link",
+      "Core applications",
+      "Participating employers",
+      "Track the submission receipt"
+    ],
+    "Release check",
+    "If authorized",
+    "Inspect the draft and target",
+    "Confirm submission separately"
+  ],
+  "masir": [
+    "From a learning goal to a verified milestone",
+    [
+      "users",
+      "Learning workspace",
+      "Skills, goals and study plan",
+      "Milestones and evidence"
+    ],
+    [
+      "api",
+      "Masir API",
+      "Goal ownership and scheduling",
+      "Plans from the planner"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Goals and milestones",
+      "Learning evidence and outbox"
+    ],
+    [
+      "worker",
+      "Jobs and relay",
+      "Run scheduled learning work",
+      "Publish milestone updates"
+    ],
+    [
+      "event",
+      "Kafka",
+      "Connected learning events",
+      "Account and product updates"
+    ],
+    "Read tasks",
+    "Relay events",
+    "Check the goal and timing",
+    "Review changes to a plan"
+  ],
+  "tajrobe": [
+    "From a mentor search to a confirmed conversation",
+    [
+      "calendar",
+      "Mentoring workspace",
+      "Mentor search and offers",
+      "Session booking and history"
+    ],
+    [
+      "api",
+      "Tajrobe API",
+      "Slot and booking controls",
+      "Session and payout rules"
+    ],
+    [
+      "database",
+      "PostgreSQL",
+      "Slots and reservation holds",
+      "Bookings and settlements"
+    ],
+    [
+      "worker",
+      "Tajrobe worker",
+      "Expire unused holds",
+      "Settle eligible sessions"
+    ],
+    [
+      "link",
+      "Core file service",
+      "Delete expired attachments",
+      "Respect file retention rules"
+    ],
+    "Read due work",
+    "File cleanup",
+    "Review the mentor and fee",
+    "Confirm the requested time"
+  ]
+}
