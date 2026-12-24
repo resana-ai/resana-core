@@ -1,0 +1,182 @@
+[
+  {
+    "id": "hire-intake",
+    "en": [
+      "Confirm an accepted hire",
+      "HR opens Drafts after a connected hiring product records a hire with permission to share details.",
+      "Check the source, identity, position and first working day. Confirm the draft to prepare onboarding, or discard an incorrect draft after review.",
+      "The confirmed record appears in New hires with its generated tasks. If permission was withdrawn, resolve it at the hiring source before retrying. Send a portal invitation separately."
+    ],
+    "fa": [
+      "تأیید استخدام ورودی",
+      "پس از ثبت استخدام و رضایت به اشتراک اطلاعات در محصول متصل، منابع انسانی «پیش‌نویس‌ها» را باز می‌کند.",
+      "منبع، مشخصات فرد، سمت و روز شروع کار را بررسی کنید. برای آماده‌سازی ورود، پیش‌نویس را تأیید کنید یا پس از بررسی، مورد نادرست را کنار بگذارید.",
+      "پرونده و کارهای آن در «تازه‌واردها» دیده می‌شود. اگر رضایت لغو شده است، ابتدا موضوع را در محصول اصلی پیگیری کنید. دعوت به پرتال مرحله‌ای جداگانه است."
+    ]
+  },
+  {
+    "id": "manual-hire",
+    "en": [
+      "Add a new hire",
+      "HR starts in New hires → New hire with verified contact details and a start date.",
+      "Enter the full name, mobile number, position and first working day. Check the workplace, employment type, manager and buddy. Save and review the new hire’s record.",
+      "Use the record to review outstanding requirements. Send the portal invitation only when the information is ready for the new hire."
+    ],
+    "fa": [
+      "افزودن نیروی جدید",
+      "منابع انسانی با اطلاعات تماس تأییدشده و تاریخ شروع وارد «تازه‌واردها ← افزودن نیرو» می‌شود.",
+      "نام کامل، شمارهٔ همراه، سمت و نخستین روز کاری را وارد کنید. محل کار، نوع همکاری، مدیر و همراه را بررسی کنید. پرونده را ذخیره و دوباره نگاه کنید.",
+      "موارد باقی‌مانده را در پرونده ببینید. دعوت به پرتال را زمانی بفرستید که اطلاعات برای مشاهدهٔ فرد آماده باشد."
+    ]
+  },
+  {
+    "id": "first-week-assistant",
+    "en": [
+      "Preview onboarding with Copilot",
+      "HR opens the dashboard with an organization linked to Resana and access to onboarding templates.",
+      "Review the available templates and their tasks. In Copilot, select a template preview or first-week task. Check the selected organization and the requested steps before continuing in Resana.",
+      "A preview helps compare assignments and due dates. Review the actual hire’s Tasks tab before changing assignments or publishing the agenda."
+    ],
+    "fa": [
+      "پیش‌نمایش ورود با دستیار",
+      "منابع انسانی با سازمان متصل به رسانا و دسترسی به الگوهای ورود، پیشخوان را باز می‌کند.",
+      "الگوها و کارهای هرکدام را مرور کنید. در دستیار، پیش‌نمایش الگو یا کار آمادهٔ هفتهٔ اول را انتخاب کنید. پیش از ادامه در رسانا، سازمان و مراحل را بررسی کنید.",
+      "پیش‌نمایش به مقایسهٔ مسئولیت‌ها و مهلت‌ها کمک می‌کند. پیش از تغییر مسئولیت‌ها یا انتشار برنامه، تب «کارها» در پروندهٔ واقعی را ببینید."
+    ]
+  },
+  {
+    "id": "week-one",
+    "en": [
+      "Review first-week blockers",
+      "HR or the hire’s manager opens New hires → Person → Tasks with a start date on file.",
+      "Choose Week one for open tasks due on the first seven calendar days. Compare Today, Overdue and Waiting. Expand a task to see its owner, prerequisite or opening condition.",
+      "A waiting task may need an earlier step or a change of stage. An inactive task does not count as overdue. Complete prerequisites before confirming dependent work."
+    ],
+    "fa": [
+      "بررسی موانع هفتهٔ اول",
+      "منابع انسانی یا مدیر فرد در «تازه‌واردها ← پروندهٔ فرد ← کارها» تاریخ شروع ثبت‌شده را مبنا قرار می‌دهد.",
+      "«هفتهٔ اول» را برای کارهای باز با مهلت در هفت روز نخست انتخاب کنید. فهرست امروز، عقب‌افتاده‌ها و در انتظار را مقایسه کنید. هر کار را برای دیدن مسئول، پیش‌نیاز یا شرط فعال شدن باز کنید.",
+      "بعضی کارها با تکمیل مرحلهٔ قبلی فعال می‌شوند. کار غیرفعال عقب‌افتاده محسوب نمی‌شود. پیش از تأیید انجام کار، پیش‌نیازها را تکمیل کنید."
+    ]
+  },
+  {
+    "id": "task-follow-up",
+    "en": [
+      "Record and close a follow-up",
+      "HR and managers can add a reminder from a hire’s Tasks tab. Assignees can open individual work from My tasks.",
+      "Choose New follow-up and enter a title and due date. Open the task to check completed access items and record a note. Save changes or confirm completion once the work is done.",
+      "The reminder is assigned to its creator. Authorized reviewers can reopen it. If another person saved first, copy your notes, reload and compare the newer version before saving."
+    ],
+    "fa": [
+      "ثبت و تکمیل پیگیری",
+      "منابع انسانی و مدیر فرد از تب «کارها» پیگیری می‌سازند. مسئول هر کار از «کارهای من» آن را باز می‌کند.",
+      "«پیگیری جدید» را بزنید و عنوان و مهلت بدهید. کار را باز کنید، دسترسی‌های تأییدشده را علامت بزنید و یادداشت اضافه کنید. تغییرات را ذخیره کنید یا پس از انجام واقعی، تکمیل کار را تأیید کنید.",
+      "پیگیری به سازندهٔ آن واگذار می‌شود و افراد مجاز می‌توانند دوباره بازش کنند. اگر شخص دیگری زودتر ذخیره کرد، متن خود را کپی کنید، صفحه را تازه کنید و نسخهٔ جدید را پیش از ثبت بخوانید."
+    ]
+  },
+  {
+    "id": "day-one-agenda",
+    "en": [
+      "Publish a first-day agenda",
+      "HR or the manager opens the hire’s Tasks tab with permission to write tasks.",
+      "Under First-week agenda, choose Plan the first day. Review the arrival, team introductions and lunch times. Confirm publication only after checking who should receive invitations.",
+      "Publication exposes the agenda in the portal and requests invitations. For a Vaght scheduling link, copy the event’s external reference from Link to Vaght."
+    ],
+    "fa": [
+      "انتشار برنامهٔ روز اول",
+      "منابع انسانی یا مدیر فرد با مجوز ویرایش کارها وارد تب «کارها» می‌شود.",
+      "در «برنامهٔ هفتهٔ اول»، برنامهٔ روز اول را اضافه کنید. ساعت ورود، آشنایی با تیم و ناهار را بررسی کنید. پس از کنترل دعوت‌شونده‌ها، انتشار را تأیید کنید.",
+      "برنامه در پرتال دیده می‌شود و ارسال دعوت‌نامه درخواست می‌شود. برای ساخت لینک رزرو در وقت، کد رویداد را از «اتصال به وقت» کپی کنید."
+    ]
+  },
+  {
+    "id": "document-review",
+    "en": [
+      "Review onboarding documents",
+      "Authorized HR reviewers use New hires → Person → Documents. Sensitive material requires the appropriate access.",
+      "Inspect each requirement and its submission status. Open an authorized document and record the reason for access when prompted. Accept it or reject it with a clear correction request.",
+      "The requirement shows its latest review status. Use a waiver only where your role and policy allow it. Restricted files stay hidden from unauthorized viewers."
+    ],
+    "fa": [
+      "بررسی مدارک ورود",
+      "بازبین مجاز منابع انسانی به «تازه‌واردها ← پروندهٔ فرد ← مدارک» می‌رود. اسناد حساس دسترسی متناسب می‌خواهند.",
+      "وضعیت آپلود هر مدرک را ببینید. مدرک مجاز را باز کنید و در صورت درخواست دلیل مشاهده را بنویسید. آن را بپذیرید یا با توضیح روشن دربارهٔ اصلاح لازم رد کنید.",
+      "وضعیت آخرین بررسی روی مدرک دیده می‌شود. معافیت را فقط در چارچوب اختیار و سیاست سازمان ثبت کنید. اسناد محدود برای کسانی که دسترسی ندارند دیده نمی‌شوند."
+    ]
+  },
+  {
+    "id": "contract-review",
+    "en": [
+      "Prepare and send a contract",
+      "Authorized HR staff use New hires → Person → Contract with employer details and a suitable template version.",
+      "Select the template version and enter the monthly wage. Review the term, validation messages and generated PDF. Obtain the required approval before sending for signature.",
+      "The record shows signature progress and the applicable deadline. Correct validation issues before sending or use a reminder for a pending signature."
+    ],
+    "fa": [
+      "آماده‌سازی و ارسال قرارداد",
+      "مسئول مجاز منابع انسانی با اطلاعات کارفرما و نسخهٔ مناسب الگو وارد «تازه‌واردها ← پروندهٔ فرد ← قرارداد» می‌شود.",
+      "نسخهٔ الگو را انتخاب و دستمزد ماهانه را وارد کنید. مدت، پیام‌های اعتبارسنجی و فایل پی‌دی‌اف را بررسی کنید. پیش از ارسال برای امضا، تأیید لازم را بگیرید.",
+      "پیشرفت امضا و مهلت مربوط در پرونده دیده می‌شود. خطاها را پیش از ارسال اصلاح کنید و برای امضای در انتظار، اگر لازم بود یادآوری بفرستید."
+    ]
+  },
+  {
+    "id": "equipment",
+    "en": [
+      "Track equipment handover",
+      "Authorized staff open the new hire’s Equipment tab when an item is allocated.",
+      "Add the equipment type, description and serial number. Verify the physical item with the recipient, then record the handover.",
+      "The item’s status changes after handover. Check the acknowledgment separately before treating the receipt as confirmed."
+    ],
+    "fa": [
+      "پیگیری تحویل تجهیزات",
+      "مسئول مجاز پس از تخصیص وسیله به نیروی جدید، تب «تجهیزات» را باز می‌کند.",
+      "نوع وسیله، توضیح و شمارهٔ سریال را ثبت کنید. وسیلهٔ واقعی را با تحویل‌گیرنده مطابقت دهید و سپس تحویل را ثبت کنید.",
+      "وضعیت وسیله پس از تحویل تغییر می‌کند. تأیید دریافت از سوی فرد را جداگانه بررسی کنید."
+    ]
+  },
+  {
+    "id": "check-ins",
+    "en": [
+      "Follow up on check-ins",
+      "HR or an authorized manager opens New hires → Person → Check-ins after check-ins have been scheduled.",
+      "Review the milestone, respondent and response status. For a pending check-in, verify the recipient and use the reminder action when it is available.",
+      "A reminder asks for a response. Revisit the record to see whether the respondent has answered before taking further action."
+    ],
+    "fa": [
+      "پیگیری گفت‌وگوهای دوره‌ای",
+      "پس از زمان‌بندی پیگیری‌ها، منابع انسانی یا مدیر مجاز بخش گفت‌وگوهای دوره‌ای پروندهٔ فرد را باز می‌کند.",
+      "مقطع زمانی، پاسخ‌دهنده و وضعیت پاسخ را بررسی کنید. برای مورد در انتظار، گیرنده را کنترل کنید و در صورت فعال بودن گزینه، یادآوری بفرستید.",
+      "یادآوری از فرد درخواست پاسخ می‌کند. پیش از اقدام بعدی، دوباره پرونده را ببینید و پاسخ را بررسی کنید."
+    ]
+  },
+  {
+    "id": "probation",
+    "en": [
+      "Review probation",
+      "Managers and authorized decision-makers open Probation or the review linked from the hire’s record.",
+      "Review the due date and required roles. Enter the manager’s assessment and recommendation, then inspect the recorded votes. The authorized person selects the final outcome.",
+      "The system records a human decision. If a review is incomplete, return to the missing assessment or required role before deciding."
+    ],
+    "fa": [
+      "بررسی دورهٔ آزمایشی",
+      "مدیران و تصمیم‌گیران مجاز از بخش «دورهٔ آزمایشی» یا لینک پروندهٔ فرد وارد ارزیابی می‌شوند.",
+      "مهلت و نقش‌های موردنیاز را مرور کنید. ارزیابی و پیشنهاد مدیر را ثبت کنید و نظرهای ثبت‌شده را بخوانید. فرد مجاز نتیجهٔ نهایی را تعیین می‌کند.",
+      "سامانه تصمیم انسانی را ثبت می‌کند. اگر ارزیابی کامل نیست، پیش از تصمیم‌گیری نظر یا نقش باقی‌مانده را پیگیری کنید."
+    ]
+  },
+  {
+    "id": "template-votes",
+    "en": [
+      "Approve a contract template version",
+      "Open the submitted template version. By default, two independent legal reviewers must have both the legal-reviewer relation and permission to edit templates. Exclude the author, submitter and draft editors.",
+      "Read the full text and the submitted version. Approve it or return it with the reason for a change. Check the count after the first approval. The second eligible reviewer must open and approve that version separately.",
+      "A correction sends the draft back and clears the votes. Submit the corrected version for review again. An older submission keeps its original reviewer count. An approved template still requires the actual contract to be checked before sending."
+    ],
+    "fa": [
+      "تأیید نسخهٔ الگوی قرارداد",
+      "نسخهٔ ارسال‌شده را باز کنید. به‌طور پیش‌فرض دو ارزیاب حقوقی مستقل باید هم نقش ارزیاب و هم مجوز ویرایش الگو را داشته باشند. نویسنده، ارسال‌کننده و ویرایشگرهای پیش‌نویس نمی‌توانند رأی دهند.",
+      "متن کامل و شمارهٔ نسخه را بخوانید. تأیید کنید یا با دلیل اصلاح برگردانید. پس از رأی اول تعداد را ببینید. ارزیاب دوم باید همان نسخه را جدا باز و تأیید کند.",
+      "درخواست اصلاح، الگو را به پیش‌نویس برمی‌گرداند و رأی‌ها را پاک می‌کند. نسخهٔ اصلاحی را دوباره بفرستید. تعداد لازم برای درخواست قدیمی همان مقدار قبلی است. پیش از ارسال، قرارداد واقعی را هم بررسی کنید."
+    ]
+  }
+]
