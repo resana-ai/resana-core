@@ -1,0 +1,197 @@
+[
+  {
+    "id": "copilot-review",
+    "en": [
+      "Review hiring with Copilot",
+      "Open Dashboard, then Hire Copilot. Sign in to a connected Resana organization. Role reviews also need an open job published on your careers site.",
+      "Choose AI hiring review and select 7, 30 or 90 days. For one role, select its public title and choose Review Kadr only. Check the preview in Resana before starting.",
+      "Hiring activity shows the numbers without a model. The broader role review also checks accessible referrals and talent pools. Opening the preview makes no hiring decision."
+    ],
+    "fa": [
+      "بررسی روند جذب با دستیار",
+      "در داشبورد، دستیار استخدام را باز کنید. باید وارد سازمان متصل به رسانا شوید. برای بررسی یک شغل، آگهی آن باید فعال و در سایت فرصت‌های شغلی منتشر شده باشد.",
+      "«تحلیل جذب با هوش مصنوعی» را انتخاب کنید و بازهٔ ۷، ۳۰ یا ۹۰ روزه را تعیین کنید. برای تمرکز روی یک شغل، عنوان عمومی آن را انتخاب کنید و «فقط کادر» را بزنید. پیش از شروع، مراحل را در رسانا بخوانید.",
+      "«آمار و ابزارهای متصل» اعداد را بدون استفاده از مدل نشان می‌دهد. بررسی گسترده‌تر، معرفی‌ها و بانک‌های استعداد در دسترس را هم می‌بیند. باز کردن پیش‌نمایش هیچ تصمیمی دربارهٔ استخدام ثبت نمی‌کند."
+    ]
+  },
+  {
+    "id": "job-drafts",
+    "en": [
+      "Create a job draft",
+      "In Jobs, choose New job. Owners, admins, recruiters and hiring managers can start a draft.",
+      "Start from rough text, a saved template or a blank editor. Enter the title, workplace, city and headcount. For rough text, paste the manager’s notes and choose Draft with AI.",
+      "Review the wording, pay range and proposed criteria in Edit. If AI is unavailable, use the blank editor. The draft stays private until publication."
+    ],
+    "fa": [
+      "ساخت پیش‌نویس آگهی",
+      "در «آگهی‌ها» روی «آگهی جدید» بزنید. مالک و مدیر سازمان، کارشناس جذب و مدیر استخدام می‌توانند پیش‌نویس بسازند.",
+      "از متن اولیه، الگوی ذخیره‌شده یا فرم خالی شروع کنید. عنوان شغل، محل کار، شهر و تعداد نیرو را وارد کنید. برای تهیهٔ متن با هوش مصنوعی، یادداشت‌های مدیر را در بخش متن اولیه قرار دهید و ساخت پیش‌نویس را بزنید.",
+      "در بخش «ویرایش» متن، بازهٔ حقوق و معیارهای پیشنهادی را بررسی کنید. اگر هوش مصنوعی در دسترس نبود، فرم خالی را پر کنید. پیش‌نویس تا زمان انتشار خصوصی می‌ماند."
+    ]
+  },
+  {
+    "id": "application-form",
+    "en": [
+      "Design the application form",
+      "Open Jobs, select a role and choose Form. You need permission to edit that role.",
+      "Turn on the fields you want to collect and mark required ones. Add a question with an English or Persian label. For a choice question, enter at least two options, then save.",
+      "Locked fields stay on the form. The limit of 20 questions includes knock-out questions. If another editor saved first, reload and check their changes."
+    ],
+    "fa": [
+      "طراحی فرم درخواست",
+      "در «آگهی‌ها» شغل را باز کنید و به «فرم» بروید. برای تغییر فرم باید اجازهٔ ویرایش آن آگهی را داشته باشید.",
+      "فیلدهای مورد نیاز را فعال و موارد الزامی را مشخص کنید. سؤالی با عنوان فارسی یا انگلیسی بسازید. برای سؤال چندگزینه‌ای دست‌کم دو گزینه وارد کنید و فرم را ذخیره کنید.",
+      "فیلدهای قفل‌شده همیشه در فرم می‌مانند. سقف ۲۰ سؤال شامل سؤال‌های حذفی هم می‌شود. اگر همکارتان زودتر تغییرات را ذخیره کرده است، صفحه را تازه کنید و نسخهٔ او را ببینید."
+    ]
+  },
+  {
+    "id": "publish-jobs",
+    "en": [
+      "Approve and publish a job",
+      "From Jobs, open a role and select Publish. You need publishing access and an available channel.",
+      "Resolve flagged text in Edit and check the screening criteria. Select the careers site or another available channel. Publish now, set a time or submit for approval when prompted.",
+      "Approval requests wait for a decision. Follow each channel’s status, clicks and applications in Publish. An external board can require a separate connection or manual step."
+    ],
+    "fa": [
+      "تأیید و انتشار آگهی",
+      "در «آگهی‌ها» شغل را باز کنید و به «انتشار» بروید. به مجوز انتشار و دست‌کم یک کانال فعال نیاز دارید.",
+      "در «ویرایش» ایرادهای مشخص‌شده در متن را برطرف کنید و معیارهای غربالگری را بخوانید. سایت فرصت‌های شغلی یا کانال دیگری را انتخاب کنید. آگهی را همان لحظه یا در زمان دلخواه منتشر کنید و اگر تأیید لازم است، آن را برای تأیید بفرستید.",
+      "درخواست تأیید تا اعلام نظر مسئول منتظر می‌ماند. وضعیت، کلیک‌ها و درخواست‌های هر کانال را در «انتشار» ببینید. کاریابی‌های بیرونی ممکن است به اتصال یا اقدام دستی نیاز داشته باشند."
+    ]
+  },
+  {
+    "id": "applicant-inbox",
+    "en": [
+      "Find applicants and plan follow-up",
+      "Open Applicant inbox with access to the relevant jobs. The list spans the applications you can see.",
+      "Search by name and choose Transfers, Needs review or Quiet for 7 days. Open the work plan to find missed stage deadlines, then select a row to open its pipeline.",
+      "Transfers include referrals from connected products such as Fori. Review marks reset on reload. Copy counts only summarizes the loaded page without applicant names."
+    ],
+    "fa": [
+      "صندوق متقاضیان و پیگیری",
+      "از منوی «صندوق متقاضیان» وارد شوید. فهرست، درخواست‌های آگهی‌هایی را پوشش می‌دهد که اجازهٔ دیدنشان را دارید.",
+      "نام را جست‌وجو کنید و «معرفی‌های رسیده»، «نیازمند بررسی» یا «۷ روز بی‌فعالیت» را انتخاب کنید. در برنامهٔ پیگیری، مهلت‌های گذشته را پیدا کنید و با انتخاب ردیف، پایپ‌لاین آگهی را باز کنید.",
+      "معرفی‌های محصولات متصل مانند فوری اینجا دیده می‌شوند. علامت‌های بررسی با تازه‌سازی صفحه پاک می‌شوند. گزینهٔ کپی تعداد، فقط آمار ردیف‌های همین صفحه را بدون نام متقاضیان کپی می‌کند."
+    ]
+  },
+  {
+    "id": "application-pipeline",
+    "en": [
+      "Move an application",
+      "Open Jobs, select a role and choose Pipeline. A hiring team member needs permission to move applications.",
+      "Find a candidate by name, source or screening band. Open the card to inspect the application. Drag the card to its next stage or focus the card and use M to select a stage.",
+      "A successful move changes the shared stage. Check the column before moving again. If you cannot move the card, check your role and team assignment."
+    ],
+    "fa": [
+      "جابه‌جایی درخواست بین مراحل",
+      "در «آگهی‌ها» موقعیت را انتخاب و «پایپ‌لاین» را باز کنید. عضو تیم استخدام باید مجوز جابه‌جایی درخواست‌ها را داشته باشد.",
+      "متقاضی را با نام، منبع درخواست یا دستهٔ غربالگری پیدا کنید و پرونده را بخوانید. کارت را به ستون بعد بکشید یا کارت را با صفحه‌کلید انتخاب کنید و با کلید M مرحله را تعیین کنید.",
+      "پس از ثبت، مرحلهٔ تازه برای تیم هم دیده می‌شود. پیش از تکرار جابه‌جایی، ستون مقصد را ببینید. اگر امکان انتقال ندارید، نقش و عضویت خود در تیم آگهی را بررسی کنید."
+    ]
+  },
+  {
+    "id": "screening-review",
+    "en": [
+      "Review and compare evidence",
+      "Open a job’s Review queue when screening results are available. Compare requires at least two active applications for that job.",
+      "Sort by waiting time or band. Check quoted evidence and knock-out answers, then confirm the band or correct it with a reason. In Compare, select two to four applicants.",
+      "A correction records your assessment. The comparison uses confirmed criteria and available interview feedback. Missing evidence means you need more information."
+    ],
+    "fa": [
+      "بررسی غربالگری و مقایسه",
+      "وقتی نتیجهٔ غربالگری آماده شد، «صف بررسی» همان آگهی را باز کنید. برای «مقایسه» دست‌کم دو درخواست فعال در آن آگهی لازم است.",
+      "صف را بر اساس زمان انتظار یا دسته مرتب کنید. شواهد نقل‌شده و پاسخ سؤال‌های حذفی را بخوانید و دسته را تأیید یا با ذکر دلیل اصلاح کنید. در «مقایسه» دو تا چهار متقاضی را انتخاب کنید.",
+      "اصلاح شما در پرونده ثبت می‌شود. مقایسه بر معیارهای تأییدشده و نظرهای ثبت‌شدهٔ مصاحبه‌کنندگان تکیه دارد. نبود شواهد یعنی برای قضاوت به اطلاعات بیشتری نیاز دارید."
+    ]
+  },
+  {
+    "id": "import-candidates",
+    "en": [
+      "Import candidates and check duplicates",
+      "Open Imports with candidate import permission and a job to import into. Use records your organization is authorized to process.",
+      "Choose a job and upload a CSV or a ZIP of résumés. For CSV, map full name and at least one phone or email column. Check the preview before starting.",
+      "Recent imports shows progress and row errors. In Candidates, inspect possible duplicates and their matching details before choosing which profile to keep or dismissing the match."
+    ],
+    "fa": [
+      "ورود گروهی و بررسی تکراری‌ها",
+      "بخش «ورود داده» را با مجوز ورود اطلاعات کاندیدها باز کنید. آگهی مقصد باید موجود باشد و سازمان اجازهٔ پردازش این اطلاعات را داشته باشد.",
+      "آگهی را انتخاب کنید و فایل CSV یا فایل ZIP رزومه‌ها را آپلود کنید. در CSV ستون نام کامل و دست‌کم یکی از ستون‌های تلفن یا ایمیل را مشخص کنید. پیش‌نمایش را ببینید و ورود داده را شروع کنید.",
+      "پیشرفت و خطای هر ردیف در فهرست ورودهای اخیر می‌آید. در «کاندیدها» علت شباهت پرونده‌های تکراری را ببینید، سپس پروندهٔ اصلی را تعیین کنید یا تطبیق را رد کنید."
+    ]
+  },
+  {
+    "id": "browser-profiles",
+    "en": [
+      "Capture a profile from a browser",
+      "Use the Resana browser extension on an authorized LinkedIn or X profile. Saving requires a compatible companion service, a paired browser and Kadr import access.",
+      "In Browser companion settings, pair this browser when available. Open Resana on the profile, review the extracted details, then select Kadr, an open job and Add.",
+      "X capture excludes timeline posts. Capturing a profile grants no permission to contact its owner. If pairing is unavailable on your Resana, use an authorized file import instead."
+    ],
+    "fa": [
+      "ثبت پروفایل از مرورگر",
+      "در صفحهٔ مجاز یک پروفایل لینکدین یا ایکس از افزونهٔ رسانا استفاده کنید. ذخیره به سرویس سازگار دستیار مرورگر، مرورگر جفت‌شده و مجوز ورود داده در کادر نیاز دارد.",
+      "اگر دستیار مرورگر فعال است، در تنظیمات آن «جفت کردن این مرورگر» را بزنید. در صفحهٔ پروفایل، رسانا را باز و اطلاعات استخراج‌شده را بررسی کنید. کادر و یک آگهی فعال را انتخاب کنید و «افزودن» را بزنید.",
+      "نوشته‌های صفحهٔ ایکس وارد نمی‌شوند. ثبت پروفایل به شما اجازهٔ تماس با صاحب آن نمی‌دهد. اگر نسخهٔ رسانای شما از جفت‌سازی پشتیبانی نمی‌کند، از فایل مجاز استفاده کنید."
+    ]
+  },
+  {
+    "id": "interview-scorecards",
+    "en": [
+      "Submit an interview scorecard",
+      "Go to Interviews and open an interview assigned to you under the items waiting for feedback.",
+      "Open the scorecard and review the interview kit. Rate each attribute from 1 to 4, citing concrete evidence for a 1 or 4. Choose an overall recommendation and submit.",
+      "Other panelists’ scorecards remain hidden until you submit yours. Check the edit deadline on your scorecard and open the debrief to read the available feedback."
+    ],
+    "fa": [
+      "ثبت ارزیابی مصاحبه",
+      "در «مصاحبه‌ها» از میان موارد منتظر ارزیابی، مصاحبه‌ای را باز کنید که به شما سپرده شده است.",
+      "فرم ارزیابی و کیت مصاحبه را باز کنید. به هر ویژگی از ۱ تا ۴ امتیاز بدهید و برای امتیاز ۱ یا ۴ نمونه‌ای مشخص از مصاحبه بنویسید. نظر کلی خود را انتخاب و ثبت کنید.",
+      "تا وقتی ارزیابی خود را ثبت نکنید، نظر دیگر مصاحبه‌کنندگان پنهان می‌ماند. مهلت ویرایش را در فرم ببینید و برای خواندن نظرهای موجود، جمع‌بندی مصاحبه را باز کنید."
+    ]
+  },
+  {
+    "id": "offer-approval",
+    "en": [
+      "Approve and send an offer",
+      "An offer manager starts from a candidate’s pipeline application. Open the saved proposal in Offers. Only assigned approvers can decide on it.",
+      "Check monthly pay, start date, benefits and the letter. Send the draft for approval. Once approved, review the recipient and choose Send to the candidate.",
+      "Sending contacts the candidate through the configured service. For an answer received outside Kadr, record acceptance or decline with the source of the answer. Withdrawal can also notify the candidate."
+    ],
+    "fa": [
+      "تأیید و ارسال پیشنهاد شغلی",
+      "مسئول پیشنهادهای شغلی از پروندهٔ متقاضی در پایپ‌لاین شروع می‌کند. پیشنهاد ذخیره‌شده را در «پیشنهادهای همکاری» باز کنید. فقط تأییدکنندگان تعیین‌شده می‌توانند دربارهٔ آن تصمیم بگیرند.",
+      "حقوق ماهانه، تاریخ شروع، مزایا و متن پیشنهاد را بررسی کنید. پیش‌نویس را برای تأیید بفرستید. پس از تأیید، گیرنده را بررسی کنید و «ارسال برای کاندید» را بزنید.",
+      "ارسال از طریق سرویس متصل به متقاضی اطلاع می‌دهد. اگر پاسخ را خارج از کادر گرفتید، پذیرش یا رد را همراه با شیوهٔ دریافت پاسخ ثبت کنید. پس گرفتن پیشنهاد هم ممکن است به متقاضی اطلاع داده شود."
+    ]
+  },
+  {
+    "id": "careers-site",
+    "en": [
+      "Build the careers site",
+      "Open Careers site. Recruiters can prepare a draft. An owner or admin publishes it on the configured careers service.",
+      "Choose the editing language and add a headline, introduction and benefits. Arrange the open roles and questions sections. Save the draft and inspect Private preview before publishing.",
+      "Publishing creates a public version. Restore a previous version from the history if needed. A custom domain stays pending until its DNS records are verified."
+    ],
+    "fa": [
+      "ساخت سایت فرصت‌های شغلی",
+      "«سایت فرصت‌های شغلی» را باز کنید. کارشناس جذب می‌تواند پیش‌نویس بسازد. انتشار در سرویس راه‌اندازی‌شده با مالک یا مدیر سازمان است.",
+      "زبان ویرایش را انتخاب کنید و تیتر، معرفی و مزایا را بنویسید. ترتیب بخش‌های فرصت‌های باز و سؤال‌ها را تعیین کنید. پیش‌نویس را ذخیره کنید و پیش از انتشار، پیش‌نمایش خصوصی را ببینید.",
+      "انتشار یک نسخهٔ عمومی می‌سازد. اگر لازم بود نسخهٔ قبلی را از تاریخچه بازیابی کنید. دامنهٔ اختصاصی تا تأیید رکوردهای DNS در انتظار می‌ماند."
+    ]
+  },
+  {
+    "id": "screening-quota",
+    "en": [
+      "Plan a screening batch",
+      "Select Kadr in the organization’s billing page in Core. Count the applications you want to screen. Free includes 100 screenings per calendar month, Team 1,000 and Growth 5,000.",
+      "Compare the batch with both completed and reserved usage. If 99 of 100 are accounted for, only one new screening fits. With more work queued, wait for a release, reduce the batch or review an upgrade.",
+      "Check the remaining allowance after the job finishes. An upgrade keeps this month’s consumption. With 100 used, the Team plan leaves 900 for this month."
+    ],
+    "fa": [
+      "برنامه‌ریزی غربالگری گروهی",
+      "در بخش پرداخت سازمان در هسته، کادر را انتخاب کنید. پرونده‌هایی را که می‌خواهید غربال کنید بشمارید. سهمیهٔ ماهانهٔ طرح رایگان ۱۰۰، تیم ۱۰۰۰ و رشد ۵۰۰۰ غربالگری است.",
+      "کارهای انجام‌شده و رزروشده را با اندازهٔ دسته مقایسه کنید. اگر ۹۹ مورد از ۱۰۰ مورد مصرف یا رزرو شده، فقط یک غربالگری تازه جا می‌شود. برای موارد بیشتر منتظر آزاد شدن سهمیه بمانید، دسته را کوچک کنید یا ارتقا را بررسی کنید.",
+      "پس از اتمام کار، سهمیهٔ باقیمانده را ببینید. ارتقا مصرف همین ماه را حفظ می‌کند. با ۱۰۰ مورد مصرف، طرح تیم برای این ماه ۹۰۰ مورد دیگر دارد."
+    ]
+  }
+]

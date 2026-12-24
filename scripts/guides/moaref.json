@@ -1,0 +1,167 @@
+[
+  {
+    "id": "program-rules",
+    "en": [
+      "Define a referral program",
+      "HR administrators open Programs with an agreed referral policy.",
+      "Create a program with a name and default reward in tomans. Set the ownership period, probation requirements and exclusions. Review the rules for referrers who leave the company.",
+      "Publish the terms and activate the program before inviting employees to participate. Review job-specific rules separately."
+    ],
+    "fa": [
+      "تعریف برنامهٔ معرفی",
+      "مدیر منابع انسانی پس از تعیین سیاست معرفی نیرو به «برنامه‌ها» می‌رود.",
+      "نام برنامه و پاداش پایه را به تومان وارد کنید. مدت اعتبار معرفی، شرط دورهٔ آزمایشی و موارد استثنا را مشخص کنید. وضعیت پاداش پس از خروج معرف را بررسی کنید.",
+      "پیش از دعوت همکاران، شرایط را منتشر و برنامه را فعال کنید. قواعد اختصاصی هر موقعیت را جداگانه مرور کنید."
+    ]
+  },
+  {
+    "id": "program-terms",
+    "en": [
+      "Publish and accept terms",
+      "An authorized administrator opens Programs → Program details → Terms. Referrers use the employee portal.",
+      "Write the terms and a summary of changes. Choose whether members must accept the new version, then publish. Employees review the current text and confirm acceptance.",
+      "The published version establishes which terms members see. If sharing is unavailable, check program status and acceptance of the current version."
+    ],
+    "fa": [
+      "انتشار و پذیرش شرایط",
+      "مدیر مجاز در «برنامه‌ها ← جزئیات برنامه ← شرایط» کار می‌کند. معرف از پرتال همکاران وارد می‌شود.",
+      "متن شرایط و خلاصهٔ تغییرات را بنویسید. نیاز به پذیرش دوباره را مشخص و نسخه را منتشر کنید. همکاران شرایط جاری را می‌خوانند و می‌پذیرند.",
+      "نسخهٔ منتشرشده در دسترس همکاران قرار می‌گیرد. اگر امکان اشتراک نیست، فعال بودن برنامه و پذیرش نسخهٔ فعلی را بررسی کنید."
+    ]
+  },
+  {
+    "id": "referable-jobs",
+    "en": [
+      "Open a role for referrals",
+      "Recruiters use Jobs after choosing the applicable program.",
+      "Create a job with its title, department, city and employment type. Specify remote work, résumé requirements and any reward override. Choose when to open it.",
+      "Open positions appear in the relevant employee program. If a job is missing, review its status, program and member eligibility."
+    ],
+    "fa": [
+      "افزودن موقعیت قابل معرفی",
+      "کارشناس جذب پس از انتخاب برنامهٔ مربوط به «موقعیت‌ها» می‌رود.",
+      "عنوان، واحد سازمانی، شهر و نوع همکاری را وارد کنید. دورکاری، الزام رزومه و پاداش اختصاصی را مشخص کنید. زمان باز شدن موقعیت را تعیین کنید.",
+      "موقعیت‌های باز در برنامهٔ مرتبط به همکاران دیده می‌شوند. اگر موقعیتی پیدا نیست، وضعیت آن، برنامه و عضویت فرد را بررسی کنید."
+    ]
+  },
+  {
+    "id": "share-link",
+    "en": [
+      "Create a personal referral link",
+      "An eligible employee opens a job in the employee portal after accepting its terms.",
+      "Check the role and reward. Create a personal link, select the campaign if one applies and copy the link to share with the candidate.",
+      "The link carries referral attribution. Revoke an obsolete link from the portal. A shared link alone does not establish a hire or reward."
+    ],
+    "fa": [
+      "ساخت لینک معرفی شخصی",
+      "همکار واجد شرایط پس از پذیرش قوانین، یک موقعیت را در پرتال همکاران باز می‌کند.",
+      "شرح شغل و پاداش را بررسی کنید. لینک شخصی بسازید، در صورت وجود کمپین را انتخاب کنید و لینک را برای متقاضی بفرستید.",
+      "منبع معرفی در لینک ثبت می‌شود. لینک قدیمی را در پرتال لغو کنید. فرستادن لینک به‌تنهایی استخدام یا پاداش ایجاد نمی‌کند."
+    ]
+  },
+  {
+    "id": "direct-referral",
+    "en": [
+      "Refer someone directly",
+      "Employees open Refer in the portal when direct referrals are enabled, terms are accepted and daily capacity remains.",
+      "Choose a job. With the person’s permission, enter their name and mobile number and describe the relationship or recommendation. Review the details before submitting.",
+      "The candidate must confirm the invitation. Follow the status under My referrals and check remaining capacity before submitting another person."
+    ],
+    "fa": [
+      "معرفی مستقیم",
+      "وقتی برنامه معرفی مستقیم را مجاز کرده، شرایط پذیرفته شده و سهمیهٔ روزانه باقی مانده است، همکار بخش «معرفی» را باز می‌کند.",
+      "موقعیت را انتخاب کنید. با اجازهٔ فرد، نام و شمارهٔ همراه او را وارد و رابطه یا توصیه‌تان را شرح دهید. پیش از ثبت، اطلاعات را مرور کنید.",
+      "متقاضی باید دعوت را تأیید کند. وضعیت را در «معرفی‌های من» ببینید و پیش از معرفی نفر بعد سهمیه را بررسی کنید."
+    ]
+  },
+  {
+    "id": "referral-pipeline",
+    "en": [
+      "Track hiring progress",
+      "Recruiters use Referrals or the referral board after a submission is received.",
+      "Find the candidate or job, open the referral and assign it to yourself. Add a note and record the actual stage. When recording a hire, check the hire date and probation end.",
+      "The referral history reflects the decision. Check the linked reward and resolve any review flags before proceeding."
+    ],
+    "fa": [
+      "پیگیری پیشرفت استخدام",
+      "کارشناس جذب پس از دریافت معرفی، بخش «معرفی‌ها» یا برد آن را باز می‌کند.",
+      "نام فرد یا شغل را جست‌وجو کنید، پرونده را باز کنید و مسئولیت آن را بپذیرید. یادداشت بگذارید و مرحلهٔ واقعی را ثبت کنید. هنگام ثبت استخدام، تاریخ شروع و پایان دورهٔ آزمایشی را کنترل کنید.",
+      "تصمیم در سوابق معرفی ثبت می‌شود. پاداش مرتبط و موارد نیازمند بررسی را پیش از ادامه بررسی کنید."
+    ]
+  },
+  {
+    "id": "review-queue",
+    "en": [
+      "Resolve competing claims",
+      "Authorized HR reviewers open Review queue for duplicates, relationships and conflicts.",
+      "Open the flagged referral and compare the available evidence. Select the appropriate decision, explain the reason and confirm. Record a panel exclusion when the procedure calls for it.",
+      "The review resolves the selected issue. Other flags and reward holds require separate action. Keep the reason clear for any appeal."
+    ],
+    "fa": [
+      "بررسی تعارض و معرفی تکراری",
+      "بازبین مجاز منابع انسانی برای موارد تکراری، رابطهٔ طرفین یا تعارض منافع وارد «صف بررسی» می‌شود.",
+      "معرفی علامت‌خورده را باز و شواهد را مقایسه کنید. تصمیم و دلیل آن را وارد و تأیید کنید. در صورت نیاز، کنار گذاشتن فرد از هیئت مصاحبه را در پرونده ثبت کنید.",
+      "بررسی به همان مورد رسیدگی می‌کند. سایر هشدارها و توقف پاداش را جداگانه بررسی کنید. دلیل را طوری بنویسید که در اعتراض قابل پیگیری باشد."
+    ]
+  },
+  {
+    "id": "reward-triage",
+    "en": [
+      "Verify reward eligibility",
+      "HR uses the dashboard or Rewards → Due when the probation deadline arrives.",
+      "Open the reward, compare the eligibility date with the employment record and confirm continued employment only after verification. Check whether the program requires both people to remain employed.",
+      "Eligible rewards move to the approval process. Reviewers can place a hold with a reason when evidence is missing. Held rewards stay out of payroll."
+    ],
+    "fa": [
+      "بررسی استحقاق پاداش",
+      "منابع انسانی با رسیدن پایان دورهٔ آزمایشی از پیشخوان یا «پاداش‌ها ← مهلت‌ها» شروع می‌کند.",
+      "پاداش را باز و تاریخ استحقاق را با سابقهٔ اشتغال مقایسه کنید. ادامهٔ همکاری را فقط پس از بررسی تأیید کنید. ببینید برنامه ادامهٔ اشتغال هر دو نفر را لازم می‌داند یا خیر.",
+      "پاداش واجد شرایط وارد فرایند تأیید می‌شود. در صورت کمبود مدرک، بازبین می‌تواند با ثبت دلیل پرداخت را متوقف کند. پاداش متوقف‌شده وارد فهرست حقوق نمی‌شود."
+    ]
+  },
+  {
+    "id": "reward-approval",
+    "en": [
+      "Approve a reward",
+      "Designated approvers open the eligible item in Rewards.",
+      "Compare the amount and eligibility date with the program and referral. Review prior holds or corrections. Approve or reject the reward and supply any requested reason.",
+      "Approval makes the item available for payroll subject to holds. Review the timeline before editing or reversing an earlier decision."
+    ],
+    "fa": [
+      "تأیید پاداش",
+      "تأییدکنندهٔ مجاز در «پاداش‌ها» یک مورد واجد شرایط را باز می‌کند.",
+      "مبلغ و تاریخ استحقاق را با برنامه و معرفی تطبیق دهید. توقف‌ها و اصلاحات قبلی را ببینید. پاداش را تأیید یا رد کنید و دلیل خواسته‌شده را بنویسید.",
+      "پاداش تأییدشده در صورت نداشتن توقف آمادهٔ ورود به حقوق است. پیش از تغییر تصمیم، تاریخچه را بخوانید."
+    ]
+  },
+  {
+    "id": "payroll-batch",
+    "en": [
+      "Export and reconcile payroll",
+      "Payroll staff open Payroll with approved rewards and a mapping prepared in Settings → Payroll.",
+      "Create a batch for the pay period and select the mapping. Review its lines, then export. After actual payroll processing, select the unpaid exceptions before marking the remainder paid.",
+      "Export locks the amounts. Reopening invalidates the previous file and requires a fresh export. Marking paid updates records and can notify referrers."
+    ],
+    "fa": [
+      "خروجی و تطبیق حقوق",
+      "مسئول حقوق با پاداش‌های تأییدشده و الگوی آماده در «تنظیمات ← حقوق» وارد بخش حقوق می‌شود.",
+      "برای دورهٔ پرداخت یک دسته بسازید و الگو را انتخاب کنید. ردیف‌ها را مرور کنید و خروجی بگیرید. پس از پرداخت واقعی، موارد پرداخت‌نشده را مشخص و بقیه را تسویه‌شده ثبت کنید.",
+      "خروجی مبلغ‌ها را قفل می‌کند. باز کردن دوباره فایل قبلی را باطل می‌کند و به خروجی جدید نیاز دارد. ثبت پرداخت سوابق را تغییر می‌دهد و ممکن است به معرفان اطلاع دهد."
+    ]
+  },
+  {
+    "id": "appeals",
+    "en": [
+      "Resolve an appeal",
+      "Employees start from My referrals or My rewards. Authorized HR reviewers open Appeals.",
+      "Describe the disputed attribution, rejection or amount and file the appeal. The reviewer opens the linked record, checks the evidence and records a decision and reason.",
+      "The outcome can be explained to the referrer. Check any affected reward before the next payroll export."
+    ],
+    "fa": [
+      "رسیدگی به اعتراض",
+      "همکار از «معرفی‌های من» یا «پاداش‌های من» شروع می‌کند و بازبین مجاز به «اعتراض‌ها» می‌رود.",
+      "اختلاف دربارهٔ انتساب معرفی، رد پاداش یا مبلغ را شرح و اعتراض را ثبت کنید. بازبین پروندهٔ مرتبط را باز می‌کند و پس از بررسی شواهد، تصمیم و دلیل آن را ثبت می‌کند.",
+      "نتیجه و دلیل برای معرف قابل پیگیری است. پیش از خروجی بعدی حقوق، پاداش تحت تأثیر تصمیم را بررسی کنید."
+    ]
+  }
+]
