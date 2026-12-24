@@ -1,0 +1,228 @@
+{
+  "tik": {
+    "check-packages": [
+      "If requests keep asking for the wrong kind of referee, check the package’s manager requirement and minimum count before reusing it.",
+      "اگر درخواست‌ها نوع معرف را اشتباه نشان می‌دهند، پیش از استفادهٔ دوباره از بسته، شرط مدیر بودن و حداقل تعداد معرف‌ها را بررسی کنید."
+    ],
+    "create-request": [
+      "If a selected check hasn’t started, open that check’s consent status. An answer to another check doesn’t cover it.",
+      "اگر یک استعلام شروع نشده، وضعیت رضایت را برای همان مورد باز کنید. پاسخ به استعلامی دیگر شامل این مورد نمی‌شود."
+    ],
+    "track-request": [
+      "When several roles have the same title, search by recruiting reference and verify the latest timeline before sending a reminder.",
+      "اگر چند موقعیت هم‌نام دارید، با شناسهٔ استخدام جست‌وجو کنید و پیش از ارسال یادآوری، آخرین رویدادهای درخواست را ببینید."
+    ],
+    "read-report": [
+      "If a printed report differs from the workspace, compare the version and whether the printed copy was partial before using it.",
+      "اگر گزارش چاپی با نسخهٔ فضای کاری فرق دارد، پیش از استفاده شمارهٔ نسخه را مقایسه کنید و ببینید آیا گزارش چاپی ناقص بوده است."
+    ],
+    "candidate-notice": [
+      "If a response seems unrelated, check which findings the notice included and read the candidate’s explanation alongside those findings.",
+      "اگر توضیح داوطلب نامرتبط به‌نظر می‌رسد، موارد انتخاب‌شده در ابلاغ را ببینید و پاسخ را کنار همان موارد بخوانید."
+    ],
+    "dispute-finding": [
+      "For a mismatch in employment dates, identify the employer and exact period on the disputed check. Attach evidence for that period only.",
+      "اگر تاریخ‌های اشتغال هم‌خوان نیست، کارفرما و بازهٔ دقیق را در همان استعلام مورد اعتراض مشخص کنید. فقط مدرک مربوط به آن بازه را پیوست کنید."
+    ],
+    "manage-consent": [
+      "If a request is still accessible after you chose Revoke, check whether you completed the code confirmation for that request.",
+      "اگر بعد از انتخاب لغو رضایت هنوز دسترسی برقرار است، بررسی کنید آیا مرحلهٔ تأیید با کد را برای همان درخواست کامل کرده‌اید."
+    ],
+    "wallet-privacy": [
+      "If someone needs a specific field, showing the profile tick won’t reveal it. Share only the requested field from your wallet.",
+      "اگر کسی به جزئیات مشخصی نیاز دارد، نشان تأیید نمایه آن‌ها را نمایش نمی‌دهد. فقط همان مورد درخواستی را از کیف خود به اشتراک بگذارید."
+    ],
+    "selective-sharing": [
+      "If the chosen organization is wrong, cancel the share and create one for the correct recipient. Reusing the QR code keeps the same audience.",
+      "اگر سازمان اشتباهی را انتخاب کرده‌اید، اشتراک را لغو کنید و برای گیرندهٔ درست از نو بسازید. کد QR قبلی همچنان برای همان مخاطب است."
+    ],
+    "verify-credential": [
+      "If a field is missing from an otherwise valid result, ask the holder to include that field in a new presentation.",
+      "اگر نتیجه معتبر است ولی جزئیاتی را نمی‌بینید، از دارنده بخواهید همان مورد را در ارائهٔ تازه بگنجاند."
+    ],
+    "credential-file": [
+      "If a file opens but no receipt appears, review the loaded text and select Check. Wait for the result before downloading the receipt.",
+      "اگر فایل باز شد ولی رسیدی نمی‌بینید، متن بارگذاری‌شده را مرور کنید و «بررسی» را بزنید. پس از نمایش نتیجه، رسید را بگیرید."
+    ]
+  },
+  "sohbat": {
+    "star-rehearsal": [
+      "If two minutes pass before you reach the result, shorten the background to one sentence and rehearse the same example again.",
+      "اگر دو دقیقه تمام می‌شود و هنوز به نتیجه نرسیده‌اید، شرح موقعیت را به یک جمله کوتاه کنید و همان نمونه را دوباره تمرین کنید."
+    ],
+    "practice-interview": [
+      "If voice mode isn’t available, switch to text and keep the same role and language for this practice.",
+      "اگر حالت صوتی در دسترس نیست، حالت متنی را انتخاب کنید و برای این تمرین همان شغل و زبان را نگه دارید."
+    ],
+    "feedback-retry": [
+      "If feedback calls your answer vague, reread the quoted words. In your retry, name one action you took and what changed.",
+      "اگر بازخورد، پاسخ را مبهم دانست، نقل‌قول را دوباره بخوانید. در تمرین بعدی یک اقدام خودتان و نتیجهٔ آن را توضیح دهید."
+    ],
+    "practice-plan": [
+      "If reminders stop after a few days, check the plan for a pause and choose a time outside quiet hours.",
+      "اگر یادآورها پس از چند روز قطع شد، وضعیت توقف در برنامه را بررسی کنید و زمانی بیرون از ساعت‌های سکوت برگزینید."
+    ],
+    "structured-kit": [
+      "If a published question hasn’t changed, check the version attached to the interview round. A revised kit applies to a new round.",
+      "اگر سؤال منتشرشده تغییر نکرده، نسخهٔ بستهٔ متصل به دور مصاحبه را ببینید. بستهٔ اصلاح‌شده برای دور تازه کاربرد دارد."
+    ],
+    "interview-round": [
+      "If candidates can’t find the human alternative, check the contact number or email in the round settings before inviting more people.",
+      "اگر داوطلبان راه ارتباط با مصاحبه‌گر انسانی را پیدا نمی‌کنند، پیش از دعوت بعدی شماره یا ایمیل ثبت‌شده برای آن دور را بررسی کنید."
+    ],
+    "interview-invitations": [
+      "If a large CSV won’t load, split it into files of at most 500 rows and include the required headers in each file.",
+      "اگر فایل بزرگ CSV بارگذاری نشد، آن را به فایل‌هایی با حداکثر ۵۰۰ ردیف تقسیم کنید و عنوان ستون‌های لازم را در هر فایل بگذارید."
+    ],
+    "human-alternative": [
+      "If an invitation deadline looks paused, check the alternative-path queue and record the response on the matching request.",
+      "اگر مهلت دعوت متوقف به‌نظر می‌رسد، صف درخواست‌های مسیر انسانی را بررسی کنید و پاسخ را در همان درخواست ثبت کنید."
+    ],
+    "live-consent": [
+      "If transcription is unavailable because one participant hasn’t agreed, keep taking manual notes. Check consent again if participants change.",
+      "اگر به‌دلیل نبود رضایت یکی از حاضران تبدیل گفتار به متن فعال نیست، دستی یادداشت بردارید. با تغییر افراد حاضر، رضایت را دوباره بررسی کنید."
+    ],
+    "report-review": [
+      "If a score still relies on a mistranscribed word, record the correction and reason, then revisit each competency that quotes it.",
+      "اگر امتیاز هنوز به واژه‌ای وابسته است که اشتباه ثبت شده، اصلاح و دلیلش را بنویسید و هر شایستگی مرتبط با آن نقل‌قول را بازبینی کنید."
+    ],
+    "fairness-review": [
+      "If the report stays empty despite many invitations, count completed decisions in the selected round. Invitations alone don’t satisfy the minimum.",
+      "اگر با وجود دعوت‌های زیاد گزارش خالی است، تعداد تصمیم‌های ثبت‌شده در دور انتخابی را ببینید. تعداد دعوت‌ها به‌تنهایی برای رسیدن به حداقل کافی نیست."
+    ]
+  },
+  "shafaf": {
+    "salary-distribution": [
+      "If a city’s range seems unusually broad, read the location label and sample size. The chart may be showing a wider area.",
+      "اگر بازهٔ حقوق یک شهر غیرعادی گسترده است، برچسب مکان و تعداد نمونه را ببینید. شاید نمودار داده‌های منطقهٔ بزرگ‌تری را نشان می‌دهد."
+    ],
+    "salary-comparison": [
+      "If two cities look unexpectedly different, check that both rows use the same job and experience band before comparing medians.",
+      "اگر تفاوت دو شهر غیرمنتظره است، پیش از مقایسهٔ میانه‌ها مطمئن شوید عنوان شغل و بازهٔ تجربه در هر دو ردیف یکسان است."
+    ],
+    "offer-comparison": [
+      "If one total looks too high, check the bonus period. Enter the guaranteed bonus once per year and commuting costs per month.",
+      "اگر مجموع یک پیشنهاد بیش‌ازحد بالاست، دورهٔ پاداش را بررسی کنید. پاداش تضمین‌شده را سالانه و هزینهٔ رفت‌وآمد را ماهانه وارد کنید."
+    ],
+    "pay-calculator": [
+      "If the result seems reversed, check the calculation direction. Start with gross to net when the figure you have is before deductions.",
+      "اگر نتیجه برعکس انتظار است، جهت محاسبه را بررسی کنید. وقتی مبلغ پیش از کسورات را دارید، محاسبه از ناخالص به خالص را انتخاب کنید."
+    ],
+    "real-value": [
+      "If a past comparison looks backwards, check which month is the starting point and which month is the target.",
+      "اگر نتیجهٔ مقایسهٔ گذشته برعکس به‌نظر می‌رسد، ببینید کدام ماه را برای شروع و کدام را برای پایان انتخاب کرده‌اید."
+    ],
+    "remote-pay": [
+      "If two conversions give different totals, compare the dates and choose the same rate source for both amounts.",
+      "اگر حاصل دو تبدیل متفاوت است، تاریخ‌ها را مقایسه کنید و برای هر دو مبلغ منبع نرخ یکسانی برگزینید."
+    ],
+    "share-pay": [
+      "If a unit warning appears, compare the selected currency unit with your pay slip and check the period before confirming.",
+      "اگر هشدار واحد پول را می‌بینید، واحد انتخابی را با فیش حقوقی تطبیق دهید و پیش از تأیید دورهٔ پرداخت را بررسی کنید."
+    ],
+    "anonymous-review": [
+      "If a privacy warning remains after removing a name, look for a unique team, date or incident that could identify someone. Edit the preview manually.",
+      "اگر پس از حذف نام هنوز هشدار حریم خصوصی می‌بینید، مشخصات تیم، تاریخ یا رویدادی را که ممکن است کسی را معرفی کند پیدا کنید و پیش‌نمایش را دستی اصلاح کنید."
+    ],
+    "company-claim": [
+      "If you verified your work email but can’t manage the page, check the organization you selected and whether the claim still needs review.",
+      "اگر ایمیل کاری تأیید شده ولی امکان مدیریت صفحه ندارید، سازمان انتخابی و وضعیت بررسی درخواست را ببینید."
+    ],
+    "company-reply": [
+      "If your reply hasn’t appeared publicly, check its moderation status before submitting another response.",
+      "اگر پاسخ هنوز در صفحهٔ عمومی دیده نمی‌شود، پیش از ثبت دوباره وضعیت بررسی آن را ببینید."
+    ],
+    "benchmark-coverage": [
+      "If a location has limited coverage, compare the wider-area preview before ordering. Check which roles still have no results.",
+      "اگر پوشش یک مکان کم است، پیش از سفارش پیش‌نمایش منطقهٔ بزرگ‌تر را مقایسه کنید و ببینید کدام شغل‌ها هنوز نتیجه ندارند."
+    ]
+  },
+  "tavan": {
+    "compare-plans": [
+      "If a skill is missing from the suggested plan, check whether your time or test limit leaves room for it. Adjust one limit and compare again.",
+      "اگر مهارتی در برنامهٔ پیشنهادی نیست، ببینید زمان یا تعداد آزمون‌های مجاز برای آن کافی است یا نه. یکی از محدودیت‌ها را تغییر دهید و دوباره مقایسه کنید."
+    ],
+    "job-brief": [
+      "If suggestions include unrelated tests, remove company background and keep the role’s day-to-day tasks and required skills.",
+      "اگر آزمون‌های نامرتبط پیشنهاد می‌شود، معرفی شرکت را حذف کنید و کارهای روزانه و مهارت‌های ضروری شغل را نگه دارید."
+    ],
+    "publish-assessment": [
+      "If reminders arrive earlier than expected, check the units in Settings. The deadline uses days and reminder intervals use hours.",
+      "اگر یادآوری‌ها زودتر از انتظار می‌رسند، واحدها را در تنظیمات ببینید. مهلت به روز و فاصلهٔ یادآورها به ساعت است."
+    ],
+    "invite-candidates": [
+      "If the same person appears twice in your list, check for an existing active invitation before retrying the whole upload.",
+      "اگر نام یک نفر دو بار در فهرست است، پیش از بارگذاری دوبارهٔ کل فهرست ببینید دعوت فعال دارد یا نه."
+    ],
+    "compare-results": [
+      "If a candidate can’t be selected, verify that their attempt is complete. Select between two and five completed attempts.",
+      "اگر نمی‌توانید داوطلبی را انتخاب کنید، وضعیت پایان آزمون او را ببینید. برای مقایسه دو تا پنج آزمون پایان‌یافته انتخاب کنید."
+    ],
+    "review-queue": [
+      "If another reviewer can’t pick up an essay you claimed, release the task so it returns to the available queue.",
+      "اگر بازبین دیگر نمی‌تواند پاسخی را که شما برعهده گرفته‌اید انتخاب کند، کار را آزاد کنید تا به صف بازگردد."
+    ],
+    "practice-progress": [
+      "If a high practice score hasn’t changed your badge, check whether you took the badge exam or a practice attempt.",
+      "اگر نمرهٔ بالای تمرین نشان شما را تغییر نداده، ببینید آزمون نشان داده‌اید یا تمرین کرده‌اید."
+    ],
+    "resume-attempt": [
+      "If your first device is locked after switching, continue on the newer device and check which answers were saved.",
+      "اگر پس از تعویض دستگاه دسترسی دستگاه اول بسته شد، روی دستگاه تازه ادامه دهید و پاسخ‌های ذخیره‌شده را بررسی کنید."
+    ],
+    "badge-privacy": [
+      "If a private badge won’t open for the intended recipient, consider Link only. Anyone with that link could see the verification page.",
+      "اگر گیرنده نمی‌تواند نشان خصوصی را ببیند، گزینهٔ «فقط با پیوند» را بررسی کنید. هر دارندهٔ پیوند می‌تواند صفحهٔ تأیید را ببیند."
+    ],
+    "workspace-roles": [
+      "If an author can’t open the review queue, check their Tavan role in the correct workspace. Author and Reviewer are separate assignments.",
+      "اگر طراح سؤال به صف بررسی دسترسی ندارد، نقش توان او را در فضای کاری درست ببینید. نقش طراح و بازبین جداگانه تعیین می‌شوند."
+    ],
+    "badge-study-plan": [
+      "If your daily plan is too long, look for a single test that exceeds your time budget. Remove that test or allow a longer session.",
+      "اگر برنامهٔ روزانه طولانی است، ببینید آیا یک آزمون به‌تنهایی از زمانتان بیشتر است. آن را حذف کنید یا وقت بیشتری در نظر بگیرید."
+    ]
+  },
+  "vaght": {
+    "host-profile": [
+      "If guests see the wrong name, open your booking address as a guest and check the display name in profile settings.",
+      "اگر مهمان‌ها نام دیگری می‌بینند، نشانی رزرو را مثل مهمان باز کنید و نام نمایشی را در تنظیمات نمایه بررسی کنید."
+    ],
+    "availability": [
+      "If a weekday is open but one date is missing, check the exception for that date, then compare it with your calendar and notice period.",
+      "اگر روزی از هفته باز است ولی تاریخ خاصی را نمی‌بینید، استثنای همان تاریخ را بررسی کنید و بعد تقویم و حداقل فاصله تا رزرو را ببینید."
+    ],
+    "event-types": [
+      "If a short meeting fits but a longer one doesn’t, check whether the duration and both buffers fit inside a single working interval.",
+      "اگر جلسهٔ کوتاه جا می‌شود ولی جلسهٔ بلندتر نه، ببینید مدت جلسه و فاصله‌های قبل و بعد در یک بازهٔ کاری جا می‌شوند یا نه."
+    ],
+    "calendar-conflicts": [
+      "If a busy time remains bookable, check whether the event is on your primary Google calendar and whether conflict checking is connected.",
+      "اگر هنوز می‌توان زمان پُر را رزرو کرد، ببینید رویداد در تقویم اصلی گوگل است و اتصال بررسی تداخل برقرار است یا نه."
+    ],
+    "google-meet": [
+      "If conflicts are detected but a Meet link is missing, check event-writing access and the destination calendar. Free/busy access alone can’t create the event.",
+      "اگر تداخل‌ها مشخص می‌شوند ولی پیوند میت نیست، دسترسی ثبت رویداد و تقویم مقصد را بررسی کنید. مشاهدهٔ وقت‌های آزاد به‌تنهایی برای ثبت رویداد کافی نیست."
+    ],
+    "managed-zoom": [
+      "If Automatic Zoom isn’t ready for one host, ask the administrator to check that host’s account mapping in Resana before offering the booking.",
+      "اگر زوم خودکار برای یک میزبان آماده نیست، پیش از ارائهٔ وقت رزرو از مدیر بخواهید اتصال حساب همان میزبان را در رسانا بررسی کند."
+    ],
+    "jitsi-meet": [
+      "If you entered an empty room after a time change, reopen the updated booking and use its current join button.",
+      "اگر بعد از تغییر ساعت وارد اتاق خالی شدید، رزرو به‌روزشده را باز کنید و از دکمهٔ ورود همان صفحه استفاده کنید."
+    ],
+    "existing-video-links": [
+      "If every booking gets the same room, check whether the event type uses a fixed link. Use separate event types with distinct links for separate rooms.",
+      "اگر همهٔ رزروها یک اتاق دارند، ببینید نوع جلسه از پیوند ثابت استفاده می‌کند یا نه. برای اتاق‌های جدا، نوع جلسه و پیوند جداگانه بسازید."
+    ],
+    "private-links": [
+      "If an invitee can’t reuse a link, check its expiry and whether it has been consumed. Create a replacement for that person only.",
+      "اگر مهمان نمی‌تواند دوباره از پیوند استفاده کند، زمان انقضا و وضعیت مصرف پیوند را ببینید. فقط برای همان شخص پیوند تازه بسازید."
+    ],
+    "guest-changes": [
+      "If the public page asks you to book again, use the management link in your original confirmation to change the existing booking.",
+      "اگر صفحهٔ عمومی از شما رزرو دوباره می‌خواهد، پیوند مدیریت در تأییدیهٔ اولیه را باز کنید تا همان رزرو را تغییر دهید."
+    ]
+  }
+}
