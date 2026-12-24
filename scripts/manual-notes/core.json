@@ -1,0 +1,128 @@
+{
+  "core": {
+    "waiting": [
+      "Two applicants can have the same name. Check the organization and record link before approving. Ask for a new proposal if the target changed.",
+      "اگر دو متقاضی هم‌نام‌اند، سازمان و پیوند پرونده را پیش از تأیید بررسی کنید. اگر پرونده عوض شده، پیشنهاد تازه بخواهید."
+    ],
+    "publish": [
+      "Read the published pay range as an applicant. If the upper figure is ten times the budget, compare the currency unit on the form with the original brief.",
+      "بازهٔ حقوق را از دید متقاضی بخوانید. اگر سقف ده برابر بودجه است، واحد پول فرم را با واحد درج‌شده در درخواست مقایسه کنید."
+    ],
+    "screening": [
+      "Try answering each required question as a person changing careers. Replace requests for personal history with a concrete example of the skill the role needs.",
+      "خود را جای کسی بگذارید که مسیر شغلی‌اش را تغییر داده است. به‌جای پرسش اجباری دربارهٔ زندگی شخصی، نمونه‌ای از مهارت لازم برای نقش بخواهید."
+    ],
+    "pipeline": [
+      "A copied flow may include a test that only the previous team uses. Remove it before collecting confirmations so nobody has to confirm the remaining checks twice.",
+      "ممکن است آزمون ویژهٔ تیم قبلی هم کپی شود. پیش از جمع‌آوری تأییدها آن را حذف کنید تا کسی مجبور نشود بررسی‌ها را دوباره تأیید کند."
+    ],
+    "plan-assistant": [
+      "When a draft already includes an interview, adding a second suggestion can duplicate it. Compare the two steps and keep the one with the right reviewer before saving.",
+      "اگر مصاحبه در پیش‌نویس هست، افزودن پیشنهاد تازه ممکن است آن را تکرار کند. پیش از ذخیره، مرحله‌ای را نگه دارید که ارزیاب درستی دارد."
+    ],
+    "checklist": [
+      "An applicant can finish a test before the score is ready. Keep the check open until you can inspect the result in Tavan.",
+      "ممکن است متقاضی آزمون را تمام کرده باشد و نمره هنوز آماده نباشد. تا وقتی نتیجه را در توان ندیده‌اید، بررسی را باز بگذارید."
+    ],
+    "invitations": [
+      "Check the guest view before sharing. If the link opens an interviewer’s dashboard, return to the source product and copy the invitation made for the guest.",
+      "پیش از ارسال، نمای مهمان را ببینید. اگر پنل مصاحبه‌گر باز می‌شود، از محصول مبدأ پیوند مخصوص مهمان را بردارید."
+    ],
+    "followups": [
+      "A request for help with a broken link needs a working replacement. Open the guest link and check its expiry before marking the reply reviewed.",
+      "برای درخواست کمک دربارهٔ پیوند خراب، پیوند معتبر جایگزین کنید. پیش از ثبت بررسی، نشانی مهمان و تاریخ انقضا را بررسی کنید."
+    ],
+    "handoff": [
+      "If a hire is missing in Pazira, check which organization received the consent. Look for an existing intake before creating a manual entry.",
+      "اگر نام فرد را در پذیرا نمی‌بینید، سازمانی را که رضایت برایش ثبت شده بررسی کنید. پیش از ثبت دستی، ورودی‌های قبلی را ببینید."
+    ],
+    "broadcast": [
+      "A private conversation with the bot cannot prove it can post to the channel. Check that the bot has posting permission in the exact channel you selected.",
+      "گفت‌وگوی خصوصی با ربات مجوز انتشار را نشان نمی‌دهد. دسترسی انتشار ربات را در همان کانال انتخاب‌شده بررسی کنید."
+    ],
+    "bot": [
+      "If the connection test succeeds but buttons stay silent, check which account owns the bot and whether another installation still receives its updates.",
+      "اگر آزمون اتصال موفق است ولی دکمه‌ها جواب نمی‌دهند، مالک ربات و برنامهٔ دیگری را که ممکن است هنوز پیام‌ها را دریافت کند بررسی کنید."
+    ],
+    "notice": [
+      "If a link opens an empty list, compare the signed-in address with the one that received the notice. Switch accounts before requesting a replacement invitation.",
+      "اگر پیوند فهرست خالی باز کرد، نشانی حساب فعلی را با گیرندهٔ اعلان مقایسه کنید. پیش از درخواست دعوت تازه، حساب را عوض کنید."
+    ],
+    "calendar": [
+      "A calendar event marked free may still appear as a bookable hour. Mark a test event busy and compare the same time zone on both pages.",
+      "رویدادی که وضعیت «آزاد» دارد ممکن است همچنان قابل رزرو باشد. وضعیت رویداد آزمایشی را «مشغول» کنید و ساعت‌ها را در یک منطقهٔ زمانی بسنجید."
+    ],
+    "meetings": [
+      "Open the guest invitation without the host account. If it requires the host to sign in, confirm you copied the guest link before sending it.",
+      "دعوت را بدون حساب میزبان باز کنید. اگر ورود میزبان را می‌خواهد، پیش از ارسال مطمئن شوید پیوند ورود مهمان را برداشته‌اید."
+    ],
+    "copilot": [
+      "If a task stops halfway, inspect its last completed action. Check for an existing booking or draft before starting again.",
+      "اگر کار نیمه‌کاره ماند، آخرین اقدام کامل‌شده را بخوانید. پیش از شروع دوباره، رزرو یا پیش‌نویس ثبت‌شده را پیدا کنید."
+    ],
+    "checks": [
+      "A repeated check may show an earlier result. Read the time window and check the linked record before treating a number as current.",
+      "تکرار یک بررسی ممکن است نتیجهٔ قبلی را نشان دهد. پیش از اتکا به عدد، بازهٔ زمانی و پروندهٔ پیوندشده را ببینید."
+    ],
+    "destinations": [
+      "Send the first test to a private team channel. Check its membership before allowing applicant-related notifications.",
+      "نخستین پیام آزمایشی را به کانال خصوصی تیم بفرستید. پیش از فعال کردن خبرهای متقاضیان، اعضای کانال را بررسی کنید."
+    ],
+    "vacancy-search": [
+      "A salary filter can hide a suitable role with undisclosed pay. Clear both the minimum and the pay sort to see those roles again.",
+      "فیلتر حقوق ممکن است شغلی مناسب با حقوق نامشخص را پنهان کند. حداقل حقوق و مرتب‌سازی بر اساس آن را بردارید تا این آگهی‌ها برگردند."
+    ],
+    "applicant-views": [
+      "After restoring a view, type the name again. If the list stays empty, remove the document condition before widening the stages.",
+      "پس از بازیابی نما، نام را دوباره بنویسید. اگر فهرست هنوز خالی است، پیش از افزودن مرحله‌ها شرط مدارک را بردارید."
+    ],
+    "queue-filter": [
+      "A colleague may have claimed the reply. Clear the person filter and check who is following up before contacting the applicant again.",
+      "ممکن است همکارتان پیگیری را پذیرفته باشد. پیش از تماس دوباره با متقاضی، فیلتر فرد را بردارید و مسئول پیگیری را ببینید."
+    ],
+    "execution-history": [
+      "If a conversation disappears after switching organizations, return to the original workspace and search a distinctive phrase from the title.",
+      "اگر پس از تغییر سازمان گفت‌وگو ناپدید شد، به فضای قبلی برگردید و عبارت مشخصی از عنوان را جست‌وجو کنید."
+    ],
+    "automations": [
+      "Review a day with several events for the same opening. If the preview would send more messages than intended, narrow the event conditions and preview again.",
+      "روزی را ببینید که برای یک موقعیت چند رویداد دارد. اگر تعداد پیام‌های پیش‌نمایش زیاد است، شرط‌ها را دقیق‌تر و آزمون را تکرار کنید."
+    ],
+    "own-agents": [
+      "Test the same read with a teammate who has fewer permissions. A scheduled result can differ because the scheduled run uses its owner’s access.",
+      "همان درخواست خواندن را با همکاری که دسترسی کمتری دارد امتحان کنید. اجرای زمان‌بندی‌شده از دسترسی مالک استفاده می‌کند و ممکن است نتیجه متفاوت باشد."
+    ],
+    "ai-guide": [
+      "Use a short, fictional vacancy to compare drafts after changing tone. Remove any wording that implies a benefit the company has yet to confirm.",
+      "پس از تغییر لحن، دو پیش‌نویس را با یک آگهی کوتاه فرضی مقایسه کنید. وعدهٔ مزایایی را که هنوز تأیید نشده حذف کنید."
+    ],
+    "home-brief": [
+      "A smaller total after a role change can reflect different access. Compare the visible records in the same organization and date range before escalating.",
+      "کاهش تعداد پس از تغییر نقش ممکن است به دسترسی مربوط باشد. پرونده‌های قابل مشاهده را در همان سازمان و بازهٔ زمانی مقایسه کنید."
+    ],
+    "keys-webhooks": [
+      "Use the organization that issued the key in every request. When handling retries, record the delivery identifier before applying an update a second time.",
+      "همان سازمان صادرکنندهٔ کلید را در درخواست بفرستید. هنگام تلاش مجدد، پیش از اعمال دوبارهٔ تغییر شناسهٔ تحویل را بررسی کنید."
+    ],
+    "ai-limits": [
+      "When an AI draft stops, check organization-wide usage for the current month. A busy second product may have consumed the remaining budget.",
+      "وقتی نوشتن پیش‌نویس متوقف می‌شود، مصرف کل سازمان را در ماه جاری ببینید. ممکن است محصول دیگری باقی‌ماندهٔ بودجه را مصرف کرده باشد."
+    ],
+    "member-change": [
+      "When a colleague leaves and rejoins with the same title, a previous approval belongs to the old membership. Start over from the new record.",
+      "اگر همکاری با همان سمت دوباره به سازمان برگشته است، تأیید پیشین برای عضویت قبلی بوده است. درخواست را از پروندهٔ تازه شروع کنید."
+    ],
+    "workspace-search": [
+      "If a round appears and its kit is missing, confirm that the recruiter can open the kit in the same organization. Access to the round alone is insufficient.",
+      "اگر دور مصاحبه را می‌بینید و بسته را پیدا نمی‌کنید، ببینید کارشناس می‌تواند آن بسته را در همان سازمان باز کند یا نه. دسترسی به دور مصاحبه کافی نیست."
+    ],
+    "network-profile": [
+      "Changing your notification address and changing what employers see involve different permissions. Grant only the one the task needs.",
+      "تغییر نشانی اعلان و تغییر آنچه کارفرما می‌بیند دو مجوز جدا دارد. تنها مجوز لازم برای همین کار را بدهید."
+    ],
+    "hire-usage": [
+      "An Agency quote for three recruiters uses three times the per-seat price. Check the number of seats and payment period together before accepting.",
+      "قیمت طرح آژانس برای سه کارشناس سه برابر قیمت هر صندلی است. تعداد صندلی و دوره را هم‌زمان بررسی کنید."
+    ]
+  }
+}

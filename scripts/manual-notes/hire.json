@@ -1,0 +1,334 @@
+{
+  "kadr": {
+    "copilot-review": [
+      "A role with a recent title change can be hard to find. Open the job and use its current public title. Compare the same dates in both views.",
+      "اگر عنوان موقعیت تغییر کرده، عنوان فعلی را از صفحهٔ عمومی بردارید. هنگام مقایسه، بازهٔ زمانی دو نما را یکسان بگذارید."
+    ],
+    "job-drafts": [
+      "A manager’s note can contain a private budget ceiling. Remove internal comments before asking the assistant to write the public version.",
+      "ممکن است یادداشت مدیر سقف محرمانهٔ بودجه را داشته باشد. پیش از درخواست متن عمومی، نظرهای داخلی را حذف کنید."
+    ],
+    "application-form": [
+      "Count screening questions along with the visible form questions. At the limit, combine overlapping questions and check that each choice still has a clear meaning.",
+      "پرسش‌های غربالگری را هم بشمارید. اگر به سقف رسیده‌اید، پرسش‌های هم‌پوشان را یکی کنید و معنای هر گزینه را دوباره بسنجید."
+    ],
+    "publish-jobs": [
+      "A job may be live on the careers site while another board is waiting. Read that channel’s status and complete its connection before retrying publication.",
+      "ممکن است آگهی روی سایت شرکت منتشر شده باشد و در کانال دیگری هنوز در انتظار بماند. پیش از انتشار دوباره، وضعیت و اتصال همان کانال را بررسی کنید."
+    ],
+    "applicant-inbox": [
+      "A copied count covers the current page. For a whole-role handoff, give the next recruiter the job and filter as well so they can review later pages.",
+      "عدد کپی‌شده مربوط به صفحهٔ فعلی است. موقعیت و فیلتر را هم به همکار بعدی بدهید تا صفحه‌های دیگر را بررسی کند."
+    ],
+    "application-pipeline": [
+      "If two people are moving the same card, refresh the column before trying again. Open the application to verify its last recorded stage.",
+      "وقتی دو همکار روی یک کارت کار می‌کنند، پیش از تلاش دوباره ستون را تازه کنید و آخرین مرحله را در پرونده ببینید."
+    ],
+    "screening-review": [
+      "If the quotation describes a team achievement, ask what the applicant personally contributed. Keep the evidence gap visible until you have an answer.",
+      "اگر شاهد به دستاورد گروهی اشاره دارد، دربارهٔ سهم خود متقاضی بپرسید. تا دریافت پاسخ، کمبود شواهد را روشن نگه دارید."
+    ],
+    "import-candidates": [
+      "A spreadsheet can drop the initial zero of a phone number. Export the column as text and inspect two or three preview rows before importing the whole file.",
+      "ممکن است صفحه‌گسترده صفر اول شماره را حذف کند. ستون را متنی خروجی بگیرید و پیش از ورود کل فایل، چند ردیف را بررسی کنید."
+    ],
+    "browser-profiles": [
+      "A tab left open on another profile can send the wrong person to a job. Compare the name and source address in the preview before selecting Add.",
+      "برگهٔ بازمانده از نمایه‌ای دیگر ممکن است فرد اشتباهی را وارد کند. نام و نشانی مبدأ را در پیش‌نمایش با هم تطبیق دهید."
+    ],
+    "interview-scorecards": [
+      "For an extreme rating, quote the action you observed and its outcome. A label such as “strong” gives the next reviewer little to evaluate.",
+      "برای امتیاز مرزی، رفتار مشاهده‌شده و نتیجه‌اش را بنویسید. عبارت «قوی بود» برای بررسی همکار بعدی کافی نیست."
+    ],
+    "offer-approval": [
+      "When pay changes after review, compare the letter and approved figures again. Stop before sending if they describe different offers.",
+      "اگر مبلغ بعد از بررسی تغییر کرده، متن نامه را دوباره با ارقام تأییدشده تطبیق دهید. تا رفع اختلاف ارسال را متوقف کنید."
+    ],
+    "careers-site": [
+      "Before making a draft public, open the preview in each language you maintain. Check that the role titles and benefits refer to the correct location.",
+      "پیش از انتشار، پیش‌نمایش را در هر زبان فعال باز کنید. مطمئن شوید عنوان نقش و مزایا برای همان محل کار است."
+    ],
+    "screening-quota": [
+      "A second browser tab may already hold the last slot. Check the original screening request before retrying the batch.",
+      "ممکن است آخرین سهمیه در برگهٔ دیگری رزرو شده باشد. پیش از تلاش دوباره، درخواست غربالگری اول را ببینید."
+    ]
+  },
+  "niroo": {
+    "project-review": [
+      "Two branches may use the same role name. Confirm the branch in the project before opening Copilot and compare the returned summary with that project.",
+      "ممکن است دو شعبه عنوان شغلی یکسان داشته باشند. پیش از باز کردن دستیار، شعبه را تأیید و خلاصه را با همان پروژه مقایسه کنید."
+    ],
+    "new-hire": [
+      "If you need two people on different shifts, give each shift its own hours. Recheck the total headcount in the summary before reviewing the ad.",
+      "اگر دو نفر برای نوبت‌های متفاوت می‌خواهید، ساعت هر نوبت را جدا بنویسید. پیش از مرور آگهی، تعداد کل را در خلاصه بررسی کنید."
+    ],
+    "work-plan": [
+      "An item marked reviewed can return after a reload. Open the linked decision and check its state before assuming a teammate needs to act again.",
+      "ممکن است مورد بررسی‌شده پس از بارگذاری دوباره ظاهر شود. وضعیت تصمیم را در صفحهٔ مربوط ببینید تا کاری تکرار نشود."
+    ],
+    "vacancy-budget": [
+      "For two remaining seats, enter the pay for one person. Multiplying it yourself would double the estimate a second time.",
+      "برای دو جای خالی، حقوق یک نفر را بنویسید. اگر خودتان مبلغ را دو برابر کنید، برآورد دوباره آن را در دو ضرب می‌کند."
+    ],
+    "staffing": [
+      "If a confirmed hire is missing on Monday, compare their start date with the selected date. Clear the shift filter to check whether they belong to a different shift.",
+      "اگر فرد استخدام‌شده در فهرست دوشنبه نیست، تاریخ شروع را با روز انتخابی بسنجید. فیلتر نوبت را بردارید و نوبت او را ببینید."
+    ],
+    "budget-approvals": [
+      "An estimate for unfilled seats can differ from a budget covering the whole project. Compare headcounts and monthly units before requesting a correction.",
+      "برآورد جای خالی می‌تواند با بودجهٔ کل پروژه فرق داشته باشد. پیش از درخواست اصلاح، تعداد افراد و واحد مبلغ ماهانه را مقایسه کنید."
+    ],
+    "ad-versions": [
+      "After shortening an ad for a channel, compare its hours, location and pay with the approved brief. Restore any essential condition that disappeared.",
+      "پس از کوتاه کردن آگهی برای یک کانال، ساعت، محل و حقوق را با درخواست اولیه بسنجید و هر شرط ضروری حذف‌شده را برگردانید."
+    ],
+    "channel-setup": [
+      "A channel’s display name may differ from its public handle. Copy the handle from the channel you administer and confirm the matching bot has permission to post.",
+      "نام نمایشی کانال ممکن است با شناسه‌اش فرق کند. شناسه را از همان کانال بردارید و مجوز انتشار ربات مربوط را بررسی کنید."
+    ],
+    "approval-controls": [
+      "If invitations have stopped, check the action mode, daily cap and quiet hours before resubmitting. An existing request may still need a person’s decision.",
+      "اگر دعوت‌ها متوقف شده‌اند، حالت اجرا، سقف روزانه و ساعت سکوت را ببینید. شاید درخواست قبلی هنوز منتظر تصمیم باشد."
+    ],
+    "shortlist": [
+      "Compare evidence under the same criterion for each person. Where an answer is missing, add a follow-up question to your interview notes.",
+      "شواهد هر فرد را با معیار یکسان مقایسه کنید. اگر پاسخی ندارید، سؤال پیگیری را برای مصاحبه یادداشت کنید."
+    ],
+    "interview-times": [
+      "A free half-hour cannot fit a thirty-minute conversation plus a gap. Widen the window before sending another proposal.",
+      "یک بازهٔ نیم‌ساعته برای گفت‌وگوی سی دقیقه‌ای و فاصلهٔ بعدش کافی نیست. پیش از پیشنهاد دوباره، بازه را بیشتر کنید."
+    ],
+    "candidate-decisions": [
+      "Check the filled count after confirming a hire. When the start is in the future, compare staffing on that date as well as today.",
+      "پس از تأیید استخدام، تعداد جایگاه‌های پرشده را ببینید. اگر شروع در آینده است، پوشش نیرو در آن تاریخ را هم بررسی کنید."
+    ],
+    "kadr-export": [
+      "The private draft starts with role details. Check the schedule and enter compensation in Kadr before submitting the draft for review.",
+      "پیش‌نویس خصوصی با اطلاعات موقعیت ساخته می‌شود. پیش از فرستادن برای بررسی، برنامهٔ کاری را ببینید و مبلغ را در کادر وارد کنید."
+    ],
+    "team-permissions": [
+      "A one-use invitation can be opened by the first recipient. If the intended person cannot join, check current members and remove any unintended access before issuing a fresh link.",
+      "اولین دریافت‌کننده می‌تواند دعوت یک‌بارمصرف را باز کند. اگر شخص مدنظر وارد نشد، پیش از دعوت تازه فهرست اعضا را ببینید و دسترسی ناخواسته را بردارید."
+    ],
+    "project-credits": [
+      "If an active free project was upgraded, inspect that project’s dates and usage before looking for another unused credit.",
+      "اگر پروژهٔ رایگان فعال ارتقا یافته، پیش از جست‌وجوی اعتبار دیگر، تاریخ و مصرف همان پروژه را ببینید."
+    ]
+  },
+  "fori": {
+    "branch-review": [
+      "For two branches on the same street, match the code on the poster to the one in your preview before running a review.",
+      "اگر دو شعبه در یک خیابان‌اند، پیش از مرور، کد پوستر را با کد پیش‌نمایش تطبیق دهید."
+    ],
+    "branch-capacity": [
+      "Check overlapping start times for the same interviewer. A room with four seats still needs a person available to lead the session.",
+      "ساعت‌های هم‌پوشان هر مصاحبه‌گر را بررسی کنید. برای اتاق چهار نفره هم باید یک نفر در زمان مقرر جلسه را اداره کند."
+    ],
+    "multi-branch-hiring": [
+      "If one branch pays hourly and another monthly, check the pay period beside each figure before reusing the same draft.",
+      "اگر یک شعبه ساعتی و دیگری ماهانه می‌پردازد، پیش از استفادهٔ دوباره از پیش‌نویس دورهٔ پرداخت هر رقم را بررسی کنید."
+    ],
+    "branch-ad-preview": [
+      "Read the proposed address and shift against the selected branch. When the AI edit drops a time, restore it before copying the text.",
+      "نشانی و نوبت پیشنهادی را با شعبهٔ انتخابی بسنجید. اگر ساعت در ویرایش هوشمند افتاده، پیش از کپی آن را برگردانید."
+    ],
+    "posting-tasks": [
+      "Returning from a job board can leave the external ad in draft. Check its published address before marking your Fori task complete.",
+      "پس از بازگشت از سایت کار ممکن است آگهی بیرونی هنوز پیش‌نویس باشد. پیش از بستن کار فوری، نشانی منتشرشده را بررسی کنید."
+    ],
+    "resume-application": [
+      "Saving again leaves the original expiry in place. A saved draft still needs a separate submission.",
+      "ذخیرهٔ دوباره مهلت را تمدید نمی‌کند. برای ثبت نهایی، پیش‌نویس را جداگانه ارسال کنید."
+    ],
+    "staffing-gaps": [
+      "Many applicants and no free interview slots point to a scheduling problem. Check available interviewers before opening another ad.",
+      "اگر متقاضی زیاد است ولی نوبت خالی ندارید، پیش از آگهی تازه زمان‌های آزاد مصاحبه‌گران را بررسی کنید."
+    ],
+    "saved-applicant-views": [
+      "Give the view a name that includes its status and order, such as “Interviewed · newest”. Clear a previous name query before saving a wider view.",
+      "وضعیت و ترتیب را در نام نما بیاورید، مثل «مصاحبه‌شده · جدیدترین». برای نمای گسترده، جست‌وجوی نام قبلی را پاک کنید."
+    ],
+    "shift-follow-up": [
+      "An appointment just before a shift change may already have happened. Check attendance in the record before calling the applicant.",
+      "شاید قرار نزدیک به تعویض نوبت کاری انجام شده باشد. پیش از تماس، حضور متقاضی را در پرونده ببینید."
+    ],
+    "branch-calls": [
+      "An expired dial link needs a fresh preparation. Return to the same appointment and make sure another teammate has yet to reach the applicant.",
+      "برای پیوند تماس منقضی‌شده، به همان قرار برگردید. پیش از آماده‌سازی دوباره ببینید همکار دیگری با فرد صحبت کرده است یا نه."
+    ],
+    "reserve-interview": [
+      "The hold expires. Check the existing booking before choosing another time or opening the same form on another device.",
+      "مهلت نگه‌داشتن جا محدود است. پیش از انتخاب زمان دیگر یا باز کردن فرم روی دستگاه دوم، وضعیت رزرو فعلی را بررسی کنید."
+    ],
+    "interview-attendance": [
+      "If a code fails, check today’s branch and time before using the manual arrival control. Two different appointments can share a name.",
+      "اگر کد پذیرفته نشد، پیش از ثبت دستی حضور، شعبه و ساعت امروز را بررسی کنید. ممکن است دو قرار به نام افراد هم‌نام باشد."
+    ],
+    "applicant-decisions": [
+      "When a shift conflicts with a preference, check the other available branches first. Record the actual reason so the next reviewer can follow the decision.",
+      "اگر نوبت با ترجیح متقاضی سازگار نیست، ابتدا شعبه‌های دیگر را ببینید. دلیل واقعی را بنویسید تا نفر بعدی مسیر تصمیم را بداند."
+    ],
+    "kadr-referral": [
+      "A role can be paused while it still accepts referrals from your team. Verify the receiving recruiter expects the handoff before submitting.",
+      "شاید موقعیتی در حالت توقف هنوز معرفی داخلی بپذیرد. پیش از ارسال، با کارشناس جذب مقصد هماهنگ شوید."
+    ],
+    "offers-and-starts": [
+      "Acceptance and attendance are separate events. On the agreed date check the branch roster before recording whether the person started.",
+      "پذیرش پیشنهاد و حضور دو رویداد جدا هستند. روز مقرر فهرست شعبه را ببینید و سپس آغاز همکاری را ثبت کنید."
+    ],
+    "offer-review": [
+      "Check each recipient’s pay period alongside the amount. If a reviewer edited the terms, send the corrected version through review again.",
+      "دورهٔ پرداخت را کنار مبلغ هر گیرنده بخوانید. اگر ارزیاب شرایط را تغییر داد، نسخهٔ اصلاح‌شده را دوباره برای بررسی بفرستید."
+    ],
+    "action-review": [
+      "Two sessions for one manager count as one person. Find a different eligible reviewer who did not edit the request.",
+      "دو نشست یک مدیر فقط یک نفر است. ارزیاب مجاز دیگری را پیدا کنید که درخواست را ویرایش نکرده باشد."
+    ]
+  },
+  "ahanroba": {
+    "sourcing-review": [
+      "Two pools can have similar titles. Compare their descriptions and visibility in Ahanroba before assigning a sourcing task to the team.",
+      "اگر دو فهرست نام شبیه دارند، پیش از سپردن جست‌وجو به تیم، شرح و سطح دسترسی آن‌ها را در آهنربا مقایسه کنید."
+    ],
+    "profile-capture": [
+      "A person can list a past role above a current project. Check the employer and dates in the preview and keep only the details you have permission to use.",
+      "ممکن است شغل قبلی بالاتر از پروژهٔ فعلی باشد. کارفرما و تاریخ را در پیش‌نمایش ببینید و تنها اطلاعات مجاز را نگه دارید."
+    ],
+    "resume-import": [
+      "Separate files with different collection dates or contact permissions into distinct imports. That keeps each record tied to the right source.",
+      "فایل‌هایی را که تاریخ گردآوری یا مجوز تماس متفاوت دارند جدا وارد کنید تا هر پرونده به منبع درست وصل بماند."
+    ],
+    "search-and-save": [
+      "A role may have both Persian and English titles. Try each spelling separately and compare source coverage before saving the search.",
+      "ممکن است نقش با عنوان فارسی و انگلیسی ثبت شده باشد. پیش از ذخیرهٔ جست‌وجو، هر نگارش را جدا امتحان و پوشش منابع را مقایسه کنید."
+    ],
+    "agent-mission": [
+      "If the first results are too narrow, move a preference such as experience with one vendor from the required list. Keep the assessment limit in place.",
+      "اگر نتایج خیلی محدودند، ترجیحی مثل تجربه با یک فروشندهٔ خاص را از الزامات جدا کنید. سقف ارزیابی را حفظ کنید."
+    ],
+    "talent-pools": [
+      "A private pool may be absent for a colleague. Review its visibility and the permitted audience before expanding access.",
+      "اگر همکارتان فهرست خصوصی را نمی‌بیند، پیش از گسترش دسترسی، تنظیم نمایش و گروه مجاز را بررسی کنید."
+    ],
+    "campaign-draft": [
+      "Inspect a sample with a missing company or title. Revise any sentence that would leave a blank or suggest a relationship you cannot verify.",
+      "نمونه‌ای را که نام شرکت یا سمت ندارد بخوانید. جمله‌ای را که جای خالی می‌گذارد یا آشنایی تأییدنشده القا می‌کند بازنویسی کنید."
+    ],
+    "campaign-approval": [
+      "The pool size can exceed the audience after exclusions. Check the remaining recipients and SMS estimate together before approving.",
+      "پس از حذف موارد غیرمجاز ممکن است تعداد گیرندگان کمتر از فهرست باشد. پیش از تأیید، گیرندگان باقی‌مانده و برآورد پیامک را کنار هم ببینید."
+    ],
+    "reply-triage": [
+      "A short reply can refer to the previous message. Read the original question before treating a date or a one-word answer as interest.",
+      "پاسخ کوتاه شاید دربارهٔ پیام قبلی باشد. پیش از تفسیر یک تاریخ یا واژه به‌عنوان علاقه‌مندی، پرسش اصلی را بخوانید."
+    ],
+    "daily-follow-ups": [
+      "Before acting on an overdue item, read the latest reply. A teammate may already have handled it or the person may have declined contact.",
+      "پیش از پیگیری کار عقب‌افتاده، آخرین پاسخ را بخوانید. ممکن است همکار دیگری رسیدگی کرده باشد یا فرد دیگر مایل به تماس نباشد."
+    ],
+    "kadr-handoff": [
+      "If the browser loses the response, inspect the target role in Kadr for an existing record before retrying the transfer.",
+      "اگر پاسخ در مرورگر قطع شد، پیش از ارسال دوباره، پرونده‌های موقعیت مقصد را در کادر بررسی کنید."
+    ],
+    "seat-allowance": [
+      "Use the actual organization allowance when estimating a campaign. Multiplying a shared quota by the number of seats can overstate capacity.",
+      "برای برآورد پویش، سهمیهٔ واقعی سازمان را ببینید. ضرب سهمیهٔ مشترک در تعداد صندلی می‌تواند ظرفیت را بیشتر از واقع نشان دهد."
+    ]
+  },
+  "moaref": {
+    "program-rules": [
+      "Walk through one referral just before and one just after the ownership period ends. Specify how a later hire affects the reward before opening the program.",
+      "یک معرفی را درست پیش از پایان دورهٔ انتساب و یکی را پس از آن بررسی کنید. اثر استخدام دیرتر بر پاداش را پیش از شروع برنامه روشن کنید."
+    ],
+    "program-terms": [
+      "If the reward or exclusions change, describe that change in the summary. Test which version an existing member is asked to accept.",
+      "اگر مبلغ پاداش یا استثناها تغییر کرده، خلاصه را روشن بنویسید. ببینید عضو قبلی کدام نسخه را باید بپذیرد."
+    ],
+    "referable-jobs": [
+      "A role-level reward can differ from the program default. Compare the amount on the job with the intended offer before sharing it.",
+      "ممکن است پاداش یک نقش با مقدار پیش‌فرض برنامه فرق داشته باشد. پیش از اشتراک‌گذاری، مبلغ آگهی را با مبلغ مدنظر بسنجید."
+    ],
+    "share-link": [
+      "A teammate’s link carries their attribution. Generate the link from your own account for the exact job and campaign you want credited.",
+      "پیوند همکار به نام خود او ثبت می‌شود. پیوند موقعیت و پویش مدنظر را از حساب خودتان بسازید."
+    ],
+    "direct-referral": [
+      "Read back the mobile number before submitting. A transposed digit can associate the recommendation with the wrong person.",
+      "پیش از ثبت، شمارهٔ همراه را دوباره بخوانید. جابه‌جایی یک رقم ممکن است معرفی را به فرد دیگری نسبت دهد."
+    ],
+    "referral-pipeline": [
+      "Probation may change after a revised start date. Reconcile both dates with the hire record before evaluating a reward.",
+      "اگر روز شروع تغییر کرده، پایان دورهٔ آزمایشی را هم بررسی کنید. پیش از سنجش پاداش، هر دو تاریخ را با پرونده تطبیق دهید."
+    ],
+    "review-queue": [
+      "Where two people claim the same referral, compare the original records and program terms. Explain which dated event determined the decision.",
+      "اگر دو نفر مدعی یک معرفی‌اند، سوابق اصلی و شرایط برنامه را مقایسه کنید. بنویسید کدام رویداد و تاریخ مبنای تصمیم بوده است."
+    ],
+    "reward-triage": [
+      "An eligibility date alone does not confirm continued employment. Check the employment record for everyone covered by the rule.",
+      "رسیدن تاریخ استحقاق به‌تنهایی ادامهٔ همکاری را ثابت نمی‌کند. وضعیت اشتغال همهٔ افراد مشمول قاعده را بررسی کنید."
+    ],
+    "reward-approval": [
+      "If the amount differs from the current job, check the terms that applied when the referral was made and inspect any recorded correction.",
+      "اگر مبلغ با آگهی امروز فرق دارد، شرایط زمان معرفی و اصلاحات ثبت‌شده را بررسی کنید."
+    ],
+    "payroll-batch": [
+      "Keep the exported batch identifier with the payroll response. Match unpaid lines individually before recording the completed payments.",
+      "شناسهٔ خروجی را کنار پاسخ حقوق و دستمزد نگه دارید. پیش از ثبت پرداخت‌ها، ردیف‌های پرداخت‌نشده را جدا تطبیق دهید."
+    ],
+    "appeals": [
+      "Give the reviewer a specific date, record and disputed amount. Include only the personal details needed to decide this appeal.",
+      "تاریخ، پرونده و مبلغ مورد اختلاف را دقیق بنویسید. فقط اطلاعات شخصی لازم برای رسیدگی به همین اعتراض را بیاورید."
+    ]
+  },
+  "pazira": {
+    "hire-intake": [
+      "When two drafts show the same name, compare the source position and first day. Confirm only the draft that matches the accepted offer.",
+      "اگر دو پیش‌نویس هم‌نام‌اند، موقعیت مبدأ و روز اول را بسنجید. تنها پیش‌نویس مطابق پیشنهاد پذیرفته‌شده را تأیید کنید."
+    ],
+    "manual-hire": [
+      "Look in incoming hires before adding a person manually. A delayed handoff from Kadr can otherwise leave two records for one start.",
+      "پیش از ثبت دستی، ورودی‌ها را ببینید. انتقال دیرهنگام از کادر ممکن است برای یک شروع همکاری دو پرونده بسازد."
+    ],
+    "first-week-assistant": [
+      "A template for an office hire can include a desk handover. For a remote hire, check equipment delivery and account access before confirming the plan.",
+      "الگوی حضوری شاید تحویل میز داشته باشد. برای همکار دورکار، پیش از تأیید برنامه، ارسال تجهیزات و دسترسی حساب را بررسی کنید."
+    ],
+    "week-one": [
+      "A start near the weekend still uses calendar days. Check due dates that fall on closed days and agree a workable handoff with the owner.",
+      "شروع نزدیک تعطیلات هم با روز تقویمی محاسبه می‌شود. سررسیدهای تعطیل را پیدا کنید و زمان مناسب را با مسئول کار هماهنگ کنید."
+    ],
+    "task-follow-up": [
+      "For an account request, confirm the new hire can actually sign in before closing the task. Keep passwords out of follow-up notes.",
+      "برای درخواست حساب، پیش از بستن کار از امکان ورود همکار تازه مطمئن شوید. رمز را در یادداشت پیگیری ننویسید."
+    ],
+    "day-one-agenda": [
+      "If the start day changed after planning, compare the date of each meeting with the current hire record before publishing invitations.",
+      "اگر روز شروع پس از برنامه‌ریزی عوض شد، پیش از انتشار دعوت‌ها تاریخ هر جلسه را با پروندهٔ فعلی تطبیق دهید."
+    ],
+    "document-review": [
+      "For an unreadable scan, name the affected page and explain what to upload again. Keep sensitive document numbers out of the correction note.",
+      "برای تصویر ناخوانا، صفحهٔ مربوط و اصلاح لازم را مشخص کنید. شماره‌های حساس سند را در توضیح اصلاح ننویسید."
+    ],
+    "contract-review": [
+      "When the template changes, check the version on the PDF. Route the revised template to eligible independent reviewers before using it again.",
+      "پس از تغییر الگو، نسخهٔ روی پی‌دی‌اف را بررسی کنید. نسخهٔ اصلاح‌شده را پیش از استفاده برای ارزیابان مستقل و مجاز بفرستید."
+    ],
+    "equipment": [
+      "Match the serial on the device to the handover entry. Two identical laptop models can still belong to different recipients.",
+      "شمارهٔ سریال روی دستگاه را با ثبت تحویل تطبیق دهید. دو لپ‌تاپ هم‌مدل ممکن است گیرنده‌های متفاوت داشته باشند."
+    ],
+    "check-ins": [
+      "A milestone can have separate responses from the manager and employee. Look for the missing respondent before sending a reminder.",
+      "ممکن است یک موعد برای مدیر و همکار پاسخ جدا داشته باشد. پیش از یادآوری، شخصی را که هنوز پاسخ نداده پیدا کنید."
+    ],
+    "probation": [
+      "A recommendation can be recorded while a required vote is missing. Check which roles have responded before recording the final outcome.",
+      "ممکن است پیشنهاد مدیر ثبت شده باشد و هنوز رأی لازم نرسیده باشد. پیش از ثبت نتیجهٔ نهایی، نقش‌های پاسخ‌دهنده را بررسی کنید."
+    ],
+    "template-votes": [
+      "An eligible reviewer who edited the draft cannot cast one of the two votes. Ask another authorized legal reviewer to open the submitted version.",
+      "ارزیابی که پیش‌نویس را ویرایش کرده نمی‌تواند یکی از دو رأی را بدهد. از ارزیاب مجاز دیگری بخواهید نسخهٔ ارسال‌شده را باز کند."
+    ]
+  }
+}
