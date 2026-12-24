@@ -1,0 +1,167 @@
+[
+  {
+    "id": "check-packages",
+    "en": [
+      "Prepare a verification package",
+      "An authorized hiring team member opens Packages in the organization workspace.",
+      "Enter the Persian and English package names. Select the checks for this type of role. If references are included, set the minimum number and whether a manager is required.",
+      "Save the package to reuse it on new requests. Archive an obsolete package so the team can switch to a revised one."
+    ],
+    "fa": [
+      "ساخت بستهٔ استعلام",
+      "عضو مجاز تیم استخدام از فضای سازمان به بخش بسته‌ها می‌رود.",
+      "نام فارسی و انگلیسی بسته را بنویسید. استعلام‌های لازم برای این گروه شغلی را انتخاب کنید. برای بررسی معرف‌ها، حداقل تعداد و الزام حضور مدیر را مشخص کنید.",
+      "بستهٔ ذخیره‌شده را می‌توانید در درخواست‌های بعدی انتخاب کنید. بستهٔ قدیمی را پس از آماده شدن جایگزین بایگانی کنید."
+    ]
+  },
+  {
+    "id": "create-request",
+    "en": [
+      "Request checks with consent",
+      "A recruiter opens Verification requests → New request in the correct workspace.",
+      "Enter the candidate’s name and a mobile number or email. Add the role, purpose, invitation language and optional recruiting reference. Select a package or individual checks and review before sending.",
+      "The candidate decides separately for each check. Declining one leaves other choices intact. Live checks require a configured source and billing applies when a check starts."
+    ],
+    "fa": [
+      "درخواست استعلام با رضایت",
+      "مسئول استخدام در فضای سازمان موردنظر از درخواست‌های استعلام، درخواست جدید را باز می‌کند.",
+      "نام کاندید و شمارهٔ همراه یا ایمیل را بنویسید. عنوان شغل، هدف و زبان دعوت را مشخص کنید و اگر لازم بود کد استخدام را وارد کنید. بسته یا موارد دلخواه را پیش از ارسال مرور کنید.",
+      "کاندید برای هر استعلام جداگانه تصمیم می‌گیرد. رد یک مورد بر انتخاب‌های دیگر اثری ندارد. استعلام واقعی به منبع فعال نیاز دارد و هزینه هنگام شروع آن محاسبه می‌شود."
+    ]
+  },
+  {
+    "id": "track-request",
+    "en": [
+      "Follow a request",
+      "The requester opens Verification requests and searches by role or reference.",
+      "Filter by status and open the matching request. Check the timeline and individual outcomes. Send a reminder only if a response is still needed.",
+      "Cancelling prevents unstarted checks from running. Checks already underway finish and their charges remain. Test-mode outcomes stay labelled as test data."
+    ],
+    "fa": [
+      "پیگیری درخواست",
+      "درخواست‌دهنده در فهرست استعلام‌ها با عنوان شغل یا کد استخدام جست‌وجو می‌کند.",
+      "وضعیت را فیلتر و درخواست درست را باز کنید. روند زمانی و نتیجهٔ هر مورد را ببینید. فقط اگر هنوز منتظر پاسخ هستید یادآوری بفرستید.",
+      "با لغو درخواست، استعلام‌هایی که شروع نشده‌اند اجرا نمی‌شوند. موارد در حال اجرا پایان می‌یابند و هزینه‌شان باقی می‌ماند. نتایج آزمایشی برچسب دارند."
+    ]
+  },
+  {
+    "id": "read-report",
+    "en": [
+      "Read a verification report",
+      "A permitted reader selects Open the report on a request with results.",
+      "Check whether the report is partial or final. Compare claimed and verified details, read the source and method, and review candidate notes. Use print to save an authorized copy if needed.",
+      "When a dispute or response changes the report, check the latest version. Tik presents evidence without an overall candidate score."
+    ],
+    "fa": [
+      "خواندن گزارش استعلام",
+      "کاربر دارای دسترسی از صفحهٔ درخواست دارای نتیجه، گزارش را باز می‌کند.",
+      "ابتدا وضعیت موقت یا نهایی را ببینید. گفته‌های کاندید را با نتیجه‌ها مقایسه کنید، منبع و روش بررسی را بخوانید و توضیحات کاندید را ببینید. اگر اجازه دارید، با چاپ یک نسخه نگه دارید.",
+      "پس از پاسخ یا رسیدگی به اعتراض، آخرین نسخهٔ گزارش را بررسی کنید. تیک شواهد را بدون امتیاز کلی برای کاندید ارائه می‌کند."
+    ]
+  },
+  {
+    "id": "candidate-notice",
+    "en": [
+      "Give time for an explanation",
+      "A recruiter opens the notice section of a verification request when a finding needs clarification.",
+      "Select the relevant checks, write a specific message and set the response window in days. Send the notice. The candidate can open Requests for me and respond before the displayed deadline.",
+      "The explanation joins a subsequent report version. Review the response before a human decision."
+    ],
+    "fa": [
+      "فرصت توضیح به کاندید",
+      "اگر نتیجه‌ای به توضیح نیاز دارد، مسئول استخدام در صفحهٔ درخواست بخش اطلاع به کاندید را باز می‌کند.",
+      "استعلام‌های مربوط را علامت بزنید، پیام روشنی بنویسید و مهلت پاسخ را به روز تعیین کنید. پس از ارسال، کاندید از درخواست‌های من تا تاریخ نمایش‌داده‌شده پاسخ می‌دهد.",
+      "توضیح کاندید در نسخهٔ بعدی گزارش می‌آید. پیش از تصمیم‌گیری آن را بخوانید."
+    ]
+  },
+  {
+    "id": "dispute-finding",
+    "en": [
+      "Challenge a finding",
+      "A candidate opens Requests for me and selects the employer request with a disputed result.",
+      "Open your report copy. Select the specific check, explain the discrepancy and attach relevant evidence if available. Submit the dispute.",
+      "A person reviews the evidence. If a correction is accepted, both sides receive an updated report. Check the report version before relying on an earlier copy."
+    ],
+    "fa": [
+      "اعتراض به نتیجه",
+      "کاندید در درخواست‌های من، درخواست کارفرمایی را که نتیجه‌اش را قبول ندارد باز می‌کند.",
+      "نسخهٔ گزارش خود را بخوانید. استعلام موردنظر را انتخاب کنید، مغایرت را توضیح دهید و اگر مدرکی دارید پیوست کنید. سپس اعتراض را ثبت کنید.",
+      "یک بازبین شواهد را بررسی می‌کند. با پذیرش اصلاح، گزارش جدید به هر دو طرف می‌رسد. پیش از استناد به نسخهٔ قبلی، شمارهٔ نسخه را بررسی کنید."
+    ]
+  },
+  {
+    "id": "manage-consent",
+    "en": [
+      "Withdraw consent",
+      "The person who granted consent opens Requests for me → Consents.",
+      "Identify the request and read the withdrawal notice. Select Revoke and enter the one-time code to confirm.",
+      "Withdrawal stops running checks, ends related shares and closes the employer’s access. It cannot retrieve copies the recipient has already seen."
+    ],
+    "fa": [
+      "پس گرفتن رضایت",
+      "فردی که رضایت داده، از درخواست‌های من به بخش رضایت‌ها می‌رود.",
+      "درخواست مربوط را پیدا کنید و پیامدهای لغو را بخوانید. لغو رضایت را بزنید و با رمز یک‌بارمصرف تأیید کنید.",
+      "استعلام‌های در حال اجرا متوقف می‌شوند، اشتراک‌های مرتبط پایان می‌یابند و دسترسی کارفرما بسته می‌شود. آنچه قبلاً در اختیار گیرنده قرار گرفته قابل بازپس‌گیری نیست."
+    ]
+  },
+  {
+    "id": "wallet-privacy",
+    "en": [
+      "Choose what a credential shows",
+      "The credential holder opens My wallet and selects a credential.",
+      "Check the disclosed claims, issue date and expiry. Decide whether to show a tick on your profile. For a personal export, request the file and confirm the one-time code.",
+      "The profile tick signals validity without displaying the underlying fields. An exported SD-JWT file contains sensitive data. Keep it private."
+    ],
+    "fa": [
+      "محدودهٔ نمایش گواهی",
+      "صاحب گواهی در کیف من، گواهی موردنظر را انتخاب می‌کند.",
+      "اطلاعات گواهی، تاریخ صدور و اعتبار را بررسی کنید. دربارهٔ نمایش تیک در پروفایل تصمیم بگیرید. برای دریافت نسخهٔ شخصی، خروجی بخواهید و رمز یک‌بارمصرف را تأیید کنید.",
+      "تیک پروفایل فقط اعتبار گواهی را نشان می‌دهد و جزئیات را نمایش نمی‌دهد. فایل خروجی SD-JWT حاوی اطلاعات شخصی است. آن را محرمانه نگه دارید."
+    ]
+  },
+  {
+    "id": "selective-sharing",
+    "en": [
+      "Share only selected fields",
+      "A signed-in holder with a credential opens My wallet → Shares → New share.",
+      "Choose the credential and visible fields. Set a specific Resana organization or anyone with the link as the audience. Set an expiry and confirm the exact selection with the code.",
+      "The link and QR share the same expiry. Cancel the share to disable both. Create a new share for a different recipient or other details."
+    ],
+    "fa": [
+      "اشتراک‌گذاری گزینشی",
+      "دارندهٔ گواهی پس از ورود، از کیف من به اشتراک‌ها و سپس اشتراک جدید می‌رود.",
+      "گواهی و اطلاعات قابل نمایش را انتخاب کنید. مخاطب را یک سازمان مشخص در رسانا یا هر دارندهٔ لینک تعیین کنید. مهلت اعتبار را تنظیم و همین انتخاب‌ها را با رمز تأیید کنید.",
+      "لینک و کد QR اعتبار یکسان دارند. لغو اشتراک هر دو را از کار می‌اندازد. برای تغییر گیرنده یا اطلاعات، اشتراک جدیدی بسازید."
+    ]
+  },
+  {
+    "id": "verify-credential",
+    "en": [
+      "Check a presented credential",
+      "A recipient opens the public Check a credential page or the shared verification link.",
+      "Paste a Tik credential or presentation into the checker and select Check. Read the issuer, signature, dates and revocation results separately.",
+      "Only disclosed fields appear. A sandbox label identifies test data. If validation fails, ask the holder for an updated presentation."
+    ],
+    "fa": [
+      "بررسی اصالت گواهی",
+      "گیرنده وارد صفحهٔ عمومی بررسی گواهی می‌شود یا لینک تأیید دریافتی را باز می‌کند.",
+      "گواهی یا ارائهٔ دیجیتال تیک را در کادر بررسی قرار دهید و بررسی را بزنید. نتیجهٔ صادرکننده، امضا، تاریخ‌ها و لغو شدن را جداگانه ببینید.",
+      "فقط اطلاعاتی که صاحب گواهی به اشتراک گذاشته دیده می‌شود. برچسب آزمایشی یعنی داده واقعی نیست. اگر بررسی رد شد، از دارنده نسخهٔ جدید بخواهید."
+    ]
+  },
+  {
+    "id": "credential-file",
+    "en": [
+      "Import a file and save a receipt",
+      "A recipient with permission to check a file opens Verify → Check a credential file.",
+      "Drop a JSON or SD-JWT file up to 60,000 characters into the importer. Review the loaded text and select Check to send it for verification. Download the receipt after the result appears.",
+      "The receipt records the time, issuer, environment and verification checks. Keep the original credential private and clear the input on a shared device."
+    ],
+    "fa": [
+      "بررسی فایل و دریافت رسید",
+      "گیرندهٔ مجاز به بررسی فایل، در صفحهٔ تأیید بخش بررسی فایل مدرک را باز می‌کند.",
+      "فایل JSON یا SD-JWT با حداکثر ۶۰ هزار کاراکتر را داخل کادر بکشید. متن را ببینید و برای ارسال به سرور، بررسی را بزنید. پس از نمایش نتیجه رسید را دریافت کنید.",
+      "رسید زمان، صادرکننده، محیط و نتیجهٔ بررسی‌ها را ثبت می‌کند. فایل اصلی را محرمانه نگه دارید و در دستگاه مشترک ورودی را پاک کنید."
+    ]
+  }
+]
