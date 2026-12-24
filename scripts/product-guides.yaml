@@ -1,0 +1,223 @@
+# host_ports are the published development Compose ports for the commands below.
+# All entries describe a checkout of one repository. Handbook IDs are validated
+# against the published contract. The order controls the interactive walkthrough.
+core:
+  group: Core
+  port: 8080
+  host_ports: [2525, 5432, 6379, 8025, 8080, 9000, 19092]
+  art: [board, agent, approval]
+  path: [publish, screening, waiting]
+  headline: [From a job post to a decision, از انتشار آگهی تا تصمیم تیم]
+  records: [organizations, سازمان‌ها]
+  store: [Accounts, حساب‌ها]
+  data: ["Core records workspace membership, delegated permissions and approval decisions in PostgreSQL. Product records stay with their own services.", "عضویت تیم، دسترسی‌های واگذارشده و تصمیم‌های تأیید در پایگاه دادهٔ رسانا می‌ماند. هر محصول داده‌های خودش را نگه می‌دارد."]
+  run: make up
+  setup: core
+kadr:
+  group: Hire
+  port: 3000
+  host_ports: [2525, 3000, 3100, 5432, 8000, 8025, 8080, 19092]
+  art: [cardfile, workflow, review]
+  path: [job-drafts, applicant-inbox, screening-review]
+  headline: [Follow an application from the first draft, از پیش‌نویس موقعیت تا بررسی درخواست]
+  records: [applications, درخواست‌ها]
+  store: [Pipeline, فرایند جذب]
+  data: ["Kadr links an application to a job and a person. Review contact corrections before merging two records. Stage history stays with the application.", "کادر هر درخواست را به یک موقعیت و یک نفر وصل می‌کند. قبل از ادغام، راه ارتباطی را بازبینی کنید. تاریخچهٔ مراحل روی پرونده می‌ماند."]
+  run: make dev
+  setup: seed
+niroo:
+  group: Hire
+  port: 8080
+  host_ports: [8080]
+  art: [journal, calculator, approval]
+  path: [new-hire, vacancy-budget, ad-versions]
+  headline: [Plan a hire within budget, استخدام با بودجهٔ مشخص]
+  records: [hires, پروژه‌های جذب]
+  store: [Hiring plan, برنامهٔ جذب]
+  data: ["Niroo keeps versions of the job ad, its budget and pending actions. A publication request can be waiting for a decision even after the assistant has finished.", "نیرو نسخه‌های آگهی، بودجه و درخواست‌های منتظر تصمیم را نگه می‌دارد. پایان گفت‌وگو با دستیار به معنی انتشار آگهی نیست."]
+  run: make up
+  setup: niroo
+fori:
+  group: Hire
+  port: 3000
+  host_ports: [2525, 3000, 3001, 3002, 5432, 8000, 8025, 8080]
+  art: [campus, booking, broadcast]
+  path: [branch-capacity, multi-branch-hiring, shift-follow-up]
+  headline: [Hire for the next shift, برای شیفت بعد نیرو بگیرید]
+  records: [requisitions, نیازمندی‌ها]
+  store: [Branch capacity, ظرفیت شعبه]
+  data: ["A branch owns its shifts, openings and interview slots. The API checks capacity when a booking is saved. Reload a full slot before offering another time.", "شیفت‌ها، نیازمندی‌ها و وقت‌های مصاحبه به شعبه وصل‌اند. هنگام ثبت رزرو، ظرفیت دوباره بررسی می‌شود. اگر وقتی پر شده، پیش از پیشنهاد بعدی صفحه را تازه کنید."]
+  run: make dev
+  setup: bundled
+ahanroba:
+  group: Hire
+  port: 3000
+  host_ports: [2525, 3000, 8000, 8025, 8090, 8333]
+  art: [radar, network, mail]
+  path: [search-and-save, talent-pools, campaign-approval]
+  headline: [Build a shortlist before reaching out, پیش از تماس فهرست بسازید]
+  records: [campaigns, کمپین‌ها]
+  store: [Campaigns, کمپین‌ها]
+  data: ["Ahanroba keeps saved prospects separate from campaign enrollments. Check the audience, sender and approval before starting outreach.", "در آهنربا ذخیرهٔ یک نفر با افزودن او به کمپین فرق دارد. پیش از آغاز ارتباط، مخاطبان، فرستنده و تأیید را بررسی کنید."]
+  run: make dev
+  setup: sourcing
+moaref:
+  group: Hire
+  port: 3000
+  host_ports: [2525, 3000, 3001, 5432, 8000, 8025, 8080, 8081]
+  art: [reward, people, workflow]
+  path: [program-terms, share-link, referral-pipeline]
+  headline: [Trace an employee referral, معرفی همکاران را پیگیری کنید]
+  records: [referrals, معرفی‌ها]
+  store: [Referrals, معرفی‌ها]
+  data: ["Moaref connects a program, a job and a referrer. Review the referral stage before checking reward eligibility. Saving a draft does not notify a candidate.", "معرف برنامه، موقعیت و معرف را به هم وصل می‌کند. پیش از بررسی شرایط پاداش، مرحلهٔ معرفی را ببینید. ذخیرهٔ پیش‌نویس پیامی نمی‌فرستد."]
+  run: make dev
+  setup: bundled
+pazira:
+  group: Hire
+  port: 3000
+  host_ports: [2525, 3000, 3001, 3002, 5432, 8000, 8025, 8080, 9001]
+  art: [contract, approval, calendar]
+  path: [hire-intake, document-review, week-one]
+  headline: [Prepare the first week together, هفتهٔ اول را با هم آماده کنید]
+  records: [new-hires, تازه‌واردان]
+  store: [Onboarding, شروع همکاری]
+  data: ["Pazira tracks a new hire, their documents and the owners of onboarding tasks. A document request needs its own review before delivery.", "پذیرا پروندهٔ تازه‌وارد، مدارک و مسئول هر کار را ثبت می‌کند. درخواست مدرک پیش از ارسال به بررسی جداگانه نیاز دارد."]
+  run: make dev
+  setup: bundled
+vaght:
+  group: Shared
+  port: 3500
+  host_ports: [2525, 3500, 8025, 8080, 9500, 55432]
+  art: [calendar, meeting, booking]
+  path: [availability, event-types, guest-changes]
+  headline: [Find an interview time that works, یک زمان مناسب برای مصاحبه پیدا کنید]
+  records: [bookings, رزروها]
+  store: [Bookings, رزروها]
+  data: ["Vaght associates each booking with a host, availability window and guest. Check the time zone and the calendar connection before sharing a meeting link.", "هر رزرو در وقت یک میزبان، بازهٔ آزاد و مهمان دارد. پیش از اشتراک پیوند جلسه، منطقهٔ زمانی و اتصال تقویم را بررسی کنید."]
+  run: make dev
+  setup: bundled
+shafaf:
+  group: Shared
+  port: 3000
+  host_ports: [2525, 3000, 3001, 5432, 8000, 8025, 8080]
+  art: [receipt, calculator, metrics]
+  path: [salary-distribution, offer-comparison, pay-calculator]
+  headline: [Put a pay offer in context, پیشنهاد حقوق را مقایسه کنید]
+  records: [salary, حقوق]
+  store: [Salary reports, گزارش‌های حقوق]
+  data: ["Shafaf separates individual submissions from published aggregates. Check the source, date, currency and sample coverage before comparing offers.", "شفاف داده‌های فردی را از آمار منتشرشده جدا نگه می‌دارد. پیش از مقایسهٔ پیشنهادها، منبع، تاریخ، واحد پول و اندازهٔ نمونه را بررسی کنید."]
+  run: make dev
+  setup: bundled
+tik:
+  group: Shared
+  port: 3900
+  host_ports: [3900, 3910, 5432, 8900]
+  art: [certificate, scanner, lock]
+  path: [check-packages, manage-consent, read-report]
+  headline: [Verify a credential with consent, با رضایت فرد مدرک را بررسی کنید]
+  records: [requests, درخواست‌ها]
+  store: [Checks, استعلام‌ها]
+  data: ["Tik records a request, the subject’s consent and the available evidence. A provider must be connected for real checks. A pending result is not a finding.", "تیک درخواست، رضایت فرد و شواهد موجود را ثبت می‌کند. استعلام واقعی به منبع متصل نیاز دارد. از نتیجهٔ در انتظار نمی‌توان چیزی را استنباط کرد."]
+  run: make dev
+  setup: devIdentity
+tavan:
+  group: Shared
+  port: 3700
+  host_ports: [3700, 3710, 5432, 6379, 8700, 8790]
+  art: [journal, terminal, approval]
+  path: [job-brief, publish-assessment, review-queue]
+  headline: [Review practical skills with evidence, مهارت‌ها را با شواهد بررسی کنید]
+  records: [assessments, ارزیابی‌ها]
+  store: [Assessments, ارزیابی‌ها]
+  data: ["Tavan keeps the assessment, invitations and attempts together. Review answers and grading notes before using a score. Code execution requires separate activation.", "توان ارزیابی، دعوت‌ها و پاسخ‌ها را کنار هم نگه می‌دارد. پیش از استفاده از امتیاز، پاسخ و یادداشت ارزیاب را ببینید. اجرای کد فعال‌سازی جداگانه می‌خواهد."]
+  run: make dev
+  setup: devIdentity
+sohbat:
+  group: Shared
+  port: 3800
+  host_ports: [3800, 3810, 8800]
+  art: [microphone, interview, journal]
+  path: [structured-kit, interview-round, interview-invitations]
+  headline: [Run a structured interview, مصاحبهٔ ساختاریافته برگزار کنید]
+  records: [interviews, مصاحبه‌ها]
+  store: [Interviews, مصاحبه‌ها]
+  data: ["Sohbat links a question kit to rounds and interview records. Confirm recording consent and offer a human alternative when needed.", "صحبت بستهٔ پرسش‌ها را به دورها و پروندهٔ مصاحبه وصل می‌کند. رضایت برای ضبط را کنترل کنید و در صورت نیاز مصاحبه با انسان پیشنهاد دهید."]
+  run: make dev
+  setup: devIdentity
+jaryan:
+  group: Talent
+  port: 3310
+  host_ports: [3310, 5433, 8001, 8002, 9092, 9200, 9310, 29092]
+  art: [radar, report, calendar]
+  path: [search-jobs, check-posting, save-jobs]
+  headline: [Take a closer look at an opening, آگهی را دقیق‌تر بررسی کنید]
+  records: [jobs, فرصت‌ها]
+  store: [Job sources, منابع آگهی]
+  data: ["Jaryan links a posting to its source. Compare its status and date with the original before saving it or setting an alert. Source availability depends on the connector.", "جریان پیوند منبع هر آگهی را نگه می‌دارد. پیش از ذخیره یا ساخت هشدار، وضعیت و تاریخ را در منبع اصلی ببینید. دسترسی به آگهی‌ها به اتصال منبع بستگی دارد."]
+  run: |-
+    export JARYAN_POSTGRES_PORT=5433
+    docker compose --profile app up -d --build api sources web
+  setup: jaryan
+vitrin:
+  group: Talent
+  port: 3320
+  host_ports: [3320, 5435, 9095, 9320, 9645]
+  art: [identity, scanner, gallery]
+  path: [write-resume, confirm-facts, share-link]
+  headline: [Build a résumé you can stand behind, رزومه‌ای بسازید که از آن مطمئنید]
+  records: [resumes, رزومه‌ها]
+  store: [Résumé versions, نسخه‌های رزومه]
+  data: ["Vitrin keeps private drafts and shareable versions separate. Review imported facts and check exactly which version a shared link opens.", "ویترین پیش‌نویس خصوصی را از نسخهٔ قابل اشتراک جدا نگه می‌دارد. اطلاعات واردشده و نسخه‌ای را که پیوند باز می‌کند بررسی کنید."]
+  run: make dev
+  setup: account
+separ:
+  group: Talent
+  port: 3330
+  host_ports: [3330, 9330]
+  art: [contract, compare, balance]
+  path: [review-contract, compare-offers, ask-for-more]
+  headline: [Compare offers before signing, پیش از امضا پیشنهادها را بسنجید]
+  records: [cases, پرونده‌ها]
+  store: [Private cases, پرونده‌های خصوصی]
+  data: ["Separ keeps the original terms and review notes together. A review is a starting point for questions. Take unresolved contract terms to a qualified adviser.", "سپر شرایط اصلی و یادداشت‌های بررسی را کنار هم نگه می‌دارد. ابهام‌های قرارداد را برای پیگیری با مشاور متخصص مشخص کنید."]
+  run: docker compose up --build
+  setup: account
+jooya:
+  group: Talent
+  port: 3340
+  host_ports: [3340, 5434, 6381, 9340, 9341]
+  art: [radar, mail, approval]
+  path: [hunt, letter, approve]
+  headline: [Choose what your job agent sends, تصمیم بگیرید چه درخواستی ارسال شود]
+  records: [applications, درخواست‌ها]
+  store: [Applications, درخواست‌ها]
+  data: ["Jooya records drafts, approvals and the delivery state separately. Review the company, résumé and message before approval. An approved draft can still be waiting to send.", "جویا وضعیت پیش‌نویس، تأیید و ارسال را جدا ثبت می‌کند. پیش از تأیید، شرکت، رزومه و پیام را ببینید. درخواست تأییدشده ممکن است هنوز در صف ارسال باشد."]
+  run: |-
+    export JOOYA_POSTGRES_PORT=5434 JOOYA_VALKEY_PORT=6381
+    docker compose up --build
+  setup: account
+masir:
+  group: Talent
+  port: 3350
+  host_ports: [3350, 9350]
+  art: [goal, learning, journal]
+  path: [choose-goal, make-roadmap, finish-milestone]
+  headline: [Plan your next skill milestone, گام بعدی یادگیری را مشخص کنید]
+  records: [roadmaps, مسیرها]
+  store: [Learning plan, برنامهٔ یادگیری]
+  data: ["Masir records goals, learning items and milestones. Check the evidence for a completed step. A study group topic has its own participants and approval.", "مسیر هدف‌ها، منابع آموزشی و مرحله‌ها را نگه می‌دارد. شواهد تکمیل هر مرحله را ببینید. موضوع گروه مطالعه اعضا و تأیید جداگانه دارد."]
+  run: make dev
+  setup: network
+tajrobe:
+  group: Talent
+  port: 3360
+  host_ports: [3360, 9360]
+  art: [people, booking, meeting]
+  path: [find-mentor, book-session, prepare-session]
+  headline: [Make time with a mentor count, با آمادگی به جلسهٔ مشاوره بروید]
+  records: [sessions, جلسه‌ها]
+  store: [Sessions, جلسه‌ها]
+  data: ["Tajrobe keeps availability, bookings and session status. Confirm the time and payment state before joining. A proposed time on its own does not reserve a seat.", "تجربه وقت‌های آزاد، رزروها و وضعیت جلسه را نگه می‌دارد. زمان و وضعیت پرداخت را پیش از ورود ببینید. پیشنهاد زمان به‌تنهایی رزرو نیست."]
+  run: docker compose up --build
+  setup: account
