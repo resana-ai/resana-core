@@ -1,0 +1,427 @@
+{
+  "core": {
+    "components": [
+      "api",
+      "worker",
+      "scheduler",
+      "agents"
+    ],
+    "logs": [
+      "core",
+      "core-worker",
+      "core-scheduler",
+      "core-agents"
+    ],
+    "prepare": [
+      "Install OpenSSL for the development signing key. The Make target creates it once under var/. Preserve it between restarts. Start each connected product from its own checkout and align the public issuer with the browser address.",
+      "برای کلید امضای توسعه، اوپن‌اس‌اس‌ال لازم است. دستور راه‌اندازی یک بار آن را در var/ می‌سازد. کلید را بین اجراها نگه دارید. محصولات متصل را از مخزن خودشان راه بیندازید و نشانی صادرکننده را با نشانی مرورگر هماهنگ کنید."
+    ],
+    "observe": [
+      "Verify the API can read memberships and the agents worker can resume a waiting request. A working sign-in page alone tells you little about background delivery. Keep one effective scheduler and compare queue lag with task completions before adding workers.",
+      "خواندن عضویت‌ها در API و ادامهٔ درخواست منتظر در پردازشگر دستیار را جدا بررسی کنید. صفحهٔ ورود به‌تنهایی وضعیت تحویل را نشان نمی‌دهد. یک زمان‌بند مؤثر نگه دارید و پیش از افزودن پردازشگر، عقب‌ماندگی صف را با تعداد کارهای پایان‌یافته مقایسه کنید."
+    ]
+  },
+  "kadr": {
+    "components": [
+      "web",
+      "careers",
+      "api",
+      "scheduler",
+      "intake",
+      "screening",
+      "publisher",
+      "platform",
+      "platform-worker"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "careers",
+      "screening"
+    ],
+    "prepare": [
+      "Use a disposable database. The development target waits for Compose and then loads sample records. The careers site and recruiter panel are separate web entry points. Set up a test organization before reviewing applicants.",
+      "پایگاه دادهٔ آزمایشی جدا در نظر بگیرید. دستور توسعه پس از آماده شدن کامپوز، دادهٔ نمونه می‌ریزد. سایت مشاغل و پنل کارشناس جذب دو ورودی وب جدا هستند. پیش از بررسی متقاضیان، سازمان آزمایشی بسازید."
+    ],
+    "observe": [
+      "Compare intake throughput, the screening backlog and outstanding reservations. A slow model can increase the queue even when the web tier has spare capacity. Check one application through to its saved evidence before increasing concurrency.",
+      "نرخ ورود پرونده، صف غربالگری و رزروهای باز را کنار هم ببینید. کندی مدل ممکن است حتی با ظرفیت آزاد وب، صف را طولانی کند. پیش از افزایش هم‌زمانی، ثبت شواهد یک پرونده را تا پایان دنبال کنید."
+    ]
+  },
+  "niroo": {
+    "components": [
+      "web",
+      "api",
+      "identity",
+      "chat",
+      "agent",
+      "sourcing"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "identity",
+      "agent"
+    ],
+    "prepare": [
+      "Use the development settings for a private trial. The Make target sets the environment and allows local codes. Keep outbound messaging, payment and model settings separate. Check the selected organization before creating a hire.",
+      "برای آزمون خصوصی از تنظیمات توسعه استفاده کنید. دستور راه‌اندازی محیط و کدهای محلی را فعال می‌کند. تنظیمات پیام، پرداخت و مدل را جدا نگه دارید. پیش از ایجاد پروژه، سازمان را ببینید."
+    ],
+    "observe": [
+      "Check identity and API readiness before opening chat. Verify an unpublished project survives reconnecting the web client. For delayed assistant replies compare the agent queue and model latency before changing the number of chat instances.",
+      "سلامت هویت و API را پیش از باز کردن گفت‌وگو بررسی کنید. پروژهٔ منتشرنشده باید پس از اتصال دوباره در دسترس بماند. پیش از افزایش نمونه‌های گفت‌وگو، صف دستیار و زمان پاسخ مدل را بسنجید."
+    ]
+  },
+  "fori": {
+    "components": [
+      "manager",
+      "apply",
+      "api",
+      "relay",
+      "consumer",
+      "scheduler",
+      "bot"
+    ],
+    "logs": [
+      "manager",
+      "apply",
+      "api",
+      "scheduler"
+    ],
+    "prepare": [
+      "Open the manager application and the public application form in different browser sessions. Use an internal branch with a test vacancy. The ordinary development target leaves the optional bot profile out.",
+      "پنل مدیر و فرم عمومی را در دو نشست مرورگر باز کنید. یک شعبهٔ داخلی و موقعیت آزمایشی به کار ببرید. اجرای معمول توسعه، ربات اختیاری را فعال نمی‌کند."
+    ],
+    "observe": [
+      "Watch public booking latency and rejected seat reservations separately. A busy interview window can stress the API while the manager UI stays fast. Verify the last free seat can only be assigned once.",
+      "زمان رزرو عمومی و رزروهای ردشده را جدا بسنجید. ممکن است زمان شلوغ مصاحبه به API فشار بیاورد و پنل مدیر همچنان سریع باشد. بررسی کنید آخرین صندلی فقط یک بار اختصاص می‌یابد."
+    ]
+  },
+  "ahanroba": {
+    "components": [
+      "web",
+      "api",
+      "api-worker",
+      "search",
+      "search-worker",
+      "import",
+      "agent"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "search",
+      "search-worker",
+      "agent"
+    ],
+    "prepare": [
+      "The development target prepares the environment file and selects model names. It needs access to the free model catalogue. Check the search stores and use a private pool of authorized sample profiles before enabling any campaign.",
+      "فرمان توسعه فایل محیط و نام مدل‌ها را آماده می‌کند و به فهرست مدل‌های رایگان نیاز دارد. مخزن‌های جست‌وجو را بررسی کنید. پیش از فعال‌سازی پویش، از فهرست خصوصی نمونه‌های مجاز استفاده کنید."
+    ],
+    "observe": [
+      "Separate import lag from search latency. Trace an allowed profile from the import worker to a pool and search result. If records exist but are invisible, inspect indexing progress and pool visibility before importing the same file again.",
+      "عقب‌ماندگی ورود فایل را از کندی جست‌وجو جدا کنید. یک نمایهٔ مجاز را از ورود تا فهرست و نتیجه دنبال کنید. اگر رکورد هست و دیده نمی‌شود، پیش از تکرار ورود، نمایه‌سازی و دسترسی فهرست را بررسی کنید."
+    ]
+  },
+  "moaref": {
+    "components": [
+      "web",
+      "api",
+      "worker",
+      "share"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "share",
+      "worker"
+    ],
+    "prepare": [
+      "Use separate test identities for a referrer and reviewer. Open the share link as a guest and check its organization. Leave payroll delivery disconnected during local rehearsal.",
+      "برای معرف و ارزیاب دو حساب آزمایشی جدا بسازید. پیوند را در نقش مهمان باز و سازمانش را بررسی کنید. هنگام تمرین محلی ارسال به حقوق و دستمزد را قطع نگه دارید."
+    ],
+    "observe": [
+      "Check the public share endpoint separately from the internal API. A referral may be visible while its reward is still awaiting a worker or review. Compare program version and event timestamps before reprocessing a batch.",
+      "نشانی عمومی اشتراک را جدا از API داخلی بررسی کنید. ممکن است معرفی دیده شود و پاداش هنوز در صف یا منتظر تأیید باشد. پیش از پردازش مجدد، نسخهٔ برنامه و زمان رویدادها را تطبیق دهید."
+    ]
+  },
+  "pazira": {
+    "components": [
+      "web",
+      "api",
+      "portal",
+      "journeys"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "portal",
+      "journeys"
+    ],
+    "prepare": [
+      "Check access to the object store and document scanner before testing intake. Use synthetic documents. Open the employee portal separately from the team workspace and verify the two views have different access.",
+      "پیش از بررسی پذیرش، دسترسی به ذخیره‌ساز فایل و اسکنر سند را بسنجید. سند تمرینی به‌کار ببرید. درگاه کارمند را جدا از فضای تیم باز کنید و تفاوت دسترسی‌ها را ببینید."
+    ],
+    "observe": [
+      "Watch the journeys worker when scheduled tasks fall behind. Check one hire’s start date, task prerequisites and current template version before replaying a workflow. Replaying a handoff must not create a second hire.",
+      "وقتی کارهای زمان‌بندی عقب می‌افتند، پردازشگر مسیرها را بررسی کنید. پیش از تکرار گردش کار، روز شروع، پیش‌نیازها و نسخهٔ الگو را تطبیق دهید. ارسال دوباره نباید استخدام دیگری بسازد."
+    ]
+  },
+  "vaght": {
+    "components": [
+      "web",
+      "api",
+      "relay",
+      "consumer",
+      "sync"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "sync",
+      "scheduler"
+    ],
+    "prepare": [
+      "The Make target prepares .env.dev and combines compose.yaml with compose.core.yaml. Leave the bundled Core port available. Use two separate browser profiles for the host and a guest. Connect an external calendar only for an authorized account.",
+      "فرمان راه‌اندازی فایل .env.dev را آماده می‌کند و دو فایل کامپوز محصول و هسته را با هم می‌خواند. درگاه هسته را آزاد بگذارید. برای میزبان و مهمان دو نمایهٔ مرورگر و برای تقویم بیرونی فقط حساب مجاز به‌کار ببرید."
+    ],
+    "observe": [
+      "Track pending calendar synchronization separately from saved bookings. Inspect the booking record and the event in the connected calendar before retrying a meeting request. A delayed video link should not produce a second booking.",
+      "همگام‌سازی تقویم را جدا از رزروهای ثبت‌شده بسنجید. پیش از تکرار درخواست جلسه، رزرو و رویداد تقویم را ببینید. تأخیر پیوند ویدئو نباید رزرو دوم بسازد."
+    ]
+  },
+  "shafaf": {
+    "components": [
+      "web",
+      "api",
+      "relay",
+      "consumer",
+      "ingest",
+      "analytics"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "ingest",
+      "analytics"
+    ],
+    "prepare": [
+      "Use the bundled development stack with synthetic values. Check the display currency and sample period before comparing offers. Keep personal salary submissions out of console output and screenshots.",
+      "محیط توسعه را با مبالغ تمرینی اجرا کنید. پیش از مقایسهٔ پیشنهادها، واحد پول و دورهٔ نمونه را ببینید. اطلاعات حقوق شخصی را در خروجی پایانه و تصویر قرار ندهید."
+    ],
+    "observe": [
+      "Inspect ingestion timestamps and the analytics worker if a benchmark is stale. Check the market sample and required coverage before increasing worker replicas. A suppressed small sample should remain suppressed.",
+      "اگر دادهٔ مقایسه قدیمی است، زمان ورود و پردازشگر تحلیل را ببینید. پیش از افزودن پردازشگر، نمونهٔ بازار و پوشش لازم را بررسی کنید. نمونهٔ کوچک محافظت‌شده باید پنهان بماند."
+    ]
+  },
+  "tik": {
+    "components": [
+      "web",
+      "portal",
+      "api",
+      "checks",
+      "relay",
+      "consumer"
+    ],
+    "logs": [
+      "web",
+      "portal",
+      "api",
+      "checks"
+    ],
+    "prepare": [
+      "The panel and candidate portal have separate addresses. Development identity is isolated. Check both sessions and the notice before trying a request. Keep real verification services disabled during the first rehearsal.",
+      "پنل و درگاه متقاضی نشانی جدا دارند. هویت محیط توسعه مستقل است. پیش از درخواست، هر دو نشست و اطلاعیه را ببینید. برای تمرین اول خدمات واقعی استعلام را غیرفعال نگه دارید."
+    ],
+    "observe": [
+      "Inspect consent and request state first. If a check is still pending, compare the checks worker, callback receipt and delivery attempts. Reconcile the original identifier before retrying a paid request.",
+      "ابتدا رضایت و وضعیت درخواست را بررسی کنید. اگر استعلام منتظر مانده، پردازشگر، رسید بازگشت و تلاش‌های تحویل را مقایسه کنید. پیش از تکرار درخواست هزینه‌دار، شناسهٔ اصلی را تطبیق دهید."
+    ]
+  },
+  "tavan": {
+    "components": [
+      "web",
+      "player",
+      "api",
+      "relay",
+      "consumer",
+      "grader",
+      "sandbox"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "player",
+      "grader"
+    ],
+    "prepare": [
+      "Install uv as well as Make. The development target generates .env.dev once and starts an isolated identity service. Open the editor and the assessment player in separate profiles. Reserve test items for trial attempts.",
+      "علاوه بر Make ابزار uv را نصب کنید. فرمان توسعه یک بار فایل .env.dev را می‌سازد و سرویس هویت آزمایشی را بالا می‌آورد. ویرایشگر و محیط آزمون را در دو نمایهٔ جدا باز کنید. برای تمرین سؤال آزمایشی در نظر بگیرید."
+    ],
+    "observe": [
+      "Monitor grading lag separately from the player. Check one saved attempt through submission and scoring. Keep code execution isolated, with a bounded queue and reviewed network policy. A successful grade cannot replace an expert’s review of the question.",
+      "تأخیر تصحیح را جدا از محیط آزمون بسنجید. ذخیره، ارسال و نمرهٔ یک تلاش را دنبال کنید. اجرای کد را با صف محدود و سیاست شبکهٔ بازبینی‌شده جدا نگه دارید. تصحیح موفق جای بررسی متخصص را نمی‌گیرد."
+    ]
+  },
+  "sohbat": {
+    "components": [
+      "web",
+      "room",
+      "api",
+      "relay",
+      "consumer",
+      "conductor",
+      "evaluator"
+    ],
+    "logs": [
+      "web",
+      "room",
+      "api",
+      "conductor",
+      "evaluator"
+    ],
+    "prepare": [
+      "Check the interview room and recruiter panel separately. Development uses isolated identity unless the platform mode is configured for Core. Use a synthetic rehearsal and verify microphone consent before recording anything.",
+      "اتاق مصاحبه و پنل جذب را جدا بررسی کنید. تا زمان پیکربندی اتصال هسته، محیط توسعه از هویت آزمایشی استفاده می‌کند. تمرین فرضی بسازید و پیش از ضبط، رضایت میکروفون را بررسی کنید."
+    ],
+    "observe": [
+      "Follow one round from room access through the conductor and evaluator. Compare completion time with report readiness. Limit workspace search to authorized round and kit metadata while media and answers remain in the interview service.",
+      "یک دور را از ورود به اتاق تا هدایت و ارزیابی دنبال کنید. زمان پایان را با آماده شدن گزارش بسنجید. در جست‌وجوی فضای کار فقط اطلاعات مجاز دور و بسته نمایش داده شود. فایل و پاسخ‌ها در سرویس مصاحبه می‌مانند."
+    ]
+  },
+  "jaryan": {
+    "components": [
+      "api",
+      "worker",
+      "web",
+      "bot",
+      "sources",
+      "normalizer",
+      "alerts"
+    ],
+    "logs": [
+      "api",
+      "web",
+      "sources"
+    ],
+    "prepare": [
+      "Start Core first. Reserve host port 5433 for Jaryan PostgreSQL. The app profile starts the API, source directory and web client with their dependencies. Use a distinct server-side session secret and register the service credential for connected calls. Keep alerts and bot delivery off during rehearsal.",
+      "ابتدا هسته را اجرا کنید. درگاه ۵۴۳۳ را برای پایگاه دادهٔ جریان بگذارید. نمایهٔ app رابط برنامه، فهرست منابع و وب را با وابستگی‌ها اجرا می‌کند. برای نشست کلید مستقل و برای تماس سرویس مجوز هسته بگذارید. در تمرین، ارسال هشدار و ربات را خاموش نگه دارید."
+    ],
+    "observe": [
+      "Compare the last source update, normalized records and the public search index. A healthy web response can still show stale jobs. Inspect a saved posting and its upstream URL before replaying an import or delivering an alert.",
+      "آخرین به‌روزرسانی منبع، رکوردهای یکدست‌شده و نمایهٔ جست‌وجو را بسنجید. ممکن است وب سالم باشد و آگهی قدیمی نشان دهد. پیش از ورود دوباره یا ارسال هشدار، آگهی ذخیره‌شده و نشانی اصلی را ببینید."
+    ]
+  },
+  "vitrin": {
+    "components": [
+      "web",
+      "api",
+      "relay",
+      "worker",
+      "consumer"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "worker"
+    ],
+    "prepare": [
+      "Start Core first. Register the client and callback, then configure the server credential, a new session secret and a distinct PostgreSQL password. Use a fictional résumé when trying imports, suggestions and exports.",
+      "ابتدا هسته را اجرا کنید. کارخواه و نشانی بازگشت را ثبت کنید. مجوز سرویس، کلید مستقل نشست و گذرواژهٔ جدا برای پایگاه داده بگذارید. برای ورود، پیشنهاد و خروجی از رزومهٔ فرضی استفاده کنید."
+    ],
+    "observe": [
+      "Inspect import and export jobs separately from the editor. Reopen the saved résumé after a worker restart. Verify a private preview remains private and a revoked link stays closed before increasing export concurrency.",
+      "کارهای ورود و خروجی را جدا از ویرایشگر بررسی کنید. پس از شروع دوبارهٔ پردازشگر، رزومه را باز کنید. پیش از افزایش هم‌زمانی، خصوصی ماندن پیش‌نمایش و بسته بودن پیوند لغوشده را بسنجید."
+    ]
+  },
+  "jooya": {
+    "components": [
+      "api",
+      "web",
+      "chat",
+      "agent",
+      "apply",
+      "relay",
+      "consumer",
+      "browser"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "chat",
+      "agent",
+      "apply"
+    ],
+    "prepare": [
+      "Start Core and register the web callback and service credential. Set a fresh session secret. Reserve separate PostgreSQL and Valkey ports for this stack. Use a private draft and keep sending disabled while checking the approval screen.",
+      "ابتدا هسته را اجرا و نشانی بازگشت وب و مجوز سرویس را ثبت کنید. کلید تازهٔ نشست و درگاه جدا برای پایگاه داده و والکی بگذارید. با پیش‌نویس خصوصی، در حالی که ارسال خاموش است، تأیید را بررسی کنید."
+    ],
+    "observe": [
+      "Track chat, drafting and application delivery separately. On interruption, compare the approval with the original draft and delivery receipt. Resume only the step still waiting. Keep browser tasks isolated from the public web tier.",
+      "گفت‌وگو، نوشتن و تحویل درخواست را جدا بسنجید. پس از وقفه، تأیید را با پیش‌نویس اصلی و رسید تحویل تطبیق دهید. فقط مرحلهٔ منتظر را ادامه دهید. کارهای مرورگر را از وب عمومی جدا نگه دارید."
+    ]
+  },
+  "masir": {
+    "components": [
+      "web",
+      "api",
+      "relay",
+      "consumer",
+      "jobs"
+    ],
+    "logs": [
+      "web",
+      "masir-api",
+      "jobs"
+    ],
+    "prepare": [
+      "Start Core before Compose. Its default network is resana-core_default. If your Core project has another name, set RESANA_NETWORK to the existing network. The web session secret is required. Use the service credential issued for masir-api.",
+      "هسته را پیش از کامپوز اجرا کنید. شبکهٔ پیش‌فرض آن resana-core_default است. اگر نام پروژه فرق دارد، RESANA_NETWORK را به شبکهٔ موجود بدهید. کلید نشست وب الزامی است. مجوز صادرشده برای masir-api را استفاده کنید."
+    ],
+    "observe": [
+      "Verify the API can reload a saved goal and the jobs worker can process scheduled learning tasks. Compare milestone dates with the user’s time zone before rescheduling a reminder.",
+      "بارگذاری دوبارهٔ هدف را در API و پردازش کارهای آموزشی زمان‌بندی‌شده را در پردازشگر ببینید. پیش از زمان‌بندی دوبارهٔ یادآوری، تاریخ هدف‌های میانی را با منطقهٔ زمانی کاربر بسنجید."
+    ]
+  },
+  "separ": {
+    "components": [
+      "web",
+      "api",
+      "worker"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "worker"
+    ],
+    "prepare": [
+      "Start Core and copy the development environment template. Use a new data-encryption key, a separate session secret and the client secret issued by Core. Preserve the data key for the lifetime of its records. Rehearse with a fictional contract.",
+      "هسته را اجرا و نمونهٔ فایل محیط را کپی کنید. کلید رمزگذاری داده، کلید جدا برای نشست و مجوز صادرشده در هسته لازم است. کلید داده را تا پایان عمر پرونده‌ها نگه دارید. قرارداد تمرینی به‌کار ببرید."
+    ],
+    "observe": [
+      "Check access to one synthetic case with its owner before and after a worker restart. Confirm an unrelated account sees no document. Keep case content and signed media links out of workload logs.",
+      "یک پروندهٔ تمرینی را با حساب مالک پیش و پس از اجرای دوبارهٔ پردازشگر باز کنید. مطمئن شوید حساب دیگر سند را نمی‌بیند. محتوای پرونده و پیوند امضاشده را وارد گزارش اجرا نکنید."
+    ]
+  },
+  "tajrobe": {
+    "components": [
+      "api",
+      "web",
+      "worker"
+    ],
+    "logs": [
+      "web",
+      "api",
+      "worker"
+    ],
+    "prepare": [
+      "Run Core first and prepare the environment template. Register the callback, check the issuer, and assign different private values to the web session and calendar-feed settings. Use a private mentor and learner account for the first session.",
+      "هسته را اجرا و فایل محیط را آماده کنید. نشانی بازگشت و صادرکننده را بررسی کنید و برای نشست و تقویم کلیدهای مستقل بگذارید. برای نخستین جلسه از دو حساب خصوصی مربی و یادگیرنده استفاده کنید."
+    ],
+    "observe": [
+      "Verify slot availability on both sides of a booking. Compare the confirmed session time with the calendar feed before retrying an invitation. Inspect worker progress separately from the booking API.",
+      "زمان آزاد را از دید هر دو طرف رزرو بررسی کنید. پیش از تکرار دعوت، زمان جلسهٔ تأییدشده را با تقویم بسنجید. پیشرفت پردازشگر را جدا از API رزرو ببینید."
+    ]
+  }
+}
