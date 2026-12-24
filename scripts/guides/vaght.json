@@ -1,0 +1,152 @@
+[
+  {
+    "id": "host-profile",
+    "en": [
+      "Publish a booking page",
+      "Hosts start in Vaght → Onboarding after signing in to their organization.",
+      "Choose a username, display name, language and time zone. Pick the first meeting type and enter the page address.",
+      "Open the public address as a guest. Adjust the profile in Settings if the time zone or displayed name is wrong."
+    ],
+    "fa": [
+      "ساخت صفحهٔ رزرو",
+      "میزبان پس از ورود به سازمان، در «وقت» از صفحهٔ راه‌اندازی شروع می‌کند.",
+      "نام کاربری، نام نمایشی، زبان و منطقهٔ زمانی را انتخاب کنید. نوع اولین جلسه و آدرس صفحه را مشخص کنید.",
+      "صفحهٔ عمومی را از دید مهمان باز کنید. نام نمایشی و منطقهٔ زمانی را می‌توانید در تنظیمات اصلاح کنید."
+    ]
+  },
+  {
+    "id": "availability",
+    "en": [
+      "Set working hours",
+      "Hosts use Availability after creating their booking profile.",
+      "Select a schedule and its time zone. Enter weekly intervals, review holiday rules and add exceptions for specific dates.",
+      "Check the resulting slots on a public event page. A busy calendar or notice period can remove an otherwise available time."
+    ],
+    "fa": [
+      "ساعت‌های کاری",
+      "میزبان پس از ساخت پروفایل رزرو، بخش «زمان‌های آزاد» را باز می‌کند.",
+      "برنامه و منطقهٔ زمانی آن را انتخاب کنید. بازه‌های هفتگی را وارد کنید، تعطیلات را بررسی کنید و برای تاریخ‌های خاص استثنا بگذارید.",
+      "زمان‌های قابل رزرو را در صفحهٔ عمومی جلسه ببینید. تداخل تقویم یا حداقل مهلت رزرو ممکن است بعضی ساعت‌ها را حذف کند."
+    ]
+  },
+  {
+    "id": "event-types",
+    "en": [
+      "Set booking rules",
+      "Hosts open Event types → New with a working schedule.",
+      "Enter the title, address and durations. Choose a meeting location, notice period, buffers and daily or weekly limits. Review guest questions before saving.",
+      "Use the public page to check available durations and times. Resolve any location warning before saving."
+    ],
+    "fa": [
+      "قواعد رزرو جلسه",
+      "میزبان با یک برنامهٔ کاری فعال به «انواع جلسه ← جلسهٔ جدید» می‌رود.",
+      "عنوان، آدرس و مدت‌های مجاز را وارد کنید. محل جلسه، مهلت رزرو، فاصلهٔ بین جلسات و سقف روزانه یا هفتگی را تنظیم کنید. سؤال‌های مهمان را مرور کنید.",
+      "مدت‌ها و ساعت‌های قابل انتخاب را در صفحهٔ عمومی بررسی کنید. هشدار محل جلسه را پیش از ذخیره برطرف کنید."
+    ]
+  },
+  {
+    "id": "calendar-conflicts",
+    "en": [
+      "Check Google availability",
+      "Hosts use Calendars → Google Calendar when the administrator has enabled the Google connection in Resana and Vaght.",
+      "Keep the free/busy option for conflict checks. Review the requested permission in Resana and authorize the calendar. Check the connection status when you return.",
+      "Vaght checks the primary calendar. If access was declined or revoked, reconnect before relying on conflict checks."
+    ],
+    "fa": [
+      "بررسی تداخل با گوگل",
+      "اگر مدیر اتصال گوگل را در رسانا و وقت فعال کرده باشد، میزبان به «تقویم‌ها ← تقویم گوگل» می‌رود.",
+      "برای تشخیص تداخل، گزینهٔ زمان‌های پر و خالی را نگه دارید. دسترسی درخواستی را در رسانا مرور و تأیید کنید. پس از بازگشت، وضعیت اتصال را ببینید.",
+      "وقت تقویم اصلی را بررسی می‌کند. اگر دسترسی رد یا لغو شده، پیش از تکیه بر تشخیص تداخل دوباره متصل شوید."
+    ]
+  },
+  {
+    "id": "google-meet",
+    "en": [
+      "Create a Google Meet link",
+      "A host needs an active Google Calendar connection with event-writing permission and a team policy allowing Meet.",
+      "In Calendars, grant event writes and select the calendar as the write target. In Event types, choose Google Meet and save.",
+      "After confirmation the booking page checks for the meeting link. A failed write requires the host to review calendar access."
+    ],
+    "fa": [
+      "ساخت لینک گوگل میت",
+      "میزبان به اتصال فعال تقویم گوگل با مجوز ثبت رویداد و اجازهٔ استفاده از میت در تیم نیاز دارد.",
+      "در «تقویم‌ها» مجوز ثبت رویداد را بدهید و تقویم را انتخاب کنید. در «انواع جلسه» گوگل میت را انتخاب و ذخیره کنید.",
+      "پس از تأیید رزرو، صفحه به‌صورت خودکار آماده شدن لینک را بررسی می‌کند. اگر ثبت رویداد شکست خورد، میزبان باید دسترسی تقویم را بررسی کند."
+    ]
+  },
+  {
+    "id": "managed-zoom",
+    "en": [
+      "Create a private Zoom meeting",
+      "In Event types, personal hosts need a Zoom account added in Resana, the managed Zoom service enabled and team permission.",
+      "Choose Automatic Zoom as the location. Check the readiness message and save without entering a link. Offer the event to the guest.",
+      "Confirmation queues a separate meeting. The private booking shows the participant link when ready. If unavailable, ask the administrator to review the host mapping."
+    ],
+    "fa": [
+      "ساخت خودکار جلسهٔ زوم",
+      "در «انواع جلسه»، میزبان شخصی به حساب زوم ثبت‌شده در رسانا، سرویس فعال زوم خودکار و مجوز تیم نیاز دارد.",
+      "«زوم خودکار» را به‌عنوان محل جلسه انتخاب کنید. پیام آمادگی را بخوانید و بدون وارد کردن لینک ذخیره کنید. آدرس رزرو را به مهمان بدهید.",
+      "با تأیید رزرو، یک جلسهٔ جداگانه در صف ساخت قرار می‌گیرد. لینک شرکت در جلسه پس از آماده شدن در صفحهٔ خصوصی دیده می‌شود. اگر گزینه فعال نیست، از مدیر بخواهید اتصال حساب میزبان را بررسی کند."
+    ]
+  },
+  {
+    "id": "jitsi-meet",
+    "en": [
+      "Offer a Jitsi room",
+      "The administrator configures the HTTPS Jitsi server and permits Jitsi in Team → Booking page. A host opens Event types.",
+      "Select Jitsi Meet and verify the displayed server. Save the event and book a time through the guest page.",
+      "Each confirmed booking gets a private room. After rescheduling, use the current booking link to find the new room."
+    ],
+    "fa": [
+      "اتاق جیتسی",
+      "مدیر آدرس امن سرور جیتسی را تنظیم می‌کند و در «تیم ← صفحهٔ رزرو» اجازهٔ استفاده می‌دهد. میزبان وارد «انواع جلسه» می‌شود.",
+      "جیتسی را انتخاب و آدرس سرور را کنترل کنید. نوع جلسه را ذخیره کنید و از صفحهٔ مهمان یک زمان رزرو کنید.",
+      "برای هر رزرو تأییدشده یک اتاق خصوصی ساخته می‌شود. پس از جابه‌جایی، اتاق جدید را در صفحهٔ رزرو فعلی پیدا کنید."
+    ]
+  },
+  {
+    "id": "existing-video-links",
+    "en": [
+      "Use an existing Zoom or Teams link",
+      "A host opens Event types with a participant link from Zoom or Microsoft Teams and team permission for that service.",
+      "Select Zoom or Teams and paste the HTTPS join link. Correct any address warning, then save the event.",
+      "Every confirmed guest for that event type receives the same link. Use a waiting room or separate event types for private interviews."
+    ],
+    "fa": [
+      "استفاده از لینک زوم یا تیمز",
+      "میزبان باید لینک شرکت در جلسهٔ زوم یا مایکروسافت تیمز را داشته باشد و تیم استفاده از آن سرویس را مجاز کرده باشد.",
+      "در «انواع جلسه» زوم یا تیمز را انتخاب و لینک امن ورود را وارد کنید. اگر آدرس خطا دارد، آن را اصلاح و جلسه را ذخیره کنید.",
+      "همهٔ مهمانان تأییدشدهٔ این نوع جلسه همان لینک را می‌گیرند. برای مصاحبهٔ خصوصی از اتاق انتظار یا نوع جلسهٔ جداگانه استفاده کنید."
+    ]
+  },
+  {
+    "id": "private-links",
+    "en": [
+      "Invite one guest",
+      "Hosts open Links after publishing an event type.",
+      "Select the event, set the expiry and optionally prefill guest details. For a Pazira agenda item, copy its external reference into the matching field. Share the resulting private link only with the invitee.",
+      "The invitation brings the guest to the intended event. A consumed single-use link or an expired invitation needs a replacement."
+    ],
+    "fa": [
+      "دعوت اختصاصی",
+      "میزبان پس از انتشار نوع جلسه به بخش «لینک‌ها» می‌رود.",
+      "جلسه و پایان مهلت را انتخاب کنید و اگر لازم بود اطلاعات مهمان را از پیش وارد کنید. برای برنامهٔ پذیرا، کد را از همان رویداد بردارید و در فیلد مربوط بگذارید. لینک خصوصی را فقط به دعوت‌شونده بدهید.",
+      "مهمان مستقیماً به جلسهٔ موردنظر می‌رسد. اگر لینک یک‌بارمصرف استفاده شده یا مهلتش گذشته است، لینک جدیدی بسازید."
+    ]
+  },
+  {
+    "id": "guest-changes",
+    "en": [
+      "Manage a reservation",
+      "Guests use the private management link included with their booking.",
+      "Review the date and time zone. Choose reschedule and select an available slot, or choose cancellation and confirm. For a confirmed video booking, open the join button when ready.",
+      "The current reservation shows its status. If the change window has closed, contact the host. Keep the management address private."
+    ],
+    "fa": [
+      "مدیریت رزرو مهمان",
+      "مهمان با لینک خصوصی مدیریت رزرو وارد می‌شود.",
+      "تاریخ و منطقهٔ زمانی را بررسی کنید. برای جابه‌جایی زمان آزاد دیگری انتخاب کنید یا لغو را تأیید کنید. در رزرو ویدیویی تأییدشده، پس از آماده شدن لینک از دکمهٔ ورود استفاده کنید.",
+      "صفحهٔ رزرو وضعیت فعلی را نشان می‌دهد. اگر مهلت تغییر گذشته است با میزبان تماس بگیرید. آدرس مدیریت رزرو را محرمانه نگه دارید."
+    ]
+  }
+]
