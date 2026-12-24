@@ -1,0 +1,257 @@
+[
+  {
+    "id": "branch-review",
+    "en": [
+      "Find branch bottlenecks",
+      "Open Branches in an organization connected to Resana. You need branch access and at least one active branch to review.",
+      "Search by name, code or district. In Hire Copilot, choose the active branch, then Preview in Copilot. Verify the branch before starting the review in Resana.",
+      "The review reads the branch funnel, conversion rates and available hiring times. If the branch is missing, check its status and your access. You can still inspect the branch record directly."
+    ],
+    "fa": [
+      "پیدا کردن گلوگاه جذب شعبه",
+      "در سازمان متصل به رسانا، «شعب» را باز کنید. برای بررسی باید به دست‌کم یک شعبهٔ فعال دسترسی داشته باشید.",
+      "نام، کد یا منطقه را جست‌وجو کنید. در دستیار استخدام شعبهٔ فعال را انتخاب کنید و «مرور در دستیار» را بزنید. پیش از اجرا در رسانا، شعبه را بررسی کنید.",
+      "دستیار مراحل جذب، نرخ تبدیل و زمان‌های ثبت‌شدهٔ استخدام را می‌خواند. اگر شعبه در فهرست نیست، وضعیت و دسترسی خود را بررسی کنید. می‌توانید اطلاعات شعبه را مستقیم هم ببینید."
+    ]
+  },
+  {
+    "id": "branch-capacity",
+    "en": [
+      "Check interview capacity",
+      "In Branches, open a branch you manage or are assigned to. The branch and its interview capacity must already be recorded.",
+      "Verify the branch code and address before using its fixed poster path. Review the manager and shift lead counts, then check each interview type, start time and seat limit.",
+      "This shows planned capacity. Use Today to see which applicants actually booked. If capacity is missing, have the team responsible for branch setup check the schedule."
+    ],
+    "fa": [
+      "بررسی ظرفیت مصاحبه",
+      "در «شعب» شعبه‌ای را باز کنید که مدیر یا عضو تیم آن هستید. شعبه و ظرفیت مصاحبه باید از قبل ثبت شده باشند.",
+      "پیش از استفاده از آدرس پوستر ثابت، کد و آدرس شعبه را بررسی کنید. تعداد مدیران و سرشیفت‌ها را ببینید و سپس نوع مصاحبه، ساعت شروع و ظرفیت هر نوبت را بخوانید.",
+      "این جدول ظرفیت برنامه‌ریزی‌شده را نشان می‌دهد. برای دیدن رزروهای واقعی به «امروز» بروید. اگر ظرفیت ثبت نشده است، از مسئول تنظیم شعبه بخواهید برنامه را بررسی کند."
+    ]
+  },
+  {
+    "id": "multi-branch-hiring",
+    "en": [
+      "Create a requisition for several branches",
+      "As an HQ recruiter, open Requisitions and choose New requisition. Set up the receiving branches first.",
+      "Enter a job title, employment type, description and pay range in toman. Choose the pay period, shift times and headcount per branch. Select required documents and available channels, then create the draft.",
+      "The draft stays private. Check each branch’s allocation and resolve blocking wording before Open and publish. For a future hiring round, use Copy for the next peak when available."
+    ],
+    "fa": [
+      "ثبت نیازمندی چند شعبه",
+      "به‌عنوان کارشناس جذب ستاد، در «نیازمندی‌ها» گزینهٔ ساخت نیازمندی تازه را بزنید. شعب مقصد باید از قبل ثبت شده باشند.",
+      "عنوان شغل، نوع همکاری، شرح و بازهٔ دستمزد به تومان را وارد کنید. دورهٔ پرداخت، ساعت شیفت و سهم هر شعبه را مشخص کنید. مدارک مورد نیاز و کانال‌های در دسترس را انتخاب کنید و پیش‌نویس بسازید.",
+      "پیش‌نویس خصوصی می‌ماند. پیش از «باز کردن و انتشار»، سهم هر شعبه را ببینید و عبارت‌های مانع انتشار را اصلاح کنید. برای دورهٔ بعدی جذب، در صورت نمایش «کپی برای فصل بعد» از آن استفاده کنید."
+    ]
+  },
+  {
+    "id": "branch-ad-preview",
+    "en": [
+      "Preview a branch ad",
+      "Open a requisition with at least one branch opening. HQ users can generate the original copy. An optional edit requires a working AI connection.",
+      "In Branch ad preview, select the branch and choose Generate preview. For an alternative, enable Send this ad to AI for an optional edit and generate again. Compare the versions before copying the text.",
+      "Only an edit that passes the factual checks appears. Otherwise use the original. Generating or copying a preview leaves the requisition and live channels unchanged."
+    ],
+    "fa": [
+      "پیش‌نمایش آگهی شعبه",
+      "در «نیازمندی‌ها» موردی با حداقل یک شعبهٔ دارای سهم باز کنید. کاربران ستاد می‌توانند متن اصلی را بسازند. ویرایش پیشنهادی به اتصال فعال هوش مصنوعی نیاز دارد.",
+      "در «پیش‌نمایش آگهی شعبه» شعبه را انتخاب کنید و «ساخت پیش‌نمایش» را بزنید. برای دریافت نسخهٔ دوم، ارسال متن به هوش مصنوعی را فعال و پیش‌نمایش را دوباره بسازید. پیش از کپی، دو متن را مقایسه کنید.",
+      "فقط ویرایشی دیده می‌شود که بررسی اطلاعات آگهی را گذرانده باشد. در غیر این صورت، متن اصلی در دسترس است. ساخت یا کپی پیش‌نمایش، نیازمندی و کانال‌های منتشرشده را تغییر نمی‌دهد."
+    ]
+  },
+  {
+    "id": "posting-tasks",
+    "en": [
+      "Track publication and manual tasks",
+      "Open an active requisition as an HQ recruiter. The available publishing methods depend on company accounts, channel configuration and browser companion support.",
+      "Review Where it’s posted for each branch. For guided posting, open My tasks, follow the instructions on the external board and mark the task Done after posting. Use Tomorrow to defer an unfinished task.",
+      "Automatic board work requires a compatible paired browser and may pause for sign-in or review. Closing a requisition stops new applications and creates removal tasks for manual ads."
+    ],
+    "fa": [
+      "پیگیری انتشار و کارهای دستی",
+      "به‌عنوان کارشناس جذب ستاد، نیازمندی فعال را باز کنید. روش انتشار به حساب شرکت، تنظیم کانال و پشتیبانی از دستیار مرورگر بستگی دارد.",
+      "محل انتشار آگهی هر شعبه را بررسی کنید. برای انتشار دستی به «کارهای من» بروید، مراحل درج آگهی در کاریابی را انجام دهید و بعد از انتشار، کار را انجام‌شده علامت بزنید. اگر کار ناتمام است، آن را به فردا منتقل کنید.",
+      "انتشار خودکار به مرورگر سازگار و جفت‌شده نیاز دارد و ممکن است برای ورود به حساب یا بررسی متوقف شود. بستن نیازمندی، دریافت درخواست جدید را متوقف می‌کند و برای برداشتن آگهی‌های دستی کار جداگانه می‌سازد."
+    ]
+  },
+  {
+    "id": "resume-application",
+    "en": [
+      "Save and reopen an application",
+      "Open the hiring link for the branch you want. Check the role, address and shifts. Choose Apply in two minutes and enter a mobile number you can use again.",
+      "Request a code and confirm it. To receive a return link by text, select that option before requesting the code. Fill in your name, branches and shifts, choose Save draft, and keep the return link private. The seven days start when you open the application session.",
+      "Open the link again and verify the same number if prompted. Review your saved answers, finish the required questions and choose Send application only when ready. If the link has expired or the vacancy closed, check your applicant portal before starting over."
+    ],
+    "fa": [
+      "ذخیره و ادامهٔ درخواست کار",
+      "پیوند استخدام شعبهٔ موردنظر را باز کنید. عنوان شغل، نشانی و شیفت‌ها را بخوانید. «ثبت‌نام در دو دقیقه» را بزنید و شمارهٔ موبایلی را وارد کنید که بعداً هم در دسترس باشد.",
+      "برای دریافت پیوند بازگشت با پیامک، پیش از «ارسال کد» این گزینه را علامت بزنید. کد را تأیید کنید، نام، شعبه و شیفت‌ها را وارد کنید و «ذخیرهٔ پیش‌نویس» را بزنید. پیوند را فقط برای خودتان نگه دارید. مهلت هفت‌روزه از زمان شروع درخواست حساب می‌شود.",
+      "پیوند را دوباره باز کنید و اگر لازم بود همان شماره را تأیید کنید. پاسخ‌های ذخیره‌شده را بخوانید، به پرسش‌های ضروری پاسخ دهید و هر وقت آماده بودید «ارسال درخواست» را بزنید. اگر مهلت پیوند گذشته یا آگهی بسته شده است، پیش از شروع دوباره، صفحهٔ پیگیری را ببینید."
+    ]
+  },
+  {
+    "id": "staffing-gaps",
+    "en": [
+      "Find understaffed branches",
+      "Open Staffing board with access to open jobs. Each column or row represents a branch or job you have access to.",
+      "Choose Only short and compare filled seats with each branch’s allocation. Inspect the applicant count, deadline and free interview seats for the role. Check Reports to see where applications drop off across the funnel.",
+      "Thin means there are fewer people in progress than vacant seats. On track means there are enough people in progress, even though positions are still open. These views show counts without applicant identities."
+    ],
+    "fa": [
+      "تشخیص کمبود نیرو",
+      "با دسترسی به نیازمندی‌های باز، «تابلوی تأمین نیرو» را باز کنید. سطرها و ستون‌ها شعب و شغل‌های در دسترس شما را نشان می‌دهند.",
+      "نمای شعب دارای کمبود را انتخاب کنید و تعداد جایگاه‌های پرشده را با سهم شعبه مقایسه کنید. تعداد افراد در حال بررسی، مهلت و ظرفیت آزاد مصاحبه را ببینید. در «گزارش‌ها» بررسی کنید ریزش درخواست‌ها در کدام مرحله بیشتر است.",
+      "اگر شمار افراد در حال بررسی از جایگاه‌های خالی کمتر باشد، شعبه متقاضی کافی ندارد. حتی با تعداد کافی متقاضی هم ممکن است جایگاه‌ها هنوز پر نشده باشند. این نماها آمار را بدون مشخصات فردی نشان می‌دهند."
+    ]
+  },
+  {
+    "id": "saved-applicant-views",
+    "en": [
+      "Save a private applicant view",
+      "Open Applicants as a signed-in team member with access to the relevant branch. Saved views belong to your account.",
+      "Search a first name or select a status such as Interviewed. Choose ad order or newest first. Select Save this view, enter a name and confirm.",
+      "Use its bookmark to reapply the stored filters after a reload. New matching records can appear. Deleting the private view removes the bookmark and leaves the applications in place."
+    ],
+    "fa": [
+      "ذخیرهٔ نمای شخصی متقاضیان",
+      "با حساب عضو تیم و دسترسی به شعبهٔ مورد نظر، «متقاضیان» را باز کنید. نماهای شخصی به حساب شما تعلق دارند.",
+      "نام کوچک را جست‌وجو کنید یا وضعیتی مثل «مصاحبه‌شده» را انتخاب کنید. ترتیب آگهی یا تازه‌ترین‌ها را انتخاب کنید. «ذخیره این نما» را بزنید، نامی وارد و تأیید کنید.",
+      "پس از تازه‌سازی، نشانک را بزنید تا فیلترهای ذخیره‌شده دوباره اعمال شوند. ممکن است متقاضیان تازه هم در نتیجه دیده شوند. حذف نمای شخصی فقط نشانک را برمی‌دارد و پرونده‌ها باقی می‌مانند."
+    ]
+  },
+  {
+    "id": "shift-follow-up",
+    "en": [
+      "Plan shift follow-up",
+      "In Applicants, open the work plan for the filtered list. Branch staff see only records they have access to on the current page.",
+      "Choose priority items to find interviews in the next 24 hours, past appointments and pending decisions. Use the branch and last phone digits to distinguish similar names. Open the record or copy counts for the next shift.",
+      "Review marks clear on reload or Restore. Copy counts only omits names and phone numbers. To change a booking or record a decision, open the underlying record."
+    ],
+    "fa": [
+      "برنامهٔ پیگیری شیفت",
+      "در «متقاضیان» برنامهٔ پیگیری فهرست فیلترشده را باز کنید. کارکنان شعبه فقط پرونده‌های مجاز همین صفحه را می‌بینند.",
+      "اولویت‌ها را انتخاب کنید تا مصاحبه‌های ۲۴ ساعت آینده، نوبت‌های گذشته و تصمیم‌های معطل را ببینید. برای تشخیص افراد هم‌نام، شعبه و چند رقم آخر تلفن را بررسی کنید. پرونده را باز کنید یا تعداد کارها را برای شیفت بعد کپی کنید.",
+      "علامت‌های بررسی با تازه‌سازی یا بازنشانی پاک می‌شوند. کپی تعداد شامل نام و شمارهٔ تماس نیست. برای تغییر رزرو یا ثبت تصمیم باید پرونده را باز کنید."
+    ]
+  },
+  {
+    "id": "branch-calls",
+    "en": [
+      "Complete a branch follow-up",
+      "Open Today as a manager with access to the branch. Choose a branch, shift and interview type. Shift times follow Tehran time.",
+      "Filter for calls due and open a slot. Select Prepare call to get a dial link for one minute. Mark the follow-up complete only after reaching the person. Escape cancels the confirmation and returns focus to the action.",
+      "Completing the task clears the call flag without changing attendance or the booking. Back to today’s queue restores the filters and focuses your last position in this tab."
+    ],
+    "fa": [
+      "پیگیری تماس شعبه",
+      "با دسترسی مدیریت شعبه، «امروز» را باز کنید. شعبه، شیفت و نوع مصاحبه را مشخص کنید. زمان شیفت‌ها به وقت تهران است.",
+      "فیلتر تماس‌های لازم را انتخاب و نوبت را باز کنید. «آماده‌سازی تماس» پیوند شماره‌گیری را برای یک دقیقه می‌سازد. فقط پس از گفت‌وگو با متقاضی، «ثبت پیگیری» را تأیید کنید. با Escape می‌توانید تأیید را لغو و به دکمهٔ قبلی برگردید.",
+      "ثبت پیگیری، کار تماس را می‌بندد و رزرو و حضور را تغییر نمی‌دهد. «بازگشت به فهرست امروز» فیلترها و موقعیت قبلی را در همین زبانه برمی‌گرداند."
+    ]
+  },
+  {
+    "id": "reserve-interview",
+    "en": [
+      "Book an interview and recover a lost confirmation",
+      "Use the applicant portal link for an eligible branch. Check the local start time, address and available seats. Availability can change while the page is open.",
+      "Choose Book once. Fori holds a seat for up to ten minutes and requests confirmation. If the page loses its connection, choose Refresh booking status. If the portal still shows the hold, choose Finish this booking to continue that same attempt.",
+      "Look for the booking reference and the correct branch and time. Keep your check-in code private until you arrive. If the seat is gone, review the offered alternatives or join the branch waitlist. A place on the waitlist does not reserve a seat."
+    ],
+    "fa": [
+      "رزرو وقت مصاحبه و پیگیری پس از قطع ارتباط",
+      "با پیوند پیگیری درخواست، شعبه‌ای را باز کنید که در آن شرایط مصاحبه را دارید. ساعت محلی، نشانی و تعداد صندلی‌های آزاد را ببینید. ممکن است هنگام انتخاب شما ظرفیت تغییر کند.",
+      "یک بار «رزرو» را بزنید. فوری جای شما را تا ده دقیقه نگه می‌دارد و تأیید نهایی را درخواست می‌کند. اگر ارتباط قطع شد، «به‌روزرسانی وضعیت وقت» را بزنید. اگر جا هنوز برایتان نگه داشته شده است، با «تکمیل همین رزرو» همان درخواست را ادامه دهید.",
+      "شناسهٔ رزرو، شعبه و زمان را بررسی کنید. کد ورود را تا رسیدن به شعبه نزد خودتان نگه دارید. اگر ظرفیت پر شده است، وقت‌های پیشنهادی دیگر را ببینید یا به فهرست انتظار شعبه بپیوندید. عضویت در فهرست انتظار به‌تنهایی جایی برایتان رزرو نمی‌کند."
+    ]
+  },
+  {
+    "id": "interview-attendance",
+    "en": [
+      "Check in for an interview",
+      "Open Today, then select the branch’s interview slot. You need attendance access and a booked or confirmed applicant.",
+      "Enter the four-digit code from the applicant’s text or scan the QR on their phone. If the camera is unavailable, verify the person in the list and choose Arrived. Check the updated status.",
+      "After the slot starts, mark an absent applicant as a no-show if appropriate. For an incorrect check-in, use Undo when offered. Walk-ins do not have this undo action."
+    ],
+    "fa": [
+      "ثبت حضور در مصاحبه",
+      "در «امروز» نوبت مصاحبهٔ شعبه را انتخاب کنید. باید مجوز ثبت حضور داشته باشید و متقاضی نوبتی رزروشده یا تأییدشده داشته باشد.",
+      "کد چهاررقمی پیامک متقاضی را وارد کنید یا QR روی گوشی او را اسکن کنید. اگر دوربین در دسترس نیست، هویت فرد را از روی فهرست بررسی کنید و «حاضر شد» را بزنید. وضعیت تازه را ببینید.",
+      "پس از شروع نوبت می‌توانید برای فردی که نیامده است غیبت ثبت کنید. اگر حضور را اشتباه ثبت کرده‌اید، در صورت نمایش گزینهٔ بازگشت از آن استفاده کنید. این گزینه برای مراجعهٔ بدون رزرو وجود ندارد."
+    ]
+  },
+  {
+    "id": "applicant-decisions",
+    "en": [
+      "Record an interview decision",
+      "Open Applicants and select an interviewed, trial or on-hold application. The branch manager needs decision access for the applicant’s branch.",
+      "Check preferred branches, shifts and booking history. Add a note, then choose Offer, Trial shift, Hold or Reject. For a rejection, record the reason and review the confirmation carefully.",
+      "An offer creates a draft in Offers. A rejection message requires confirmation and follows the configured delay. For an eligible recent decision, use the ten-minute Undo action."
+    ],
+    "fa": [
+      "ثبت نتیجهٔ مصاحبه",
+      "در «متقاضیان» پرونده‌ای در مرحلهٔ مصاحبه‌شده، شیفت آزمایشی یا انتظار را باز کنید. مدیر شعبه باید اختیار تصمیم‌گیری برای شعبهٔ متقاضی را داشته باشد.",
+      "شعب منتخب، شیفت‌ها و سابقهٔ رزرو را بررسی کنید. یادداشت بگذارید و پیشنهاد، شیفت آزمایشی، انتظار یا رد را انتخاب کنید. هنگام رد، دلیل را ثبت کنید و متن تأیید را با دقت بخوانید.",
+      "انتخاب پیشنهاد در «پیشنهادها» پیش‌نویس می‌سازد. پیام رد پس از تأیید و با تأخیر تنظیم‌شده ارسال می‌شود. اگر تصمیم تازه قابل بازگشت باشد، تا ده دقیقه می‌توانید آن را برگردانید."
+    ]
+  },
+  {
+    "id": "kadr-referral",
+    "en": [
+      "Refer a consenting applicant to Kadr",
+      "In Applicants, an HQ recruiter opens an eligible record. Kadr must be connected and the applicant’s permission for other roles must be current.",
+      "Find Refer to Kadr. Review the consent notice, choose an open or paused job in the same organization and check who receives it. Choose Send to Kadr once.",
+      "The referral shares the applicant’s name and phone for that role. Check the saved confirmation after reload. If the control is missing, check consent, application status, previous transfer and your permissions."
+    ],
+    "fa": [
+      "معرفی متقاضی به کادر با رضایت او",
+      "کارشناس جذب ستاد از «متقاضیان» پروندهٔ واجد شرایط را باز می‌کند. اتصال کادر و رضایت معتبر فرد برای بررسی در شغل‌های دیگر لازم است.",
+      "در بخش معرفی به کادر، توضیح رضایت را بخوانید. آگهی باز یا متوقف‌شدهٔ همان سازمان را انتخاب و مقصد را بررسی کنید. یک بار «ارسال به کادر» را بزنید.",
+      "نام و تلفن متقاضی برای همان شغل به کادر می‌رود. پس از تازه‌سازی، تأیید ثبت‌شده را ببینید. اگر گزینه وجود ندارد، رضایت، وضعیت درخواست، انتقال قبلی و سطح دسترسی خود را بررسی کنید."
+    ]
+  },
+  {
+    "id": "offers-and-starts",
+    "en": [
+      "Send offers and confirm day one",
+      "Open Offers as an authorized branch manager or HQ sender. Ready to send lists drafts created by offer decisions under your organization’s policy.",
+      "Verify the branch, role, shift, pay and start date for each person. Tick only the intended recipients and check the count before sending. For accepted offers, record Started or Did not start when the start date arrives.",
+      "Confirmation queues the selected messages for delivery. More than 20 offers require additional one-time verification. A missed start creates a task to review reopening the vacancy."
+    ],
+    "fa": [
+      "ارسال پیشنهاد و ثبت روز اول",
+      "به‌عنوان مدیر شعبه یا فرستندهٔ مجاز ستاد، «پیشنهادها» را باز کنید. فهرست آمادهٔ ارسال، پیش‌نویس‌های حاصل از تصمیم پیشنهاد را طبق سیاست سازمان نشان می‌دهد.",
+      "شعبه، شغل، شیفت، دستمزد و تاریخ شروع هر نفر را بررسی کنید. فقط گیرندگان مورد نظر را علامت بزنید و پیش از ارسال، تعداد را ببینید. برای پیشنهاد پذیرفته‌شده، در روز شروع مشخص کنید فرد کار را آغاز کرد یا نیامد.",
+      "با تأیید، پیام‌های انتخاب‌شده در صف ارسال قرار می‌گیرند. ارسال بیش از ۲۰ پیشنهاد به تأیید اضافه با رمز یک‌بارمصرف نیاز دارد. اگر فرد شروع به کار نکند، کاری برای بررسی باز شدن دوبارهٔ ظرفیت ایجاد می‌شود."
+    ]
+  },
+  {
+    "id": "offer-review",
+    "en": [
+      "Review agent-drafted offers",
+      "Open the pending send request with permission to send offers for every affected branch. The assistant can prepare drafts and request review. Only an authorized person can approve sending.",
+      "Read each applicant's message, terms, consent notice and available delivery channels. A placeholder marks where the private link will appear. Use Tab to reach each recipient and Space to mark each reviewed message.",
+      "All recipients must be reviewed before confirmation. If terms or permissions change, reload and review again. Confirmation queues eligible deliveries. A queued delivery does not confirm that someone received it."
+    ],
+    "fa": [
+      "بررسی پیشنهادهای دستیار",
+      "درخواست ارسال را با مجوز ارسال پیشنهاد برای همهٔ شعبه‌های مربوط باز کنید. دستیار می‌تواند پیش‌نویس تهیه و برای بررسی ثبت کند. فقط فرد مجاز می‌تواند ارسال را تأیید کند.",
+      "متن پیام، شرایط، اطلاعیهٔ رضایت و راه‌های ارسال هر متقاضی را بررسی کنید. محل پیوند اختصاصی در پیش‌نمایش مشخص است. با Tab به هر گیرنده بروید و با کلید فاصله پیام بررسی‌شده را علامت بزنید.",
+      "پیش از تأیید باید همهٔ گیرندگان را بررسی کنید. در صورت تغییر شرایط یا مجوزها، صفحه را تازه و دوباره بررسی کنید. تأیید، پیام‌های مجاز را در صف می‌گذارد. قرار گرفتن در صف به معنی دریافت پیام نیست."
+    ]
+  },
+  {
+    "id": "action-review",
+    "en": [
+      "Review high-impact assistant actions",
+      "For local assistant approvals, identify two different owners or administrators with the required permission. The requester and tracked authors or editors of the affected record must stay out of the vote.",
+      "Check the branch, role, recipients and proposed change. Publishing, changes to openings and allocations, offer actions, recording starts, transfers to Kadr and final applicant decisions need two reviewers. Record one review and verify the action still waits. The second authorized reviewer must independently check the same version.",
+      "A refusal in Core stops the action. A Core approval cannot skip a required pair of local reviews. If the source changes, reload it and submit a new request. Ordinary holds, invitations to book and requests for documents use the normal action policy."
+    ],
+    "fa": [
+      "بازبینی اقدام‌های حساس دستیار",
+      "برای تأیید در فوری، دو مالک یا مدیر متفاوت با مجوز همان اقدام انتخاب کنید. درخواست‌کننده و نویسندگان یا ویرایشگران ثبت‌شدهٔ پرونده نمی‌توانند رأی بدهند.",
+      "شعبه، نقش، گیرندگان و تغییر پیشنهادی را ببینید. انتشار، تغییر موقعیت و ظرفیت، اقدام‌های پیشنهاد کار، ثبت شروع، انتقال به کادر و تصمیم نهایی متقاضی دو ارزیاب می‌خواهد. با رأی اول اقدام هنوز منتظر است. ارزیاب دوم باید همان نسخه را جداگانه بررسی کند.",
+      "رد در هسته کار را متوقف می‌کند. تأیید هسته جای دو بررسی لازم در فوری را نمی‌گیرد. اگر اطلاعات اصلی تغییر کرد، آن را دوباره بخوانید و درخواست تازه بدهید. انتظار، دعوت به رزرو و درخواست مدارک تابع سیاست عادی‌اند."
+    ]
+  }
+]

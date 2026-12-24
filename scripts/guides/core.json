@@ -1,0 +1,467 @@
+[
+  {
+    "id": "waiting",
+    "en": [
+      "Review an assistant's request",
+      "Choose the organization in Copilot and open Waiting for me. The badge counts requests you can still decide.",
+      "Check the recipient, amounts, units and any defaults. Edit the permitted fields or ask for changes. Use Show more requests to read the next twelve.",
+      "Your own requests require someone else to decide. A private request can only be decided by the named person. An expired request needs a new review."
+    ],
+    "fa": [
+      "بررسی درخواست دستیار",
+      "در صفحهٔ دستیار، سازمان را انتخاب کنید و «منتظر من» را باز کنید. عدد کنار آن تعداد درخواست‌هایی است که هنوز می‌توانید درباره‌شان تصمیم بگیرید.",
+      "گیرنده، مبلغ، واحد پول و مقادیر پیش‌فرض را بررسی کنید. موارد قابل ویرایش را تغییر دهید یا درخواست اصلاح بدهید. برای دیدن دوازده مورد بعدی، «نمایش درخواست‌های بیشتر» را بزنید.",
+      "نمی‌توانید درخواست خودتان را تأیید کنید. تصمیم دربارهٔ درخواست خصوصی فقط با شخصی است که نامش در آن آمده است. اگر مهلت گذشته، درخواست تازه‌ای لازم است."
+    ]
+  },
+  {
+    "id": "publish",
+    "en": [
+      "Publish a job",
+      "Your company has to be verified. A recruiter, admin or owner opens Hiring.",
+      "Enter the title, city, work mode and description. Fill in the lowest and highest pay and read the text once more. After publishing, open the job the way an applicant sees it.",
+      "Pause the job when you do not want new applications. If a colleague changed it in the meantime, reload the page before you save."
+    ],
+    "fa": [
+      "انتشار آگهی شغلی",
+      "شرکتتان باید تأیید شده باشد. کارشناس جذب، مدیر یا مالک صفحهٔ «استخدام» را باز می‌کند.",
+      "عنوان، شهر، نوع کار و شرح شغل را بنویسید. حداقل و حداکثر حقوق را وارد و متن را مرور کنید. بعد از انتشار، آگهی را همان‌طور که متقاضی می‌بیند باز کنید.",
+      "اگر نمی‌خواهید درخواست جدید بیاید، آگهی را متوقف کنید. اگر همکارتان هم‌زمان آن را عوض کرده است، پیش از ذخیره صفحه را دوباره باز کنید."
+    ]
+  },
+  {
+    "id": "screening",
+    "en": [
+      "Questions for applicants",
+      "Open the job for editing and describe the actual work.",
+      "Write one question per line, or ask the assistant for suggestions. Before publishing, check that each question belongs to the job and decide which ones must be answered.",
+      "An application cannot be sent while a required answer is empty. You see the answers next to the application, and the decision is yours."
+    ],
+    "fa": [
+      "سؤال از متقاضی",
+      "آگهی را برای ویرایش باز کنید و شرح کار را کامل بنویسید.",
+      "در هر خط یک سؤال بنویسید یا از دستیار پیشنهاد بگیرید. پیش از انتشار ببینید سؤال‌ها به کار مربوط باشند و کدام‌ها پاسخ اجباری دارند.",
+      "بدون پاسخ به سؤال‌های اجباری، درخواست فرستاده نمی‌شود. پاسخ‌ها را کنار درخواست می‌بینید و تصمیم با شماست."
+    ]
+  },
+  {
+    "id": "pipeline",
+    "en": [
+      "Set up the hiring stages",
+      "An owner or admin does this for an open job. Switch on the products you plan to use first.",
+      "In Hiring, choose a job and open Hiring stages. Add checks from the list or copy them from another job. Give each check a name and a stage, decide whether it is required, and use the arrows to change the order.",
+      "You can have up to 24 checks. Changing them clears earlier confirmations, and nobody is invited by it. Pazira is only useful after someone is hired."
+    ],
+    "fa": [
+      "چیدن مرحله‌های استخدام",
+      "مالک یا مدیر سازمان برای یک آگهی فعال مرحله‌ها را می‌چیند. اول محصولات لازم را فعال کنید.",
+      "در صفحهٔ «استخدام» شغل را انتخاب و «مرحله‌های استخدام» را باز کنید. از فهرست کار اضافه کنید یا از شغلی دیگر کپی کنید. برای هر کار نام و مرحله بگذارید، مشخص کنید اجباری است یا نه و با فلش‌ها ترتیب را عوض کنید.",
+      "تا ۲۴ کار می‌توانید بگذارید. با تغییر مرحله‌ها تأییدهای قبلی پاک می‌شود و دعوتی فرستاده نمی‌شود. پذیرا فقط بعد از استخدام به کار می‌آید."
+    ]
+  },
+  {
+    "id": "plan-assistant",
+    "en": [
+      "Let the assistant suggest the stages",
+      "An owner or admin opens Hiring stages for an open job. The job title, skills, products you use and what you write here are sent to the AI.",
+      "Say what you want or pick one of the suggestions. Leave out personal details. Read the proposal, replace your draft with it or add it to the draft, then edit and save.",
+      "You can undo changes while the page is open. You can download the draft as a file or load one of up to 64 KB. The proposal sends nothing and decides nothing. Without AI you can still set the steps yourself."
+    ],
+    "fa": [
+      "پیشنهاد مرحله‌ها از دستیار",
+      "مالک یا مدیر، «مرحله‌های استخدام» یک آگهی فعال را باز می‌کند. عنوان شغل، مهارت‌ها، محصولات فعال و چیزی که می‌نویسید به هوش مصنوعی داده می‌شود.",
+      "بگویید چه می‌خواهید یا یکی از پیشنهادهای آماده را بزنید. اطلاعات شخصی ننویسید. پیشنهاد را بخوانید، آن را به‌جای پیش‌نویس بگذارید یا به آن اضافه کنید و بعد از ویرایش ذخیره کنید.",
+      "تا وقتی در صفحه هستید می‌توانید تغییر را برگردانید. پیش‌نویس را می‌شود به‌صورت فایل گرفت یا فایلی تا ۶۴ کیلوبایت وارد کرد. پیشنهاد نه پیامی می‌فرستد و نه تصمیمی می‌گیرد. اگر هوش مصنوعی فعال نباشد، خودتان مرحله‌ها را بچینید."
+    ]
+  },
+  {
+    "id": "checklist",
+    "en": [
+      "Confirm a check",
+      "In Hiring, open the application at that stage.",
+      "Look at the result in the product, then come back and confirm the check. Take the confirmation back if the result changes. The assistant link lets you look at the same result again.",
+      "An applicant cannot move on until the required checks are confirmed. If a product is off, switch it on or ask an admin to change the steps. An applicant's reply alone never confirms a check."
+    ],
+    "fa": [
+      "تأیید یک کار",
+      "در صفحهٔ «استخدام»، درخواست متقاضی را در همان مرحله باز کنید.",
+      "نتیجه را در محصول مربوط ببینید و کار را تأیید کنید. اگر نتیجه عوض شد، تأیید را بردارید. با لینک دستیار می‌توانید همان نتیجه را دوباره بررسی کنید.",
+      "تا کارهای اجباری تأیید نشوند، متقاضی جلو نمی‌رود. اگر محصولی خاموش است، آن را فعال کنید یا از مدیر بخواهید مرحله‌ها را اصلاح کند. پاسخ متقاضی به‌تنهایی کاری را تأیید نمی‌کند."
+    ]
+  },
+  {
+    "id": "invitations",
+    "en": [
+      "Invite an applicant",
+      "Open an application in review, interview or offer. The product that makes the invitation has to be on.",
+      "Create the booking, interview, test or check link in Vaght, Sohbat, Tavan or Tik. Paste it into the field of the same product and make sure it belongs to this applicant.",
+      "The applicant opens it in My applications and can say it is done, ask for help or decline. When a link is no longer valid, remove it here and cancel it in the product that made it."
+    ],
+    "fa": [
+      "دعوت متقاضی",
+      "درخواست را در مرحلهٔ بررسی، مصاحبه یا پیشنهاد همکاری باز کنید. محصولی که دعوت را می‌سازد باید فعال باشد.",
+      "در وقت، صحبت، توان یا تیک لینک رزرو، مصاحبه، آزمون یا استعلام بسازید. لینک را در کادر همان محصول بگذارید و پیش از افزودن ببینید برای همین متقاضی باشد.",
+      "متقاضی لینک را در «درخواست‌های من» باز می‌کند و می‌تواند بگوید انجام داده، کمک می‌خواهد یا نمی‌خواهد. لینک قدیمی را هم اینجا و هم در محصولی که آن را ساخته لغو کنید."
+    ]
+  },
+  {
+    "id": "followups",
+    "en": [
+      "Follow up on replies",
+      "Open Applicant follow-ups in the organisation menu.",
+      "Start with the people who asked for help. Read the reply, take the follow-up, and mark it as reviewed when it is done.",
+      "Open it again whenever you need to. Before you change the stage, look at the test or interview result in the product itself."
+    ],
+    "fa": [
+      "پیگیری پاسخ‌ها",
+      "از منوی سازمان «پیگیری متقاضیان» را باز کنید.",
+      "اول کسانی را ببینید که کمک خواسته‌اند. پاسخ را بخوانید، «خودم انجام می‌دهم» را بزنید و وقتی تمام شد «بررسی شد» را بزنید.",
+      "هر وقت لازم شد دوباره بازش کنید. پیش از عوض کردن مرحله، نتیجهٔ آزمون یا مصاحبه را در خود محصول ببینید."
+    ]
+  },
+  {
+    "id": "handoff",
+    "en": [
+      "Start onboarding in Pazira",
+      "Pazira has to be on and the applicant hired. Nothing is sent without the applicant's own permission.",
+      "In My applications, the applicant opens the job, enters a mobile number and allows their contact details and job title to be sent. The employer then checks it in Pazira.",
+      "If the applicant takes the permission back, no new access is given and the handover is no longer confirmed. Ask the employer about information that was already sent."
+    ],
+    "fa": [
+      "شروع همکاری در پذیرا",
+      "پذیرا فعال باشد و متقاضی استخدام شده باشد. فرستادن اطلاعات فقط با اجازهٔ خود متقاضی انجام می‌شود.",
+      "متقاضی در «درخواست‌های من» شغل را باز می‌کند، شمارهٔ همراهش را می‌نویسد و اجازه می‌دهد اطلاعات تماس و عنوان شغلش فرستاده شود. بعد کارفرما آن را در پذیرا بررسی می‌کند.",
+      "اگر متقاضی اجازه‌اش را پس بگیرد، دسترسی جدیدی داده نمی‌شود و تأیید تحویل برداشته می‌شود. برای اطلاعاتی که قبلاً فرستاده شده با کارفرما تماس بگیرید."
+    ]
+  },
+  {
+    "id": "broadcast",
+    "en": [
+      "Post a job to a channel",
+      "You need a verified organisation, an open job and a connected channel. A manager does this.",
+      "Make your own bot an administrator of the channel in Telegram, Bale or Eitaa. Enter the channel and the bot token in Connections. Then choose Share to channel on the job, read the text, pick the channel and confirm.",
+      "If you are not sure the post arrived, look at the channel first. The same text is not sent to the same channel twice. Closing the job does not delete the post."
+    ],
+    "fa": [
+      "انتشار آگهی در کانال",
+      "سازمان باید تأیید شده، آگهی باز و کانال وصل باشد. این کار با مدیر سازمان است.",
+      "بات خودتان را در تلگرام، بله یا ایتا مدیر کانال کنید. در «اتصال‌ها» کانال و توکن بات را وارد کنید. بعد در آگهی «ارسال به کانال» را بزنید، متن و کانال را ببینید و تأیید کنید.",
+      "اگر معلوم نبود پیام رسیده یا نه، اول کانال را ببینید. یک متن دو بار به یک کانال فرستاده نمی‌شود. با بستن آگهی، پیام کانال پاک نمی‌شود."
+    ]
+  },
+  {
+    "id": "bot",
+    "en": [
+      "Conversations in Telegram and Bale",
+      "Moaref has to be on, with a Telegram or Bale bot used only for this. An owner or admin does this.",
+      "From Connections, go to the bot settings in Moaref, add the bot and test the connection. Then open the bot link, start a conversation and press one of the buttons.",
+      "The test shows that messages get from Resana to Moaref. Check the private reply separately. If the bot is connected somewhere else, disconnect it there first. Eitaa can only post to channels."
+    ],
+    "fa": [
+      "گفت‌وگو در تلگرام و بله",
+      "معرف باید فعال باشد و یک بات تلگرام یا بله برای همین کار داشته باشید. این کار با مالک یا مدیر است.",
+      "از «اتصال‌ها» به تنظیمات بات در معرف بروید، بات را ثبت کنید و «امتحان ارسال» را بزنید. بعد لینک بات را باز کنید، گفت‌وگو را شروع کنید و یکی از دکمه‌ها را بزنید.",
+      "این امتحان نشان می‌دهد پیام از رسانا به معرف می‌رسد. پاسخ خصوصی بات را جداگانه ببینید. اگر بات جای دیگری وصل است، اول آنجا قطعش کنید. ایتا فقط برای فرستادن به کانال است."
+    ]
+  },
+  {
+    "id": "notice",
+    "en": [
+      "News about the next step",
+      "Applicants choose their e-mails under Account → Notifications.",
+      "Switch on Application next steps and verify your e-mail address. Open My applications to answer an invitation. The e-mail only links to your account, so a forwarded message does not give the private link away.",
+      "If an e-mail is late, check the notification setting, your verified address and quiet hours. With e-mail off, you still find the step in My applications."
+    ],
+    "fa": [
+      "خبر قدم‌های بعدی به متقاضی",
+      "هر متقاضی در «حساب من ← اعلان‌ها» تعیین می‌کند چه ایمیلی بگیرد.",
+      "«مراحل بعدی استخدام» را روشن و ایمیلتان را تأیید کنید. برای پاسخ به دعوت، «درخواست‌های من» را باز کنید. در ایمیل فقط لینک حساب می‌آید تا آدرس خصوصی دعوت دست کسی نیفتد.",
+      "اگر ایمیل دیر رسید، تنظیم اعلان، تأیید ایمیل و ساعت‌های سکوت را ببینید. اگر ایمیل را خاموش کنید، باز هم دعوت را در «درخواست‌های من» می‌بینید."
+    ]
+  },
+  {
+    "id": "calendar",
+    "en": [
+      "Busy times from Google Calendar",
+      "Vaght has to be on and the Google connection ready in Resana. Each host connects their own main calendar.",
+      "From Connections, open the calendars in Vaght and allow it to see your busy times. Allow writing too if bookings should appear in your calendar. Then try a busy hour on the booking page.",
+      "A busy hour should not be on offer. Connect again if you took the permission back. After you disconnect, that calendar is no longer checked."
+    ],
+    "fa": [
+      "ساعت‌های پر تقویم گوگل",
+      "وقت باید فعال و اتصال گوگل در رسانا آماده باشد. هر میزبان تقویم اصلی خودش را وصل می‌کند.",
+      "از «اتصال‌ها» به تقویم‌های وقت بروید و اجازه بدهید ساعت‌های پر دیده شود. اگر می‌خواهید رزروها در تقویمتان ثبت شود، اجازهٔ نوشتن هم بدهید. بعد در صفحهٔ رزرو یک ساعت پر را امتحان کنید.",
+      "ساعت پر نباید قابل انتخاب باشد. اگر اجازه را پس گرفته‌اید، دوباره وصل کنید. وقتی قطع کنید، آن تقویم دیگر بررسی نمی‌شود."
+    ]
+  },
+  {
+    "id": "meetings",
+    "en": [
+      "Interview meeting links",
+      "The host sets up the meeting type in Vaght. Automatic Zoom needs the host's account connected, and Meet needs permission to write to the calendar.",
+      "Choose the service and book once as a guest to see the link. If you make the Zoom or Teams link yourself, enter that one. Jitsi uses the server chosen for it.",
+      "If the link takes long, check the account at the service before you book again. A link you made yourself has to be cancelled by you."
+    ],
+    "fa": [
+      "لینک جلسهٔ مصاحبه",
+      "میزبان نوع جلسه را در وقت تنظیم می‌کند. برای زوم خودکار، حساب میزبان باید وصل باشد و برای میت، اجازهٔ نوشتن در تقویم.",
+      "سرویس را انتخاب کنید و خودتان به‌عنوان مهمان یک رزرو بگیرید تا لینک را ببینید. اگر لینک زوم یا تیمز را خودتان می‌سازید، همان را وارد کنید. جیتسی با سروری کار می‌کند که برایش تعیین شده است.",
+      "اگر لینک دیر ساخته شد، پیش از رزرو دوباره حساب سرویس را ببینید. لینکی را که خودتان ساخته‌اید، خودتان باید لغو کنید."
+    ]
+  },
+  {
+    "id": "copilot",
+    "en": [
+      "Run a ready-made task",
+      "In Ready-made tasks, check that the products it needs are on and the tools answer.",
+      "Choose the task and the organisation and fill in what it asks for. See what it will do, in order, and press Start. When it asks for permission, read the details before you say yes.",
+      "It stops when a tool is missing, the usage limit is reached or you do not agree. Before you decide something from its report, look at the result in the product too."
+    ],
+    "fa": [
+      "انجام یک کار آماده",
+      "در «کارهای آمادهٔ استخدام» ببینید محصولات لازم فعال‌اند و ابزارها پاسخ می‌دهند.",
+      "کار و سازمان را انتخاب کنید و اطلاعات لازم را بنویسید. ببینید چه کارهایی به ترتیب انجام می‌شود و «شروع» را بزنید. اگر اجازه خواست، پیش از «بله» جزئیات را بخوانید.",
+      "اگر ابزاری در دسترس نباشد، سقف مصرف پر شود یا تأیید ندهید، کار می‌ایستد. پیش از تصمیم گرفتن با گزارش، نتیجه را در خود محصول هم ببینید."
+    ]
+  },
+  {
+    "id": "checks",
+    "en": [
+      "Hand several checks to the assistant",
+      "Open one of your own conversations with the hiring assistant. It only sees what you are allowed to see.",
+      "Open the work map and then Parallel checks. Choose a task, enter the period or the code it needs, and start. Click the title to see what it did. You can stop it until it is done.",
+      "When it is done, look at the numbers and add them to your message if you like. A conversation can have up to six checks, and a repeated one shows the earlier result. These checks send nothing and work without AI."
+    ],
+    "fa": [
+      "سپردن چند بررسی به دستیار",
+      "یکی از گفت‌وگوهایتان با دستیار استخدام را باز کنید. دستیار فقط چیزهایی را می‌بیند که شما اجازهٔ دیدنش را دارید.",
+      "در «نقشهٔ کار» بخش «بررسی هم‌زمان» را باز کنید. یک کار انتخاب کنید و بازهٔ زمانی یا کد مورد نظرتان را وارد کنید و شروع را بزنید. روی عنوان بزنید تا ببینید چه کرده است. تا تمام نشده می‌توانید متوقفش کنید.",
+      "وقتی تمام شد، عددها را ببینید و اگر خواستید به پیش‌نویس پیامتان اضافه کنید. هر گفت‌وگو تا شش بررسی دارد و بررسی تکراری همان نتیجهٔ قبلی را نشان می‌دهد. این بررسی‌ها پیامی نمی‌فرستند و بدون هوش مصنوعی هم کار می‌کنند."
+    ]
+  },
+  {
+    "id": "destinations",
+    "en": [
+      "Send news to a team channel",
+      "The administrator of the Resana server has to add your channel: an Apprise address in CORE_ALERT_DESTINATIONS. Do not write passwords or keys in messages.",
+      "As a manager, open Team notifications and choose which news to send. Only switch on a channel your team agreed to. Send a test message and see whether it arrives.",
+      "Only the news you chose is sent. Look at the channel before you send again. If the service or the channel name changes, test it and switch it on again. Applicants set their own e-mails in their account."
+    ],
+    "fa": [
+      "خبر دادن به کانال تیم",
+      "مدیر سرور رسانا باید کانال شما را اضافه کند: آدرس Apprise در CORE_ALERT_DESTINATIONS. رمز و کلید را در پیام‌ها ننویسید.",
+      "با نقش مدیر «اعلان‌های تیم» را باز کنید و انتخاب کنید چه خبرهایی برود. فقط کانالی را روشن کنید که تیم تأییدش کرده است. یک پیام آزمایشی بفرستید و ببینید رسیده یا نه.",
+      "فقط خبرهایی می‌رود که انتخاب کرده‌اید. پیش از فرستادن دوباره، کانال را ببینید. اگر سرویس یا نام کانال عوض شد، دوباره آن را امتحان و روشن کنید. تنظیم ایمیل متقاضی جداست و در حساب خود اوست."
+    ]
+  },
+  {
+    "id": "vacancy-search",
+    "en": [
+      "Find jobs by pay and company",
+      "In Jobs, choose a title or skill, a city and a work mode.",
+      "Open Filter jobs. Enter the type of work, company name, date and lowest pay in toman. You can keep only jobs that state their pay or verified companies. Click a filter to remove it.",
+      "The pay filter and pay order only show jobs that state their pay. You can send the link of your results to others. Developers have the same filters in core.search_jobs; pay is in rial there."
+    ],
+    "fa": [
+      "پیدا کردن آگهی با حقوق و نام شرکت",
+      "در «فرصت‌های شغلی» عنوان یا مهارت، شهر و نوع کار را انتخاب کنید.",
+      "«فیلتر آگهی‌ها» را باز کنید. نوع همکاری، نام شرکت، تاریخ انتشار و حداقل حقوق به تومان را وارد کنید. می‌توانید فقط آگهی‌های با حقوق مشخص یا شرکت‌های تأییدشده را ببینید. برای برداشتن هر فیلتر روی آن بزنید.",
+      "فیلتر و ترتیب حقوق فقط آگهی‌هایی را نشان می‌دهد که حقوقشان را نوشته‌اند. لینک نتیجه را می‌توانید برای دیگران بفرستید. برنامه‌نویس‌ها همین فیلترها را در core.search_jobs دارند؛ آنجا حقوق به ریال است."
+    ]
+  },
+  {
+    "id": "applicant-views",
+    "en": [
+      "Save an applicant filter",
+      "Open a job in Hiring.",
+      "Under Advanced filters, choose the last change, documents, open required checks and the state of the invitation. You can look at several stages together. Press Keep in this tab; Restore brings the filters back, but not the search text.",
+      "An applicant has to be in one of the chosen stages and meet all other conditions. The filter is only for you, this job and this tab."
+    ],
+    "fa": [
+      "ذخیرهٔ فیلتر متقاضی‌ها",
+      "یک شغل را در صفحهٔ «استخدام» باز کنید.",
+      "در «فیلترهای پیشرفته» آخرین تغییر، مدارک، کارهای اجباری مانده و وضعیت دعوت را انتخاب کنید. می‌توانید چند مرحله را با هم ببینید. «ذخیره برای همین تب» را بزنید؛ «برگرداندن» فیلترها را برمی‌گرداند ولی متن جست‌وجو را نه.",
+      "متقاضی باید در یکی از مرحله‌های انتخابی باشد و همهٔ شرط‌های دیگر را داشته باشد. فیلتر فقط برای خودتان، همین شغل و همین تب می‌ماند."
+    ]
+  },
+  {
+    "id": "queue-filter",
+    "en": [
+      "Sort your follow-ups",
+      "The top of the page counts all open invitations of the organisation. Choose open or reviewed first.",
+      "Choose the product, reply, person, stage and deadline. The most urgent come first; you can also sort by deadline or latest reply.",
+      "Filters stay when you change pages. What you take on is in your own list. Remove the filters to see everything."
+    ],
+    "fa": [
+      "مرتب کردن پیگیری‌ها",
+      "بالای صفحه تعداد همهٔ دعوت‌های باز سازمان را می‌بینید. اول «باز» یا «بررسی‌شده» را انتخاب کنید.",
+      "محصول، پاسخ متقاضی، مسئول، مرحله و مهلت را انتخاب کنید. فوری‌ترین‌ها اول می‌آیند؛ می‌توانید بر اساس مهلت یا تازه‌ترین پاسخ هم مرتب کنید.",
+      "فیلترها وقتی بین صفحه‌ها می‌روید می‌مانند. هر کاری را که قبول کنید در «کارهای من» می‌آید. برای دیدن همه، فیلترها را حذف کنید."
+    ]
+  },
+  {
+    "id": "execution-history",
+    "en": [
+      "Find an earlier task or conversation",
+      "Ready-made tasks lists all tasks. The assistant page shows your last 100 conversations.",
+      "Narrow the tasks by product, type and state. In the assistant's history, choose the state, type and time, or search for a title.",
+      "Open the conversation to see its results, permissions and checks. Resetting the filters brings everything back. Changing the organisation clears them."
+    ],
+    "fa": [
+      "پیدا کردن کار یا گفت‌وگوی قبلی",
+      "«کارهای آمادهٔ استخدام» همهٔ کارها را نشان می‌دهد و صفحهٔ دستیار صد گفت‌وگوی آخرتان را.",
+      "کارها را با محصول، نوع و وضعیت محدود کنید. در سابقهٔ دستیار، وضعیت، نوع و زمان را انتخاب کنید یا عنوان را جست‌وجو کنید.",
+      "گفت‌وگو را باز کنید تا نتیجه‌ها، اجازه‌ها و بررسی‌ها را ببینید. «حذف فیلترها» همه را برمی‌گرداند. با عوض کردن سازمان، فیلترها پاک می‌شود."
+    ]
+  },
+  {
+    "id": "automations",
+    "en": [
+      "Automate a routine",
+      "Open Automations in the organisation menu. Owners and admins can use it, and an owner can open it to recruiters under Role access.",
+      "Describe what you want in one sentence, or choose the event, time, conditions and action yourself. Try it with past events to see what would have happened in the last 30 days. Then save and switch it on. Tick the option to be asked if you want to agree each time.",
+      "The history shows what happened each time. A rule stops at its daily limit and switches off after five failures in a row. If something would leave the organisation, it asks you first, unless you chose to go on without asking."
+    ],
+    "fa": [
+      "خودکار کردن یک کار تکراری",
+      "«خودکارسازی‌ها» را از منوی سازمان باز کنید. مالک و مدیر آن را می‌بینند و مالک می‌تواند در «دسترسی نقش‌ها» برای کارشناس جذب هم بازش کند.",
+      "در یک جمله بنویسید چه می‌خواهید یا خودتان اتفاق، زمان، شرط و کار را انتخاب کنید. با «امتحان با رویدادهای گذشته» ببینید در ۳۰ روز اخیر چه می‌شد. بعد ذخیره و فعال کنید. اگر می‌خواهید هر بار از شما بپرسد، همان گزینه را روشن کنید.",
+      "در سابقه می‌بینید هر بار چه شده است. وقتی به سقف روزانه برسد می‌ایستد و بعد از پنج خطای پشت سر هم خاموش می‌شود. اگر چیزی قرار است بیرون از سازمان برود، اول از شما می‌پرسد؛ مگر اینکه خودتان گزینهٔ «بدون پرسیدن» را بزنید."
+    ]
+  },
+  {
+    "id": "own-agents",
+    "en": [
+      "Make an assistant for your organisation",
+      "Open Our assistants in the organisation menu. The products it works with have to be on.",
+      "Write what it should do, tick its tools and choose how much it may do. Add days and a time if it should work on its own schedule.",
+      "It works for each person with that person's access, and asks before anything is sent outside. On a schedule it works for its owner and puts the result in the notifications."
+    ],
+    "fa": [
+      "ساخت دستیار برای سازمان",
+      "«دستیارهای سازمان» را از منوی سازمان باز کنید. محصولاتی که دستیار با آن‌ها کار می‌کند باید فعال باشند.",
+      "بنویسید چه کاری انجام دهد، ابزارهایش را تیک بزنید و مشخص کنید چقدر اجازه دارد. اگر می‌خواهید خودش سر وقت کار کند، روز و ساعت را هم انتخاب کنید.",
+      "دستیار برای هر کس با دسترسی خود او کار می‌کند و پیش از فرستادن چیزی به بیرون می‌پرسد. در زمان‌های تعیین‌شده برای مالکش کار می‌کند و نتیجه را در اعلان‌ها می‌گذارد."
+    ]
+  },
+  {
+    "id": "ai-guide",
+    "en": [
+      "Set how AI writes for you",
+      "An owner or admin opens AI guide in the organisation menu.",
+      "Describe the tone, the facts it may state, words you like and topics to leave alone. You can go back to an earlier version.",
+      "All assistants write by this guide from the next time on. Privacy, fairness and approval rules stay the same."
+    ],
+    "fa": [
+      "تنظیم لحن هوش مصنوعی",
+      "مالک یا مدیر «راهنمای هوش مصنوعی» را از منوی سازمان باز می‌کند.",
+      "بنویسید با چه لحنی بنویسد، چه اطلاعاتی را بگوید، چه کلمه‌هایی را می‌پسندید و دربارهٔ چه چیزی ننویسد. اگر پشیمان شدید، نسخهٔ قبلی را برگردانید.",
+      "از دفعهٔ بعد همهٔ دستیارها از روی این راهنما می‌نویسند. قانون‌های حریم خصوصی، انصاف و تأیید عوض نمی‌شود."
+    ]
+  },
+  {
+    "id": "home-brief",
+    "en": [
+      "Start the day with your own work",
+      "Open My work in the account menu.",
+      "Read what is urgent first, then the lists. Use Arrange this page to hide or move lists. Under Work brief, choose the days, the time, the topics and whether it should come by e-mail.",
+      "Only things you are allowed to see are counted. AI puts the same numbers into a few sentences, and without it you still get the lists."
+    ],
+    "fa": [
+      "شروع روز از کارهای خودتان",
+      "«میز کار» را از منوی حساب باز کنید.",
+      "اول کارهای فوری و بعد فهرست‌ها را ببینید. از «چیدمان این صفحه» بخش‌ها را پنهان یا جابه‌جا کنید. در «خلاصهٔ کار» بگویید چه روز و ساعتی و دربارهٔ چه چیزی خلاصه می‌خواهید و آیا با ایمیل هم بیاید.",
+      "فقط چیزهایی شمرده می‌شود که اجازهٔ دیدنشان را دارید. هوش مصنوعی همان عددها را در چند جمله می‌نویسد و بدون آن هم فهرست‌ها را می‌گیرید."
+    ]
+  },
+  {
+    "id": "keys-webhooks",
+    "en": [
+      "Connect your own software",
+      "For your own program, open API keys in your account. To hear about events, open Webhooks in the organisation menu.",
+      "Choose only the permissions it needs and an end date, then copy the key; it is shown once. Send it as a bearer token with X-Resana-Org. For a webhook, enter an https address and choose the events of one product.",
+      "A key belongs to one organisation and stops working when you leave it. Check the signature of every webhook. The delivery log shows every attempt and answer."
+    ],
+    "fa": [
+      "وصل کردن نرم‌افزار خودتان",
+      "برای برنامهٔ خودتان «کلیدهای API» را در حسابتان باز کنید. برای باخبر شدن از اتفاق‌ها «وب‌هوک‌ها» را در منوی سازمان باز کنید.",
+      "فقط دسترسی‌های لازم و تاریخ پایان را انتخاب و کلید را کپی کنید؛ فقط یک بار نشان داده می‌شود. آن را به شکل توکن Bearer همراه X-Resana-Org بفرستید. برای وب‌هوک، آدرس https و رویدادهای یک محصول را انتخاب کنید.",
+      "هر کلید برای یک سازمان است و وقتی از سازمان بروید از کار می‌افتد. امضای هر وب‌هوک را بررسی کنید. در «گزارش ارسال» همهٔ تلاش‌ها و پاسخ‌ها را می‌بینید."
+    ]
+  },
+  {
+    "id": "ai-limits",
+    "en": [
+      "AI use and limits",
+      "Open AI usage in the organisation menu.",
+      "Choose a period and see which product, task or model used most. Set a monthly limit or switch AI off for the organisation.",
+      "The limit applies to every product from the next request on. Work that does not need AI goes on."
+    ],
+    "fa": [
+      "مصرف و سقف هوش مصنوعی",
+      "«مصرف هوش مصنوعی» را از منوی سازمان باز کنید.",
+      "زمان را انتخاب کنید و ببینید کدام محصول، کار یا مدل بیشتر مصرف کرده است. سقف ماهانه بگذارید یا هوش مصنوعی سازمان را خاموش کنید.",
+      "سقف از درخواست بعدی برای همهٔ محصولات اعمال می‌شود. کارهایی که هوش مصنوعی نمی‌خواهند ادامه دارند."
+    ]
+  },
+  {
+    "id": "member-change",
+    "en": [
+      "Propose a new role for a teammate",
+      "Start in the organization where you manage members. Find the colleague’s member ID and current role. A manager can request a change for a different member. Ownership changes require an owner.",
+      "In Hire Copilot, identify the member, current role and proposed role. Read the approval card. Compare both IDs, the two roles and the named decision maker. Only that authorized manager can accept this exact change. Decline if any detail is wrong.",
+      "Open Members and verify the new role. If someone changed the membership before approval, reload Members and request a fresh proposal. Editing a pending role change invalidates its review."
+    ],
+    "fa": [
+      "پیشنهاد تغییر نقش همکار",
+      "در سازمانی که مسئول مدیریت اعضا هستید، شناسه و نقش فعلی همکار را پیدا کنید. مدیر می‌تواند برای عضو دیگری تغییر پیشنهاد دهد. تغییر مالکیت فقط با مالک است.",
+      "در دستیار استخدام، عضو و نقش فعلی و پیشنهادی را مشخص کنید. روی کارت تأیید، شناسهٔ هر دو نفر، نقش قبلی و جدید و نام تصمیم‌گیرنده را بخوانید. تنها همان مدیر مجاز می‌تواند این تغییر مشخص را بپذیرد. اگر اطلاعات درست نیست، درخواست را رد کنید.",
+      "در «اعضا» نقش جدید را بررسی کنید. اگر عضویت در فاصلهٔ درخواست و تصمیم تغییر کرد، فهرست را به‌روز کنید و پیشنهاد تازه بخواهید. ویرایش اطلاعات این درخواست، تأیید قبلی را بی‌اعتبار می‌کند."
+    ]
+  },
+  {
+    "id": "workspace-search",
+    "en": [
+      "Search across connected products",
+      "Choose your workspace and sign in with access to the product you want to search. Use a title or a short distinctive phrase from an existing record.",
+      "Search in English or Persian, then narrow the results by product and date. Read the total beside the source. Open a result, inspect the original and return to the results. Authorized recruiters can find Sohbat interview rounds by title. Interview kits additionally need kit read access.",
+      "A Sohbat row shows a title, status and link. Recordings, candidate answers, questions and evaluations stay in Sohbat. If a source cannot respond, restore that connection before interpreting an empty list."
+    ],
+    "fa": [
+      "جست‌وجو در محصولات متصل",
+      "فضای کاری را انتخاب کنید و با حسابی وارد شوید که به محصول مدنظر دسترسی دارد. عنوان یا عبارت کوتاه و مشخصی از یک پروندهٔ موجود بردارید.",
+      "به فارسی یا انگلیسی جست‌وجو کنید و نتیجه را با محصول و تاریخ محدود کنید. تعداد کنار منبع را بخوانید. یک نتیجه را باز کنید، اصل پرونده را ببینید و به فهرست برگردید. کارشناس جذب مجاز می‌تواند دور مصاحبهٔ صحبت را با عنوان پیدا کند. دیدن بسته‌ها، دسترسی خواندن بسته را هم می‌خواهد.",
+      "سطر صحبت فقط عنوان، وضعیت و پیوند را نشان می‌دهد. فایل ضبط، پاسخ فرد، سؤال‌ها و ارزیابی در صحبت می‌مانند. اگر منبعی پاسخ نداده، پیش از نتیجه‌گیری از فهرست خالی اتصال را بررسی کنید."
+    ]
+  },
+  {
+    "id": "network-profile",
+    "en": [
+      "Control your profile for employers",
+      "Sign in to the personal account whose profile you want to manage. Keep the employer workspace and your personal network profile separate.",
+      "Review the details employers can see. For an integration, inspect consent for core.network_profile:write before editing or removing this profile. Ordinary account and notification settings use their existing account permissions.",
+      "Reload the profile from the same account. When an employer application can update preferences but cannot edit the network profile, open the personal profile editor in Core."
+    ],
+    "fa": [
+      "مدیریت نمایهٔ قابل مشاهده برای کارفرما",
+      "به حساب شخصی صاحب نمایه وارد شوید. فضای کاری کارفرما و نمایهٔ شخصی شبکه دو حوزهٔ جدا هستند.",
+      "اطلاعات قابل نمایش برای کارفرما را بررسی کنید. در یک اتصال، برای ویرایش یا حذف نمایه مجوز core.network_profile:write را در صفحهٔ رضایت ببینید. تنظیمات عادی حساب و اعلان با دسترسی‌های معمول حساب کار می‌کنند.",
+      "نمایه را در همان حساب دوباره باز کنید. اگر برنامهٔ کارفرما فقط ترجیحات حساب را تغییر می‌دهد، برای ویرایش نمایهٔ شبکه از بخش شخصی هسته استفاده کنید."
+    ]
+  },
+  {
+    "id": "hire-usage",
+    "en": [
+      "Read plan limits and renewal dates",
+      "Open Billing for the paying organization. Select Kadr, Niroo or Ahanroba and read the current plan, unit and expiry before comparing prices.",
+      "For Kadr compare monthly screenings with reservations already made. For Ahanroba choose the seat count and billing period, then check the total. Niroo separates a one-time project or extension from a 30-day Plus term. Check the target project before buying an extension.",
+      "Use the verified receipt and the current entitlement to confirm a change. If an invoice is pending, check its status before starting another payment. A Kadr upgrade retains usage from this calendar month."
+    ],
+    "fa": [
+      "خواندن سقف مصرف و تاریخ تمدید",
+      "در «اشتراک و پرداخت» سازمان پرداخت‌کننده، کادر، نیرو یا آهنربا را انتخاب کنید. پیش از مقایسهٔ قیمت، طرح فعلی، واحد و پایان دوره را بخوانید.",
+      "در کادر سهمیهٔ ماهانه را با غربالگری‌های رزروشده بسنجید. در آهنربا دوره و تعداد صندلی را تعیین و جمع مبلغ را بررسی کنید. در نیرو، خرید یک پروژه یا تمدید آن با دورهٔ ۳۰ روزهٔ پلاس فرق دارد. پیش از تمدید، پروژهٔ مقصد را ببینید.",
+      "تغییر را با رسید تأییدشده و سهمیهٔ جاری تطبیق دهید. اگر صورتحساب در انتظار است، پیش از پرداخت دوباره وضعیتش را بررسی کنید. ارتقای کادر مصرف همین ماه را حفظ می‌کند."
+    ]
+  }
+]
