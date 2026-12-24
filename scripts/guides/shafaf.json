@@ -1,0 +1,167 @@
+[
+  {
+    "id": "salary-distribution",
+    "en": [
+      "Read a salary range",
+      "Anyone can start in Salaries. Some distribution details require access.",
+      "Choose a role, location and experience band. Check the pay basis, sample size and confidence before comparing the lower quartile, median and upper quartile.",
+      "A wider location can replace a sparse city sample. Read the fallback label. Advertised pay and contributor reports are separate series."
+    ],
+    "fa": [
+      "خواندن بازهٔ حقوق",
+      "بررسی از بخش حقوق شروع می‌شود. مشاهدهٔ برخی جزئیات به دسترسی نیاز دارد.",
+      "نقش، محل کار و بازهٔ سابقه را انتخاب کنید. پیش از مقایسهٔ چارک پایین، میانه و چارک بالا، مبنای پرداخت، اندازهٔ نمونه و میزان اطمینان را ببینید.",
+      "اگر نمونهٔ یک شهر کم باشد ممکن است آمار ناحیهٔ بزرگ‌تری نمایش داده شود. برچسب محدوده را بخوانید. حقوق آگهی‌ها و گزارش‌های افراد جدا دیده می‌شوند."
+    ]
+  },
+  {
+    "id": "salary-comparison",
+    "en": [
+      "Compare pay across locations",
+      "Signed-in members with salary access open Salaries → Compare.",
+      "Set a role, place and experience band in two or three rows. Keep the role and experience constant when comparing cities. Submit and read the quartiles and sample-size bands.",
+      "The comparison uses inflation-adjusted monthly net pay. A missing figure indicates insufficient publishable data. Try a broader location."
+    ],
+    "fa": [
+      "مقایسهٔ حقوق بین شهرها",
+      "اعضای دارای دسترسی پس از ورود از حقوق به مقایسه می‌روند.",
+      "در دو یا سه ردیف، نقش، محل و سابقه را تعیین کنید. برای مقایسهٔ شهرها نقش و سابقه را ثابت نگه دارید. پس از ثبت، چارک‌ها و بازهٔ تعداد نمونه‌ها را ببینید.",
+      "مقایسه بر پایهٔ دریافتی خالص ماهانه با تعدیل تورم است. نبود عدد یعنی دادهٔ قابل انتشار کافی نیست. محدودهٔ بزرگ‌تری را امتحان کنید."
+    ]
+  },
+  {
+    "id": "offer-comparison",
+    "en": [
+      "Compare two offers",
+      "Job seekers open Calculator → Compare two offers. No account is required.",
+      "For each offer, enter monthly take-home pay, guaranteed annual bonus and monthly commuting cost in toman. Compare annual totals and change the commute cost to see how it affects the gap.",
+      "The calculation subtracts commuting costs before multiplying by twelve and adding the bonus. It makes no tax estimate. Inputs stay in the current browser tab."
+    ],
+    "fa": [
+      "مقایسهٔ دو پیشنهاد همکاری",
+      "کارجو از ماشین‌حساب به مقایسهٔ دو پیشنهاد همکاری می‌رود. ورود لازم نیست.",
+      "برای هر پیشنهاد دریافتی خالص ماهانه، پاداش قطعی سالانه و هزینهٔ ماهانهٔ رفت‌وآمد را به تومان بنویسید. مبلغ‌های سالانه را مقایسه و اثر تغییر هزینهٔ رفت‌وآمد را بررسی کنید.",
+      "ابتدا هزینهٔ ماهانه از دریافتی کم می‌شود، سپس حاصل در دوازده ضرب و پاداش اضافه می‌شود. مالیات برآورد نمی‌شود و ورودی‌ها فقط در همین برگهٔ مرورگر می‌مانند."
+    ]
+  },
+  {
+    "id": "pay-calculator",
+    "en": [
+      "Estimate take-home pay",
+      "Anyone can open Calculator → Net and gross pay.",
+      "Choose gross to net or net to gross. Enter the monthly amount and year, then calculate. Inspect the tax, insurance and employer cost separately.",
+      "Check the effective year, source and review status of the rule set. An unreviewed table needs confirmation before payroll use."
+    ],
+    "fa": [
+      "برآورد دریافتی خالص",
+      "در ماشین‌حساب عمومی، بخش حقوق خالص و ناخالص را باز کنید.",
+      "جهت تبدیل خالص به ناخالص یا برعکس را انتخاب کنید. مبلغ ماهانه و سال را وارد کنید و محاسبه را بزنید. مالیات، بیمه و هزینهٔ کارفرما را جداگانه بخوانید.",
+      "سال اجرا، منبع و بررسی شدن قانون‌ها را ببینید. پیش از استفاده در فیش حقوقی، جدول بررسی‌نشده را بررسی کنید."
+    ]
+  },
+  {
+    "id": "real-value",
+    "en": [
+      "Compare purchasing power",
+      "Anyone can open Calculator → Real value.",
+      "Enter an amount and the starting and ending months. Calculate the equivalent value using the price index. For a future scenario, enter your own inflation assumption and horizon.",
+      "The historical comparison uses index data. Future amounts depend on the assumption you enter. Change it to explore a different scenario."
+    ],
+    "fa": [
+      "مقایسهٔ قدرت خرید",
+      "در ماشین‌حساب عمومی، ارزش واقعی را باز کنید.",
+      "مبلغ و ماه آغاز و پایان را وارد کنید. معادل مبلغ را با شاخص قیمت محاسبه کنید. برای بررسی آینده، نرخ تورم فرضی و تعداد ماه‌ها را خودتان تعیین کنید.",
+      "مقایسهٔ گذشته بر پایهٔ داده‌های شاخص است. نتیجهٔ آینده به فرض شما بستگی دارد. با تغییر نرخ، حالت دیگری را بررسی کنید."
+    ]
+  },
+  {
+    "id": "remote-pay",
+    "en": [
+      "Review a foreign-currency offer",
+      "A remote worker starts in Salaries → Remote, then opens Calculator → Currency conversion.",
+      "Check the original pay currency and date. In the converter, select the relevant currency pair and official or market rate. Enter the amount and compare its toman equivalent.",
+      "Review the quoted source and date. Use the same rate basis when comparing two offers, since different exchange rates change the result."
+    ],
+    "fa": [
+      "بررسی پیشنهاد ارزی",
+      "برای کار دورکار ابتدا به حقوق ← دورکاری و سپس ماشین‌حساب ← تبدیل ارز بروید.",
+      "ارز اصلی دریافتی و تاریخ آن را ببینید. در مبدل، جفت‌ارز و نرخ رسمی یا بازار را انتخاب کنید. مبلغ را وارد کنید و معادل تومانی را ببینید.",
+      "منبع و تاریخ نرخ را بررسی کنید. برای مقایسهٔ دو پیشنهاد از مبنای یکسان استفاده کنید، چون تغییر نرخ نتیجه را عوض می‌کند."
+    ]
+  },
+  {
+    "id": "share-pay",
+    "en": [
+      "Contribute a salary",
+      "A signed-in contributor selects Contribute → Salary.",
+      "Enter your role, location, experience, employment type and pay period. Choose rial or toman and supply at least one net or gross amount. Review any unit warning before confirming.",
+      "A contribution is used in aggregate salary reporting. Publication depends on sufficient distinct contributors and access rules. A new report may not immediately unlock a small sample."
+    ],
+    "fa": [
+      "ثبت گزارش حقوق",
+      "پس از ورود از بخش مشارکت، حقوق را انتخاب کنید.",
+      "نقش، محل، سابقه، نوع همکاری و دورهٔ پرداخت را وارد کنید. ریال یا تومان را مشخص کنید و دست‌کم یک مبلغ خالص یا ناخالص بنویسید. پیش از تأیید به هشدار واحد پول توجه کنید.",
+      "گزارش در آمار کلی حقوق به کار می‌رود. انتشار به تعداد کافی مشارکت‌کنندگان متفاوت و قواعد دسترسی وابسته است. ثبت یک گزارش لزوماً آمار یک گروه کوچک را بلافاصله باز نمی‌کند."
+    ]
+  },
+  {
+    "id": "anonymous-review",
+    "en": [
+      "Write an anonymous review",
+      "Current or former employees sign in and open Contribute → Company review.",
+      "Select the company, employment status and role family. Describe strengths, weaknesses and suggestions. Preview the public text and remove names, contact details or identifying incidents before consenting to publication.",
+      "Resolve blocking privacy warnings manually. A suggested rewrite may be unavailable. Follow moderation and edit status in My contributions."
+    ],
+    "fa": [
+      "نوشتن نظر ناشناس",
+      "کارمند فعلی یا سابق پس از ورود، از مشارکت به ثبت نظر دربارهٔ شرکت می‌رود.",
+      "شرکت، وضعیت همکاری و خانوادهٔ شغلی را انتخاب کنید. نکات مثبت، منفی و پیشنهادها را بنویسید. پیش‌نمایش را بخوانید و پیش از رضایت به انتشار، نام‌ها، راه‌های تماس و هر جزئیاتی را که فرد را لو می‌دهد حذف کنید.",
+      "هشدارهای حریم خصوصی که مانع ثبت‌اند باید اصلاح شوند. ممکن است بازنویسی پیشنهادی در دسترس نباشد. وضعیت بررسی و ویرایش را در مشارکت‌های من دنبال کنید."
+    ]
+  },
+  {
+    "id": "company-claim",
+    "en": [
+      "Claim a company page",
+      "An authorized representative signs in with the relevant Resana organization and opens Employer → Claim.",
+      "Find the correct company. Enter a work email if available and submit the claim. If prompted for email verification, enter the six-digit code.",
+      "Some claims await moderator review or further evidence. Check the claim status before attempting to manage the page."
+    ],
+    "fa": [
+      "درخواست مدیریت صفحهٔ شرکت",
+      "نمایندهٔ مجاز با سازمان مربوط در رسانا وارد می‌شود و در بخش کارفرما، درخواست مدیریت صفحه را باز می‌کند.",
+      "شرکت درست را پیدا کنید. در صورت دسترسی، ایمیل کاری را وارد و درخواست را ثبت کنید. اگر تأیید ایمیل لازم بود کد شش‌رقمی را وارد کنید.",
+      "برخی درخواست‌ها در انتظار بررسی یا مدرک تکمیلی می‌مانند. پیش از مدیریت صفحه، وضعیت درخواست را ببینید."
+    ]
+  },
+  {
+    "id": "company-reply",
+    "en": [
+      "Respond to an employee review",
+      "An authorized owner or editor opens Employer → a managed page → Reviews.",
+      "Open an unanswered review, draft a response of up to 3,000 characters and check the signature. Address the issue without identifying the writer. Submit for review.",
+      "A reply goes through moderation before publication. Track its status in the queue. Company statistics show aggregate activity."
+    ],
+    "fa": [
+      "پاسخ رسمی به نظر",
+      "مالک یا ویرایشگر مجاز در بخش کارفرما، صفحهٔ شرکت و سپس نظرها را باز می‌کند.",
+      "یک نظر بی‌پاسخ را انتخاب کنید، حداکثر ۳٬۰۰۰ کاراکتر پاسخ بنویسید و امضا را ببینید. به موضوع بپردازید و هویت نویسنده را حدس نزنید. پاسخ را برای بررسی بفرستید.",
+      "پاسخ پیش از انتشار بررسی می‌شود. وضعیت آن را در صف پیگیری کنید. آمار صفحه فقط فعالیت کلی را نشان می‌دهد."
+    ]
+  },
+  {
+    "id": "benchmark-coverage",
+    "en": [
+      "Check a benchmark before ordering",
+      "An employer with an active organization opens Employer → Benchmarks → New report.",
+      "Choose roles and locations. Request the coverage preview and inspect exact, wider-area and empty results. Review the data version and price before placing an order.",
+      "The preview lets you refine the selection before payment. Report ordering depends on billing and data availability. Return to Benchmarks for ready reports."
+    ],
+    "fa": [
+      "بررسی پوشش گزارش پیش از سفارش",
+      "کارفرما در سازمان فعال، از بخش کارفرما به گزارش‌های مقایسه‌ای و سپس گزارش جدید می‌رود.",
+      "نقش‌ها و موقعیت‌های جغرافیایی را انتخاب کنید. در پیش‌نمایش پوشش، نتایج دقیق، محدوده‌های گسترده‌تر و موارد بدون داده را ببینید. نسخهٔ داده و قیمت را پیش از سفارش بررسی کنید.",
+      "پیش از پرداخت می‌توانید انتخاب‌ها را اصلاح کنید. ثبت سفارش به فعال بودن پرداخت و وجود داده بستگی دارد. گزارش‌های آماده در فهرست گزارش‌ها در دسترس‌اند."
+    ]
+  }
+]

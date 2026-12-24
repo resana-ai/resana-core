@@ -1,0 +1,167 @@
+[
+  {
+    "id": "star-rehearsal",
+    "en": [
+      "Rehearse a two-minute answer",
+      "A learner opens Practice → Two-minute STAR rehearsal and chooses an interview role.",
+      "Use Situation, Task, Action and Result to write four notes about one real example. Start the timer, rehearse aloud and pause or reset as needed.",
+      "Save notes downloads the outline. Open Full role practice to start a separate interview. The rehearsal itself does not record an interview."
+    ],
+    "fa": [
+      "تمرین پاسخ دو دقیقه‌ای",
+      "در صفحهٔ تمرین، بخش تمرین دو دقیقه‌ای پاسخ رفتاری را باز کنید و نقش مصاحبه را انتخاب کنید.",
+      "برای یک تجربهٔ واقعی در چهار بخش موقعیت، مسئولیت، اقدام و نتیجه یادداشت بنویسید. زمان‌سنج را شروع کنید، پاسخ را بلند تمرین کنید و اگر لازم بود مکث کنید یا زمان را از نو تنظیم کنید.",
+      "با ذخیرهٔ یادداشت، متن را دریافت می‌کنید. برای جلسهٔ جداگانه، تمرین کامل نقش را باز کنید. تمرین دو دقیقه‌ای مصاحبه‌ای ضبط نمی‌کند."
+    ]
+  },
+  {
+    "id": "practice-interview",
+    "en": [
+      "Start a practice interview",
+      "A learner with practice quota opens Practice and signs in to start.",
+      "Filter templates by role, type and duration or paste a public job ad to generate questions. Preview the questions and remove irrelevant ones before choosing language and mode.",
+      "Text is always available. Voice depends on browser support. If a model is unavailable, the question preview can identify a rules-based fallback."
+    ],
+    "fa": [
+      "شروع مصاحبهٔ تمرینی",
+      "برای شروع، وارد حساب شوید و در صفحهٔ تمرین سهمیهٔ باقی‌مانده را ببینید.",
+      "الگوها را بر اساس نقش، نوع و مدت فیلتر کنید یا متن عمومی آگهی را برای ساخت سؤال‌ها وارد کنید. سؤال‌ها را مرور و موارد نامرتبط را حذف کنید. سپس زبان و شیوهٔ پاسخ را انتخاب کنید.",
+      "حالت متنی همیشه در دسترس است. حالت صوتی به مرورگر بستگی دارد. اگر مدل در دسترس نباشد، ممکن است در پیش‌نمایش برچسب ساخت سؤال با قواعد را ببینید."
+    ]
+  },
+  {
+    "id": "feedback-retry",
+    "en": [
+      "Work on one answer",
+      "After practice, open a completed session in the practice history and wait for feedback.",
+      "Read the quoted evidence for each question. Compare the four STAR sections, identify a missing detail and use Retry to practise that question again.",
+      "Retry uses a fraction of a practice session. Rules-based feedback is labelled. Use your own facts to add context where the answer was too short."
+    ],
+    "fa": [
+      "بهبود یک پاسخ",
+      "پس از تمرین، جلسهٔ تکمیل‌شده را در تاریخچه باز کنید و منتظر آماده شدن بازخورد بمانید.",
+      "شواهد نقل‌شده برای هر سؤال را بخوانید. چهار بخش پاسخ رفتاری را مقایسه کنید، جزئیات جاافتاده را پیدا کنید و با تمرین دوباره همان سؤال را پاسخ دهید.",
+      "تکرار سؤال بخشی از سهمیهٔ جلسه را مصرف می‌کند. بازخورد مبتنی بر قواعد برچسب دارد. اگر پاسخ کوتاه بوده، از تجربهٔ واقعی خودتان برای تکمیل آن کمک بگیرید."
+    ]
+  },
+  {
+    "id": "practice-plan",
+    "en": [
+      "Schedule practice days",
+      "A signed-in learner opens Practice → Practice plan.",
+      "Set the interview date, minutes available per day and free weekdays. Select a reminder time and a supported channel, then create the plan.",
+      "The schedule prioritizes weaker competencies. Reminders respect quiet hours and pause after three unanswered days. Move the date if the interview changes."
+    ],
+    "fa": [
+      "زمان‌بندی تمرین",
+      "پس از ورود، از تمرین به برنامهٔ تمرین بروید.",
+      "تاریخ مصاحبه، دقایق آزاد روزانه و روزهای مناسب هفته را مشخص کنید. زمان یادآوری و یک مسیر ارسال پشتیبانی‌شده را انتخاب کنید و برنامه را بسازید.",
+      "اولویت برنامه با مهارت‌هایی است که به تمرین بیشتری نیاز دارند. ساعت سکوت رعایت می‌شود و یادآوری‌ها پس از سه روز بی‌پاسخ متوقف می‌شوند. اگر زمان مصاحبه عوض شد، تاریخ برنامه را جابه‌جا کنید."
+    ]
+  },
+  {
+    "id": "structured-kit",
+    "en": [
+      "Create an interview kit",
+      "An authorized hiring team member opens Interview kits → New kit.",
+      "Start from a template, an ad or an empty kit. Add competencies and rubric levels, then assign each question to a competency. Set time limits and approved follow-ups before saving.",
+      "Review any generated draft. Remove blocked questions about sensitive personal characteristics before publishing. Reopening creates a new version and leaves active rounds unchanged. To publish with the assistant, review get_kit and provide its version as expected_version. If someone edits the draft, reopen it and review the changes before approving. Use search_kit_versions to find a published scorecard."
+    ],
+    "fa": [
+      "ساخت بستهٔ مصاحبه",
+      "عضو مجاز تیم استخدام از بسته‌های مصاحبه، بستهٔ جدید را انتخاب می‌کند.",
+      "با یک الگو، آگهی یا بستهٔ خالی شروع کنید. شایستگی‌ها و سطوح ارزیابی را بنویسید و هر سؤال را به یک شایستگی وصل کنید. سقف زمان و سؤال‌های پیگیری مجاز را مشخص و ذخیره کنید.",
+      "پیش‌نویس تولیدشده را مرور کنید. پیش از انتشار سؤال‌های مسدودشده دربارهٔ ویژگی‌های حساس شخصی را اصلاح کنید. با باز کردن دوباره، نسخهٔ جدیدی ساخته می‌شود و دوره‌های فعال تغییر نمی‌کنند. برای انتشار با دستیار، پیش‌نویس را با get_kit مرور کنید و شمارهٔ نسخه را در expected_version بفرستید. اگر کسی پیش‌نویس را ویرایش کرد، پیش از تأیید دوباره تغییرات را بخوانید. با search_kit_versions فرم ارزیابی منتشرشده را پیدا کنید."
+    ]
+  },
+  {
+    "id": "interview-round",
+    "en": [
+      "Set up an interview round",
+      "A recruiter with a published kit opens Interviews → New interview.",
+      "Select the kit, enter the company and deadline, and add an email or phone for candidates who request a human alternative. Choose allowed modes and review any additional notice.",
+      "The round uses one locked kit version and question order. Extra text follows the standard AI disclosure. Candidates can still ask for a person."
+    ],
+    "fa": [
+      "راه‌اندازی دور مصاحبه",
+      "مسئول استخدام با یک بستهٔ منتشرشده در بخش مصاحبه‌ها، مصاحبهٔ جدید را انتخاب می‌کند.",
+      "بسته، شرکت و مهلت را مشخص کنید. برای درخواست مصاحبهٔ انسانی، ایمیل یا شمارهٔ تماس بنویسید. روش‌های مجاز را انتخاب و متن تکمیلی را مرور کنید.",
+      "نسخهٔ بسته و ترتیب سؤال‌ها در این دور ثابت می‌ماند. متن تکمیلی پس از اطلاع‌رسانی استاندارد هوش مصنوعی می‌آید. کاندید همچنان می‌تواند مصاحبهٔ انسانی بخواهد."
+    ]
+  },
+  {
+    "id": "interview-invitations",
+    "en": [
+      "Invite applicants",
+      "A recruiter opens a configured interview round and selects Invite.",
+      "Enter the candidate’s name, phone or email and optional external reference. Choose the delivery channel. For a group, prepare a CSV using the columns shown on the screen and review it before sending.",
+      "A CSV accepts up to 500 rows. For rounds with a public link, rotating the link disables the old address while existing sessions continue."
+    ],
+    "fa": [
+      "دعوت از کاندیدها",
+      "مسئول استخدام یک دور آمادهٔ مصاحبه را باز می‌کند و دعوت را می‌زند.",
+      "نام کاندید، تلفن یا ایمیل و اگر لازم بود کد خودتان را وارد کنید. روش ارسال را انتخاب کنید. برای دعوت گروهی، فایل CSV را با ستون‌های روی صفحه آماده کنید و پیش از ارسال دوباره نگاه کنید.",
+      "فایل حداکثر ۵۰۰ ردیف می‌پذیرد. در دورهای دارای لینک عمومی، ساخت لینک جایگزین آدرس قدیمی را می‌بندد و جلسه‌های شروع‌شده ادامه می‌یابند."
+    ]
+  },
+  {
+    "id": "human-alternative",
+    "en": [
+      "Handle a request for a person",
+      "An authorized team member opens Requests and checks the alternative-path and human-review queues.",
+      "Open the pending request. Review the contact arrangement and record whether a human alternative was offered. Check outstanding human-review deadlines separately.",
+      "Candidates can request a person without explaining why. The invitation deadline pauses while an alternative request awaits a response."
+    ],
+    "fa": [
+      "رسیدگی به درخواست مسیر انسانی",
+      "عضو مجاز تیم در بخش درخواست‌ها، صف مسیر جایگزین و صف بررسی یک نفر را می‌بیند.",
+      "درخواست در انتظار را باز کنید. شیوهٔ تماس را بررسی کنید و مشخص کنید آیا مسیر انسانی پیشنهاد شده است. مهلت بررسی‌های انسانی را جداگانه پیگیری کنید.",
+      "کاندید برای درخواست رسیدگی انسانی مجبور به بیان دلیل نیست. تا زمان پاسخ به درخواست مسیر جایگزین، شمارش مهلت دعوت متوقف می‌شود."
+    ]
+  },
+  {
+    "id": "live-consent",
+    "en": [
+      "Take notes in a live interview",
+      "An interviewer with a kit opens Live interviews and selects a scheduled session.",
+      "Confirm each participant’s consent before starting transcription. Without full consent, use manual notes only. Track competency coverage and add a quick note when evidence appears.",
+      "No scores are suggested during the interview. Stop the session before reviewing the draft scorecard. Verify each score before submitting it."
+    ],
+    "fa": [
+      "یادداشت‌برداری در مصاحبهٔ زنده",
+      "مصاحبه‌گر دارای بسته، جلسهٔ زمان‌بندی‌شده را از بخش مصاحبه‌های زنده باز می‌کند.",
+      "پیش از تبدیل گفتار به متن، رضایت همهٔ افراد را بررسی کنید. اگر همه رضایت نداده‌اند فقط یادداشت دستی بنویسید. پوشش شایستگی‌ها را ببینید و شواهد را با یادداشت کوتاه ثبت کنید.",
+      "حین مصاحبه نمره‌ای پیشنهاد نمی‌شود. جلسه را تمام کنید و سپس پیش‌نویس برگهٔ ارزیابی را باز کنید. پیش از ثبت نهایی هر نمره را بررسی کنید."
+    ]
+  },
+  {
+    "id": "report-review",
+    "en": [
+      "Review evidence and correct a transcript",
+      "Authorized reviewers open the candidate report in an interview round.",
+      "Read the transcript and cited evidence. Where transcription is wrong, enter a correction and reason. Review the affected competencies again, then record the human decision.",
+      "Corrections retain a history. Compare candidates by competency and check for different kit versions. Comparison does not produce an overall ranking."
+    ],
+    "fa": [
+      "بررسی دوبارهٔ پاسخ‌ها و اصلاح متن",
+      "بازبین مجاز گزارش کاندید را از دور مصاحبه باز می‌کند.",
+      "متن گفت‌وگو و شواهد استنادی را بخوانید. اشتباه تبدیل گفتار به متن را همراه با دلیل اصلاح کنید. شایستگی‌های مرتبط را دوباره ببینید و سپس تصمیم انسانی را ثبت کنید.",
+      "سابقهٔ اصلاح حفظ می‌شود. مقایسه را به تفکیک شایستگی انجام دهید و تفاوت نسخه‌های بسته را در نظر بگیرید. مقایسه رتبه‌بندی کلی تولید نمی‌کند."
+    ]
+  },
+  {
+    "id": "fairness-review",
+    "en": [
+      "Read aggregate progression rates",
+      "An authorized employer opens Fairness and selects an interview round with recorded decisions.",
+      "Show the report and compare progression by interview mode, language and network profile. Inspect group size before interpreting differences.",
+      "At least 20 people with decisions are needed. Small groups can be suppressed for privacy. Use differences to review the process without inferring any individual’s outcome."
+    ],
+    "fa": [
+      "بررسی نرخ عبور از مرحله",
+      "کارفرمای مجاز در بخش انصاف، دوری را انتخاب می‌کند که تصمیم‌های آن ثبت شده است.",
+      "گزارش را باز کنید و نرخ عبور را بر اساس شیوهٔ مصاحبه، زبان و وضعیت شبکه مقایسه کنید. پیش از تفسیر تفاوت‌ها اندازهٔ گروه را ببینید.",
+      "حداقل ۲۰ نفر با تصمیم ثبت‌شده لازم است. برخی گروه‌های کوچک برای حفظ حریم خصوصی دیده نمی‌شوند. تفاوت‌ها را برای بررسی فرایند به کار ببرید و از آن‌ها دربارهٔ فرد خاصی نتیجه نگیرید."
+    ]
+  }
+]
