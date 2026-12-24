@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="{{data.locale}}" dir="{{'rtl' if data.locale == 'fa' else 'ltr'}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>{{data.name[data.locale]}} · Resana</title>
+<link rel="icon" href="data:image/svg+xml;base64,{{symbol}}">
+{% if data.hosted %}<link rel="stylesheet" href="manual.css">
+{% else %}<style>{{styles|safe}}</style>{% endif %}
+{% if not data.hosted and not data.combined %}
+<style>.text-edition {display:none}</style>
+<noscript><style>
+.text-edition {display:block;padding-block:2rem}
+.text-edition ul {padding:0;list-style:none}
+.text-edition li {display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;padding:.75rem;scroll-margin-block-start:8rem}
+.text-edition li:target {outline:2px solid currentColor}
+.text-edition a {text-decoration:underline;text-underline-offset:.25em}
+</style></noscript>
+{% endif %}
+</head>
+<body class="field-manual">
+{% macro label(en,fa) -%}
+<span lang="en" class="en">{{en}}</span><span lang="fa" class="fa">{{fa}}</span>
+{%- endmacro %}
+{% macro arrow() -%}
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+{%- endmacro %}
+<a class="skip" href="#content">{{label('Skip to guide','رفتن به راهنما')}}</a>
+<header>
+ <div class="bar">
+ <button id="chapters-toggle" aria-controls="chapters" aria-expanded="false" type="button" aria-label="{{'فصل‌ها' if data.locale == 'fa' else 'Chapters'}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button>
+ <a class="brand" href="{% if data.combined %}index.html?lang={{data.locale}}{% else %}#tour{% endif %}"{% if data.combined %} aria-label="{{'همهٔ محصولات' if data.locale == 'fa' else 'All products'}}" id="return-directory"{% endif %}><img alt="" width="36" height="36" src="data:image/svg+xml;base64,{{symbol}}"><b>{{label(data.name.en,data.name.fa)}}</b></a>
+ <nav id="nav" aria-label="Guide">
+  <a href="#tour" aria-current="page">{{label('Overview','معرفی')}}</a>
+  <a href="#features">{{label('Features','امکانات')}}</a>
+  <a href="#ai">{{label('AI agents','دستیار هوشمند')}}</a>
+  <a href="#docker">{{label('Install','نصب')}}</a>
+  <a href="#kubernetes">{{label('Kubernetes','کوبرنتیز')}}</a>
+  <a href="#infrastructure"><span class="iac-full">{{label('OpenTofu & Terraform','اوپن‌توفو و ترافورم')}}</span><span class="iac-short">{{label('Cloud','ابر')}}</span></a>
+  <a href="#library">{{label('Reference','مرجع')}}</a>
+ </nav>
+ <div class="utilities">
+ {% if data.combined or data.suite %}<label><span class="sr-only">{{label('Select a product','انتخاب محصول')}}</span><select id="switch"></select></label>{% endif %}
+ <button id="mobile-find" aria-label="{{'جست‌وجو' if data.locale == 'fa' else 'Search'}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+ <button id="theme" class="icon" title="Theme" aria-label="Theme">
+  <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+ </button>
+ <button id="language">{{label('FA','EN')}}</button>
+ </div>
+ </div>
+</header>
+<div class="manual-layout">
+ <button id="veil" tabindex="-1" aria-hidden="true" hidden></button>
+ <aside id="chapters" aria-label="Chapters">
+  <div class="side-search">
+    <label class="rail-find">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="find-topic" type="search" autocomplete="off" aria-keyshortcuts="/ Control+k Meta+k">
+      <kbd dir="ltr">/</kbd>
+    </label>
+    <button id="drawer-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="scroll-rail" id="rail-list"></div>
+  <div id="rail-count" role="status" class="sr-only"></div>
+ </aside>
+ <main id="content" tabindex="-1">
+ <div id="reader" hidden></div>
+ <div id="overview">
+{% if not data.hosted and not data.combined %}
+ {% macro text_link(key, target, en, fa) -%}
+  <li id="{{key}}">
+    <a lang="en" dir="ltr" href="guide/en/{{target}}">{{en}}</a>
+    <a lang="fa" dir="rtl" href="guide/fa/{{target}}">{{fa}}</a>
+  </li>
+ {%- endmacro %}
+ <section class="text-edition" aria-labelledby="offline-title">
+  <h2 id="offline-title">{{label("Read the guide without JavaScript","راهنمای بدون جاوااسکریپت")}}</h2>
+  <p>{{label("Each link opens a chapter from this checkout. Use a Markdown viewer to follow the links within a chapter.","هر پیوند، فصلی از راهنمای همین نسخه را باز می‌کند. برای دنبال کردن پیوندهای داخل فصل از نمایشگر مارک‌داون استفاده کنید.")}}</p>
+  <ul>
+    {{text_link("features","features.md","All features","همهٔ امکانات")}}
+    {% for chapter in data.chapters %}
+    {{text_link("guide/" ~ chapter.id,"features.md#topic-" ~ chapter.id,chapter.en[0],chapter.fa[0])}}
+    {% endfor %}
+    {{text_link("ai","agents.md","AI assistant","دستیار هوشمند")}}
+    {{text_link("tools","agents.md","Guided workflows and tools","گردش کار و ابزارها")}}
+    {{text_link("access","interfaces.md","Access and permissions","دسترسی‌ها و مجوزها")}}
+    {{text_link("connections","interfaces.md","Integrations and events","اتصال‌ها و رویدادها")}}
+    {% for code, en, fa in [
+        ("docker","Docker Compose","داکر کامپوز"),
+        ("kubernetes","Kubernetes and Helm","کوبرنتیز و هلم"),
+        ("ansible","Ansible","انسیبل"),
+        ("infrastructure","OpenTofu and Terraform","اوپن‌توفو و ترافورم"),
+        ("vagrant","Vagrant lab","آزمایشگاه وگرنت"),
+        ("flux","GitOps with Flux","گیت‌آپس با فلاکس")] %}
+    {{text_link(code,"deployment.md#deploy-" ~ code,en,fa)}}
+    {% endfor %}
+  </ul>
+ </section>
+{% endif %}
+ <section class="spread" id="tour">
+  <div class="lead">
+   <div class="eyebrow"><span>{{label(data.group,{'Core':'هسته','Hire':'استخدام','Shared':'مشترک','Talent':'کارجو'}.get(data.group, data.group))}}</span><span>{{label('Product guide','راهنمای محصول')}}</span></div>
+   <h1 data-plain>{{label(data.headline[0],data.headline[1])}}</h1>
+   <p class="summary">{{label(data.book.hook[0],data.book.hook[1])}}</p>
+   <div class="actions">
+    <a class="primary" href="#features">{{label('Explore features','راهنمای امکانات')}} {{arrow()}}</a>
+    <a href="#ai">{{label('Meet your assistant','آشنایی با دستیار')}} {{arrow()}}</a>
+   </div>
+  </div>
+  <div class="visual" id="drawing">
+   <div class="plot" dir="ltr">
+    <svg class="iso-scene" viewBox="0 0 480 372" aria-hidden="true" data-iso="{{data.art|join(' ')}}"></svg>
+    {% for part in data.art %}<button data-pin="{{part}}" data-index="{{loop.index0}}">{{loop.index}}</button>{% endfor %}
+   </div>
+   <div class="caption"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4 3 16 8-7 2-2 7z"/></svg>{{label('Drag to rotate. Select a number for its instructions.','برای چرخش بکشید. برای دیدن راهنما یک شماره را انتخاب کنید.')}}</div>
+  </div>
+ </section>
+ <section id="paths" aria-labelledby="paths-title">
+  <h2 id="paths-title">{{label('Where would you like to start?','از کجا شروع کنیم؟')}}</h2>
+  <div id="path-tabs" role="tablist" aria-labelledby="paths-title"></div>
+  <div id="path-detail" role="tabpanel" tabindex="0"></div>
+ </section>
+ <section id="steps" class="step-area" aria-label="Steps">
+   <div id="tabs" role="tablist"></div>
+   <div id="instructions" class="article" role="tabpanel" tabindex="0">
+    <div>
+     <div class="eyebrow" id="progress"></div>
+     <h2 id="step-name"></h2>
+     <a id="feature-page" class="inline" href="#features">{{label('Read this chapter','خواندن این فصل')}} {{arrow()}}</a>
+     <a id="step-link" class="inline" href="{{data.ref}}">{{label('Reference entry','در مرجع')}} {{arrow()}}</a>
+    </div>
+    <div class="step-content">
+     <div id="step-body"></div>
+     <div id="step-case"></div>
+     <div class="watch" id="step-note"></div>
+    </div>
+   </div>
+ </section>
+ <section id="product" class="section">
+  <div class="section-head">
+   <h2>{{label('Inside ' + data.name.en,'نمای '+data.name.fa)}}</h2>
+   <button id="expand">{{label('View full size','نمای بزرگ‌تر')}} <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg></button>
+  </div>
+  <button class="preview" id="preview"><img src="{{screenshot}}" alt="{{data.name.en}}" loading="lazy"></button>
+ </section>
+ <section id="system" class="section">
+  <div class="eyebrow">{{label('System design','معماری سیستم')}}</div>
+  <h2>{{label('How '+data.name.en+' works','سازوکار '+data.name.fa)}}</h2>
+  <div class="architecture">
+    <div class="visual" id="architecture">
+      <div class="plot" dir="ltr">
+        <svg class="iso-scene" viewBox="0 0 480 372" aria-hidden="true" data-iso="shield terminal archive tools"></svg>
+        {% for part in ['shield','terminal','archive','tools'] %}
+        <button data-pin="{{part}}" data-index="{{loop.index0}}">{{loop.index}}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="systems" id="components"></div>
+  </div>
+ </section>
+ <section id="setup" class="section article">
+   <div>
+    <div class="eyebrow">{{label('Development setup','محیط توسعه')}}</div>
+    <h2>{{label('Install '+data.name.en,'نصب '+data.name.fa)}}</h2>
+    <p>{{label('Start from this repository’s root. Use a separate development environment and fresh credentials.','از ریشهٔ مخزن شروع کنید. محیط توسعه و کلیدها را از محیط اصلی جدا نگه دارید.')}}</p>
+    {% if not data.combined and not data.hosted %}
+    <a class="inline" id="manual" href="{{data.manual}}">{{label('Full setup instructions','راهنمای کامل نصب')}} {{arrow()}}</a>
+    {% if not data.manual.startswith('../') %}<a class="inline" href="../README.md">{{label('Repository README','راهنمای مخزن')}} {{arrow()}}</a>{% endif %}
+    {% endif %}
+    <div id="install-routes" class="install-routes"></div>
+    <div class="ports">
+      <label for="compare">{{label('Compare development ports','مقایسهٔ درگاه‌های توسعه')}}</label>
+      <select id="compare"></select>
+      <output id="comparison" for="compare" aria-live="polite"></output>
+    </div>
+   </div>
+   <div id="commands"></div>
+ </section>
+ <section id="library" class="section">
+   <div class="eyebrow">{{label('Reference','مرجع')}}</div>
+   <div class="section-head"><h2>{{label('Find a task or API','جست‌وجوی کار یا API')}}</h2>
+    <a class="inline" id="open-ref" href="{{data.ref}}">{{label('Open full reference','مرجع کامل')}} {{arrow()}}</a>
+   </div>
+   <div id="categories" class="categories"></div>
+   <label class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="query" type="search" autocomplete="off">
+    <kbd dir="ltr">/</kbd>
+   </label>
+   <div class="section-head"><span id="result-count" role="status"></span><button id="reset">{{label('Clear search','پاک کردن جست‌وجو')}}</button></div>
+   <div id="results"></div>
+   <button id="more">{{label('Show more','نمایش بیشتر')}}</button>
+ </section>
+ </div>
+ <footer>{% if data.combined %}<a href="index.html?lang={{data.locale}}">{{label("All products","همهٔ محصولات")}} {{arrow()}}</a>{% else %}<span>Resana · {{data.name.en}}</span>{% endif %}<a href="#tour">{{label('Back to top','بالای صفحه')}} ↑</a></footer>
+</main>
+</div>
+<dialog id="full"><div><strong>{{label(data.name.en,data.name.fa)}}</strong><button id="close">{{label('Close','بستن')}} <span aria-hidden="true">×</span></button></div><img src="{{screenshot}}" alt="{{data.name.en}}" loading="lazy"></dialog>
+<noscript><p>{{label('Enable JavaScript to rotate the illustration and search this guide.','برای چرخاندن تصویر و جست‌وجو، جاوااسکریپت را فعال کنید.')}}</p></noscript>
+<script id="content-data" type="application/json">{{data|tojson}}</script>
+{% if data.hosted %}<script src="manual.js"></script>{% else %}<script>{{script|safe}}</script>{% endif %}
+</body>
+</html>
