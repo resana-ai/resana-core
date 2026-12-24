@@ -1,0 +1,164 @@
+{
+  "core": [
+    "Workspace owner",
+    "Team and applications",
+    "Workspace policy",
+    "A reviewed proposal",
+    "The member's role and audit entry agree",
+    "Open the member in the correct organization. Compare their current role, the requested role and the person who can authorize the change. Decline a proposal if the member has changed roles in the meantime.",
+    "در سازمان درست، صفحهٔ عضو را باز کنید. نقش فعلی، نقش درخواستی و تصمیم‌گیرندهٔ مجاز را تطبیق دهید. اگر نقش در این فاصله تغییر کرده است، درخواست پیشین را رد کنید."
+  ],
+  "kadr": [
+    "Recruiter",
+    "Job and applications",
+    "Evidence review",
+    "A recorded stage decision",
+    "The timeline shows the intended person and role",
+    "Reserve screenings against the workspace plan before processing a batch. When an upload is interrupted, inspect the ticket and reservation first. A ZIP may hit the intake service limit earlier than the plan limit.",
+    "پیش از پردازش دسته‌ای، سهمیهٔ غربالگری فضای کاری را رزرو کنید. پس از قطع بارگذاری، ابتدا رسید و رزرو را ببینید. سقف سرویس ورود پرونده می‌تواند کمتر از سقف طرح برای فایل فشرده باشد."
+  ],
+  "niroo": [
+    "Business owner",
+    "Hiring project",
+    "Budget and remaining days",
+    "An approved hiring plan",
+    "The project shows the expected time and allowance",
+    "Separate a new project from an extension. The extension adds time to the selected active project and preserves existing usage. Check the receipt before attempting another payment.",
+    "خرید پروژهٔ جدید را از تمدید جدا کنید. تمدید، زمان همان پروژهٔ فعال را بیشتر می‌کند و مصرف قبلی باقی می‌ماند. پیش از پرداخت دوباره، رسید را بررسی کنید."
+  ],
+  "fori": [
+    "Branch manager",
+    "Branch and shift",
+    "Capacity and consent",
+    "A confirmed booking or transfer",
+    "The receiving team sees one record",
+    "Check capacity before offering a slot. For a transfer to Kadr, verify consent and the receiving job. A first reviewer can leave the action pending. Only a separate eligible reviewer can complete the second decision.",
+    "پیش از پیشنهاد زمان، ظرفیت را ببینید. برای انتقال به کادر، رضایت و موقعیت مقصد را بررسی کنید. نظر نخست ممکن است پرونده را در انتظار نگه دارد. تصمیم دوم با فرد واجد شرایط دیگری است."
+  ],
+  "ahanroba": [
+    "Sourcing specialist",
+    "Search and saved pool",
+    "Contact eligibility",
+    "A campaign ready for review",
+    "The approved audience excludes suppressed contacts",
+    "Recheck exclusions against the final campaign audience. Review the contact source, delivery window and sender account. Keep the campaign paused if the subscription has expired or a recipient has opted out.",
+    "فهرست نهایی مخاطبان را با موارد منع تماس تطبیق دهید. منبع راه ارتباطی، بازهٔ ارسال و حساب فرستنده را ببینید. اگر اشتراک منقضی شده یا مخاطب انصراف داده است، ارسال را متوقف نگه دارید."
+  ],
+  "moaref": [
+    "Referral lead",
+    "Program and referral link",
+    "Attribution and eligibility",
+    "A recorded referral",
+    "The source and reward rule match the program",
+    "Open the program terms that applied on the referral date. Match the originating link and applicant before recording a reward. If two people claim the same referral, check the attribution history.",
+    "شرایط معتبر در روز معرفی را باز کنید. پیش از ثبت پاداش، لینک مبدأ و متقاضی را تطبیق دهید. اگر دو نفر یک معرفی را به نام خود می‌دانند، سابقهٔ ثبت منبع را بخوانید."
+  ],
+  "pazira": [
+    "Onboarding lead",
+    "New hire and start date",
+    "Template revision",
+    "A reviewed onboarding file",
+    "Each task has an owner and a due date",
+    "Use a private copy when editing a contract. Submit a specific revision for legal review. If a reviewer sends it back, edit a new revision and check the review counter before sharing it with a new hire.",
+    "برای ویرایش قرارداد از نسخهٔ خصوصی استفاده کنید. یک نسخهٔ مشخص را برای بررسی حقوقی بفرستید. پس از بازگشت، نسخهٔ تازه را ویرایش کنید و قبل از اشتراک با نیروی جدید تعداد تأییدها را ببینید."
+  ],
+  "vaght": [
+    "Interview coordinator",
+    "Event and availability",
+    "Time zone and conflicts",
+    "A booking",
+    "The organizer and guest see the same instant",
+    "Open the booking from the guest’s time zone. Check the organizer’s calendar after a reschedule. If the meeting link is missing, verify the calendar connection before inviting the attendee again.",
+    "رزرو را در منطقهٔ زمانی مهمان باز کنید. پس از جابه‌جایی، تقویم برگزارکننده را ببینید. اگر پیوند جلسه نیست، پیش از ارسال دوبارهٔ دعوت، اتصال تقویم را بررسی کنید."
+  ],
+  "shafaf": [
+    "Compensation analyst",
+    "Role and market sample",
+    "Coverage and pay period",
+    "A pay comparison",
+    "Both amounts use the same currency and period",
+    "Choose the same city, seniority and pay period on both sides. If the sample is too small, record that uncertainty. Compare the offer’s fixed and variable amounts separately.",
+    "در هر دو سمت شهر، ارشدیت و دورهٔ پرداخت یکسان را انتخاب کنید. کمبود نمونه را کنار نتیجه بنویسید. بخش ثابت و متغیر پیشنهاد را جداگانه بسنجید."
+  ],
+  "tik": [
+    "Verification coordinator",
+    "Check package",
+    "Applicant consent",
+    "A verification request",
+    "The report lists the requested checks and status",
+    "Read the scope with the applicant. If consent has expired or a source is unavailable, keep that check unresolved. A delayed response cannot establish that a credential is false.",
+    "دامنهٔ استعلام را با متقاضی بخوانید. اگر رضایت منقضی شده یا منبع در دسترس نیست، آن مورد را باز نگه دارید. تأخیر در پاسخ به معنای نادرستی مدرک نیست."
+  ],
+  "tavan": [
+    "Assessment author",
+    "Item and rubric",
+    "Question version",
+    "A reviewable assessment",
+    "The score uses the rubric attached to the attempt",
+    "Review the exact item revision and its initial pass mark with a subject expert. After changing an item, confirm which attempts still use the earlier version. Record the reason for a threshold change.",
+    "نسخهٔ دقیق پرسش و حدنصاب اولیه را با متخصص همان رشته بررسی کنید. پس از تغییر پرسش ببینید کدام آزمون‌ها هنوز از نسخهٔ قبلی استفاده می‌کنند. دلیل تغییر حدنصاب را ثبت کنید."
+  ],
+  "sohbat": [
+    "Interviewer",
+    "Interview kit and round",
+    "Evidence and rubric",
+    "A structured evaluation",
+    "The scorecard points to evidence from this interview",
+    "A recruiter can find round and kit metadata in workspace search. Open the interview with the proper role to review answers. Verify an assessment against the question and evidence before submitting it.",
+    "استخدام‌کننده می‌تواند مشخصات دور مصاحبه و مجموعه‌پرسش را در جست‌وجوی فضای کاری پیدا کند. پاسخ‌ها را در صفحهٔ مصاحبه و با نقش مجاز ببینید. پیش از ثبت، ارزیابی را با پرسش و شاهد آن تطبیق دهید."
+  ],
+  "jaryan": [
+    "Job seeker",
+    "Search and source",
+    "Listing details",
+    "A saved opening",
+    "The saved job belongs to the signed-in account",
+    "Follow the original posting before applying. Check the date, location and employer. If two listings describe one vacancy, keep the current source and review the saved record before preparing a new application.",
+    "پیش از درخواست، آگهی اصلی را باز کنید. تاریخ، محل و کارفرما را بررسی کنید. اگر دو آگهی برای یک موقعیت دیدید، منبع تازه را نگه دارید و پیش از درخواست تازه، مورد ذخیره‌شده را بخوانید."
+  ],
+  "vitrin": [
+    "Résumé owner",
+    "Experience and evidence",
+    "Confirmed facts",
+    "A private résumé or share link",
+    "The preview contains only selected contact fields",
+    "Preview the link as a recipient. PDF download and contact visibility are separate choices. Revoke an expired invitation and check the old link in a signed-out browser. A downloaded file remains with its recipient.",
+    "نمای دریافت‌کننده را بررسی کنید. دریافت پی‌دی‌اف و نمایش راه تماس دو انتخاب جدا هستند. دسترسی قدیمی را ببندید و لینک را در مرورگر بدون ورود آزمایش کنید. نسخهٔ دانلودشده نزد دریافت‌کننده می‌ماند."
+  ],
+  "separ": [
+    "Offer recipient",
+    "Offer and contract terms",
+    "Clause comparison",
+    "A negotiation draft",
+    "Every claim is traceable to a clause",
+    "Check the clause number and original wording before using a summary. Compare the start date, currency, notice period and conditions. Take unanswered legal questions to a qualified adviser.",
+    "پیش از استفاده از خلاصه، شماره و متن اصلی بند را بخوانید. تاریخ شروع، واحد پول، مهلت اطلاع و شروط را مقایسه کنید. پرسش‌های حقوقی بی‌پاسخ را با مشاور واجد صلاحیت مطرح کنید."
+  ],
+  "jooya": [
+    "Applicant",
+    "Selected job and résumé",
+    "Application preview",
+    "A draft awaiting a decision",
+    "An application has a separate delivery status",
+    "Review the address, attached résumé and letter together. When you decline a proposal, return to the application history. Only a separate delivery receipt establishes that an approved application reached the next step.",
+    "نشانی، رزومهٔ پیوست و نامه را کنار هم بررسی کنید. پس از رد پیشنهاد به سابقهٔ درخواست برگردید. پس از تأیید هم رسید ارسال را جداگانه بررسی کنید تا از پیشرفت درخواست مطمئن شوید."
+  ],
+  "masir": [
+    "Learner",
+    "Target role",
+    "Weekly milestone",
+    "A saved learning plan",
+    "The milestone has a concrete piece of evidence",
+    "Choose an exercise you can finish this week. Link the artifact to its milestone. Compare any AI rewrite with your original reflection and undo unsupported changes before saving.",
+    "تمرینی را انتخاب کنید که همین هفته تمام شود. نمونهٔ کار را به نقطهٔ عطف خودش وصل کنید. بازنویسی دستیار را با یادداشت اصلی مقایسه کنید و پیش از ذخیره تغییر بی‌پشتوانه را برگردانید."
+  ],
+  "tajrobe": [
+    "Mentee",
+    "Mentor and question",
+    "Session availability",
+    "A session plan",
+    "The session has a clear question and next step",
+    "Offer one concrete example and one decision for the session. Confirm the mentor’s availability and cancellation window before booking. Keep confidential employer or candidate records out of the shared notes.",
+    "برای جلسه یک مثال روشن و یک تصمیم مشخص آماده کنید. پیش از رزرو، زمان آزاد راهنما و مهلت لغو را ببینید. اطلاعات محرمانهٔ کارفرما یا متقاضی را در یادداشت مشترک ننویسید."
+  ]
+}
