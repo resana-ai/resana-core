@@ -1,0 +1,197 @@
+# Resana Core services for a product's compose stack. Include it from the product's compose file:
+#
+#   include:
+#     - path: platform/core/deploy/compose/core.yaml
+#
+# It expects services named postgres (with a `core` database, see
+# deploy/docker/postgres-init-core.sql), redpanda, valkey, mailpit and minio on the same network;
+# point CORE_* variables elsewhere to use other hosts. Every value below is a documented setting
+# (README, Configuration) and can be overridden from the product's .env.
+x-core: &core
+  image: ${CORE_IMAGE:-resana-core:dev}
+  build:
+    context: ../..
+    dockerfile: Dockerfile
+    args:
+      MIRROR: ${MIRROR:-docker.io}
+    secrets:
+      - { source: core_ca, target: ca }  # the Dockerfile's `--mount=type=secret,id=ca`
+  restart: unless-stopped
+  environment: &core-env
+    CORE_ENV: ${CORE_ENV:-dev}
+    CORE_SECURE_COOKIES: ${CORE_SECURE_COOKIES:-false}
+    CORE_ALLOW_DYNAMIC_REGISTRATION: ${CORE_ALLOW_DYNAMIC_REGISTRATION:-false}
+    # leave empty: only the owner's approval for production fills it (approved_access.py)
+    CORE_APPROVED_ACCESS: ${CORE_APPROVED_ACCESS:-[]}
+    FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    CORE_METRICS_TOKEN:
+    CORE_SECRET_KEY: ${CORE_SECRET_KEY:?set CORE_SECRET_KEY (32+ random characters)}
+    CORE_ISSUER: ${CORE_PUBLIC_URL:-http://localhost:8080}
+    CORE_PUBLIC_URL: ${CORE_PUBLIC_URL:-http://localhost:8080}
+    # file links a product's server asks for with for=service: Core's origin on the compose network
+    CORE_INTERNAL_URL: ${CORE_INTERNAL_URL:-http://core:8080}
+    CORE_DATABASE_URL: ${CORE_DATABASE_URL:-postgresql+asyncpg://core:core@postgres:5432/core}
+    CORE_DATABASE_DIRECT_URL:
+    CORE_REDIS_URL: ${CORE_REDIS_URL:-redis://valkey:6379/0}
+    CORE_KAFKA_BOOTSTRAP: ${CORE_KAFKA_BOOTSTRAP:-redpanda:9092}
+    CORE_SMTP_HOST: ${CORE_SMTP_HOST:-mailpit}
+    CORE_SMTP_PORT: ${CORE_SMTP_PORT:-1025}
+    CORE_SMTP_STARTTLS: ${CORE_SMTP_STARTTLS:-false}
+    CORE_SMTP_TLS: ${CORE_SMTP_TLS:-false}
+    CORE_SMTP_USERNAME:
+    CORE_SMTP_PASSWORD:
+    CORE_MAIL_FROM: ${CORE_MAIL_FROM:-Resana <no-reply@resana.localhost>}
+    # dev/test/e2e: each SMS is a mail to <digits>@sms.localhost, read through Mailpit's API
+    CORE_SMS_PROVIDER: ${CORE_SMS_PROVIDER:-smtp}
+    CORE_SMS_SMTP_DOMAIN: ${CORE_SMS_SMTP_DOMAIN:-sms.localhost}
+    CORE_INBOUND_DOMAIN: ${CORE_INBOUND_DOMAIN:-in.resana.localhost}
+    CORE_STORAGE_BACKEND: ${CORE_STORAGE_BACKEND:-s3}
+    CORE_S3_ENDPOINT: ${CORE_S3_ENDPOINT:-http://minio:9000}
+    CORE_S3_BUCKET: ${CORE_S3_BUCKET:-resana-core}
+    CORE_S3_ACCESS_KEY: ${CORE_S3_ACCESS_KEY:-minioadmin}
+    CORE_S3_SECRET_KEY: ${CORE_S3_SECRET_KEY:-minioadmin}
+    CORE_CLAMD_HOST: ${CORE_CLAMD_HOST:-}
+    CORE_REQUIRE_MALWARE_SCAN: ${CORE_REQUIRE_MALWARE_SCAN:-false}
+    CORE_LOG_JSON: ${CORE_LOG_JSON:-false}
+    # traces: http://otel-collector:4318 with the observability profile (observability.yaml)
+    CORE_OTEL_ENDPOINT: ${CORE_OTEL_ENDPOINT:-}
+    CORE_AI_TRACE_CONTENT: ${CORE_AI_TRACE_CONTENT:-false}
+    CORE_LLM_PROVIDERS: ${CORE_LLM_PROVIDERS:-[]}
+    # /mcp checks the Host header; products on the compose network call http://core:8080/mcp.
+    CORE_MCP_ALLOWED_HOSTS: ${CORE_MCP_ALLOWED_HOSTS:-["core"]}
+    OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    CORE_AI_FREE_MODELS_ONLY: "true"
+    CORE_AI_OPENROUTER_DATA_COLLECTION: "deny"
+    CORE_AI_MODEL_ALLOW: ${CORE_AI_MODEL_ALLOW:-[]}
+    CORE_AI_ROUTE_MODELS:
+    CORE_AGENTS_CONCURRENCY: ${CORE_AGENTS_CONCURRENCY:-4}
+    # Registry overrides are shared by the API, scheduler, event and agent workers.
+    # Blank entries preserve manifest defaults for single-product development.
+    AHANROBA_API_URL: ${AHANROBA_API_URL:-}
+    AHANROBA_WEB_URL: ${AHANROBA_WEB_URL:-}
+    CORE_CLIENT_SECRET_AHANROBA_API: ${CORE_CLIENT_SECRET_AHANROBA_API:-}
+    CORE_CLIENT_SECRET_AHANROBA_SEARCH: ${CORE_CLIENT_SECRET_AHANROBA_SEARCH:-}
+    CORE_CLIENT_SECRET_AHANROBA_IMPORT: ${CORE_CLIENT_SECRET_AHANROBA_IMPORT:-}
+    CORE_CLIENT_SECRET_AHANROBA_AGENT: ${CORE_CLIENT_SECRET_AHANROBA_AGENT:-}
+    FORI_API_URL: ${FORI_API_URL:-}
+    FORI_WEB_URL: ${FORI_WEB_URL:-}
+    FORI_MANAGER_URL: ${FORI_MANAGER_URL:-}
+    FORI_BOT_URL: ${FORI_BOT_URL:-}
+    CORE_CLIENT_SECRET_FORI_API: ${CORE_CLIENT_SECRET_FORI_API:-}
+    CORE_CLIENT_SECRET_FORI_BOT: ${CORE_CLIENT_SECRET_FORI_BOT:-}
+    KADR_API_URL: ${KADR_API_URL:-}
+    KADR_WEB_URL: ${KADR_WEB_URL:-}
+    CAREERS_PUBLIC_URL: ${CAREERS_PUBLIC_URL:-}
+    CORE_CLIENT_SECRET_KADR_WEB: ${CORE_CLIENT_SECRET_KADR_WEB:-}
+    CORE_CLIENT_SECRET_KADR: ${CORE_CLIENT_SECRET_KADR:-}
+    CORE_CLIENT_SECRET_KADR_PUBLISHER: ${CORE_CLIENT_SECRET_KADR_PUBLISHER:-}
+    CORE_CLIENT_SECRET_KADR_INTAKE: ${CORE_CLIENT_SECRET_KADR_INTAKE:-}
+    CORE_CLIENT_SECRET_KADR_SCREENING: ${CORE_CLIENT_SECRET_KADR_SCREENING:-}
+    MOAREF_API_URL: ${MOAREF_API_URL:-}
+    MOAREF_WEB_URL: ${MOAREF_WEB_URL:-}
+    CORE_CLIENT_SECRET_MOAREF_API: ${CORE_CLIENT_SECRET_MOAREF_API:-}
+    NIROO_API_URL: ${NIROO_API_URL:-}
+    NIROO_PUBLIC_URL: ${NIROO_PUBLIC_URL:-}
+    NIROO_CHAT_URL: ${NIROO_CHAT_URL:-}
+    NIROO_WEB_CLIENT_SECRET: ${NIROO_WEB_CLIENT_SECRET:-}
+    CORE_CLIENT_SECRET_NIROO_API: ${CORE_CLIENT_SECRET_NIROO_API:-}
+    CORE_CLIENT_SECRET_NIROO_AGENT: ${CORE_CLIENT_SECRET_NIROO_AGENT:-}
+    CORE_CLIENT_SECRET_NIROO_CHAT: ${CORE_CLIENT_SECRET_NIROO_CHAT:-}
+    CORE_CLIENT_SECRET_NIROO_SOURCING: ${CORE_CLIENT_SECRET_NIROO_SOURCING:-}
+    PAZIRA_API_URL: ${PAZIRA_API_URL:-}
+    PAZIRA_WEB_URL: ${PAZIRA_WEB_URL:-}
+    PAZIRA_PORTAL_URL: ${PAZIRA_PORTAL_URL:-}
+    PAZIRA_PLATFORM_CLIENT_SECRET: ${PAZIRA_PLATFORM_CLIENT_SECRET:-}
+    SHAFAF_API_URL: ${SHAFAF_API_URL:-}
+    SHAFAF_WEB_URL: ${SHAFAF_WEB_URL:-}
+    CORE_CLIENT_SECRET_SHAFAF: ${CORE_CLIENT_SECRET_SHAFAF:-}
+    JARYAN_API_URL: ${JARYAN_API_URL:-}
+    JARYAN_WEB_URL: ${JARYAN_WEB_URL:-}
+    CORE_CLIENT_SECRET_JARYAN_API: ${CORE_CLIENT_SECRET_JARYAN_API:-}
+    VITRIN_API_URL: ${VITRIN_API_URL:-}
+    VITRIN_WEB_URL: ${VITRIN_WEB_URL:-}
+    CORE_CLIENT_SECRET_VITRIN_API: ${CORE_CLIENT_SECRET_VITRIN_API:-}
+    SEPAR_API_URL: ${SEPAR_API_URL:-}
+    SEPAR_WEB_URL: ${SEPAR_WEB_URL:-}
+    CORE_CLIENT_SECRET_SEPAR_API: ${CORE_CLIENT_SECRET_SEPAR_API:-}
+    JOOYA_API_URL: ${JOOYA_API_URL:-}
+    JOOYA_WEB_URL: ${JOOYA_WEB_URL:-}
+    CORE_CLIENT_SECRET_JOOYA_API: ${CORE_CLIENT_SECRET_JOOYA_API:-}
+    MASIR_API_URL: ${MASIR_API_URL:-}
+    MASIR_WEB_URL: ${MASIR_WEB_URL:-}
+    CORE_CLIENT_SECRET_MASIR_API: ${CORE_CLIENT_SECRET_MASIR_API:-}
+    TAJROBE_API_URL: ${TAJROBE_API_URL:-}
+    TAJROBE_WEB_URL: ${TAJROBE_WEB_URL:-}
+    CORE_CLIENT_SECRET_TAJROBE_API: ${CORE_CLIENT_SECRET_TAJROBE_API:-}
+    SOHBAT_API_URL: ${SOHBAT_API_URL:-}
+    SOHBAT_WEB_URL: ${SOHBAT_WEB_URL:-}
+    CORE_CLIENT_SECRET_SOHBAT_API: ${CORE_CLIENT_SECRET_SOHBAT_API:-}
+    TAVAN_API_URL: ${TAVAN_API_URL:-}
+    TAVAN_WEB_URL: ${TAVAN_WEB_URL:-}
+    TAVAN_PLAYER_URL: ${TAVAN_PLAYER_URL:-}
+    CORE_CLIENT_SECRET_TAVAN_API: ${CORE_CLIENT_SECRET_TAVAN_API:-}
+    TIK_API_URL: ${TIK_API_URL:-}
+    TIK_WEB_URL: ${TIK_WEB_URL:-}
+    TIK_PORTAL_URL: ${TIK_PORTAL_URL:-}
+    CORE_CLIENT_SECRET_TIK: ${CORE_CLIENT_SECRET_TIK:-}
+    VAGHT_API_URL: ${VAGHT_API_URL:-}
+    VAGHT_WEB_URL: ${VAGHT_WEB_URL:-}
+    CORE_CLIENT_SECRET_VAGHT_API: ${CORE_CLIENT_SECRET_VAGHT_API:-}
+    SSL_CERT_FILE: ${CORE_SSL_CERT_FILE:-/etc/ssl/certs/ca-certificates.crt}
+
+services:
+  core-migrate:
+    <<: *core
+    command: ["migrate"]
+    restart: "no"
+    healthcheck: { disable: true }
+    depends_on:
+      postgres: { condition: service_healthy, required: false }
+
+  core:
+    <<: *core
+    command: ["serve", "--port", "8080"]
+    ports: ["${CORE_PORT:-8080}:8080"]
+    depends_on:
+      core-migrate: { condition: service_completed_successfully }
+      redpanda: { condition: service_healthy, required: false }
+      valkey: { condition: service_healthy, required: false }
+      minio: { condition: service_healthy, required: false }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+
+  core-worker:
+    <<: *core
+    command: ["worker", "--port", "8019"]
+    ports: ["${CORE_INBOUND_SMTP_PORT:-2525}:2525"]
+    environment:
+      <<: *core-env
+      CORE_HEALTH_PORT: "8019"
+    depends_on:
+      core: { condition: service_healthy }
+
+  core-scheduler:
+    <<: *core
+    command: ["scheduler", "--port", "8020"]
+    environment:
+      <<: *core-env
+      CORE_HEALTH_PORT: "8020"
+    depends_on:
+      core: { condition: service_healthy }
+
+  core-agents:
+    <<: *core
+    command: ["agents", "--port", "8029"]
+    environment:
+      <<: *core-env
+      CORE_HEALTH_PORT: "8029"
+    depends_on:
+      core: { condition: service_healthy }
+
+secrets:
+  core_ca:
+    file: ${CA_BUNDLE:-../docker/no-ca.pem}
