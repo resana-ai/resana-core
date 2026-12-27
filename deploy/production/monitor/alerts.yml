@@ -1,0 +1,69 @@
+groups:
+  - name: resana-operations
+    interval: 30s
+    rules:
+      - alert: ResanaCoreApiDown
+        expr: max(up{job="resana-core",role="api"}) == 0 or absent(up{job="resana-core",role="api"})
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: Core metrics unavailable. Check readiness and the scrape credential.
+      - alert: ResanaProbesDown
+        expr: max(up{job="resana-probes"}) == 0 or absent(resana_dependency_up{service="core"})
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: The product readiness collector is unavailable.
+      - alert: ResanaDependencyDown
+        expr: max by (service) (resana_dependency_up) == 0
+        for: 3m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.service }} has failed readiness checks for three minutes."
+      - alert: ResanaCoreApiErrors
+        expr: |
+          sum(rate(core_http_requests_total{job="resana-core",role="api",status=~"5.."}[5m]))
+          / sum(rate(core_http_requests_total{job="resana-core",role="api"}[5m])) > 0.05
+          and sum(increase(core_http_requests_total{job="resana-core",role="api"}[5m])) >= 20
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: Core server errors exceed five percent of traffic.
+      - alert: ResanaCoreApiSlow
+        expr: |
+          histogram_quantile(0.95, sum by (le)
+            (rate(core_http_request_duration_seconds_bucket{job="resana-core",role="api"}[5m]))) > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: Core p95 response time exceeds one second.
+      - alert: ResanaCoreProductUnreachable
+        # These are observations on demand. An idle process keeps exporting
+        # its last value, so use the observation time from that same process.
+        expr: |
+          max by (product) (
+            core_mcp_product_up{job="resana-core"}
+            and ignoring(check)
+            (time() - core_mcp_observed_timestamp_seconds{job="resana-core",check="availability"} < 120)
+          ) == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.product }} is unavailable to the assistant."
+      - alert: ResanaCoreProductToolsDiffer
+        expr: |
+          max by (product) (
+            core_mcp_tool_differences{job="resana-core"}
+            and ignoring(check)
+            (time() - core_mcp_observed_timestamp_seconds{job="resana-core",check="inventory"} < 600)
+          ) > 0
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.product }} has unregistered, changed or missing tools."
+      - alert: ResanaLowDisk
+        expr: min(resana_available_disk_bytes{job="resana-probes"}) < 2147483648
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: Less than 2 GiB remains on the probe filesystem.

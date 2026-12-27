@@ -1,0 +1,77 @@
+rule_files: [alerts.yml]
+evaluation_interval: 30s
+tests:
+  - name: sustained outage, recovery and brief restart
+    interval: 30s
+    input_series:
+      - series: 'resana_dependency_up{service="vaght"}'
+        values: '1 0+0x7 1+0x15'
+      - series: 'resana_dependency_up{service="tik"}'
+        values: '1 0 0 1+0x22'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ResanaDependencyDown
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: ResanaDependencyDown
+        exp_alerts:
+          - exp_labels: { service: vaght, severity: critical }
+            exp_annotations:
+              summary: vaght has failed readiness checks for three minutes.
+      - eval_time: 5m
+        alertname: ResanaDependencyDown
+        exp_alerts: []
+  - name: scrape and tool failures
+    interval: 30s
+    input_series:
+      - series: 'up{job="resana-core",role="api"}'
+        values: '0+0x40'
+      - series: 'core_mcp_product_up{job="resana-core",product="tavan"}'
+        values: '0+0x40'
+      - series: 'core_mcp_observed_timestamp_seconds{job="resana-core",product="tavan",check="availability"}'
+        values: '0+30x40'
+      - series: 'core_mcp_tool_differences{job="resana-core",product="fori"}'
+        values: '3+0x40'
+      - series: 'core_mcp_observed_timestamp_seconds{job="resana-core",product="fori",check="inventory"}'
+        values: '0+30x40'
+      - series: 'core_mcp_product_up{job="resana-core",product="idle"}'
+        values: '0+0x40'
+      - series: 'core_mcp_observed_timestamp_seconds{job="resana-core",product="idle",check="availability"}'
+        values: '0+0x40'
+      - series: 'core_mcp_tool_differences{job="resana-core",product="idle"}'
+        values: '3+0x40'
+      - series: 'core_mcp_observed_timestamp_seconds{job="resana-core",product="idle",check="inventory"}'
+        values: '0+0x40'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: ResanaCoreApiDown
+        exp_alerts:
+          - exp_labels: { severity: critical }
+            exp_annotations:
+              summary: Core metrics unavailable. Check readiness and the scrape credential.
+      - eval_time: 6m
+        alertname: ResanaCoreProductUnreachable
+        exp_alerts:
+          - exp_labels: { product: tavan, severity: warning }
+            exp_annotations:
+              summary: tavan is unavailable to the assistant.
+      - eval_time: 16m
+        alertname: ResanaCoreProductToolsDiffer
+        exp_alerts:
+          - exp_labels: { product: fori, severity: warning }
+            exp_annotations:
+              summary: fori has unregistered, changed or missing tools.
+  - name: sustained server errors
+    interval: 30s
+    input_series:
+      - series: 'core_http_requests_total{job="resana-core",role="api",status="200"}'
+        values: '0+90x30'
+      - series: 'core_http_requests_total{job="resana-core",role="api",status="503"}'
+        values: '0+10x30'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ResanaCoreApiErrors
+        exp_alerts:
+          - exp_labels: { severity: critical }
+            exp_annotations:
+              summary: Core server errors exceed five percent of traffic.
