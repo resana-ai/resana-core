@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Resana Core
+    orgId: 1
+    folder: Resana Core
+    type: file
+    allowUiUpdates: false
+    disableDeletion: false
+    options:
+      path: /etc/grafana/resana-dashboards
