@@ -1,0 +1,674 @@
+# Pazira — onboarding from an accepted offer to the end of probation. Resana Core loads this file
+# (CORE_PRODUCT_MANIFESTS) to register Pazira's OAuth clients, scopes, plans, events and MCP tools.
+# Format: resana-core docs/design/core-v2.md "Product manifest". ${VAR:-default} is expanded by Core.
+id: pazira
+name: { en: Pazira, fa: پذیرا }
+summary:
+  en: Onboarding — offer acceptance, contract signing, documents, team checklists and probation.
+  fa: ورود نیروی تازه — پذیرش پیشنهاد همکاری، امضای قرارداد، مدارک، چک‌لیست تیم و دوره‌ی آزمایشی.
+public_url: ${PAZIRA_WEB_URL:-http://localhost:3000}
+api_url: ${PAZIRA_API_URL:-http://pazira-api:8000}
+mcp:
+  url: ${PAZIRA_API_URL:-http://pazira-api:8000}/mcp
+  audience: pazira
+oidc_clients:
+  - client_id: pazira
+    name: Pazira
+    type: public
+    redirect_uris: ["${PAZIRA_WEB_URL:-http://localhost:3000}/api/auth/callback"]
+    post_logout_redirect_uris: ["${PAZIRA_WEB_URL:-http://localhost:3000}/"]
+    # The console calls only Pazira's API. The core scopes are what a person does in Resana around
+    # Pazira with this client's token: their account, their organisation (creating it installs
+    # Pazira; inviting people, giving them Pazira's roles), the notification bell and deciding an
+    # agent's approval; core.admin only for Resana staff who name it.
+    scopes:
+      [
+        openid,
+        profile,
+        email,
+        offline_access,
+        "pazira.*",
+        core.me:write,
+        core.orgs:write,
+        core.notifications:read,
+        core.approvals:write,
+        core.admin,
+        core.ai:use,
+        core.agents:write,
+      ]
+  - client_id: pazira-portal
+    name: Pazira new-hire portal
+    type: public
+    redirect_uris: ["${PAZIRA_PORTAL_URL:-http://localhost:3002/welcome}/api/auth/callback"]
+    post_logout_redirect_uris:
+      [
+        "${PAZIRA_PORTAL_URL:-http://localhost:3002/welcome}/signed-out",
+        "${PAZIRA_PORTAL_URL:-http://localhost:3002/welcome}/",
+      ]
+    # a new hire's own account: the portal reads and changes only their onboarding in Pazira
+    scopes: [openid, profile, email, offline_access, pazira.portal:read, pazira.portal:write, core.me:write]
+  # The core scopes cover every Platform API route Pazira calls and nothing more
+  # (tests/unit/test_core_scopes.py checks both against Core's route table).
+  - client_id: pazira-api
+    name: Pazira API
+    grant_types: [client_credentials]
+    secret_env: PAZIRA_PLATFORM_CLIENT_SECRET
+    scopes:
+      [
+        platform,
+        "pazira.*",
+        vaght.agenda:read,
+        core.people:read,
+        core.orgs:read,
+        core.authz:write,
+        core.otp:write,
+        core.grants:write,
+        core.dsr:write,
+        core.billing:write,
+        core.products:read,
+        core.notifications:write,
+        core.files:write,
+        core.documents:use,
+        core.approvals:write,
+        core.webhooks:write,
+        core.hires:read,
+        core.handoffs:write,
+        core.audit:write,
+        core.reference:read,
+        core.ai:write,
+        core.ai:use,
+        core.connectors:use,
+      ]
+# Pazira's own roles, given to members by an owner or admin in Resana (product roles) or by Pazira
+# itself (signatories, named readers); Pazira checks them on org:<id> through /authz/check.
+roles: [owner, admin, pazira_people_ops, pazira_legal_reviewer, pazira_signatory, pazira_sensitive_reader]
+scopes:
+  - {
+      name: pazira.new_hires:read,
+      agent: true,
+      description: { en: See new hires and their onboarding status, fa: دیدن نیروهای تازه و وضعیت ورودشان },
+    }
+  - {
+      name: pazira.new_hires:write,
+      agent: true,
+      description: { en: Open and update onboarding cases, fa: باز کردن و به‌روزرسانی پرونده‌ی ورود },
+    }
+  - {
+      name: pazira.templates:read,
+      agent: true,
+      description: { en: See onboarding and contract templates, fa: دیدن الگوهای ورود و قرارداد },
+    }
+  - { name: pazira.templates:write, description: { en: Edit templates, fa: ویرایش الگوها } }
+  - {
+      name: pazira.contracts:read,
+      agent: true,
+      description: { en: See contracts and their checks, fa: دیدن قراردادها و بررسی‌هایشان },
+    }
+  - {
+      name: pazira.contracts:write,
+      agent: true,
+      description: { en: Send approved contracts for signature, fa: ارسال قرارداد تأییدشده برای امضا },
+    }
+  - {
+      name: pazira.documents:read,
+      agent: true,
+      description: { en: See which documents are complete, fa: دیدن کامل‌بودن مدارک },
+    }
+  - {
+      name: pazira.documents:write,
+      agent: true,
+      description: { en: Request and review documents, fa: درخواست و بررسی مدارک },
+    }
+  - { name: pazira.tasks:read, agent: true, description: { en: See onboarding tasks, fa: دیدن کارهای ورود } }
+  - {
+      name: pazira.tasks:write,
+      agent: true,
+      description: { en: Assign and complete onboarding tasks, fa: واگذاری و انجام کارهای ورود },
+    }
+  - { name: pazira.checkins:read, agent: true, description: { en: See check-ins, fa: دیدن گفت‌وگوهای دوره‌ای } }
+  - {
+      name: pazira.checkins:write,
+      agent: true,
+      description: { en: Record check-ins and remind people to answer, fa: ثبت گفت‌وگوهای دوره‌ای و یادآوری پاسخ },
+    }
+  - {
+      name: pazira.probation:read,
+      agent: true,
+      description: { en: See probation reviews, fa: دیدن ارزیابی‌های دوره‌ی آزمایشی },
+    }
+  - {
+      name: pazira.probation:write,
+      agent: true,
+      description: { en: Ask for probation decisions, fa: درخواست تصمیم دوره‌ی آزمایشی },
+    }
+  - {
+      name: pazira.settings:read,
+      agent: true,
+      description: { en: See settings and the company handbook, fa: دیدن تنظیمات و راهنمای شرکت },
+    }
+  - {
+      name: pazira.settings:write,
+      agent: true,
+      description: { en: Change settings and write handbook articles, fa: تغییر تنظیمات و نوشتن مقاله‌های راهنما },
+    }
+  - { name: pazira.reports:read, agent: true, description: { en: See reports, fa: دیدن گزارش‌ها } }
+  - { name: pazira.portal:read, description: { en: See your onboarding, fa: دیدن روند ورود خودتان } }
+  - { name: pazira.portal:write, description: { en: Complete your onboarding, fa: تکمیل روند ورود خودتان } }
+  # Resana operations (Core staff): workflow metadata and repairs, never personal data
+  - {
+      name: pazira.ops:read,
+      staff_only: true,
+      description: { en: See onboarding workflows (Resana operations), fa: دیدن روند کارها (عملیات رسانا) },
+    }
+  - {
+      name: pazira.ops:write,
+      staff_only: true,
+      description:
+        {
+          en: Repair workflows and legal parameters (Resana operations),
+          fa: ترمیم روندها و پارامترهای قانونی (عملیات رسانا),
+        },
+    }
+events:
+  publishes:
+    - pazira.offer.accepted
+    - pazira.contract.signed
+    - pazira.task.assigned
+    - pazira.onboarding.completed
+    - pazira.probation.ended
+    - pazira.new_hire.rescheduled
+    - pazira.new_hire.withdrawn
+  # core.hire.recorded (a hire Kadr, Niroo or Fori recorded in Core) starts a draft for HR; Pazira
+  # builds on no hiring product's own events
+  consumes:
+    - "core.*"
+    - vaght.booking.created
+    - vaght.booking.rescheduled
+    - vaght.booking.cancelled
+# Class of every MCP tool (read | write | outward | critical); outward and critical tools never act
+# without a human decision (Pazira keeps the pending action; Core's approval inbox or Pazira's own
+# panel decides). tests/unit/test_manifest_tools.py holds this list to the tools in mcp/tools.py.
+tools:
+  start_onboarding: write
+  get_onboarding_status: read
+  send_contract_for_signature: outward
+  complete_probation_review: critical
+  list_onboarding_tasks: read
+  complete_onboarding_task: write
+  ask_handbook: read
+  list_drafts: read
+  list_contracts: read
+  list_documents: read
+  list_probation_reviews: read
+  list_check_ins: read
+  get_first_week_plan: read
+  list_equipment: read
+  list_onboarding_templates: read
+  draft_onboarding_plan: read
+  get_onboarding_report: read
+  list_handbook_articles: read
+  get_calendar: read
+  add_onboarding_task: write
+  update_onboarding_task: write
+  plan_equipment: write
+  add_first_week_item: write
+  save_handbook_article: write
+  publish_first_week_plan: outward
+  request_document: outward
+  remind_check_in: outward
+  search_records: read
+  list_new_hires: read
+  get_new_hire_form: read
+  open_person_step: read
+  get_new_hire_timeline: read
+  get_new_hire_team: read
+  list_colleagues: read
+  update_new_hire: write
+  set_new_hire_team: write
+  restore_new_hire: write
+  apply_onboarding_template: write
+  draft_welcome_kit: write
+  list_contract_templates: read
+  get_contract_history: read
+  draft_contract: write
+  update_contract_draft: write
+  check_contract: write
+  prepare_bulk_contracts: write
+  remind_contract_signer: outward
+  ask_details_correction: outward
+  get_onboarding_template: read
+  create_onboarding_template: write
+  update_onboarding_template: write
+  copy_onboarding_template: write
+  update_many_tasks: write
+  update_equipment: outward
+  update_first_week_item: outward
+  set_probation_evaluators: write
+  add_check_in_follow_up: write
+  get_check_in_questions: read
+  set_check_in_questions: write
+  list_document_rules: read
+  set_document_rules: write
+  list_days_off: read
+  set_days_off: write
+  get_onboarding_settings: read
+  set_reminders: write
+  set_check_in_days: write
+  set_portal_welcome: outward
+# Billing unit: a new hire whose offer or contract was sent (product doc §12). A count a plan sets to
+# null has no cap and GET /entitlements writes it as unlimited_limit (-1); flags are 0 or 1.
+unlimited_limit: -1
+limits:
+  new_hires_per_month: { en: New hires a month, fa: نیروی تازه در ماه, kind: count, unit: new_hire }
+  new_hires_per_year: { en: New hires a year, fa: نیروی تازه در سال, kind: count, unit: new_hire }
+  custom_templates: { en: Own contract templates, fa: الگوی قرارداد اختصاصی, kind: count }
+  signatories: { en: Authorised signatories, fa: امضاکننده‌ی مجاز, kind: count }
+  bulk_send_max: { en: Contracts in one bulk send, fa: قرارداد در یک ارسال گروهی, kind: count }
+  sms_per_hire: { en: SMS per new hire, fa: پیامک برای هر نیرو, kind: count }
+  reports_full: { en: Full reports, fa: گزارش کامل, kind: flag }
+  api: { en: API and agents, fa: API و دستیارها, kind: flag }
+  webhooks: { en: Webhooks, fa: وب‌هوک, kind: count }
+plans:
+  - id: pazira-free
+    default: true
+    name_fa: رایگان
+    name_en: Free
+    limits:
+      {
+        new_hires_per_year: 2,
+        new_hires_per_month: null,
+        custom_templates: 0,
+        signatories: 1,
+        bulk_send_max: 0,
+        sms_per_hire: 15,
+        reports_full: 0,
+        api: 0,
+        webhooks: 0,
+      }
+  - id: pazira-per-hire
+    name_fa: به ازای هر نیرو
+    name_en: Per hire
+    price_month_irr: 0
+    limits:
+      {
+        new_hires_per_year: null,
+        new_hires_per_month: null,
+        custom_templates: 2,
+        signatories: 2,
+        bulk_send_max: 200,
+        sms_per_hire: 15,
+        reports_full: 0,
+        api: 0,
+        webhooks: 0,
+      }
+  - id: pazira-subscription
+    name_fa: اشتراک
+    name_en: Subscription
+    price_month_irr: 59000000
+    limits:
+      {
+        new_hires_per_year: null,
+        new_hires_per_month: 10,
+        custom_templates: null,
+        signatories: 5,
+        bulk_send_max: 200,
+        sms_per_hire: 15,
+        reports_full: 1,
+        api: 1,
+        webhooks: 5,
+      }
+  - id: pazira-volume
+    name_fa: حجمی
+    name_en: Volume
+    limits:
+      {
+        new_hires_per_year: null,
+        new_hires_per_month: null,
+        custom_templates: null,
+        signatories: 10,
+        bulk_send_max: 1000,
+        sms_per_hire: 10,
+        reports_full: 1,
+        api: 1,
+        webhooks: 10,
+      }
+  - id: pazira-enterprise
+    name_fa: سازمانی
+    name_en: Enterprise
+    public: false
+    limits:
+      {
+        new_hires_per_year: null,
+        new_hires_per_month: null,
+        custom_templates: null,
+        signatories: null,
+        bulk_send_max: null,
+        sms_per_hire: null,
+        reports_full: 1,
+        api: 1,
+        webhooks: 20,
+      }
+dsr: true
+# Copy of every notification Pazira sends (POST /notifications with a template): Core renders
+# it in the recipient's language and sends it in-app, by e-mail or SMS. {{ values }} come from
+# the message data (services/notify.py SAFE_KEYS); never amounts, national IDs, Sheba numbers or
+# document contents.
+notifications:
+  agenda_published:
+    title: { fa: "برنامه‌ی هفته‌ی اول {{ new_hire_name }}", en: "First-week plan for {{ new_hire_name }}" }
+    body:
+      {
+        fa: "برنامه‌ی هفته‌ی اول {{ new_hire_name }} (شروع {{ start_date }}) منتشر شد و شما در آن حضور دارید.",
+        en: "The first-week plan of {{ new_hire_name }} (starting {{ start_date }}) is out and you are in it.",
+      }
+  agenda_updated:
+    title:
+      { fa: "تغییر در برنامه‌ی هفته‌ی اول {{ new_hire_name }}", en: "First-week plan changed for {{ new_hire_name }}" }
+    body:
+      {
+        fa: "یکی از برنامه‌های هفته‌ی اول {{ new_hire_name }} که در آن حضور دارید تغییر کرد.",
+        en: "An item you are in on the first-week plan of {{ new_hire_name }} changed.",
+      }
+  checkin_opened:
+    title: { fa: "گفت‌وگوی {{ days }} روزه‌ی {{ new_hire_name }}", en: "{{ days }}-day check-in: {{ new_hire_name }}" }
+    body:
+      {
+        fa: "گفت‌وگوی {{ days }} روزه‌ی {{ new_hire_name }} باز شد؛ لطفاً تا {{ due_date }} پاسخ دهید.",
+        en: "The {{ days }}-day check-in of {{ new_hire_name }} is open; please answer by {{ due_date }}.",
+      }
+  checkin_reminder:
+    title:
+      {
+        fa: "یادآوری گفت‌وگوی {{ days }} روزه‌ی {{ new_hire_name }}",
+        en: "Reminder: {{ days }}-day check-in of {{ new_hire_name }}",
+      }
+    body:
+      {
+        fa: "پاسخ شما به گفت‌وگوی {{ days }} روزه‌ی {{ new_hire_name }} هنوز ثبت نشده است؛ مهلت: {{ due_date }}.",
+        en: "Your answers to the {{ days }}-day check-in of {{ new_hire_name }} are still missing; due {{ due_date }}.",
+      }
+  contract_awaiting_employer:
+    title: { fa: "قرارداد منتظر امضای شما", en: "A contract is waiting for your signature" }
+    body:
+      {
+        fa: "{{ new_hire_name }} قرارداد را امضا کرد؛ نوبت امضای کارفرماست.",
+        en: "{{ new_hire_name }} signed the contract; it is waiting for the employer's signature.",
+      }
+  contract_change_requested:
+    title: { fa: "درخواست اصلاح قرارداد", en: "Contract change requested" }
+    body:
+      {
+        fa: "{{ new_hire_name }} برای قرارداد خود درخواست اصلاح فرستاد؛ متن درخواست در پذیرا است.",
+        en: "{{ new_hire_name }} asked for a change to their contract; read the request in Pazira.",
+      }
+  contract_completed:
+    title: { fa: "قرارداد امضا شد", en: "Contract signed" }
+    body:
+      {
+        fa: "{% if new_hire_name %}قرارداد {{ new_hire_name }} با امضای هر دو طرف کامل شد.{% else %}{% if company %}{{ company }}: {% endif %}قرارداد شما با امضای هر دو طرف کامل شد؛ نسخه‌ی امضاشده در پرتال است.{% endif %}",
+        en: "{% if new_hire_name %}The contract of {{ new_hire_name }} is signed by both sides.{% else %}{% if company %}{{ company }}: {% endif %}your contract is signed by both sides; the signed copy is in your portal.{% endif %}",
+      }
+  contract_deadline_passed:
+    title: { fa: "مهلت امضای قرارداد گذشت", en: "Signing deadline passed" }
+    body:
+      {
+        fa: "مهلت امضای قرارداد {{ new_hire_name }} ({{ deadline }}) گذشت و هنوز امضا نشده است.",
+        en: "The signing deadline of {{ new_hire_name }}'s contract ({{ deadline }}) passed without a signature.",
+      }
+  contract_declined:
+    title: { fa: "قرارداد رد شد", en: "Contract declined" }
+    body:
+      {
+        fa: "{{ new_hire_name }} قرارداد را رد کرد؛ دلیل در پذیرا است.",
+        en: "{{ new_hire_name }} declined the contract; the reason is in Pazira.",
+      }
+  contract_reminder:
+    title: { fa: "قرارداد شما منتظر امضاست", en: "Your contract is waiting for your signature" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}قرارداد شما برای {{ position_title }} منتظر امضاست{% if deadline %}؛ مهلت: {{ deadline }}{% endif %}.",
+        en: "{% if company %}{{ company }}: {% endif %}your contract for {{ position_title }} is waiting for your signature{% if deadline %}; deadline {{ deadline }}{% endif %}.",
+      }
+  contract_sent:
+    title: { fa: "قرارداد شما آماده‌ی امضاست", en: "Your contract is ready to sign" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}قرارداد شما برای {{ position_title }} آماده‌ی امضاست؛ مهلت: {{ deadline }}.{% if message %} {{ message }}{% endif %}",
+        en: "{% if company %}{{ company }}: {% endif %}your contract for {{ position_title }} is ready to sign; deadline {{ deadline }}.{% if message %} {{ message }}{% endif %}",
+      }
+  correction_requested:
+    title: { fa: "اطلاعات شما نیاز به اصلاح دارد", en: "Please correct your details" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}لطفاً بخشی از اطلاعات خود را در پرتال اصلاح کنید.",
+        en: "{% if company %}{{ company }}: {% endif %}please correct part of your details in the portal.",
+      }
+  document_missing:
+    title: { fa: "مدرکی هنوز بارگذاری نشده", en: "A document is still missing" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}«{{ document_title }}» هنوز بارگذاری نشده است.",
+        en: '{% if company %}{{ company }}: {% endif %}"{{ document_title }}" is still missing.',
+      }
+  document_rejected:
+    title: { fa: "مدرک نیاز به اصلاح دارد", en: "A document needs a fix" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}«{{ document_title }}» پذیرفته نشد{% if reason %}: {{ reason }}{% endif %}. لطفاً دوباره بارگذاری کنید.",
+        en: '{% if company %}{{ company }}: {% endif %}"{{ document_title }}" was not accepted{% if reason %}: {{ reason }}{% endif %}. Please upload it again.',
+      }
+  document_requested:
+    title: { fa: "مدرک تازه خواسته شد", en: "A document was requested" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}لطفاً «{{ document_title }}» را در پرتال بارگذاری کنید.",
+        en: '{% if company %}{{ company }}: {% endif %}please upload "{{ document_title }}" in your portal.',
+      }
+  document_uploaded:
+    title: { fa: "مدرک تازه از {{ new_hire_name }}", en: "New document from {{ new_hire_name }}" }
+    body:
+      {
+        fa: "{{ new_hire_name }} «{{ document_title }}» را بارگذاری کرد و منتظر بررسی است.",
+        en: '{{ new_hire_name }} uploaded "{{ document_title }}"; it is waiting for review.',
+      }
+  draft_from_source:
+    title:
+      {
+        fa: "پیش‌نویس تازه از {% if message == 'kadr' %}کادر{% elif message == 'fori' %}فوری{% elif message == 'niroo' %}نیرو{% else %}{{ message }}{% endif %}",
+        en: "New draft from {{ message }}",
+      }
+    body:
+      {
+        fa: "پرونده‌ی ورود {{ new_hire_name }} از استخدام در {% if message == 'kadr' %}کادر{% elif message == 'fori' %}فوری{% elif message == 'niroo' %}نیرو{% else %}{{ message }}{% endif %} ساخته شد و منتظر بررسی شماست.",
+        en: "An onboarding draft for {{ new_hire_name }} came from the hire in {{ message }} and is waiting for you.",
+      }
+  equipment_handed_over:
+    title: { fa: "تجهیزات تحویل شد", en: "Equipment handed over" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}تحویل تجهیزات به شما ثبت شد؛ فهرست در پرتال است.",
+        en: "{% if company %}{{ company }}: {% endif %}the equipment handed to you is recorded; the list is in your portal.",
+      }
+  erasure_requested:
+    title: { fa: "درخواست حذف داده", en: "Data erasure requested" }
+    body:
+      {
+        fa: "{{ new_hire_name }} درخواست حذف داده‌های خود را داد.",
+        en: "{{ new_hire_name }} asked for their data to be erased.",
+      }
+  erasure_scheduled:
+    title: { fa: "حذف داده زمان‌بندی شد", en: "Data erasure scheduled" }
+    body:
+      {
+        fa: "داده‌های {{ new_hire_name }} تا {{ days }} روز دیگر حذف می‌شود؛ آنچه قانون نگه‌داری‌اش را لازم می‌داند می‌ماند.",
+        en: "The data of {{ new_hire_name }} will be erased in {{ days }} days; what the law requires us to keep stays.",
+      }
+  first_day:
+    title: { fa: "امروز روز اول {{ new_hire_name }} است", en: "Today is {{ new_hire_name }}'s first day" }
+    body:
+      {
+        fa: "{{ new_hire_name }} امروز به‌عنوان {{ position_title }} شروع می‌کند.",
+        en: "{{ new_hire_name }} starts today as {{ position_title }}.",
+      }
+  first_week_published:
+    title: { fa: "برنامه‌ی هفته‌ی اول شما", en: "Your first-week plan" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}برنامه‌ی هفته‌ی اول شما (از {{ start_date }}) در پرتال است.",
+        en: "{% if company %}{{ company }}: {% endif %}your first-week plan (from {{ start_date }}) is in your portal.",
+      }
+  hire_without_details:
+    title:
+      { fa: "یک استخدام تازه نیاز به ثبت دستی دارد", en: "A new hire needs to be added by hand" }
+    body:
+      {
+        fa: "{% if message == 'kadr' %}کادر{% elif message == 'fori' %}فوری{% elif message == 'niroo' %}نیرو{% else %}{{ message }}{% endif %} کسی را استخدام کرده است{% if new_hire_name %}: {{ new_hire_name }}{% endif %}. {% if reason == 'mobile' %}شماره‌ی موبایل او ثبت نشده است.{% else %}او هنوز با فرستادن مشخصاتش به پذیرا موافقت نکرده است.{% endif %} برای شروع، او را دستی اضافه کنید.",
+        en: "{{ message }} recorded a hire{% if new_hire_name %}: {{ new_hire_name }}{% endif %}. {% if reason == 'mobile' %}There is no mobile number for them.{% else %}They have not agreed to share their details with Pazira.{% endif %} Add them by hand to start.",
+      }
+  letter_published:
+    title: { fa: "نامه‌ی تازه", en: "A new letter" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}نامه‌ی تازه‌ای برای شما در پرتال است.",
+        en: "{% if company %}{{ company }}: {% endif %}there is a new letter for you in your portal.",
+      }
+  offer_accepted:
+    title: { fa: "پیشنهاد پذیرفته شد", en: "Offer accepted" }
+    body:
+      {
+        fa: "{{ new_hire_name }} پیشنهاد همکاری برای {{ position_title }} را پذیرفت.",
+        en: "{{ new_hire_name }} accepted the offer for {{ position_title }}.",
+      }
+  offer_declined:
+    title: { fa: "پیشنهاد رد شد", en: "Offer declined" }
+    body:
+      {
+        fa: "{{ new_hire_name }} پیشنهاد همکاری برای {{ position_title }} را نپذیرفت.",
+        en: "{{ new_hire_name }} declined the offer for {{ position_title }}.",
+      }
+  offer_expired:
+    title: { fa: "مهلت پیشنهاد گذشت", en: "Offer expired" }
+    body:
+      {
+        fa: "مهلت پاسخ {{ new_hire_name }} به پیشنهاد {{ position_title }} گذشت.",
+        en: "The offer to {{ new_hire_name }} for {{ position_title }} expired without an answer.",
+      }
+  offer_withdrawn:
+    title: { fa: "پیشنهاد پس گرفته شد", en: "Offer withdrawn" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}پیشنهاد همکاری برای {{ position_title }} پس گرفته شد.",
+        en: "{% if company %}{{ company }}: {% endif %}the offer for {{ position_title }} was withdrawn.",
+      }
+  portal_invite:
+    title: { fa: "به {{ company }} خوش آمدید", en: "Welcome to {{ company }}" }
+    body:
+      {
+        fa: "{{ company }}: برای شروع همکاری در نقش {{ position_title }} وارد پرتال شوید:",
+        en: "{{ company }}: open your onboarding portal for {{ position_title }}:",
+      }
+  portal_invite_contract:
+    title: { fa: "قرارداد شما آماده است", en: "Your contract is ready" }
+    body:
+      {
+        fa: "{{ company }}: قرارداد همکاری شما در نقش {{ position_title }} آماده‌ی امضاست:",
+        en: "{{ company }}: your contract for {{ position_title }} is ready to sign:",
+      }
+  portal_invite_offer:
+    title: { fa: "پیشنهاد همکاری", en: "A job offer" }
+    body:
+      {
+        fa: "{{ company }}: پیشنهاد همکاری در نقش {{ position_title }} برای شما آماده است:",
+        en: "{{ company }}: a job offer for {{ position_title }} is waiting for you:",
+      }
+  probation_alert:
+    title: { fa: "پایان دوره‌ی آزمایشی {{ new_hire_name }}", en: "Probation of {{ new_hire_name }} ends soon" }
+    body:
+      {
+        fa: "دوره‌ی آزمایشی {{ new_hire_name }} {{ days }} روز دیگر ({{ due_date }}) تمام می‌شود؛ ارزیابی را تکمیل کنید.",
+        en: "The probation of {{ new_hire_name }} ends in {{ days }} days ({{ due_date }}); please complete the review.",
+      }
+  probation_due_no_decision:
+    title: { fa: "تصمیم دوره‌ی آزمایشی ثبت نشده", en: "No probation decision yet" }
+    body:
+      {
+        fa: "دوره‌ی آزمایشی {{ new_hire_name }} در {{ due_date }} تمام شد و هنوز تصمیمی ثبت نشده است.",
+        en: "The probation of {{ new_hire_name }} ended on {{ due_date }} and no decision is recorded.",
+      }
+  readiness_digest:
+    title: { fa: "آمادگی ورود {{ new_hire_name }}", en: "Readiness of {{ new_hire_name }}" }
+    body:
+      {
+        fa: "{{ new_hire_name }} از {{ start_date }} شروع می‌کند؛ {% if gaps %}{{ gaps | length }} کار هنوز مانده است{% else %}همه‌چیز آماده است{% endif %}.",
+        en: "{{ new_hire_name }} starts on {{ start_date }}; {% if gaps %}{{ gaps | length }} things are still open{% else %}everything is ready{% endif %}.",
+      }
+  role_holder_left:
+    title: { fa: "جای خالی در پذیرا", en: "A Pazira role is vacant" }
+    body:
+      {
+        fa: "{% if message == 'signatory' %}یکی از امضاکنندگان قرارداد از سازمان رفت؛ امضاکننده‌ی تازه تعیین کنید.{% else %}یکی از خوانندگان مدارک حساس از سازمان رفت؛ خواننده‌ی تازه تعیین کنید.{% endif %}",
+        en: "{% if message == 'signatory' %}A contract signatory left the organisation; name a new one.{% else %}A reader of sensitive documents left the organisation; name a new one.{% endif %}",
+      }
+  security_alert:
+    title: { fa: "هشدار امنیتی پذیرا", en: "Pazira security alert" }
+    body:
+      {
+        fa: "{% if message == 'document_view_limit' %}یکی از اعضا در یک ساعت بیش از حد مجاز مدرک باز کرد؛ دسترسی او موقتاً بسته شد.{% else %}رویدادی امنیتی در پذیرا ثبت شد.{% endif %}",
+        en: "{% if message == 'document_view_limit' %}A member opened more documents in an hour than allowed; their access is paused.{% else %}A security event was recorded in Pazira.{% endif %}",
+      }
+  signatory_expiring:
+    title: { fa: "اعتبار امضاکننده رو به پایان است", en: "A signatory's authority is expiring" }
+    body:
+      {
+        fa: "اعتبار امضای {{ signatory_name }} در {{ deadline }} تمام می‌شود.",
+        en: "The signing authority of {{ signatory_name }} ends on {{ deadline }}.",
+      }
+  task_assigned:
+    title: { fa: "کار تازه: {{ task_title }}", en: "New task: {{ task_title }}" }
+    body:
+      {
+        fa: "«{{ task_title }}» برای {{ new_hire_name }} به شما سپرده شد{% if due_date %}؛ مهلت: {{ due_date }}{% endif %}.",
+        en: '"{{ task_title }}" for {{ new_hire_name }} is yours{% if due_date %}; due {{ due_date }}{% endif %}.',
+      }
+  task_due:
+    title: { fa: "موعد کار: {{ task_title }}", en: "Due: {{ task_title }}" }
+    body:
+      {
+        fa: "موعد «{{ task_title }}» برای {{ new_hire_name }} {{ due_date }} است.",
+        en: '"{{ task_title }}" for {{ new_hire_name }} is due {{ due_date }}.',
+      }
+  task_escalated:
+    title: { fa: "کار عقب افتاده: {{ task_title }}", en: "Late task: {{ task_title }}" }
+    body:
+      {
+        fa: "«{{ task_title }}» برای {{ new_hire_name }} از موعد {{ due_date }} گذشته و هنوز انجام نشده است.",
+        en: '"{{ task_title }}" for {{ new_hire_name }} was due {{ due_date }} and is still open.',
+      }
+  task_overdue:
+    title: { fa: "از موعد گذشته: {{ task_title }}", en: "Overdue: {{ task_title }}" }
+    body:
+      {
+        fa: "«{{ task_title }}» برای {{ new_hire_name }} از موعد {{ due_date }} گذشته است.",
+        en: '"{{ task_title }}" for {{ new_hire_name }} was due {{ due_date }}.',
+      }
+  task_reassigned:
+    title: { fa: "کار به شما برگشت: {{ task_title }}", en: "Task handed back to you: {{ task_title }}" }
+    body:
+      {
+        fa: "مسئول «{{ task_title }}» برای {{ new_hire_name }} از سازمان رفت و کار به شما سپرده شد.",
+        en: 'The person responsible for "{{ task_title }}" for {{ new_hire_name }} left; the task is yours now.',
+      }
+  template_review_requested:
+    title: { fa: "قالب منتظر بررسی حقوقی", en: "A template needs a legal review" }
+    body:
+      {
+        fa: "نسخه‌ی تازه‌ی قالب «{{ contract_title }}» منتظر بررسی شماست.",
+        en: 'A new version of the template "{{ contract_title }}" is waiting for your review.',
+      }
+  welcome_before_start:
+    title: { fa: "به‌زودی می‌بینیمتان", en: "See you soon" }
+    body:
+      {
+        fa: "{% if company %}{{ company }}: {% endif %}روز اول کار شما {{ start_date }}{% if time %} ساعت {{ time }}{% endif %} است{% if address %}، {{ address }}{% endif %}.{% if buddy_name %} همراه شما: {{ buddy_name }}.{% endif %}",
+        en: "{% if company %}{{ company }}: {% endif %}your first day is {{ start_date }}{% if time %} at {{ time }}{% endif %}{% if address %}, {{ address }}{% endif %}.{% if buddy_name %} Your buddy: {{ buddy_name }}.{% endif %}",
+      }
