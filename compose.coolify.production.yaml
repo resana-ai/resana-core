@@ -1,0 +1,210 @@
+# Separate production data, private networks and bounded processes. No direct host ports.
+services:
+  resana-core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    mem_limit: 1100m
+    cpus: 1.5
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["resana-core migrate && exec resana-core serve --port 8080"]
+    depends_on:
+      resana-postgres:
+        condition: service_healthy
+      resana-valkey:
+        condition: service_healthy
+      resana-kafka:
+        condition: service_healthy
+    environment:
+      CORE_ENV: production
+      CORE_PUBLIC_URL: https://resana.dwin.codes
+      CORE_ISSUER: https://resana.dwin.codes
+      CORE_INTERNAL_URL: http://resana-core:8080
+      CORE_SECRET_KEY: ${SERVICE_PASSWORD_64_RESANAPROD}
+      CORE_METRICS_TOKEN: ${CORE_METRICS_TOKEN:?required}
+      CORE_DIRECTORY_ONLY: ${CORE_DIRECTORY_ONLY:-true}
+      CORE_SECURE_COOKIES: "true"
+      CORE_ALLOW_DYNAMIC_REGISTRATION: "false"
+      # leave empty: only the owner's approval for production fills it (approved_access.py)
+      CORE_APPROVED_ACCESS: ${CORE_APPROVED_ACCESS:-[]}
+      CORE_DATABASE_URL: postgresql+asyncpg://resana_core:${SERVICE_PASSWORD_64_RESANAROLE}@resana-postgres:5432/resana_core
+      CORE_REDIS_URL: redis://resana-valkey:6379/0
+      CORE_KAFKA_BOOTSTRAP: resana-kafka:9092
+      CORE_KAFKA_TOPIC_PARTITIONS: "1"
+      CORE_SMTP_HOST: ${CORE_SMTP_HOST:-}
+      CORE_SMTP_PORT: ${CORE_SMTP_PORT:-587}
+      CORE_SMTP_USERNAME: ${CORE_SMTP_USERNAME:-}
+      CORE_SMTP_PASSWORD: ${CORE_SMTP_PASSWORD:-}
+      CORE_SMTP_STARTTLS: "true"
+      CORE_MAIL_FROM: Resana <no-reply@resana.dwin.codes>
+      CORE_CLAMD_HOST: ${CORE_CLAMD_HOST:-}
+      CORE_REQUIRE_MALWARE_SCAN: ${CORE_REQUIRE_MALWARE_SCAN:-false}
+      CORE_AI_FREE_MODELS_ONLY: "true"
+      CORE_AI_OPENROUTER_DATA_COLLECTION: deny
+      CORE_AI_TRACE_CONTENT: "false"
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      CORE_AGENTS_EMBEDDED: "true"
+      CORE_WORKERS_EMBEDDED: "true"
+      CORE_AGENTS_CONCURRENCY: "1"
+      CORE_CORS_ORIGINS: '["https://moaref.resana.dwin.codes"]'
+      CORE_MCP_ALLOWED_HOSTS: '["resana-core","resana.dwin.codes"]'
+      AHANROBA_API_URL: http://ahanroba-api:8000
+      AHANROBA_WEB_URL: https://ahanroba.resana.dwin.codes
+      CORE_CLIENT_SECRET_AHANROBA_API: ${CORE_CLIENT_SECRET_AHANROBA_API:-}
+      CORE_CLIENT_SECRET_AHANROBA_SEARCH: ${CORE_CLIENT_SECRET_AHANROBA_SEARCH:-}
+      CORE_CLIENT_SECRET_AHANROBA_IMPORT: ${CORE_CLIENT_SECRET_AHANROBA_IMPORT:-}
+      CORE_CLIENT_SECRET_AHANROBA_AGENT: ${CORE_CLIENT_SECRET_AHANROBA_AGENT:-}
+      FORI_API_URL: http://fori-api:8000
+      FORI_BOT_URL: http://fori-bot:8000
+      FORI_WEB_URL: https://fori.resana.dwin.codes
+      FORI_MANAGER_URL: https://fori.resana.dwin.codes
+      CORE_CLIENT_SECRET_FORI_API: ${CORE_CLIENT_SECRET_FORI_API:-}
+      CORE_CLIENT_SECRET_FORI_BOT: ${CORE_CLIENT_SECRET_FORI_BOT:-}
+      KADR_API_URL: http://kadr-api:8000
+      KADR_WEB_URL: https://kadr.resana.dwin.codes
+      CAREERS_PUBLIC_URL: ${CAREERS_PUBLIC_URL:-}
+      CORE_CLIENT_SECRET_KADR_WEB: ${CORE_CLIENT_SECRET_KADR_WEB:-}
+      CORE_CLIENT_SECRET_KADR: ${CORE_CLIENT_SECRET_KADR:-}
+      CORE_CLIENT_SECRET_KADR_PUBLISHER: ${CORE_CLIENT_SECRET_KADR_PUBLISHER:-}
+      CORE_CLIENT_SECRET_KADR_INTAKE: ${CORE_CLIENT_SECRET_KADR_INTAKE:-}
+      CORE_CLIENT_SECRET_KADR_SCREENING: ${CORE_CLIENT_SECRET_KADR_SCREENING:-}
+      MOAREF_API_URL: http://moaref-api:8000
+      MOAREF_WEB_URL: https://moaref.resana.dwin.codes
+      CORE_CLIENT_SECRET_MOAREF_API: ${CORE_CLIENT_SECRET_MOAREF_API:-}
+      NIROO_CHAT_URL: http://niroo-chat:8002
+      NIROO_API_URL: https://niroo.resana.dwin.codes/api
+      NIROO_PUBLIC_URL: https://niroo.resana.dwin.codes
+      NIROO_WEB_CLIENT_SECRET: ${NIROO_WEB_CLIENT_SECRET:-}
+      CORE_CLIENT_SECRET_NIROO_API: ${CORE_CLIENT_SECRET_NIROO_API:-}
+      CORE_CLIENT_SECRET_NIROO_AGENT: ${CORE_CLIENT_SECRET_NIROO_AGENT:-}
+      CORE_CLIENT_SECRET_NIROO_CHAT: ${CORE_CLIENT_SECRET_NIROO_CHAT:-}
+      CORE_CLIENT_SECRET_NIROO_SOURCING: ${CORE_CLIENT_SECRET_NIROO_SOURCING:-}
+      PAZIRA_API_URL: http://pazira-api:8000
+      PAZIRA_WEB_URL: https://pazira.resana.dwin.codes
+      PAZIRA_PORTAL_URL: https://portal-pazira.resana.dwin.codes/welcome
+      PAZIRA_PLATFORM_CLIENT_SECRET: ${PAZIRA_PLATFORM_CLIENT_SECRET:-}
+      SHAFAF_API_URL: http://shafaf-api:8000
+      SHAFAF_WEB_URL: https://shafaf.resana.dwin.codes
+      CORE_CLIENT_SECRET_SHAFAF: ${CORE_CLIENT_SECRET_SHAFAF:-}
+      SOHBAT_API_URL: http://sohbat-api:8000
+      SOHBAT_WEB_URL: https://sohbat.resana.dwin.codes
+      CORE_CLIENT_SECRET_SOHBAT_API: ${CORE_CLIENT_SECRET_SOHBAT_API:-}
+      TAVAN_API_URL: http://tavan-api:8000
+      TAVAN_WEB_URL: https://tavan.resana.dwin.codes
+      TAVAN_PLAYER_URL: https://player-tavan.resana.dwin.codes
+      CORE_CLIENT_SECRET_TAVAN_API: ${CORE_CLIENT_SECRET_TAVAN_API:-}
+      TIK_API_URL: http://tik-api:8000
+      TIK_WEB_URL: https://tik.resana.dwin.codes
+      TIK_PORTAL_URL: https://portal-tik.resana.dwin.codes
+      CORE_CLIENT_SECRET_TIK: ${CORE_CLIENT_SECRET_TIK:-}
+      VAGHT_API_URL: http://vaght-api:8000
+      VAGHT_WEB_URL: https://vaght.resana.dwin.codes
+      CORE_CLIENT_SECRET_VAGHT_API: ${CORE_CLIENT_SECRET_VAGHT_API:-}
+      # The Talent products. While an address or a secret is empty, that product cannot sign in.
+      JARYAN_API_URL: ${JARYAN_API_URL:-}
+      JARYAN_WEB_URL: ${JARYAN_WEB_URL:-}
+      CORE_CLIENT_SECRET_JARYAN_API: ${CORE_CLIENT_SECRET_JARYAN_API:-}
+      VITRIN_API_URL: ${VITRIN_API_URL:-}
+      VITRIN_WEB_URL: ${VITRIN_WEB_URL:-}
+      CORE_CLIENT_SECRET_VITRIN_API: ${CORE_CLIENT_SECRET_VITRIN_API:-}
+      SEPAR_API_URL: ${SEPAR_API_URL:-}
+      SEPAR_WEB_URL: ${SEPAR_WEB_URL:-}
+      CORE_CLIENT_SECRET_SEPAR_API: ${CORE_CLIENT_SECRET_SEPAR_API:-}
+      JOOYA_API_URL: ${JOOYA_API_URL:-}
+      JOOYA_WEB_URL: ${JOOYA_WEB_URL:-}
+      CORE_CLIENT_SECRET_JOOYA_API: ${CORE_CLIENT_SECRET_JOOYA_API:-}
+      MASIR_API_URL: ${MASIR_API_URL:-}
+      MASIR_WEB_URL: ${MASIR_WEB_URL:-}
+      CORE_CLIENT_SECRET_MASIR_API: ${CORE_CLIENT_SECRET_MASIR_API:-}
+      TAJROBE_API_URL: ${TAJROBE_API_URL:-}
+      TAJROBE_WEB_URL: ${TAJROBE_WEB_URL:-}
+      CORE_CLIENT_SECRET_TAJROBE_API: ${CORE_CLIENT_SECRET_TAJROBE_API:-}
+    volumes:
+      - resana-files:/var/lib/resana-core/files
+    networks: [default, data, events, products]
+    healthcheck:
+      test: ["CMD","python","/app/production_probe.py"]
+      interval: 90s
+      timeout: 20s
+      retries: 4
+      start_period: 90s
+      start_interval: 10s
+  resana-postgres:
+    build:
+      context: .
+      dockerfile: deploy/production/Database.Dockerfile
+    mem_limit: 512m
+    cpus: 0.75
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_RESANAPGADMIN}
+      RESANA_CORE_PASSWORD: ${SERVICE_PASSWORD_64_RESANAROLE}
+    volumes:
+      - resana-pg:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","resana_core","-d","resana_core"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  resana-valkey:
+    image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+    mem_limit: 192m
+    cpus: 0.3
+    restart: unless-stopped
+    command: ["valkey-server","--maxmemory","96mb","--maxmemory-policy","noeviction","--appendonly","yes"]
+    volumes:
+      - resana-kv:/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD","valkey-cli","ping"]
+      interval: 10s
+      retries: 8
+      timeout: 3s
+  resana-kafka:
+    image: apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed
+    mem_limit: 900m
+    cpus: 1
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://resana-kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@resana-kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_NUM_PARTITIONS: "1"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: "72"
+      KAFKA_HEAP_OPTS: -Xms192m -Xmx384m
+    volumes:
+      - resana-logs:/var/lib/kafka/data
+    networks: [events, products]
+    healthcheck:
+      test: ["CMD-SHELL","/bin/bash -ec 'exec 3<>/dev/tcp/127.0.0.1/9092'"]
+      start_period: 60s
+      interval: 10s
+      timeout: 5s
+      retries: 12
+networks:
+  products:
+    name: resana-production
+    external: true
+  data:
+    internal: true
+  events:
+    internal: true
+volumes:
+  resana-files:
+  resana-pg:
+  resana-kv:
+  resana-logs:

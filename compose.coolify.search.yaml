@@ -1,0 +1,72 @@
+# Private index for Ahanroba. Deploy as an independent, domain-free Compose project.
+services:
+  resana-search-node:
+    image: opensearchproject/opensearch:3.3.2@sha256:798cf28e226a32f5c928dd1ed9478dd3a33d2212176aad3679020088ad3afa1a
+    restart: unless-stopped
+    mem_limit: 1400m
+    cpus: 1.5
+    environment:
+      discovery.type: single-node
+      cluster.name: resana-ahanroba
+      node.name: search-1
+      # Bind the HTTP API only to the internal network alias, even if another
+      # interface is added later. No other nodes or transport peers are needed.
+      network.host: index-backplane
+      http.port: "9200"
+      transport.host: "127.0.0.1"
+      node.store.allow_mmap: "false"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m -XX:ActiveProcessorCount=2"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - search-data:/usr/share/opensearch/data
+    networks:
+      backplane:
+        aliases: [index-backplane]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS --max-time 5 'http://index-backplane:9200/_cluster/health?wait_for_status=yellow&timeout=3s' | grep -q '\"timed_out\":false'"]
+      start_period: 120s
+      interval: 20s
+      timeout: 7s
+      retries: 6
+
+  resana-search:
+    build:
+      context: .
+      dockerfile: deploy/production/search/Dockerfile
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.35
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SEARCH_PASSWORD: ${SEARCH_PASSWORD:?required}
+    networks:
+      backplane: {}
+      products:
+        aliases: [resana-search]
+    depends_on:
+      resana-search-node:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:9191/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+networks:
+  backplane:
+    internal: true
+  products:
+    external: true
+    name: resana-production
+
+volumes:
+  search-data:
