@@ -1,0 +1,83 @@
+# Private acceptance environment. No published ports or domains. SMTP is captured in the
+# project network. Coolify resolves SERVICE_PASSWORD_64_* at deployment time.
+services:
+  resana:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 900m
+    cpus: 1.0
+    depends_on:
+      resana-db:
+        condition: service_healthy
+      resana-cache:
+        condition: service_healthy
+      resana-mail:
+        condition: service_started
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["resana-core migrate && exec resana-core serve --port 8080"]
+    environment:
+      CORE_ENV: staging
+      CORE_SECRET_KEY: ${SERVICE_PASSWORD_64_RESANA}
+      CORE_PUBLIC_URL: http://resana:8080
+      CORE_ISSUER: http://resana:8080
+      CORE_INTERNAL_URL: http://resana:8080
+      CORE_SECURE_COOKIES: "true"
+      CORE_ALLOW_DYNAMIC_REGISTRATION: "false"
+      CORE_DATABASE_URL: postgresql+asyncpg://core:${SERVICE_PASSWORD_64_RESANADB}@resana-db:5432/core
+      CORE_REDIS_URL: redis://resana-cache:6379/0
+      CORE_AGENTS_EMBEDDED: "true"
+      CORE_AGENTS_CONCURRENCY: "1"
+      CORE_AI_FREE_MODELS_ONLY: "true"
+      CORE_SMTP_HOST: resana-mail
+      CORE_SMTP_PORT: "1025"
+      CORE_SMTP_STARTTLS: "false"
+      CORE_MAIL_FROM: Resana <no-reply@resana.test>
+      CORE_METRICS_TOKEN: ${SERVICE_PASSWORD_64_RESANAMETRICS}
+    volumes:
+      - resana-files:/var/lib/resana-core/files
+    healthcheck:
+      test: ["CMD", "python", "/app/staging_probe.py"]
+      interval: 60s
+      timeout: 15s
+      retries: 4
+      start_period: 60s
+      start_interval: 10s
+  resana-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.5
+    environment:
+      POSTGRES_USER: core
+      POSTGRES_DB: core
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_RESANADB}
+    volumes:
+      - resana-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "core"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  resana-cache:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    mem_limit: 160m
+    cpus: 0.25
+    command: ["valkey-server","--maxmemory","96mb","--maxmemory-policy","noeviction"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  resana-mail:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+    environment:
+      MP_MAX_MESSAGES: "100"
+volumes:
+  resana-files:
+  resana-db:
