@@ -1,0 +1,48 @@
+services:
+  resana-s3:
+    networks:
+      products:
+        aliases: [resana-s3]
+    build:
+      context: .
+      dockerfile: deploy/production/storage/Minio.Dockerfile
+    healthcheck:
+      test: ["CMD","wget","-q","-T","4","-O","/dev/null","http://127.0.0.1:9000/minio/health/ready"]
+      interval: 20s
+      timeout: 6s
+      retries: 5
+      start_period: 25s
+    command: ["server", "/data", "--console-address", "127.0.0.1:9001"]
+    restart: unless-stopped
+    mem_limit: 780m
+    cpus: 0.65
+    environment:
+      MINIO_ROOT_USER: resana_storage
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?required}
+      MINIO_BROWSER: "off"
+      MINIO_KMS_SECRET_KEY: "resana:${RESANA_OBJECT_KEY:?required}"
+      GOMEMLIMIT: 520MiB
+    volumes:
+      - objects:/data
+  resana-buckets:
+    networks:
+      products:
+        aliases: [resana-buckets]
+    build:
+      context: .
+      dockerfile: deploy/production/storage/Dockerfile
+    restart: "no"
+    depends_on:
+      resana-s3: { condition: service_healthy }
+    environment:
+      MC_HOST_store: http://resana_storage:${MINIO_ROOT_PASSWORD:?required}@resana-s3:9000
+      AHANROBA_STORAGE: ${AHANROBA_STORAGE:?required}
+      NIROO_STORAGE: ${NIROO_STORAGE:?required}
+      PAZIRA_STORAGE: ${PAZIRA_STORAGE:?required}
+      SOHBAT_STORAGE: ${SOHBAT_STORAGE:?required}
+networks:
+  products:
+    name: resana-production
+    external: true
+volumes:
+  objects:
