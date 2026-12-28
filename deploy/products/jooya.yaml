@@ -1,0 +1,205 @@
+# Jooya in the Resana registry. This file is authoritative; Core's copy under deploy/products/ is made from it
+# byte for byte by scripts/sync_manifests.py in the Core checkout.
+id: jooya
+name:
+  en: Jooya
+  fa: جویا
+summary:
+  en: "A personal job agent that finds openings, prepares each application and waits for your approval before sending."
+  fa: "دستیار شخصی کاریابی که فرصت‌ها را پیدا و درخواست را آماده می‌کند و پیش از ارسال منتظر تأیید شما می‌ماند."
+public_url: ${JOOYA_WEB_URL:-http://localhost:3340}
+api_url: ${JOOYA_API_URL:-http://localhost:9340}
+mcp:
+  url: ${JOOYA_API_URL:-http://localhost:9340}/mcp/
+  audience: jooya
+oidc_clients:
+- client_id: jooya-web
+  name: Jooya web
+  type: public
+  first_party: true
+  redirect_uris:
+  - ${JOOYA_WEB_URL:-http://localhost:3340}/api/auth/callback
+  post_logout_redirect_uris:
+  - ${JOOYA_WEB_URL:-http://localhost:3340}
+  scopes:
+  - openid
+  - profile
+  - email
+  - offline_access
+  - jooya.*
+  - core.me:read
+  - core.apply:write
+  - core.ai:use
+  - core.agents:write
+  - core.approvals:write
+- client_id: jooya-api
+  name: Jooya API
+  grant_types:
+  - client_credentials
+  scopes:
+  - platform
+  - jooya.*
+  - core.orgs:read
+  - core.people:read
+  - core.authz:read
+  - core.dsr:write
+  - core.billing:write
+  - core.notifications:write
+  - core.audit:write
+  - core.reference:read
+  - core.ai:use
+  - core.jobs:read
+  - core.applications:write
+  - core.approvals:write
+  - core.files:write
+  - core.grants:write
+  - core.handoffs:read
+scopes:
+- name: jooya.opportunities:read
+  description:
+    en: "See matched openings"
+    fa: "دیدن فرصت‌های پیشنهادی"
+  agent: true
+- name: jooya.opportunities:write
+  description:
+    en: "Search, save and dismiss openings"
+    fa: "جست‌وجو، ذخیره و رد فرصت"
+  agent: true
+- name: jooya.applications:read
+  description:
+    en: "See prepared and sent applications"
+    fa: "دیدن درخواست‌های آماده و ارسال‌شده"
+  agent: true
+- name: jooya.applications:write
+  description:
+    en: "Prepare applications"
+    fa: "آماده کردن درخواست"
+  agent: true
+  outside: false
+- name: jooya.approvals:read
+  description:
+    en: "See what waits for your approval"
+    fa: "دیدن موارد منتظر تأیید"
+  agent: true
+- name: jooya.approvals:write
+  description:
+    en: "Approve or reject an application"
+    fa: "تأیید یا رد درخواست"
+- name: jooya.chat:write
+  description:
+    en: "Talk to Jooya"
+    fa: "گفت‌وگو با جویا"
+  agent: true
+- name: jooya.control:write
+  description:
+    en: "Pause and resume Jooya"
+    fa: "توقف و ادامهٔ کار جویا"
+  agent: true
+- name: jooya.autonomy:write
+  description:
+    en: "Change how much Jooya may do alone"
+    fa: "تغییر سطح اختیار جویا"
+- name: jooya.settings:read
+  description:
+    en: "See your search criteria"
+    fa: "دیدن معیارهای جست‌وجو"
+  agent: true
+  outside: false
+- name: jooya.settings:write
+  description:
+    en: "Change your criteria and blocked employers"
+    fa: "تغییر معیارها و کارفرمایان مسدود"
+  agent: true
+  outside: false
+events:
+  publishes:
+  - jooya.match.found
+  - jooya.application.prepared
+  - jooya.application.submitted
+  - jooya.report.sent
+  consumes:
+  - core.dsr.requested
+  - core.user.deleted
+  - core.consent.revoked
+  - core.entitlement.changed
+  - core.approval.decided
+  - core.application.status_changed
+  - core.application.withdrawn
+  - core.job.closed
+  - jaryan.job.closed
+  - jaryan.alert.matched
+  - vitrin.resume.exported
+tools:
+  ask_jooya: write
+  list_jooya_applications: read
+  list_jooya_opportunities: read
+  search_records: read
+  pause_jooya: write
+  get_opportunity: read
+  get_company_facts: read
+  search_jobs_now: write
+  check_job_posting: write
+  explain_match: write
+  save_opportunity: write
+  dismiss_opportunity: write
+  prepare_application: write
+  list_job_searches: read
+  get_job_search: read
+  list_overnight_openings: read
+  stop_job_search: write
+  undo_job_search: write
+  list_waiting_approvals: read
+  get_waiting_approval: read
+  suggest_letter: write
+  change_letter: write
+  add_employer_questions: write
+  remove_employer_question: write
+  approve_or_reject_application: read
+  get_application: read
+  cancel_application: write
+  write_follow_up: write
+  mark_application_sent: read
+  compare_job_offer: read
+  list_saved_searches: read
+  create_saved_search: write
+  update_saved_search: write
+  delete_saved_search: write
+  try_saved_search: read
+  list_rules: read
+  create_rule: write
+  update_rule: write
+  delete_rule: write
+  try_rule: read
+  get_my_profile: read
+  get_my_limits: read
+  set_up_jooya: write
+  list_facts: read
+  add_fact: read
+  delete_fact: read
+  list_blocked_employers: read
+  block_employer: write
+  unblock_employer: read
+  change_permission: read
+  get_my_resume: read
+  delete_my_resume: read
+  get_jooya_status: read
+  resume_jooya: read
+  list_next_steps: read
+  hide_next_step: write
+  list_weekly_reports: read
+  list_activity: read
+  export_my_data: read
+  delete_my_data: read
+limits:
+  submissions_per_month:
+    en: "Applications sent per month"
+    fa: "ارسال درخواست در ماه"
+    kind: count
+plans:
+- id: jooya-free
+  name_en: Free
+  name_fa: رایگان
+  price_month_irr: 0
+  default: true
+  limits:
+    submissions_per_month: 20

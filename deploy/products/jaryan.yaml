@@ -1,0 +1,194 @@
+# Jaryan in the Resana registry. This file is authoritative; Core's copy under deploy/products/ is made from it
+# byte for byte by scripts/sync_manifests.py in the Core checkout.
+id: jaryan
+name:
+  en: Jaryan
+  fa: جریان
+summary:
+  en: "Search openings from many sources in one place, set alerts and track every application."
+  fa: "آگهی‌های شغلی منابع مختلف را یک‌جا جست‌وجو کنید، هشدار بسازید و درخواست‌هایتان را پیگیری کنید."
+public_url: ${JARYAN_WEB_URL:-http://localhost:3310}
+api_url: ${JARYAN_API_URL:-http://localhost:9310}
+mcp:
+  url: ${JARYAN_API_URL:-http://localhost:9310}/mcp/
+  audience: jaryan
+oidc_clients:
+- client_id: jaryan-web
+  name: Jaryan web
+  type: public
+  first_party: true
+  redirect_uris:
+  - ${JARYAN_WEB_URL:-http://localhost:3310}/api/auth/callback
+  post_logout_redirect_uris:
+  - ${JARYAN_WEB_URL:-http://localhost:3310}
+  scopes:
+  - openid
+  - profile
+  - email
+  - offline_access
+  - jaryan.*
+  - core.me:read
+  - core.jobs:read
+  - core.ai:use
+  - core.agents:write
+  - core.approvals:write
+- client_id: jaryan-api
+  name: Jaryan API
+  grant_types:
+  - client_credentials
+  scopes:
+  - platform
+  - jaryan.*
+  - core.orgs:read
+  - core.people:read
+  - core.authz:read
+  - core.dsr:write
+  - core.billing:write
+  - core.notifications:write
+  - core.audit:write
+  - core.reference:read
+  - core.ai:use
+  - core.jobs:read
+  - core.applications:read
+  - core.messages:write
+  - core.grants:read
+  - core.files:write
+  - core.approvals:write
+scopes:
+- name: jaryan.jobs:read
+  description:
+    en: "Search and read job postings"
+    fa: "جست‌وجو و خواندن آگهی‌ها"
+  agent: true
+- name: jaryan.saved:read
+  description:
+    en: "See your saved jobs"
+    fa: "دیدن آگهی‌های ذخیره‌شده"
+  agent: true
+- name: jaryan.saved:write
+  description:
+    en: "Save and remove jobs"
+    fa: "ذخیره و حذف آگهی"
+  agent: true
+- name: jaryan.alerts:read
+  description:
+    en: "See your job alerts"
+    fa: "دیدن هشدارهای شغلی"
+  agent: true
+- name: jaryan.alerts:write
+  description:
+    en: "Create and change job alerts"
+    fa: "ساخت و تغییر هشدار شغلی"
+  agent: true
+- name: jaryan.tracker:read
+  description:
+    en: "See your application tracker"
+    fa: "دیدن درخواست‌هایی که پیگیری می‌کنید"
+  agent: true
+- name: jaryan.tracker:write
+  description:
+    en: "Update your application tracker"
+    fa: "تغییر درخواست‌هایی که پیگیری می‌کنید"
+  agent: true
+- name: jaryan.settings:read
+  description:
+    en: "See your Jaryan settings"
+    fa: "دیدن تنظیمات جریان"
+- name: jaryan.settings:write
+  description:
+    en: "Change your Jaryan settings"
+    fa: "تغییر تنظیمات جریان"
+- name: jaryan.sources:write
+  description:
+    en: "Claim or opt out a job source"
+    fa: "اثبات مالکیت سایت یا کانال و خارج کردن آن"
+- name: jaryan.ops:read
+  description:
+    en: "See the review queue"
+    fa: "دیدن آگهی‌هایی که باید بررسی شوند"
+  staff_only: true
+- name: jaryan.ops:write
+  description:
+    en: "Decide on postings in the review queue"
+    fa: "تصمیم دربارهٔ آگهی‌هایی که باید بررسی شوند"
+  staff_only: true
+events:
+  publishes:
+  - jaryan.job.indexed
+  - jaryan.job.updated
+  - jaryan.job.closed
+  - jaryan.alert.matched
+  - jaryan.job.saved
+  - jaryan.card.interview_changed
+  - jaryan.card.follow_up_due
+  consumes:
+  - core.dsr.requested
+  - core.user.deleted
+  - core.consent.revoked
+  - core.entitlement.changed
+  - core.application.created
+  - core.application.status_changed
+  - jooya.application.submitted
+  - vaght.booking.created
+  - vaght.booking.rescheduled
+  - vaght.booking.cancelled
+  - sohbat.practice.completed
+  - vitrin.resume.exported
+tools:
+  search_jobs: read
+  get_job: read
+  save_job: write
+  dismiss_job: write
+  create_alert: write
+  track_application: write
+  list_saved_jobs: read
+  list_tracked_applications: read
+  search_records: read
+  search_other_sites: read
+  list_saved_searches: read
+  keep_search: write
+  forget_search: write
+  unsave_job: write
+  restore_job: write
+  report_job: outward
+  list_alerts: read
+  preview_alert: read
+  update_alert: write
+  get_application: read
+  get_application_history: read
+  list_application_files: read
+  update_application: write
+  archive_application: write
+  restore_application: write
+  count_applications: read
+  get_application_report: read
+  get_next_steps: read
+  hide_next_step: write
+  get_board: read
+  update_board: write
+  list_reminders: read
+  create_reminder: write
+  update_reminder: write
+  delete_reminder: write
+  list_linked_events: read
+  link_interview: write
+  compare_offer: write
+  open_page: read
+limits:
+  alerts_instant:
+    en: "Instant alerts"
+    fa: "هشدار فوری"
+    kind: count
+  tracker_max_items:
+    en: "Tracked applications"
+    fa: "کارت پیگیری"
+    kind: count
+plans:
+- id: jaryan-free
+  name_en: Free
+  name_fa: رایگان
+  price_month_irr: 0
+  default: true
+  limits:
+    alerts_instant: 3
+    tracker_max_items: 50
