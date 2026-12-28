@@ -1,0 +1,312 @@
+id: kadr
+name: { en: Kadr, fa: کادر }
+summary:
+  en: Applicant tracking for professional hiring — jobs, pipeline, interviews, offers.
+  fa: مدیریت استخدام — آگهی، کاندیدها، مصاحبه و پیشنهاد همکاری.
+public_url: ${KADR_WEB_URL:-http://localhost:3000}
+api_url: ${KADR_API_URL:-http://kadr-api:8000}
+mcp:
+  url: ${KADR_API_URL:-http://kadr-api:8000}/mcp
+  audience: kadr
+oidc_clients:
+  - client_id: kadr-web
+    name: Kadr
+    type: confidential
+    grant_types: [authorization_code, refresh_token]
+    redirect_uris: ["${KADR_WEB_URL:-http://localhost:3000}/api/auth/callback"]
+    post_logout_redirect_uris:
+      - ${KADR_WEB_URL:-http://localhost:3000}/signin
+      - ${KADR_WEB_URL:-http://localhost:3000}/fa/signin
+      - ${KADR_WEB_URL:-http://localhost:3000}/
+    scopes: [openid, profile, email, offline_access, "kadr.*", core.me:write, core.people:read, core.orgs:write, core.authz:read, core.billing:read, core.products:read, core.notifications:read, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.agents:write, core.sandboxes:write, core.connections:write, core.webhooks:write, core.jobs:read, core.handoffs:write, core.calendar:write, core.reference:read, core.audit:read, core.admin]
+  - { client_id: kadr, name: Kadr API, grant_types: [client_credentials], scopes: [platform, "kadr.*", core.people:read, core.orgs:read, core.authz:write, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.ai:write, core.approvals:write, core.connections:read, core.connectors:use, core.webhooks:write, core.jobs:write, core.applications:write, core.handoffs:read, core.hires:write, core.reference:read, core.audit:write] }
+  - { client_id: kadr-publisher, name: Kadr publisher, grant_types: [client_credentials], scopes: [platform, "kadr.*", core.people:read, core.orgs:read, core.authz:write, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.connections:read, core.connectors:use, core.webhooks:write, core.jobs:write, core.applications:write, core.handoffs:read, core.reference:read, core.audit:write] }
+  - { client_id: kadr-intake, name: Kadr intake, grant_types: [client_credentials], scopes: [platform, "kadr.*", core.people:read, core.orgs:read, core.authz:write, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.connections:read, core.connectors:use, core.webhooks:write, core.jobs:write, core.applications:write, core.handoffs:read, core.reference:read, core.audit:write] }
+  - { client_id: kadr-screening, name: Kadr screening, grant_types: [client_credentials], scopes: [platform, "kadr.*", core.people:read, core.orgs:read, core.authz:write, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.connections:read, core.connectors:use, core.webhooks:write, core.jobs:write, core.applications:write, core.handoffs:read, core.reference:read, core.audit:write] }
+roles: [owner, admin, recruiter, hiring_manager, interviewer, viewer]
+scopes:
+  - { name: kadr.ops, staff_only: true, description: { en: Kadr support operations for Resana staff, fa: پشتیبانی کادر، فقط برای کارکنان رسانا } }
+  - { name: kadr.jobs:read, agent: true, description: { en: See jobs and hiring teams, fa: دیدن آگهی‌ها و تیم استخدام } }
+  - { name: kadr.jobs:write, agent: true, description: { en: Create and edit jobs, fa: ساختن و ویرایش آگهی‌ها } }
+  - { name: kadr.publications:write, agent: true, description: { en: Publish jobs to channels, fa: انتشار آگهی در کانال‌ها } }
+  - { name: kadr.applications:read, agent: true, description: { en: See applications and the pipeline, fa: دیدن درخواست‌ها و مراحل جذب } }
+  - { name: kadr.applications:write, agent: true, description: { en: Move candidates and write notes, fa: جابه‌جا کردن کاندیدها و نوشتن یادداشت } }
+  - { name: kadr.candidates:read, agent: true, description: { en: See candidate profiles, fa: دیدن پروفایل کاندیدها } }
+  - { name: kadr.candidates:write, description: { en: Edit and merge candidates, fa: ویرایش کاندیدها و یکی کردن تکراری‌ها } }
+  - { name: kadr.interviews:read, agent: true, description: { en: See interviews and scorecards, fa: دیدن مصاحبه‌ها و کارت‌های ارزیابی } }
+  - { name: kadr.interviews:write, agent: true, description: { en: Schedule interviews and submit scorecards, fa: برنامه‌ریزی مصاحبه و ثبت کارت ارزیابی } }
+  - { name: kadr.offers:read, agent: true, description: { en: See offers, fa: دیدن پیشنهادهای همکاری } }
+  - { name: kadr.offers:write, agent: true, description: { en: Prepare and send offers, fa: آماده کردن و ارسال پیشنهاد همکاری } }
+  - { name: kadr.reports:read, agent: true, description: { en: See reports, fa: دیدن گزارش‌ها } }
+  - { name: kadr.settings:read, description: { en: See Kadr settings, fa: دیدن تنظیمات کادر } }
+  - { name: kadr.settings:write, description: { en: Change Kadr settings, fa: تغییر تنظیمات کادر } }
+  - { name: kadr.referrals:write, description: { en: Submit referrals, fa: ثبت معرفی } }
+  - { name: kadr.projects:import, accepts_from: [niroo], description: { en: Import a Niroo project as a draft, fa: ساختن پیش‌نویس کادر از پروژه‌ی نیرو } }
+  - { name: kadr.transfers:write, accepts_from: [fori, ahanroba], description: { en: Transfer candidates between products, fa: انتقال کاندید بین محصولات } }
+  - { name: kadr.handoffs:read, description: { en: See post-hire handoffs, fa: دیدن کارهای بعد از استخدام } }
+  - { name: kadr.privacy:write, description: { en: Handle privacy requests, fa: رسیدگی به درخواست‌های حریم خصوصی } }
+status_map: { new: submitted, reviewing: in_review, interview: interview, offer: offer, hired: hired, rejected: rejected }
+events:
+  publishes:
+    - kadr.job.published
+    - kadr.job.closed
+    - kadr.application.received
+    - kadr.application.stage_changed
+    - kadr.candidate.hired
+    - kadr.candidate.merged
+    - kadr.candidate.deleted
+    - kadr.offer.sent
+    - kadr.offer.answered
+    - kadr.offer.expiring
+    - kadr.offer.withdrawn
+    - kadr.offer.approval_requested
+    - kadr.job.approval_requested
+    - kadr.application.silent
+    - kadr.interview.scheduled
+  public_data: [kadr.job.published]
+  consumes:
+    - "core.*"
+    - vaght.booking.created
+    - vaght.booking.rescheduled
+    - vaght.booking.cancelled
+    - vaght.booking.completed
+    - vaght.booking.no_show
+    - pazira.new_hire.rescheduled
+    - sohbat.session.completed
+    - sohbat.report.ready
+    - tavan.attempt.completed
+    - tavan.attempt.scored
+    - sohbat.invitation.status_changed
+    - tavan.invitation.status_changed
+limits:
+  active_jobs: {fa: آگهی فعال هم‌زمان, en: Active jobs at once, kind: count}
+  seats: {fa: اعضای تیم, en: Team members, kind: count}
+  ai_screenings_month: {fa: بررسی رزومه با هوش مصنوعی در ماه, en: AI screenings per month, kind: count, unit: ai_screening}
+  sms_month: {fa: پیامک در ماه, en: SMS messages per month, kind: count, unit: sms}
+  storage_gb: {fa: فضای ذخیره‌سازی (گیگابایت), en: Storage (GB), kind: count}
+  zip_files: {fa: رزومه در هر فایل ZIP, en: Résumés per ZIP import, kind: count}
+  custom_domain: {fa: دامنه‌ی اختصاصی, en: Custom domains, kind: count}
+  approval_steps: {fa: مرحله‌های تأیید, en: Approval chain steps, kind: count}
+  full_reports: {fa: گزارش‌های کامل, en: Full reports, kind: flag}
+  fairness_report: {fa: گزارش انصاف, en: Fairness report, kind: flag}
+  automation_rules: {fa: قانون‌های خودکار, en: Automation rules, kind: flag}
+  api_access: {fa: دسترسی API و MCP, en: API and MCP access, kind: flag}
+  webhooks: {fa: وب‌هوک, en: Webhooks, kind: flag}
+plans:
+  - id: kadr-free
+    name_fa: رایگان
+    name_en: Free
+    description_fa: برای شروع؛ رسانا، سایت فرصت‌های شغلی و کانال‌های خود شرکت.
+    description_en: To get started — Resana, a careers site and your own channels.
+    price_month_irr: 0
+    price_year_irr: 0
+    default: true
+    limits:
+      active_jobs: 1
+      seats: 3
+      ai_screenings_month: 100
+      sms_month: 100
+      storage_gb: 2
+      zip_files: 200
+      custom_domain: 0
+      approval_steps: 1
+      full_reports: 0
+      fairness_report: 0
+      automation_rules: 0
+      api_access: 0
+      webhooks: 0
+  - id: kadr-team
+    name_fa: تیم
+    name_en: Team
+    description_fa: همه‌ی کانال‌ها، دامنه‌ی اختصاصی، کارت ارزیابی و گزارش کامل.
+    description_en: Every channel, a custom domain, scorecards and full reports.
+    price_month_irr: 39000000
+    price_year_irr: 374400000
+    limits:
+      active_jobs: 5
+      seats: 15
+      ai_screenings_month: 1000
+      sms_month: 1000
+      storage_gb: 20
+      zip_files: 2000
+      custom_domain: 1
+      approval_steps: 1
+      full_reports: 1
+      fairness_report: 0
+      automation_rules: 0
+      api_access: 0
+      webhooks: 0
+  - id: kadr-growth
+    name_fa: رشد
+    name_en: Growth
+    description_fa: قانون‌های خودکار، تأیید چندمرحله‌ای، گزارش انصاف، API، MCP و وب‌هوک.
+    description_en: Automation, approval chains, fairness reports, API, MCP and webhooks.
+    price_month_irr: 99000000
+    price_year_irr: 950400000
+    limits:
+      active_jobs: 20
+      seats: null
+      ai_screenings_month: 5000
+      sms_month: 5000
+      storage_gb: 100
+      zip_files: 2000
+      custom_domain: 3
+      approval_steps: 5
+      full_reports: 1
+      fairness_report: 1
+      automation_rules: 1
+      api_access: 1
+      webhooks: 1
+  - id: kadr-enterprise
+    name_fa: سازمانی
+    name_en: Enterprise
+    description_fa: SSO، SLA قراردادی و سهمیه‌ی دلخواه.
+    description_en: SSO, a contractual SLA and custom quotas.
+    price_month_irr: 0
+    price_year_irr: 0
+    public: false
+    limits:
+      active_jobs: null
+      seats: null
+      ai_screenings_month: null
+      sms_month: null
+      storage_gb: null
+      zip_files: 5000
+      custom_domain: 10
+      approval_steps: 10
+      full_reports: 1
+      fairness_report: 1
+      automation_rules: 1
+      api_access: 1
+      webhooks: 1
+tools:
+  search_records: read
+  list_jobs: read
+  create_job: write
+  update_job: write
+  publish_job: outward
+  list_candidates: read
+  get_application: read
+  move_candidate: write
+  add_note: write
+  propose_rejection: write
+  reject_candidate: critical
+  send_offer: critical
+  schedule_interview: outward
+  get_pipeline_report: read
+  get_job: read
+  list_job_templates: read
+  get_org_structure: read
+  list_members: read
+  list_rejection_reasons: read
+  list_review_queue: read
+  list_my_tasks: read
+  get_next_steps: read
+  list_interviews: read
+  find_interview_slots: read
+  get_debrief: read
+  list_offers: read
+  get_jobs_overview: read
+  get_source_report: read
+  get_team_activity: read
+  get_offer_report: read
+  duplicate_job: write
+  pause_job: write
+  resume_job: outward
+  close_job: outward
+  transfer_application: write
+  draft_offer: write
+  submit_offer: write
+  cancel_interview: outward
+  list_open_roles: read
+  import_candidate: write
+  import_applicants: write
+  list_automations: read
+  try_automation: read
+  find_earlier_applicants: write
+  create_automation: write
+  get_application_fields: read
+  run_report: read
+  get_job_part: read
+  get_application_part: read
+  list_company_records: read
+  list_approvals: read
+  list_review_requests: read
+  compare_candidates: read
+  search_applications: read
+  search_candidates: read
+  get_candidate: read
+  list_duplicate_candidates: read
+  get_offer: read
+  check_offer_pay: read
+  get_interview: read
+  get_fairness_report: read
+  get_careers_site: read
+  preview_message: read
+  write_job_ad: write
+  prepare_job_draft: write
+  check_job_wording: write
+  confirm_job_criteria: write
+  submit_job: outward
+  reopen_job: outward
+  archive_job: write
+  set_application_form: write
+  rescreen_job: outward
+  get_job_mail_address: write
+  save_job_template: write
+  change_job_ad: outward
+  update_job_ad: outward
+  mark_job_ad_posted: write
+  update_application: write
+  undo_candidate_change: write
+  reopen_application: outward
+  follow_application: write
+  update_many_applications: outward
+  decide_screening: outward
+  rerun_screening: outward
+  assign_review_request: write
+  edit_note: write
+  create_tag: write
+  draft_message: write
+  send_message: outward
+  cancel_message: write
+  save_message_template: write
+  update_interview: outward
+  follow_up_interview: outward
+  save_interview_kit: write
+  update_offer: write
+  save_offer_template: write
+  write_automation: write
+  write_custom_fields: write
+  save_custom_field: write
+  set_application_field: write
+  read_application_fields: write
+  write_report: read
+  save_report: write
+  hide_next_step: write
+  dismiss_earlier_applicant: write
+  update_careers_site: write
+  publish_careers_site: outward
+  create_referral_link: write
+  add_referral: write
+  save_view: write
+  set_my_preferences: write
+  record_hire: critical
+  decide_approval: critical
+  reassign_approval: critical
+  withdraw_offer: critical
+  record_offer_answer: critical
+  invite_earlier_applicant: critical
+  resolve_review_request: critical
+  submit_scorecard: critical
+  cast_vote: critical
+  reveal_identity: critical
+  set_hiring_team: critical
+  update_candidate: critical
+  merge_candidates: critical
+  change_candidate_record: critical
+  delete_item: critical
+  update_automation: critical
+  invite_teammate: critical
+  change_settings: critical
+  export_applications: critical

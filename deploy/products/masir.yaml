@@ -1,0 +1,227 @@
+# Masir in the Resana registry. This file is authoritative; Core's copy under deploy/products/ is made from it
+# byte for byte by scripts/sync_manifests.py in the Core checkout.
+id: masir
+name:
+  en: Masir
+  fa: مسیر
+summary:
+  en: "Choose a target role, see the skills you are missing and follow a weekly learning roadmap."
+  fa: "شغلی را که می‌خواهید انتخاب کنید، ببینید چه مهارت‌هایی کم دارید و هر هفته یک گام جلو بروید."
+public_url: ${MASIR_WEB_URL:-http://localhost:3350}
+api_url: ${MASIR_API_URL:-http://localhost:9350}
+mcp:
+  url: ${MASIR_API_URL:-http://localhost:9350}/mcp/
+  audience: masir
+oidc_clients:
+- client_id: masir-web
+  name: Masir web
+  type: public
+  first_party: true
+  redirect_uris:
+  - ${MASIR_WEB_URL:-http://localhost:3350}/api/auth/callback
+  post_logout_redirect_uris:
+  - ${MASIR_WEB_URL:-http://localhost:3350}
+  scopes:
+  - openid
+  - profile
+  - email
+  - offline_access
+  - masir.*
+  - core.me:read
+  - core.ai:use
+  - core.agents:write
+  - core.approvals:write
+- client_id: masir-api
+  name: Masir API
+  grant_types:
+  - client_credentials
+  scopes:
+  - platform
+  - masir.*
+  - core.orgs:read
+  - core.people:read
+  - core.authz:read
+  - core.dsr:write
+  - core.billing:write
+  - core.notifications:write
+  - core.audit:write
+  - core.reference:read
+  - core.ai:use
+  - core.jobs:read
+  - core.messages:write
+  - core.grants:write
+  - core.approvals:write
+scopes:
+- name: masir.roles:read
+  description:
+    en: "Read roles and market demand"
+    fa: "دیدن شغل‌ها و آمار بازار کار"
+  agent: true
+- name: masir.goals:read
+  description:
+    en: "Read your goals, gaps and roadmaps"
+    fa: "دیدن هدف‌ها، مهارت‌های کم و نقشه‌های راه شما"
+  agent: true
+- name: masir.goals:write
+  description:
+    en: "Create plans and log progress"
+    fa: "ساخت برنامه و ثبت پیشرفت"
+  agent: true
+- name: masir.resources:write
+  description:
+    en: "Rate and report learning resources"
+    fa: "امتیاز دادن به منابع یادگیری و گزارش لینک خراب"
+  agent: true
+  outside: false
+- name: masir.settings:write
+  description:
+    en: "Change reminders and data settings"
+    fa: "تغییر یادآوری‌ها و تنظیمات اطلاعات شما"
+  agent: true
+  outside: false
+- name: masir.org:read
+  description:
+    en: "See cohort progress of your organization"
+    fa: "دیدن پیشرفت گروه‌های سازمان"
+  agent: true
+  outside: false
+- name: masir.ops:read
+  description:
+    en: "See resource reports and audits"
+    fa: "دیدن گزارش لینک‌ها و بررسی ترتیب منابع"
+  staff_only: true
+- name: masir.ops:write
+  description:
+    en: "Resolve reports and run audits"
+    fa: "رسیدگی به گزارش‌ها و بررسی ترتیب منابع"
+  staff_only: true
+events:
+  publishes:
+  - masir.roadmap.created
+  - masir.milestone.completed
+  - masir.goal.readiness_reached
+  consumes:
+  - core.dsr.requested
+  - core.user.deleted
+  - core.consent.revoked
+  - core.entitlement.changed
+  - tavan.badge.issued
+  - tavan.badge.revoked
+  - tajrobe.session.completed
+  - sohbat.practice.completed
+  - jaryan.alert.matched
+tools:
+  create_career_plan: write
+  get_skill_gaps: read
+  search_records: read
+  get_next_steps: read
+  log_progress: write
+  get_market_demand: read
+  find_courses: read
+  compare_courses: read
+  find_exercises: read
+  add_course_to_plan: write
+  list_roles: read
+  get_role: read
+  list_role_openings: read
+  get_labour_market: read
+  compare_career_paths: read
+  list_goals: read
+  get_goal: read
+  update_goal: write
+  delete_goal: critical
+  get_goal_opportunities: read
+  get_readiness: read
+  get_readiness_history: read
+  search_skills: read
+  get_skill_levels: read
+  list_my_skills: read
+  rate_my_skills: write
+  remove_my_skill: write
+  suggest_skills_from_profile: read
+  make_roadmap: write
+  get_roadmap_job: read
+  cancel_roadmap_job: write
+  list_roadmaps: read
+  get_roadmap: read
+  activate_roadmap: outward
+  update_milestone: write
+  move_milestone: write
+  complete_milestone: outward
+  save_project_work: write
+  list_step_courses: read
+  remove_course_from_step: write
+  list_step_exercises: read
+  add_step_exercise: write
+  mark_step_exercise: write
+  remove_step_exercise: write
+  add_weekly_task: write
+  remove_weekly_task: write
+  reflect_on_week: write
+  list_busy_weeks: read
+  check_plan_pace: read
+  list_plan_changes: read
+  decide_plan_change: outward
+  turn_off_calendar_link: critical
+  get_course: read
+  find_course_alternatives: read
+  list_course_sites: read
+  list_saved_courses: read
+  save_course: write
+  rate_course: outward
+  report_broken_course: outward
+  list_my_library: read
+  get_library_item: read
+  add_library_item: write
+  start_course: write
+  read_course_link: read
+  update_library_item: write
+  remove_library_item: critical
+  list_due_cards: read
+  list_item_cards: read
+  add_card: write
+  draft_cards: read
+  answer_card: write
+  remove_card: critical
+  get_month_review: read
+  share_month: critical
+  stop_sharing_month: outward
+  list_study_groups: read
+  create_study_group: critical
+  join_study_group: critical
+  renew_study_group_code: critical
+  add_group_topic: outward
+  remove_group_topic: outward
+  leave_study_group: outward
+  list_my_cohorts: read
+  join_cohort: critical
+  change_cohort_sharing: critical
+  leave_cohort: outward
+  list_organization_cohorts: read
+  get_cohort_progress: read
+  list_cohort_members: read
+  create_cohort: critical
+  close_cohort: critical
+  get_reminder_settings: read
+  update_reminder_settings: write
+  list_connections: read
+  set_connection: critical
+  list_skill_evidence: read
+  get_my_account: read
+  get_my_plan: read
+  get_my_limits: read
+  export_my_data: critical
+  delete_my_data: critical
+limits:
+  active_roadmaps:
+    en: "Active roadmaps"
+    fa: "نقشهٔ راه فعال"
+    kind: count
+plans:
+- id: masir-free
+  name_en: Free
+  name_fa: رایگان
+  price_month_irr: 0
+  default: true
+  limits:
+    active_roadmaps: 1
