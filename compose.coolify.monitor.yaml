@@ -1,0 +1,69 @@
+# Private observability for the production services.
+services:
+  resana-probes:
+    networks:
+      products: { aliases: [resana-probes] }
+    build:
+      context: .
+      dockerfile: deploy/production/monitor/Probes.Dockerfile
+    environment:
+      # add a Talent product here once it is deployed
+      RESANA_PROBE_PRODUCTS: ${RESANA_PROBE_PRODUCTS:-kadr fori niroo ahanroba moaref pazira vaght tavan sohbat tik shafaf}
+    mem_limit: 80m
+    cpus: 0.2
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1:9875/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  resana-prometheus:
+    networks:
+      products:
+        aliases: [resana-prometheus]
+    build:
+      context: .
+      dockerfile: deploy/production/monitor/Prometheus.Dockerfile
+    restart: unless-stopped
+    mem_limit: 420m
+    cpus: 0.6
+    environment:
+      RESANA_ALERTMANAGER_ENABLED: ${RESANA_ALERTMANAGER_ENABLED:-false}
+      CORE_METRICS_TOKEN: ${CORE_METRICS_TOKEN:?required}
+    volumes:
+      - metrics-data:/prometheus
+    healthcheck:
+      test: ["CMD","wget","-q","-O","-","http://127.0.0.1:9090/-/ready"]
+      interval: 30s
+      retries: 4
+      timeout: 5s
+  resana-grafana:
+    networks:
+      products:
+        aliases: [resana-grafana]
+    build:
+      context: .
+      dockerfile: deploy/production/monitor/Grafana.Dockerfile
+    restart: unless-stopped
+    mem_limit: 700m
+    cpus: 0.6
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:?required}
+      GF_SECURITY_SECRET_KEY: ${GF_SECURITY_SECRET_KEY:?required}
+      GF_AUTH_DISABLE_LOGIN_FORM: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    healthcheck:
+      test: ["CMD","wget","-q","-O","-","http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      retries: 5
+      timeout: 5s
+networks:
+  products:
+    external: true
+    name: resana-production
+volumes:
+  metrics-data:
+  grafana-data:

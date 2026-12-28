@@ -1,0 +1,108 @@
+# Resana production data. All access is internal, with credentials supplied only at runtime.
+services:
+  resana-products-db:
+    networks:
+      products:
+        aliases: [resana-products-db]
+    build:
+      context: .
+      dockerfile: deploy/production/db/Dockerfile
+    restart: unless-stopped
+    mem_limit: 1400m
+    cpus: 1.75
+    command: ["postgres","-c","max_connections=320","-c","shared_buffers=256MB","-c","work_mem=2MB"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      RESANA_DB_AHANROBA: ${RESANA_DB_AHANROBA:?required}
+      RESANA_DB_FORI: ${RESANA_DB_FORI:?required}
+      RESANA_DB_KADR: ${RESANA_DB_KADR:?required}
+      RESANA_DB_MOAREF: ${RESANA_DB_MOAREF:?required}
+      RESANA_DB_NIROO: ${RESANA_DB_NIROO:?required}
+      RESANA_DB_PAZIRA: ${RESANA_DB_PAZIRA:?required}
+      RESANA_DB_SHAFAF: ${RESANA_DB_SHAFAF:?required}
+      RESANA_DB_SOHBAT: ${RESANA_DB_SOHBAT:?required}
+      RESANA_DB_TAVAN: ${RESANA_DB_TAVAN:?required}
+      RESANA_DB_TIK: ${RESANA_DB_TIK:?required}
+      RESANA_DB_VAGHT: ${RESANA_DB_VAGHT:?required}
+      RESANA_DB_AHANROBA_APP: ${RESANA_DB_AHANROBA_APP:?required}
+      RESANA_DB_KADR_APP: ${RESANA_DB_KADR_APP:?required}
+      RESANA_DB_MOAREF_APP: ${RESANA_DB_MOAREF_APP:?required}
+      RESANA_DB_PAZIRA_APP: ${RESANA_DB_PAZIRA_APP:?required}
+      RESANA_DB_SHAFAF_APP: ${RESANA_DB_SHAFAF_APP:?required}
+      RESANA_DB_SOHBAT_APP: ${RESANA_DB_SOHBAT_APP:?required}
+      RESANA_DB_TAVAN_APP: ${RESANA_DB_TAVAN_APP:?required}
+      RESANA_DB_TIK_APP: ${RESANA_DB_TIK_APP:?required}
+      RESANA_DB_VAGHT_APP: ${RESANA_DB_VAGHT_APP:?required}
+      RESANA_DB_KADR_WORKER: ${RESANA_DB_KADR_WORKER:?required}
+      RESANA_DB_AHANROBA_AGENT: ${RESANA_DB_AHANROBA_AGENT:?required}
+      RESANA_DB_TAVAN_GRADER: ${RESANA_DB_TAVAN_GRADER:?required}
+      RESANA_DB_SHAFAF_INGEST: ${RESANA_DB_SHAFAF_INGEST:?required}
+      RESANA_DB_SHAFAF_ANALYTICS: ${RESANA_DB_SHAFAF_ANALYTICS:?required}
+      RESANA_TALENT_DATABASES: "${RESANA_TALENT_DATABASES:-false}"
+      RESANA_DB_JARYAN: "${RESANA_DB_JARYAN:-}"
+      RESANA_DB_JARYAN_APP: "${RESANA_DB_JARYAN_APP:-}"
+      RESANA_DB_JOOYA: "${RESANA_DB_JOOYA:-}"
+      RESANA_DB_JOOYA_APP: "${RESANA_DB_JOOYA_APP:-}"
+      RESANA_DB_MASIR: "${RESANA_DB_MASIR:-}"
+      RESANA_DB_MASIR_APP: "${RESANA_DB_MASIR_APP:-}"
+      RESANA_DB_SEPAR: "${RESANA_DB_SEPAR:-}"
+      RESANA_DB_SEPAR_APP: "${RESANA_DB_SEPAR_APP:-}"
+      RESANA_DB_TAJROBE: "${RESANA_DB_TAJROBE:-}"
+      RESANA_DB_TAJROBE_APP: "${RESANA_DB_TAJROBE_APP:-}"
+      RESANA_DB_VITRIN: "${RESANA_DB_VITRIN:-}"
+      RESANA_DB_VITRIN_APP: "${RESANA_DB_VITRIN_APP:-}"
+    volumes:
+      - product-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -d postgres -U postgres && /docker-entrypoint-initdb.d/02-products.sh --ready"]
+      start_period: 60s
+      interval: 30s
+      timeout: 6s
+      retries: 4
+  resana-redis:
+    networks:
+      products:
+        aliases: [resana-redis]
+    build:
+      context: .
+      dockerfile: deploy/production/Redis.Dockerfile
+    restart: unless-stopped
+    mem_limit: 320m
+    cpus: 0.5
+    environment:
+      REDISCLI_AUTH: ${RESANA_REDIS_PASSWORD:?required}
+    volumes:
+      - product-cache:/data
+    healthcheck:
+      test: ["CMD-SHELL","redis-cli ping | grep -qx PONG"]
+      interval: 20s
+      timeout: 5s
+      retries: 6
+  resana-qdrant:
+    networks:
+      products:
+        aliases: [resana-qdrant]
+    image: qdrant/qdrant:v1.15.5@sha256:0fb8897412abc81d1c0430a899b9a81eb8328aa634e7242d1bc804c1fe8fe863
+    restart: unless-stopped
+    mem_limit: 540m
+    cpus: 0.6
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?required}
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__STORAGE__PERFORMANCE__MAX_SEARCH_THREADS: "2"
+      QDRANT__SERVICE__MAX_WORKERS: "2"
+    volumes:
+      - vectors:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL","bash -ec 'exec 3<>/dev/tcp/127.0.0.1/6333'"]
+      interval: 25s
+      timeout: 5s
+      retries: 6
+networks:
+  products:
+    external: true
+    name: resana-production
+volumes:
+  product-postgres:
+  product-cache:
+  vectors:
