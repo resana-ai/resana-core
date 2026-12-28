@@ -1,0 +1,202 @@
+# Ahanroba: talent pools, sourcing missions and outreach campaigns.
+id: ahanroba
+name: { en: Ahanroba, fa: آهنربا }
+summary:
+  en: Talent pools, sourcing missions and outreach campaigns across the Resana network.
+  fa: استخر استعداد، مأموریت جذب و کمپین ارتباط با استعدادها در شبکه‌ی رسانا.
+public_url: ${AHANROBA_WEB_URL:-http://localhost:3000}
+api_url: ${AHANROBA_API_URL:-http://ahanroba-api:8000}
+mcp:
+  url: ${AHANROBA_API_URL:-http://ahanroba-api:8000}/mcp
+  audience: ahanroba
+oidc_clients:
+  - client_id: ahanroba-web
+    name: آهنربا · Ahanroba
+    type: public
+    grant_types: [authorization_code, refresh_token]
+    redirect_uris: ["${AHANROBA_WEB_URL:-http://localhost:3000}/bff/auth/callback"]
+    post_logout_redirect_uris: ["${AHANROBA_WEB_URL:-http://localhost:3000}/bff/auth/signed-out"]
+    audience: [ahanroba, resana-platform]
+    scopes: [openid, profile, email, offline_access, "ahanroba.*", core.me:read, core.orgs:write, core.authz:read, core.billing:read, core.products:read, core.notifications:read, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.agents:write, core.connections:read, core.admin]
+  - { client_id: ahanroba-api, name: Ahanroba API, grant_types: [client_credentials], audience: [resana-platform, ahanroba-internal], scopes: [platform, ahanroba.internal, core.people:read, kadr.transfers:write, core.orgs:read, core.authz:read, core.otp:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.ai:write, core.approvals:write, core.agents:write, core.connections:read, core.outreach:write, core.talent:read, core.audit:write] }
+  - { client_id: ahanroba-search, name: Ahanroba search, grant_types: [client_credentials], audience: [resana-platform, ahanroba-internal], scopes: [platform, ahanroba.internal, core.orgs:read, core.authz:read, core.otp:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.agents:write, core.connections:read, core.outreach:write, core.talent:read, core.audit:write] }
+  - { client_id: ahanroba-import, name: Ahanroba import worker, grant_types: [client_credentials], audience: [resana-platform, ahanroba-internal], scopes: [platform, ahanroba.internal, core.orgs:read, core.authz:read, core.otp:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.agents:write, core.connections:read, core.outreach:write, core.talent:read, core.audit:write] }
+  - { client_id: ahanroba-agent, name: Ahanroba sourcing agent, actor: agent, grant_types: [client_credentials], audience: [resana-platform, ahanroba-internal], scopes: [platform, ahanroba.internal, core.orgs:read, core.authz:read, core.otp:write, core.dsr:write, core.billing:write, core.products:write, core.notifications:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.agents:write, core.connections:read, core.outreach:write, core.talent:read, core.audit:write] }
+roles: [owner, admin, recruiter, sourcer, viewer]
+scopes:
+  - ahanroba.internal
+  - { name: ahanroba.talent:read, agent: true, description: { en: See talent records, fa: دیدن پرونده‌ی استعدادها } }
+  - { name: ahanroba.talent:write, agent: true, description: { en: Edit talent records, fa: ویرایش پرونده‌ی استعدادها } }
+  - { name: ahanroba.contacts:read, description: { en: See contact details, fa: دیدن اطلاعات تماس } }
+  - { name: ahanroba.imports:write, description: { en: Import talent, fa: ورود استعدادها } }
+  - { name: ahanroba.search:read, agent: true, description: { en: Search talent, fa: جست‌وجوی استعداد } }
+  - { name: ahanroba.network:write, description: { en: Contact people on the Resana network, fa: درخواست تماس در شبکه‌ی رسانا } }
+  - { name: ahanroba.pools:read, agent: true, description: { en: See talent pools, fa: دیدن استخرها } }
+  - { name: ahanroba.pools:write, agent: true, description: { en: Manage talent pools, fa: مدیریت استخرها } }
+  - { name: ahanroba.campaigns:read, agent: true, description: { en: See campaigns, fa: دیدن کمپین‌ها } }
+  - { name: ahanroba.campaigns:write, agent: true, description: { en: Run campaigns, fa: اجرای کمپین‌ها } }
+  - { name: ahanroba.inbox:read, agent: true, description: { en: Read replies, fa: خواندن پاسخ‌ها } }
+  - { name: ahanroba.inbox:write, description: { en: Answer replies, fa: پاسخ به پیام‌ها } }
+  - { name: ahanroba.missions:read, agent: true, description: { en: See sourcing missions, fa: دیدن مأموریت‌های جذب } }
+  - { name: ahanroba.missions:write, agent: true, description: { en: Start sourcing missions, fa: شروع مأموریت جذب } }
+  - { name: ahanroba.compliance:read, agent: true, description: { en: See compliance records, fa: دیدن سوابق انطباق } }
+  - { name: ahanroba.compliance:write, description: { en: Handle opt-outs and data requests, fa: رسیدگی به انصراف و درخواست داده } }
+  - { name: ahanroba.exports:write, description: { en: Export data, fa: خروجی گرفتن از داده‌ها } }
+  - { name: ahanroba.settings:write, description: { en: Change Ahanroba settings, fa: تغییر تنظیمات آهنربا } }
+  - { name: ahanroba.ops:read, staff_only: true, description: { en: See operations, fa: دیدن عملیات } }
+  - { name: ahanroba.ops:write, staff_only: true, description: { en: Run operations, fa: اجرای عملیات } }
+events:
+  publishes:
+    - ahanroba.talent.imported
+    - ahanroba.shortlist.ready
+    - ahanroba.campaign.replied
+    - ahanroba.pool.stage_changed
+  consumes:
+    - core.message.*
+    - core.contact.unsubscribed
+    - core.approval.decided
+    - core.profile.*
+    - core.consent.*
+    - core.dsr.requested
+    - core.member.*
+    - core.user.deleted
+    - core.entitlement.changed
+limits:
+  comms:sms_segment_price_irr: {en: Price per SMS segment in IRR, fa: بهای هر بخش پیامک به ریال}
+  ahanroba:records: {en: Candidate records, fa: پروندهٔ متقاضی}
+  ahanroba:network_views_per_month: {en: Network views per month, fa: بازدید از شبکه در ماه}
+  ahanroba:network_requests_per_month: {en: Contact requests per month, fa: درخواست ارتباط در ماه}
+  ahanroba:campaign_emails_per_month: {en: Campaign emails per month, fa: ایمیل‌های کارزار در ماه}
+  ahanroba:active_campaigns: {en: Active campaigns, fa: کارزارهای فعال}
+  ahanroba:missions_per_month: {en: Sourcing missions per month, fa: مأموریت‌های جست‌وجو در ماه}
+  ahanroba:saved_search_alerts: {en: Search alerts, fa: هشدارهای جست‌وجو}
+  ahanroba:import_files_per_batch: {en: Files per import, fa: فایل در هر نوبت ورود}
+  ahanroba:reports: {en: Reports, fa: گزارش‌ها, kind: flag}
+  ahanroba:api_access: {en: API access, fa: دسترسی به API, kind: flag}
+  ahanroba:sso: {en: Single sign-on, fa: ورود یکپارچه, kind: flag}
+plans:
+  - id: ahanroba-recruiter
+    name_fa: ریکروتر
+    name_en: Recruiter
+    price_month_irr: 49000000
+    price_year_irr: 470400000
+    min_seats: 1
+    limits:
+      comms:sms_segment_price_irr: 1200
+      ahanroba:records: 20000
+      ahanroba:network_views_per_month: 200
+      ahanroba:network_requests_per_month: 50
+      ahanroba:campaign_emails_per_month: 2000
+      ahanroba:active_campaigns: 5
+      ahanroba:missions_per_month: 5
+      ahanroba:saved_search_alerts: 20
+      ahanroba:import_files_per_batch: 10000
+      ahanroba:reports: 0
+      ahanroba:api_access: 0
+      ahanroba:sso: 0
+  - id: ahanroba-agency
+    name_fa: آژانس و تیم
+    name_en: Agency & team
+    price_month_irr: 79000000
+    price_year_irr: 758400000
+    min_seats: 3
+    limits:
+      comms:sms_segment_price_irr: 1200
+      ahanroba:records: 200000
+      ahanroba:network_views_per_month: 1000
+      ahanroba:network_requests_per_month: 200
+      ahanroba:campaign_emails_per_month: 10000
+      ahanroba:active_campaigns: 20
+      ahanroba:missions_per_month: 20
+      ahanroba:saved_search_alerts: 50
+      ahanroba:import_files_per_batch: 10000
+      ahanroba:reports: 1
+      ahanroba:api_access: 1
+      ahanroba:sso: 0
+  - id: ahanroba-enterprise
+    name_fa: سازمانی
+    name_en: Enterprise
+    min_seats: 10
+    public: false
+    limits:
+      comms:sms_segment_price_irr: 1200
+      ahanroba:records: 2000000
+      ahanroba:network_views_per_month: 5000
+      ahanroba:network_requests_per_month: 1000
+      ahanroba:campaign_emails_per_month: 100000
+      ahanroba:active_campaigns: 100
+      ahanroba:missions_per_month: 100
+      ahanroba:saved_search_alerts: 200
+      ahanroba:import_files_per_batch: 10000
+      ahanroba:reports: 1
+      ahanroba:api_access: 1
+      ahanroba:sso: 1
+tools:
+  search_talent: read
+  get_talent: read
+  list_pools: read
+  list_pool_members: read
+  search_records: read
+  list_missions: read
+  get_mission: read
+  get_mission_shortlist: read
+  list_campaigns: read
+  get_campaign_stats: read
+  list_message_templates: read
+  list_replies: read
+  list_tasks: read
+  list_saved_searches: read
+  list_kadr_jobs: read
+  get_sourcing_report: read
+  get_compliance_summary: read
+  get_usage: read
+  add_to_pool: write
+  set_pool_stage: write
+  create_pool: write
+  start_sourcing_mission: write
+  log_interaction: write
+  add_note: write
+  create_task: write
+  complete_task: write
+  mark_do_not_contact: write
+  pause_campaign: write
+  send_to_kadr: write
+  import_talent: write
+  start_campaign: outward
+  open_person_step: read
+  list_records: read
+  update_record: write
+  archive_records: write
+  tag_records: write
+  list_notes: read
+  update_note: write
+  check_kadr_status: write
+  list_merge_suggestions: read
+  dismiss_merge_suggestion: write
+  list_tags: read
+  create_tag: write
+  update_task: write
+  get_pool: read
+  update_pool: write
+  remove_from_pool: write
+  save_search: write
+  update_saved_search: write
+  get_campaign: read
+  draft_campaign: write
+  draft_campaign_from_mission: write
+  update_campaign: write
+  write_campaign_messages: write
+  preview_campaign: write
+  set_personal_line: write
+  copy_campaign: write
+  list_campaign_people: read
+  create_message_template: write
+  update_message_template: write
+  check_message_template: write
+  list_senders: read
+  list_approvals: read
+  list_mission_templates: read
+  save_mission_template: write
+  list_off_limits: read
+  list_colleagues: read
+  get_my_preferences: read
