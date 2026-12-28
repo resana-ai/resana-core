@@ -1,0 +1,220 @@
+{
+  "name": "Resana Core",
+  "subtitle": "Identity, delegated tools and decisions across 17 products",
+  "chart": "resana-core",
+  "mark": "src/resana_core/web/static/img/resana-mark.svg",
+  "nodes": {
+    "client": {
+      "at": [
+        0,
+        0
+      ],
+      "title": "Workspace",
+      "lines": [
+        "Sign-in and membership",
+        "Hiring and career workspaces"
+      ],
+      "icon": "users"
+    },
+    "api": {
+      "at": [
+        1,
+        0
+      ],
+      "title": "Core API",
+      "lines": [
+        "Sessions and OAuth clients",
+        "Permissions and approvals"
+      ],
+      "icon": "api"
+    },
+    "store": {
+      "at": [
+        2,
+        0
+      ],
+      "title": "PostgreSQL",
+      "lines": [
+        "Accounts and memberships",
+        "Runs, approvals and events"
+      ],
+      "icon": "database"
+    },
+    "assistant": {
+      "at": [
+        0,
+        1
+      ],
+      "title": "Resana Copilot",
+      "lines": [
+        "Guided tasks and free text",
+        "Signed-in user context"
+      ],
+      "icon": "bot"
+    },
+    "gateway": {
+      "at": [
+        1,
+        1
+      ],
+      "title": "Core tool gateway",
+      "lines": [
+        "MCP scopes and access rules",
+        "Delegated tool calls"
+      ],
+      "icon": "gateway"
+    },
+    "model": {
+      "at": [
+        0,
+        2
+      ],
+      "title": "Core model router",
+      "lines": [
+        "Eligible models and budgets",
+        "Provider access when enabled"
+      ],
+      "icon": "model"
+    },
+    "review": {
+      "at": [
+        1,
+        2
+      ],
+      "title": "Human review",
+      "lines": [
+        "Confirm scope, target and role",
+        "Check the authorized reviewer"
+      ],
+      "icon": "shield"
+    },
+    "work": {
+      "at": [
+        2,
+        1
+      ],
+      "title": "Core worker",
+      "lines": [
+        "Reads the event outbox",
+        "Delivers notifications"
+      ],
+      "icon": "worker"
+    },
+    "connection": {
+      "at": [
+        2,
+        2
+      ],
+      "title": "Kafka",
+      "lines": [
+        "Core and product topics",
+        "Retry and dead-letter events"
+      ],
+      "icon": "event"
+    }
+  },
+  "edges": [
+    {
+      "from": "client",
+      "to": "api",
+      "label": "HTTPS",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "api",
+      "to": "store",
+      "label": "SQL",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "assistant",
+      "to": "gateway",
+      "label": "Tools",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "gateway",
+      "to": "api",
+      "label": "Scoped request",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "assistant",
+      "to": "model",
+      "label": "When needed",
+      "optional": true,
+      "return": false
+    },
+    {
+      "from": "gateway",
+      "to": "review",
+      "label": "If required",
+      "optional": true,
+      "return": true
+    },
+    {
+      "from": "store",
+      "to": "work",
+      "label": "Read changes",
+      "optional": false,
+      "return": false
+    },
+    {
+      "from": "work",
+      "to": "connection",
+      "label": "Publish events",
+      "optional": false,
+      "return": false
+    }
+  ],
+  "workloads": {
+    "api": {
+      "key": "api",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "250m",
+      "memory": "512Mi",
+      "scaling": true,
+      "controller": "HPA",
+      "minimum": 2,
+      "maximum": 6
+    },
+    "worker": {
+      "key": "worker",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "200m",
+      "memory": "512Mi",
+      "scaling": false,
+      "controller": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "scheduler": {
+      "key": "scheduler",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "50m",
+      "memory": "256Mi",
+      "scaling": false,
+      "controller": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "agents": {
+      "key": "agents",
+      "enabled": true,
+      "replicas": 2,
+      "cpu": "200m",
+      "memory": "512Mi",
+      "scaling": false,
+      "controller": null,
+      "minimum": null,
+      "maximum": null
+    }
+  }
+}
