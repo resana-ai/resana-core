@@ -1,0 +1,158 @@
+# Niroo: hiring for small businesses, run by an AI agent over messengers.
+id: niroo
+name: { en: Niroo, fa: نیرو }
+summary:
+  en: Hiring for small businesses — an agent writes the ad, sources, screens and shortlists over messengers.
+  fa: استخدام برای کسب‌وکارهای کوچک؛ دستیار آگهی را می‌نویسد، با کاندیدها حرف می‌زند و بهترین‌ها را معرفی می‌کند.
+public_url: ${NIROO_PUBLIC_URL:-http://localhost:8080}
+api_url: ${NIROO_API_URL:-http://niroo-api:8001}
+mcp:
+  url: ${NIROO_API_URL:-http://niroo-api:8001}/mcp
+  audience: niroo
+# Niroo's one Bale and Telegram bot for all businesses: Core holds its token and posts its updates
+# here, signed for audience niroo (apps/chat/src/niroo_chat/core.py)
+messenger:
+  hook_url: ${NIROO_CHAT_URL:-http://niroo-chat:8002}/hooks/messenger
+oidc_clients:
+  - client_id: niroo-web
+    name: Niroo
+    type: confidential
+    grant_types: [authorization_code, refresh_token]
+    secret_env: NIROO_WEB_CLIENT_SECRET
+    dev_secret: dev-web-secret
+    redirect_uris: ["${NIROO_PUBLIC_URL:-http://localhost:8080}/auth/callback"]
+    post_logout_redirect_uris: ["${NIROO_PUBLIC_URL:-http://localhost:8080}", "${NIROO_PUBLIC_URL:-http://localhost:8080}/login"]
+    scopes: [openid, profile, phone, email, offline_access, "niroo.*", core.me:read, core.orgs:write, core.billing:read, core.products:read, core.notifications:read, core.files:write, core.documents:use, core.ai:use, core.approvals:write, core.agents:write, core.sandboxes:write, core.jobs:read, core.reference:read, core.admin]
+  - { client_id: niroo-api, dev_secret: dev-secret, name: Niroo API, grant_types: [client_credentials], audience: [resana-platform, niroo-internal], scopes: [platform, niroo.internal, kadr.projects:import, core.otp:write, core.grants:write, core.hires:write, core.dsr:write, core.billing:write, core.products:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.ai:write, core.approvals:write, core.agents:write, core.sandboxes:write, core.connectors:use, core.jobs:read, core.reference:read] }
+  - { client_id: niroo-agent, dev_secret: dev-secret, name: Niroo agent, actor: agent, grant_types: [client_credentials], audience: [resana-platform, niroo-internal], scopes: [platform, niroo.internal, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.ai:write, core.approvals:write, core.agents:write, core.sandboxes:write, core.connectors:use, core.jobs:read, core.reference:read] }
+  - { client_id: niroo-chat, dev_secret: dev-secret, name: Niroo chat, grant_types: [client_credentials], audience: [resana-platform, niroo-internal], scopes: [platform, niroo.internal, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.ai:write, core.approvals:write, core.agents:write, core.sandboxes:write, core.connectors:use, core.jobs:read, core.reference:read] }
+  - { client_id: niroo-sourcing, dev_secret: dev-secret, name: Niroo sourcing, grant_types: [client_credentials], audience: [resana-platform, niroo-internal], scopes: [platform, niroo.internal, core.otp:write, core.grants:write, core.dsr:write, core.billing:write, core.products:write, core.messages:write, core.files:write, core.documents:use, core.ai:use, core.ai:write, core.approvals:write, core.agents:write, core.sandboxes:write, core.connectors:use, core.jobs:read, core.reference:read] }
+roles: [owner, admin, member]
+scopes:
+  - niroo.internal
+  - { name: niroo.hires:read, agent: true, description: { en: See hires, fa: دیدن استخدام‌ها } }
+  - { name: niroo.hires:write, agent: true, description: { en: Start and change hires, fa: شروع و تغییر استخدام } }
+  - { name: niroo.candidates:read, agent: true, description: { en: See candidates, fa: دیدن کاندیدها } }
+  - { name: niroo.candidates:write, description: { en: Update candidates, fa: ویرایش کاندیدها } }
+  - { name: niroo.decisions:write, description: { en: Decide on candidates, fa: تصمیم درباره‌ی کاندیدها } }
+  - { name: niroo.interviews:read, agent: true, description: { en: See interviews, fa: دیدن مصاحبه‌ها } }
+  - { name: niroo.interviews:write, description: { en: Schedule interviews, fa: برنامه‌ریزی مصاحبه } }
+  - { name: niroo.approvals:write, description: { en: Approve the agent's actions, fa: تأیید کارهای دستیار } }
+  - { name: niroo.settings:read, description: { en: See settings, fa: دیدن تنظیمات } }
+  - { name: niroo.settings:write, description: { en: Change settings, fa: تغییر تنظیمات } }
+  - { name: niroo.billing:write, description: { en: Pay for hires, fa: پرداخت هزینه‌ی استخدام } }
+  - { name: niroo.exports:write, description: { en: Export data, fa: خروجی گرفتن } }
+events:
+  publishes:
+    - niroo.job.published
+    - niroo.hire.started
+    - niroo.hire.completed
+    - niroo.shortlist.ready
+    - niroo.candidate.status_changed
+  public_data: [niroo.job.published]
+  consumes:
+    - core.approval.decided
+    - core.consent.revoked
+    - core.contact.unsubscribed
+    - core.dsr.requested
+    - core.entitlement.changed
+    - core.job.published
+    - core.user.deleted
+limits:
+  concurrent_projects: {en: Concurrent projects, fa: پروژه‌های هم‌زمان}
+  duration_days: {en: Days per project, fa: مدت هر پروژه به روز}
+  screened_candidates: {en: Screenings per project, fa: بررسی در هر پروژه}
+  sms: {en: Messages per project, fa: پیامک در هر پروژه}
+  asr_minutes: {en: Transcription minutes, fa: دقیقهٔ تبدیل گفتار به متن}
+  delegates: {en: Delegates, fa: همکاران}
+plans:
+  - id: niroo-free
+    name_en: Free
+    name_fa: رایگان
+    description_en: Start with one 30-day hiring project.
+    description_fa: یک پروژهٔ سی‌روزه برای شروع جذب نیرو.
+    default: true
+    limits: {concurrent_projects: 1, duration_days: 30, screened_candidates: 20, sms: 20, asr_minutes: 30, delegates: 0}
+  - id: niroo-project
+    name_en: Hiring project
+    name_fa: پروژهٔ استخدام
+    description_en: A single 60-day project. Buy or upgrade a project in Niroo.
+    description_fa: پروژهٔ ۶۰ روزه را در نیرو بخرید یا پروژهٔ فعلی را ارتقا دهید.
+    checkout_item: project
+    price_once_irr: 14900000
+    limits: {concurrent_projects: 1, duration_days: 60, screened_candidates: 300, sms: 200, asr_minutes: 300, delegates: 0}
+  - id: niroo-extension
+    name_en: 30-day extension
+    name_fa: تمدید ۳۰ روزه
+    description_en: Add 30 days to the selected active project. Existing allowances carry over.
+    description_fa: پروژهٔ فعال را با همان سهمیه‌های قبلی ۳۰ روز تمدید کنید.
+    checkout_item: extension
+    price_once_irr: 7450000
+    limits: {duration_days: 30}
+  - id: niroo-plus
+    name_en: Niroo Plus
+    name_fa: نیرو پلاس
+    description_en: Run up to three projects at once. Each verified purchase adds 30 days of Plus.
+    description_fa: تا سه پروژهٔ هم‌زمان. با هر خرید تأییدشده ۳۰ روز به اعتبار پلاس اضافه می‌شود.
+    price_month_irr: 34900000
+    checkout_item: plus
+    limits: {concurrent_projects: 3, duration_days: 60, screened_candidates: 300, sms: 500, asr_minutes: 1000, delegates: 3}
+tools:
+  ask_niroo: write
+  get_shortlist: read
+  search_records: read
+  list_hires: read
+  set_shortlist_choice: write
+  get_hire: read
+  get_hire_summary: read
+  get_ad: read
+  list_candidates: read
+  list_candidate_questions: read
+  list_interviews: read
+  list_approvals: read
+  list_activity: read
+  get_insights: read
+  list_talent_pool: read
+  get_business: read
+  get_plan: read
+  pause_hire: write
+  resume_hire: write
+  answer_candidate_question: outward
+  import_candidate: write
+  publish_ad: outward
+  get_hire_part: read
+  get_candidate: read
+  get_settings: read
+  get_availability: read
+  get_my_notifications: read
+  update_hire: write
+  stop_collecting: write
+  duplicate_hire: write
+  suggest_salary: write
+  update_ad: write
+  regenerate_ad: write
+  set_screening_questions: write
+  read_board_applicants: write
+  mark_ad_posted: write
+  undo_action: write
+  set_my_notifications: write
+  refresh_shortlist: write
+  add_candidate_note: write
+  add_candidate: outward
+  take_down_ad: outward
+  cancel_hire: critical
+  record_decision: critical
+  undo_decision: critical
+  send_rejections: critical
+  invite_to_interviews: critical
+  schedule_interview: critical
+  change_interview: critical
+  record_interview_outcome: critical
+  message_candidate: critical
+  delete_candidate: critical
+  change_business: critical
+  invite_colleague: critical
+  change_colleague: critical
+  change_channel: critical
+  change_settings: critical
+  forget: critical
