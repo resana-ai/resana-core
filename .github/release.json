@@ -1,0 +1,8 @@
+{
+  "chart": "resana-core",
+  "images": [
+    "core"
+  ],
+  "openapi": null,
+  "use_repository_name": false
+}
