@@ -1,0 +1,21 @@
+{
+  "docs/guide/badges/agents.svg": "2aa38007ce9de9bb8d66520498e9ec2b0934111e598179b28129f6641dee76c6",
+  "docs/guide/badges/features.svg": "88ffcecdd9867a761655960c2c85221b47966c5853e3fdf581c2d8b8d66fc8b9",
+  "docs/guide/badges/interfaces.svg": "9694cf9e83f8a6a97a5b5403ca8dfa385d9de28aaa1d3569bf841f816680411e",
+  "docs/guide/badges/kubernetes.svg": "0b607267b0470d6f154236b0fdd8a16270f946b4cbc8154b068ba09f0f18c6d8",
+  "docs/guide/figures/ai.svg": "18d599cee3b38da747d9fbc8fb29cd819e7d87f1d0926ba4ae99a94793dcb3ba",
+  "docs/guide/figures/guide-publish.svg": "cfdeccf717bd2569ab5f817f0768c7857105767b0e27a3abb0b2c6ff575e235c",
+  "docs/guide/figures/infrastructure.svg": "2c0ecf3b2558735e01741bea9e87df684169578d81d3c914b2e91e5ece3c864f",
+  "docs/guide/figures/kubernetes.svg": "8bf38a6928375aef1e1e3b1d0dc17f33f1e93f9b18cd021913018c53e29142c7",
+  "docs/images/assistant-guide.png": "62def4199bff673e0811b233c6b6260349284e690a7b6c8f0e28c5dfe524ebe4",
+  "docs/images/ecosystem.png": "4632dd706081c24cbb0dc6add8a1a861c34ae90970ccf0f9a43d0baeaa78c9f1",
+  "docs/images/ecosystem.svg": "f97c150b4a7f502d4471db576b79037f594eccf644453f0971f884e9864fb6b8",
+  "docs/images/journey.gif": "70eb8f632b319632658b30308e1f1cc1c4afdfc71e587d3a9957f114e1ecf08a",
+  "docs/images/journey.png": "cfe74b5535f7ec3e4b1ba076e0bf07d26264b885bde07f455eeb0b695458326b",
+  "docs/images/manual-dark.png": "604378454e2ea15b7f9aee3863e27e2516c75d524b28f371f0edd9303195b5ba",
+  "docs/images/resana-dark.png": "2ed02bd9391f764baf3f25a0a5cb0c84bda796b18f375b2ea9f412cfd57e9d83",
+  "docs/images/system-design.png": "544d40b78284097d0e19877dc3240fb8be891acb6e0cc9ad18a6b078d256866d",
+  "docs/images/system-design.svg": "1ae32d617bd69a38a9f96351f975bb31de5f96643b46ef8d4797e7229eff006d",
+  "docs/images/workspace.png": "4df358d8d8abad749ecc5bce0e3315e6ed79bc6ea05148c2b1c523479771fcb3",
+  "src/resana_core/web/static/img/resana-mark.svg": "91dcfbe831e51b3c61458e7863846f51244fdfae73b92a91b77bf9ad2ce2a22b"
+}
