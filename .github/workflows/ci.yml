@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  push:
+    tags: ["v*.*.*"]
+    branches: ["**"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Python, browser and service tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      UV_LOCKED: "true"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: uv sync --locked
+      - name: Install Chromium and document fonts
+        run: |
+          uv run playwright install --with-deps chromium
+          sudo apt-get install -y fonts-dejavu-core fonts-noto-core libpango-1.0-0
+      - run: make lint typecheck
+      - name: Unit and integration suites with isolated test containers
+        run: make test
+
+  images:
+    name: Build the Core runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Validate the installed entrypoint
+        run: |
+          docker buildx bake --set 'core.platform=linux/amd64' --set 'core.tags=resana-core:ci' --load
+          docker run --rm --network none resana-core:ci --help
+
+  chart:
+    name: Lint production and minimal Helm values
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
+        with:
+          version: v3.19.2
+      - run: make helm-lint
+
+  release-preview:
+    name: Check the image inventory and render the release chart
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Check English READMEs, reviewed illustrations, badges and links
+        run: python .github/scripts/check_readmes.py . --reviewed .github/readme-images.json --front-page
+      - run: python -m pip install PyYAML==6.0.3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
+        with:
+          version: v3.19.2
+      - name: Verify Bake targets, packaged workloads and release assets without publishing
+        run: |
+          python .github/scripts/release.py preview --out "$RUNNER_TEMP/preview"
+          cd "$RUNNER_TEMP/preview"
+          sha256sum --check checksums.sha256
+
+  publish:
+    name: Release verified build
+    needs: [core, images, chart, release-preview]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/release.yml
