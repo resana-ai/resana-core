@@ -129,7 +129,9 @@
   }
   const nameOf = (key) => {
     const name = key.replaceAll("_", " ");
-    const english = key === "kind" ? "Record type" : name.replace(/^[a-z]/, c => c.toUpperCase());
+    const english = key === "kind" ? "Record type" : name
+      .replace(/^[a-z]/, c => c.toUpperCase())
+      .replace(/\b(?:url|api|ai|mcp|csv|pdf|sms|otp)\b/gi, word => word.toUpperCase());
     return copy(english, Object.hasOwn(NAMES,key) ? NAMES[key] : name);
   };
   const kinds = {
@@ -312,7 +314,13 @@
         keys.forEach((key,idx)=>{
           const label=el("span", nameOf(key),"rw-key");
           label.setAttribute("aria-hidden","true");
-          tr.cells[idx+1].prepend(label);
+          const cell = tr.cells[idx+1];
+          cell.prepend(label);
+          const destination = cell.querySelector("a");
+          if (destination) {
+            const record = shown(row[title], title).slice(0,100);
+            destination.setAttribute("aria-label", [destination.textContent, record, nameOf(key)].join(" · "));
+          }
         });
         const field=el("input");
         field.type="checkbox";

@@ -1,6 +1,7 @@
 """Copilot widgets run in Chromium against authenticated Core reads."""
 
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -90,6 +91,23 @@ async def test_pipeline_widget_reads_exact_windows_and_keeps_actions_explicit(co
             await root.scroll_into_view_if_needed()
             assert await root.evaluate("n => n.scrollWidth <= n.clientWidth + 1")
             await _capture(page, f"window-{lang}-{width}")
+            records = page.locator("#cp-messages [data-widget=records]").first
+            await expect(records.locator("[data-order=url]")).to_contain_text(
+                "URL" if lang == "en" else "لینک"
+            )
+            target = records.locator("tbody tr a").first
+            await expect(target).to_have_accessible_name(
+                re.compile(r"^Open .+" if lang == "en" else r"^باز کردن .+")
+            )
+            replay = page.locator("#cp-steps .studio-prepare")
+            await expect(replay).to_have_text(
+                "Explain this period’s hiring activity"
+                if lang == "en"
+                else "وضعیت استخدام در این مدت"
+            )
+            if width >= 1200:
+                await replay.press("Enter")
+                await expect(page.locator("#cp-playbook")).to_have_value("pipeline_insights")
             await page.click("#cp-new")
             await expect(root).to_have_count(0)
         assert not errors

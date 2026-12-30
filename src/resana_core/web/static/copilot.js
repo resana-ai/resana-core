@@ -200,7 +200,8 @@
     const playbook = matches[0];
     return el("button", {
       type:"button", class:"btn sm secondary studio-prepare",
-      text:(fa ? "آماده‌سازی " : "Prepare ") + playbook.title,
+      text:playbook.title,
+      title:copy("Review the inputs before starting this task", "پیش از شروع، ورودی‌ها را مرور کنید"),
       onclick: () => prepare(agent.id, playbook.id),
     });
   }
