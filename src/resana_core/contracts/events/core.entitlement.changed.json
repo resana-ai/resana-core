@@ -29,7 +29,11 @@
           "description": "A product id from the registry (kadr, fori, ...)."
         },
         "plan": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The next plan, or null if the subscription expired without a replacement."
         },
         "previous_plan": {
           "type": [
@@ -51,6 +55,16 @@
         },
         "checkout_session_id": {
           "type": "string"
+        },
+        "amount_irr": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Amount paid in Iranian rials."
+        },
+        "current_period_end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the newly purchased billing period."
         }
       }
     }

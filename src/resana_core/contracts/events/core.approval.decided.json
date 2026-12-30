@@ -52,7 +52,11 @@
           ]
         },
         "action": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Policy action, or null when the request identifies a tool directly."
         },
         "tool": {
           "type": [

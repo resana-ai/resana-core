@@ -64,6 +64,10 @@
         "usage": {
           "type": "object",
           "description": "Tokens, cost and calls the run used."
+        },
+        "subject_only": {
+          "const": true,
+          "description": "Present for private runs. Deliver only to the person this run acted for."
         }
       }
     }
