@@ -35,10 +35,11 @@ def _catalogue(product: str) -> dict[str, object]:
 @pytest.mark.parametrize("product", PRODUCTS)
 def test_every_product_has_its_reference_in_the_viewer(product: str) -> None:
     viewer = (REFERENCE / "reference.js").read_text(encoding="utf-8")
-    listed = re.search(r'const products="([^"]+)"', viewer)
-    assert listed, "the viewer names its products"
-    assert product in listed.group(1).split(), "?product= would show Core's pages instead"
+    # The menu and the script loader share one product-to-file map.
+    pairs = re.findall(r'([a-z0-9_]+):\s*\[\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\]', viewer)
+    assert sorted(pairs) == sorted((p, f"{p}.js", f"{p}.tools.js") for p in PRODUCTS)
     assert (REFERENCE / f"{product}.js").is_file()
+    assert (REFERENCE / f"{product}.tools.js").is_file()
     meta = _catalogue(product)["meta"]
     assert isinstance(meta, dict)
     assert meta["id"] == product
@@ -126,7 +127,9 @@ def test_tool_reference_names_match_registered_contracts(product: str) -> None:
         assert spec["description"].strip(), name
         assert isinstance(spec["parameters"], dict), name
         assert spec["class"] == (tools[name]["class"] if product == "core" else tools[name])
-    assert "servers" not in _catalogue(product)["doc"]
+    doc = _catalogue(product)["doc"]
+    assert isinstance(doc, dict)
+    assert "servers" not in doc
 
 
 @pytest.mark.parametrize("product", ["core", *PRODUCTS])
@@ -178,7 +181,9 @@ def publisher() -> ModuleType:
 def test_public_catalogue_refuses_internal_operations(
     publisher: ModuleType, tmp_path: Path, path: str
 ) -> None:
-    schema = {"paths": {"/v1/internal-candidates": {"get": {}}, path: {"post": {}}}}
+    schema: dict[str, object] = {
+        "paths": {"/v1/internal-candidates": {"get": {}}, path: {"post": {}}}
+    }
     product = "sohbat"
     (tmp_path / f"{product}.json").write_text(json.dumps(schema))
     output = tmp_path / "output"
@@ -197,7 +202,7 @@ def test_talent_catalogue_checked_before_copy(
     monkeypatch.setattr(publisher, "SOURCE", source)
     web = tmp_path / "vitrin/apps/web/public/reference"
     web.mkdir(parents=True)
-    data = {"doc": {"paths": {"/v1/internal/jobs": {"get": {}}}}}
+    data: dict[str, object] = {"doc": {"paths": {"/v1/internal/jobs": {"get": {}}}}}
     (web / "catalog.js").write_text("window.ResanaReference(" + json.dumps(data) + ");\n")
     with pytest.raises(ValueError, match="internal operation"):
         publisher.talent(tmp_path)
