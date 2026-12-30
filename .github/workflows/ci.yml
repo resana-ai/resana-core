@@ -54,7 +54,7 @@ jobs:
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Validate the installed entrypoint
         run: |
-          docker buildx bake --set 'core.platform=linux/amd64' --set 'core.tags=resana-core:ci' --load
+          docker buildx bake --file docker-bake.hcl --set 'core.platform=linux/amd64' --set 'core.tags=resana-core:ci' --load
           docker run --rm --network none resana-core:ci --help
 
   chart:
