@@ -16,11 +16,12 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
 
-from guide_figures import badges, filename, render_guides
+from guide_figures import badge_data, badges, filename, render_guides
 from product_guides import CONFIG, SCRIPTS, describe, repo_name, viewer
 from readme_art.check_readmes import LOCALIZED, forbidden
 
 EXAMPLES = json.loads((SCRIPTS / "reader-examples.json").read_text())
+OPENINGS = json.loads((SCRIPTS / "reader-openings.json").read_text())
 CHECKS = json.loads((SCRIPTS / "reader-checks.json").read_text())
 ENGLISH = re.compile(r"[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]")
 START = "<!-- product engineering notes -->"
@@ -99,7 +100,7 @@ SCENARIOS = {
         "A recipient can keep a downloaded copy after a link expires. Preview the recipient view and check download and contact permissions separately.",
     ),
 }
-SCREENSHOTS = ["resana-dark", "workspace", "manual-dark", "assistant-guide"]
+SCREENSHOTS = ["resana-dark", "workspace", "workflow", "detail", "assistant-guide", "manual-dark"]
 SECTIONS = ("index", "features", "agents", "interfaces", "deployment")
 LANGUAGES = ("en", "fa")
 CODE_FENCE = "```"
@@ -469,19 +470,53 @@ def maintenance(code: str, original: str) -> str:
     )
 
 
+BADGE_LINKS = {
+    "features": "docs/guide/en/features.md",
+    "interfaces": "docs/guide/en/interfaces.md#http-operations",
+    "agents": "docs/guide/en/agents.md#registered-workflows",
+    "tools": "docs/guide/en/interfaces.md#mcp-tools",
+    "kubernetes": "docs/guide/en/deployment.md#deploy-kubernetes",
+    "python": "DEVELOPMENT.md",
+    "fastapi": "docs/guide/en/interfaces.md",
+    "postgres": "docs/architecture/system.json",
+    "web": "docs/guide/en/index.md",
+    "copilot": "docs/guide/en/agents.md",
+    "permissions": "docs/guide/en/agents.md#access-and-effects",
+    "docker": "docs/guide/en/deployment.md#deploy-docker",
+    "helm": "docs/guide/en/deployment.md#deploy-kubernetes",
+    "ansible": "docs/guide/en/deployment.md#deploy-ansible",
+    "tofu": "docs/guide/en/deployment.md#deploy-infrastructure",
+    "terraform": "deploy/cloud/preview/main.tf",
+    "vagrant": "docs/guide/en/deployment.md#deploy-vagrant",
+    "flux": "docs/guide/en/deployment.md#deploy-flux",
+    "ghcr": "docs/releases.md",
+    "signatures": ".github/workflows/release.yml",
+}
+
+
+def badge_row(data: dict, *keys: str, prefix: str = "", center: bool = False) -> str:
+    details = badge_data(data)
+    chips = []
+    for key in keys:
+        title, value, _, _ = details[key]
+        alt = escape(f"{value} {title}" if value else title, quote=True)
+        chips.append(
+            f'<a href="{prefix}{BADGE_LINKS[key]}">'
+            f'<img src="{prefix}docs/guide/badges/{key}.svg" alt="{alt}" height="28"></a>'
+        )
+    align = ' align="center"' if center else ""
+    return f"<p{align}>\n" + "\n".join(chips) + "\n</p>"
+
+
 def counters(data: dict, prefix: str = "") -> str:
-    labels = (
-        ("features", "features", f"{len(data['chapters'])} feature guides"),
-        ("interfaces", "interfaces", f"{len(data['api'])} API operations"),
-        ("agents", "agents", f"{len(data['flows'])} guided workflows"),
-        ("kubernetes", "deployment", f"{len(data['ops']['components'])} Kubernetes workloads"),
+    return badge_row(
+        data, "features", "interfaces", "agents", "tools", "kubernetes", prefix=prefix, center=True
     )
-    chips = [
-        f'<a href="{prefix}docs/guide/en/{page}.md">'
-        f'<img src="{prefix}docs/guide/badges/{key}.svg" alt="{label}" height="28"></a>'
-        for key, page, label in labels
-    ]
-    return '<p align="center">\n' + "\n".join(chips) + "\n</p>"
+
+
+def page_view(shot: str, text: str, target: str) -> str:
+    """Keep each full-size view tied to its task in the English manual."""
+    return prose(f"**[{text}]({target})**", f"![{text}](docs/images/{shot}.png)")
 
 
 def illustration(key: str, title: str, *, main: bool = False) -> str:
@@ -516,11 +551,14 @@ def home(code: str, original: str) -> str:
     d = describe(code)
     nm, ops, book, task = d["name"]["en"], d["ops"], d["book"], flow(d)
     result, detail = EXAMPLES[code][4:6]
+    opening = OPENINGS[code]
     intro = prose(
-        f'<p align="center"><img src="{logo(code)}" alt="{nm}" width="80" height="80"></p>',
+        f'<p align="center"><img src="{logo(code)}" alt="{nm}" width="64" height="64"></p>',
         f'<h1 align="center">{nm}</h1>',
-        f'<p align="center"><strong>{book["hook"][0]}</strong></p>',
+        f'<p align="center"><strong>{escape(opening["title"])}</strong></p>',
+        opening["intro"],
         counters(d),
+        badge_row(d, "python", "fastapi", "postgres", "web", center=True),
         '<p align="center">\n'
         '<a href="docs/guide/en/index.md">Start here</a> · '
         '<a href="docs/guide/en/features.md">Features</a> · '
@@ -533,11 +571,18 @@ def home(code: str, original: str) -> str:
             f"{nm} workflow. " + " → ".join(row["en"][0] for row in d["tour"]),
             "docs/guide/en/features.md",
         ),
-        d["summary"]["en"],
-        "[View a static illustration](docs/images/journey.png) · [Open the animated workflow](docs/images/journey.gif)",
+        " · ".join(
+            f"**{i}** " + topic_link(row, "en", "docs/guide/en/")
+            for i, row in enumerate(d["tour"], 1)
+        ),
+        f"### Inside {nm}",
+        book["hook"][0] + " " + d["summary"]["en"],
+        f"[![{nm} home in dark mode](docs/images/resana-dark.png)](docs/guide/en/index.md)",
         "## Start with a real task",
         f"### {SCENARIOS[code][0]}",
         book["example"][0],
+        f"![{nm} workspace in English](docs/images/workspace.png)",
+        "### Follow the workflow",
         illustration("guide/" + d["tour"][0]["id"], d["tour"][0]["en"][0], main=True),
         table(
             ["Step", "Guide", "How to check your work"],
@@ -546,10 +591,12 @@ def home(code: str, original: str) -> str:
                 for i, r in enumerate(d["tour"], 1)
             ],
         ),
-        f"![{nm} workspace in English](docs/images/workspace.png)",
+        page_view("workflow", opening["workflow"], "docs/guide/en/features.md"),
         notice("TIP", f"**{result}.** {detail}"),
         terms_view(code),
+        page_view("detail", opening["detail"], "docs/guide/en/features.md"),
         "## AI agents and human review",
+        badge_row(d, "copilot", "permissions"),
         "Open Copilot in the relevant account. Try this request against a record you can inspect.",
         illustration("ai", f"Request, assistant and review in {nm}", main=True),
         notice("NOTE", book["prompt"][0]),
@@ -597,6 +644,7 @@ def home(code: str, original: str) -> str:
         f"The [interactive reference]({reference_link(d)}) includes the exported request and response definitions. "
         "A registered tool still needs the relevant user's access and an enabled product.",
         "## Install with Docker",
+        badge_row(d, "docker"),
         "Run these commands in a checkout of this repository with Docker, Compose v2 and Make available. "
         + ops["prepare"][0],
         startup(d),
@@ -606,6 +654,7 @@ def home(code: str, original: str) -> str:
         snippet(ops["inspect"]),
         "[Deployment guide](docs/guide/en/deployment.md) · [First workflow](docs/guide/en/features.md) · [Developer setup](DEVELOPMENT.md)",
         "## Kubernetes and Helm",
+        badge_row(d, "helm"),
         illustration(
             "kubernetes", f"{nm} Helm chart and {len(ops['components'])} workloads", main=True
         ),
@@ -624,12 +673,14 @@ def home(code: str, original: str) -> str:
         ),
         ops["observe"][0],
         "## Ansible release checks",
+        badge_row(d, "ansible"),
         "Use [the release playbook](deploy/ansible/release.yml) from the product checkout. "
         "The initial check leaves the cluster unchanged. Prepare an absolute, private values file for your target environment.",
         snippet(ops["install"] + "\n" + ops["check"]),
         "[Review values, rollout and recovery](docs/guide/en/deployment.md) before enabling an install. "
         "Choose a single owner for a release. Check the existing state before switching tools.",
         "## OpenTofu, Terraform and GitOps",
+        badge_row(d, "tofu", "terraform", "vagrant", "flux"),
         illustration("infrastructure", "OpenTofu, Helm and Terraform", main=True),
         f"Compare a local render of the {ops['chart']} chart with the Helm provider. "
         "Install Python 3.10+, Helm 3 and one of the two supported engines. "
@@ -665,12 +716,12 @@ def home(code: str, original: str) -> str:
             ],
         ),
         "### Verify a release from GitHub and GHCR",
+        badge_row(d, "ghcr", "signatures"),
         f"Before rolling out {nm}, match the signed container images to the Helm chart and Git commit. "
         "The [release guide](docs/releases.md) lists the image paths, checksums and verification commands.",
         "[Follow the release, VM and GitOps instructions](docs/guide/en/deployment.md) · "
         "[Explore the interactive guide](docs/explore.html#infrastructure)",
         "## Explore the guides",
-        f"[![{nm} home in dark mode](docs/images/resana-dark.png)](docs/guide/en/index.md)",
         f"[![{nm} interactive manual in dark mode](docs/images/manual-dark.png)](docs/explore.html)",
         "Open `docs/explore.html` from the checkout in your browser. Select a numbered part of the illustration, "
         "search for a feature with **Ctrl+K** and follow its links to the relevant API and agent tools. "

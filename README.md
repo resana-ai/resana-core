@@ -1,14 +1,24 @@
-<p align="center"><img src="src/resana_core/web/static/img/resana-mark.svg" alt="Resana Core" width="80" height="80"></p>
+<p align="center"><img src="src/resana_core/web/static/img/resana-mark.svg" alt="Resana Core" width="64" height="64"></p>
 
 <h1 align="center">Resana Core</h1>
 
-<p align="center"><strong>Give every hiring decision a trail your team can follow.</strong></p>
+<p align="center"><strong>One workspace for the decisions behind a hire</strong></p>
+
+When an interviewer asks why a candidate moved forward, follow the role, the evidence and the approval in one place. Resana Core connects all 17 products, so your AI assistant works within the same account and permissions as your team.
 
 <p align="center">
-<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="31 feature guides" height="28"></a>
-<a href="docs/guide/en/interfaces.md"><img src="docs/guide/badges/interfaces.svg" alt="252 API operations" height="28"></a>
-<a href="docs/guide/en/agents.md"><img src="docs/guide/badges/agents.svg" alt="38 guided workflows" height="28"></a>
-<a href="docs/guide/en/deployment.md"><img src="docs/guide/badges/kubernetes.svg" alt="4 Kubernetes workloads" height="28"></a>
+<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="31 Guides" height="28"></a>
+<a href="docs/guide/en/interfaces.md#http-operations"><img src="docs/guide/badges/interfaces.svg" alt="252 API" height="28"></a>
+<a href="docs/guide/en/agents.md#registered-workflows"><img src="docs/guide/badges/agents.svg" alt="38 Workflows" height="28"></a>
+<a href="docs/guide/en/interfaces.md#mcp-tools"><img src="docs/guide/badges/tools.svg" alt="67 MCP tools" height="28"></a>
+<a href="docs/guide/en/deployment.md#deploy-kubernetes"><img src="docs/guide/badges/kubernetes.svg" alt="4 Workloads" height="28"></a>
+</p>
+
+<p align="center">
+<a href="DEVELOPMENT.md"><img src="docs/guide/badges/python.svg" alt="Python" height="28"></a>
+<a href="docs/guide/en/interfaces.md"><img src="docs/guide/badges/fastapi.svg" alt="FastAPI" height="28"></a>
+<a href="docs/architecture/system.json"><img src="docs/guide/badges/postgres.svg" alt="PostgreSQL" height="28"></a>
+<a href="docs/guide/en/index.md"><img src="docs/guide/badges/web.svg" alt="Jinja2" height="28"></a>
 </p>
 
 <p align="center">
@@ -24,15 +34,23 @@
 </a>
 </p>
 
-Manage accounts, organisations, hiring, delegated access and agents.
+**1** [Publish a job](docs/guide/en/features.md#topic-publish) · **2** [Questions for applicants](docs/guide/en/features.md#topic-screening) · **3** [Review an assistant's request](docs/guide/en/features.md#topic-waiting)
 
-[View a static illustration](docs/images/journey.png) · [Open the animated workflow](docs/images/journey.gif)
+### Inside Resana Core
+
+Give every hiring decision a trail your team can follow. Manage accounts, organisations, hiring, delegated access and agents.
+
+[![Resana Core home in dark mode](docs/images/resana-dark.png)](docs/guide/en/index.md)
 
 ## Start with a real task
 
 ### Who can approve the next offer?
 
 A support team has one opening, applicants from two channels and an offer waiting for review. Open the organization, confirm which hiring products are connected and compare the channel report with the original applications before assigning the next step.
+
+![Resana Core workspace in English](docs/images/workspace.png)
+
+### Follow the workflow
 
 <p align="center"><img src="docs/guide/figures/guide-publish.svg" alt="Publish a job" width="624"></p>
 
@@ -42,14 +60,25 @@ A support team has one opening, applicants from two channels and an offer waitin
 | 2 | [Questions for applicants](docs/guide/en/features.md#topic-screening) | Leave a required answer blank, then complete it. Check the answer on the application. |
 | 3 | [Review an assistant's request](docs/guide/en/features.md#topic-waiting) | Compare the proposed change with the saved record. A different person must decide your request. |
 
-![Resana Core workspace in English](docs/images/workspace.png)
+**[Inspect the people applying for a product designer role and their current stages.](docs/guide/en/features.md)**
+
+![Inspect the people applying for a product designer role and their current stages.](docs/images/workflow.png)
 
 > [!TIP]
 > **The member's role and audit entry agree.** Open the member in the correct organization. Compare their current role, the requested role and the person who can authorize the change. Decline a proposal if the member has changed roles in the meantime.
 
 Before approving a role change, check the workspace, member, old role, new role and authorized decision maker. The assistant can propose the change. The server checks authority again when the decision is made.
 
+**[Arrange the stages for that role and choose who should handle each handoff.](docs/guide/en/features.md)**
+
+![Arrange the stages for that role and choose who should handle each handoff.](docs/images/detail.png)
+
 ## AI agents and human review
+
+<p>
+<a href="docs/guide/en/agents.md"><img src="docs/guide/badges/copilot.svg" alt="AI assistant" height="28"></a>
+<a href="docs/guide/en/agents.md#access-and-effects"><img src="docs/guide/badges/permissions.svg" alt="Permissions" height="28"></a>
+</p>
 
 Open Copilot in the relevant account. Try this request against a record you can inspect.
 
@@ -131,6 +160,10 @@ Use the [interface inventory](docs/guide/en/interfaces.md) to identify the opera
 
 ## Install with Docker
 
+<p>
+<a href="docs/guide/en/deployment.md#deploy-docker"><img src="docs/guide/badges/docker.svg" alt="Docker Compose" height="28"></a>
+</p>
+
 Run these commands in a checkout of this repository with Docker, Compose v2 and Make available. Install OpenSSL for the development signing key. The Make target creates it once under var/. Preserve it between restarts. Start each connected product from its own checkout and align the public issuer with the browser address.
 
 ```bash
@@ -148,6 +181,10 @@ docker compose -p resana-core logs --tail=60 core core-worker core-scheduler cor
 [Deployment guide](docs/guide/en/deployment.md) · [First workflow](docs/guide/en/features.md) · [Developer setup](DEVELOPMENT.md)
 
 ## Kubernetes and Helm
+
+<p>
+<a href="docs/guide/en/deployment.md#deploy-kubernetes"><img src="docs/guide/badges/helm.svg" alt="Helm" height="28"></a>
+</p>
 
 <p align="center"><img src="docs/guide/figures/kubernetes.svg" alt="Resana Core Helm chart and 4 workloads" width="624"></p>
 
@@ -182,6 +219,10 @@ Verify the API can read memberships and the agents worker can resume a waiting r
 
 ## Ansible release checks
 
+<p>
+<a href="docs/guide/en/deployment.md#deploy-ansible"><img src="docs/guide/badges/ansible.svg" alt="Ansible" height="28"></a>
+</p>
+
 Use [the release playbook](deploy/ansible/release.yml) from the product checkout. The initial check leaves the cluster unchanged. Prepare an absolute, private values file for your target environment.
 
 ```bash
@@ -196,6 +237,13 @@ ansible-playbook -i localhost, deploy/ansible/release.yml --check
 [Review values, rollout and recovery](docs/guide/en/deployment.md) before enabling an install. Choose a single owner for a release. Check the existing state before switching tools.
 
 ## OpenTofu, Terraform and GitOps
+
+<p>
+<a href="docs/guide/en/deployment.md#deploy-infrastructure"><img src="docs/guide/badges/tofu.svg" alt="OpenTofu" height="28"></a>
+<a href="deploy/cloud/preview/main.tf"><img src="docs/guide/badges/terraform.svg" alt="Terraform" height="28"></a>
+<a href="docs/guide/en/deployment.md#deploy-vagrant"><img src="docs/guide/badges/vagrant.svg" alt="Vagrant" height="28"></a>
+<a href="docs/guide/en/deployment.md#deploy-flux"><img src="docs/guide/badges/flux.svg" alt="Flux GitOps" height="28"></a>
+</p>
 
 <p align="center"><img src="docs/guide/figures/infrastructure.svg" alt="OpenTofu, Helm and Terraform" width="624"></p>
 
@@ -217,13 +265,16 @@ The sample chart renders **18 Kubernetes objects** without test hooks. Open the 
 
 ### Verify a release from GitHub and GHCR
 
+<p>
+<a href="docs/releases.md"><img src="docs/guide/badges/ghcr.svg" alt="GHCR" height="28"></a>
+<a href=".github/workflows/release.yml"><img src="docs/guide/badges/signatures.svg" alt="Signatures" height="28"></a>
+</p>
+
 Before rolling out Resana Core, match the signed container images to the Helm chart and Git commit. The [release guide](docs/releases.md) lists the image paths, checksums and verification commands.
 
 [Follow the release, VM and GitOps instructions](docs/guide/en/deployment.md) · [Explore the interactive guide](docs/explore.html#infrastructure)
 
 ## Explore the guides
-
-[![Resana Core home in dark mode](docs/images/resana-dark.png)](docs/guide/en/index.md)
 
 [![Resana Core interactive manual in dark mode](docs/images/manual-dark.png)](docs/explore.html)
 

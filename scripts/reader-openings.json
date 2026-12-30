@@ -1,0 +1,110 @@
+{
+  "core": {
+    "title": "One workspace for the decisions behind a hire",
+    "intro": "When an interviewer asks why a candidate moved forward, follow the role, the evidence and the approval in one place. Resana Core connects all 17 products, so your AI assistant works within the same account and permissions as your team.",
+    "workflow": "Inspect the people applying for a product designer role and their current stages.",
+    "detail": "Arrange the stages for that role and choose who should handle each handoff."
+  },
+  "kadr": {
+    "title": "From the first application to the final offer",
+    "intro": "Kadr is an applicant tracking system for teams that want to explain each decision. Draft a role with AI, collect applications and compare the evidence against agreed criteria. Every stage gives the next reviewer a clear starting point.",
+    "workflow": "Filter the applicant inbox to find the people waiting for your review.",
+    "detail": "Read the application and record the reason for the next step."
+  },
+  "ahanroba": {
+    "title": "Start your next search with people you already know",
+    "intro": "Ahanroba gives sourcing teams a place to search profiles, keep promising candidates together and remember why someone looked right for a role. Ask AI to draft a personal introduction, then check the details and recipients before outreach.",
+    "workflow": "Compare the profiles that match your search and the evidence behind them.",
+    "detail": "Review the people in a talent pool before drafting a campaign."
+  },
+  "niroo": {
+    "title": "Know what a new role will cost before you post it",
+    "intro": "Niroo helps a hiring manager turn a staffing request into a headcount plan. Compare monthly costs, check the assumptions with finance and use the approved brief to draft a job ad that explains the work.",
+    "workflow": "Check the team, role and assumptions behind a staffing request.",
+    "detail": "Compare the cost estimate with the hiring plan before passing the brief along."
+  },
+  "fori": {
+    "title": "See the next staffing gap before the shift starts",
+    "intro": "Fori helps branch managers hire for the hours they actually need to cover. Track requests across locations, match interview slots to capacity and give reviewers the same record when they consider an offer or a trial day.",
+    "workflow": "Find open staffing requests across branches and shifts.",
+    "detail": "Review an applicant’s availability and the decisions still waiting for approval."
+  },
+  "moaref": {
+    "title": "Give every referral a visible next step",
+    "intro": "Moaref connects the employee who knows a great candidate with the team that needs to hire. Explain reward terms up front, share a personal referral link and follow progress from introduction to the reward decision.",
+    "workflow": "Check the reward rules and the openings available to employees.",
+    "detail": "Trace a referral from its source to the hiring decision."
+  },
+  "pazira": {
+    "title": "Make day one someone’s responsibility",
+    "intro": "Pazira turns an accepted offer into a practical onboarding plan. Assign a person and a due date to each handoff, review the paperwork and ask the assistant what still stands between a new colleague and a smooth first week.",
+    "workflow": "See which onboarding tasks have an owner and which are waiting.",
+    "detail": "Review the documents and upcoming milestones for one new hire."
+  },
+  "vaght": {
+    "title": "Book an interview that works in both time zones",
+    "intro": "Vaght lets candidates choose an interview time from the hours your team can actually offer. Set buffers and notice periods, share a booking link and keep the meeting details together when someone needs to reschedule.",
+    "workflow": "Set weekly working hours in the host’s time zone.",
+    "detail": "Preview available 45-minute portfolio reviews in London."
+  },
+  "shafaf": {
+    "title": "See what changes between two pay offers",
+    "intro": "A larger monthly figure can hide longer hours or a different mix of benefits. Shafaf lets you compare salary ranges, put offers on the same basis and inspect the assumptions behind a take-home pay estimate.",
+    "workflow": "Follow a submitted interview review while it awaits moderation.",
+    "detail": "Choose take-home or gross pay, display units and the notifications you receive."
+  },
+  "tik": {
+    "title": "A clear record of what the candidate agreed to",
+    "intro": "Tik lets hiring teams request specific checks and gives each candidate a chance to review the request, give consent or withdraw it. Reviewers can see which evidence arrived and which results still need clarification.",
+    "workflow": "Follow up three pending requests by role, check status and deadline.",
+    "detail": "Prepare a private verification request with the candidate’s details and the role."
+  },
+  "tavan": {
+    "title": "See how someone approaches the work",
+    "intro": "Tavan helps you design assessments around a real task. Start with the job brief, use AI to draft questions and preview the exercise as a candidate. Review the scoring criteria with a subject expert before publishing.",
+    "workflow": "Start an assessment from the job description for an operations analyst.",
+    "detail": "Check the 55-minute assessment and its two parts, Excel and English grammar."
+  },
+  "sohbat": {
+    "title": "Ask a better question at the next interview",
+    "intro": "Sohbat gives interviewers a shared set of questions and criteria for each round. Use AI to prepare an interview kit, check the invitations and compare notes against the same evidence when the panel meets.",
+    "workflow": "Filter interview rounds and select a published scorecard for a new round.",
+    "detail": "Check which candidates accepted an invitation to a web development interview."
+  },
+  "jaryan": {
+    "title": "Find the posting. Remember the follow-up.",
+    "intro": "Jaryan keeps your job search connected to the original listing. Check the source, save promising opportunities and track what happened after you applied. A single report shows which applications are turning into interviews.",
+    "workflow": "Review eight applications by stage and pick a follow-up.",
+    "detail": "See how five applications led to two interviews and one offer in this example."
+  },
+  "jooya": {
+    "title": "Write an application that sounds like you",
+    "intro": "Jooya helps you judge whether an opening fits and draft a letter from your experience. Check each claim against the facts, edit the wording and decide whether to approve the draft or send it back for another pass.",
+    "workflow": "Compare openings by fit and required skills.",
+    "detail": "Review a letter and its supporting facts before sending it yourself."
+  },
+  "masir": {
+    "title": "Make progress toward a role, one week at a time",
+    "intro": "Tell Masir which role you want and how many hours you have this week. The assistant helps identify a skill to practice, break it into tasks and adjust the plan as you record what you can now do.",
+    "workflow": "Track your readiness for a data analyst role.",
+    "detail": "Rate the skills behind the goal and use the gaps to choose the next exercise."
+  },
+  "vitrin": {
+    "title": "One work history. A résumé for each opportunity.",
+    "intro": "Vitrin helps you tailor a résumé without losing the original. Start with your own experience, ask AI to refine a bullet and check every claim against the source. Preview the recipient’s copy and choose whether to share contact details or allow PDF downloads.",
+    "workflow": "Edit a résumé beside its live preview and keep other versions intact.",
+    "detail": "Compare each suggested rewrite with its source. Accept or reject edits one at a time."
+  },
+  "separ": {
+    "title": "Read the fine print before you say yes",
+    "intro": "A higher salary might come with longer hours or a shorter notice period. Use Separ to compare up to four offers, flag contract language worth discussing and turn the differences into specific questions for your next conversation.",
+    "workflow": "Select two offers and choose the terms that matter most to you.",
+    "detail": "Set reminders for renewal dates, notice periods and other deadlines you want to revisit."
+  },
+  "tajrobe": {
+    "title": "Bring one career question to the right mentor",
+    "intro": "Use Tajrobe to find a mentor with relevant experience, choose a time and share what you want to learn. Prepare questions before the session so you can spend your time together on concrete feedback and next steps.",
+    "workflow": "Compare mentors by experience, language and budget.",
+    "detail": "Prepare a focused agenda for an interview practice session and save the questions for your mentor."
+  }
+}

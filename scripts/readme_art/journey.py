@@ -12,7 +12,6 @@ import hashlib
 import io
 import json
 import math
-import re
 import subprocess
 import tempfile
 from html import escape
@@ -41,24 +40,8 @@ LINES = json.loads((HERE / "journeys.json").read_text())
 FONT = TTFont(STATIC / "fonts/Sora-Latin.woff2")
 UNITS = FONT["head"].unitsPerEm
 CMAP = FONT.getBestCmap()
-STATIONS = [(611, 288), (873, 198), (1135, 288)]
+STATIONS = [(211, 281), (640, 227), (1069, 281)]
 NS = "http://www.w3.org/2000/svg"
-
-
-def repository(code):
-    if code == "core":
-        return "resana-core-temp"
-    return code if TOURS[code]["group"] == "Talent" else code + "-temp"
-
-
-def mark(code):
-    if code == "core":
-        return STATIC / "img/resana-mark.svg"
-    root = CORE.parent / repository(code)
-    base = {"jaryan": "services/jaryan-web", "fori": "apps/manager", "masir": "masir-web"}.get(
-        code, "apps/web"
-    )
-    return root / base / "public/reference/mark.svg"
 
 
 @functools.cache
@@ -92,32 +75,6 @@ def label(s, x, y, size=18, color=FORE, weight=500, spacing=0, center=False, max
     return (
         f'<g fill="{color}" transform="translate({x:.2f} {y:.2f}) scale({scale:.6f} {-scale:.6f})" '
         f'aria-label="{escape(s)}">{paths}</g>'
-    )
-
-
-@functools.cache
-def brand(code):
-    raw = mark(code).read_text()
-    if re.search(r"(?i)href\s*=|[\u0600-\u06ff]", raw):
-        raise ValueError("Use a self-contained English product mark")
-    w, h = map(float, re.search(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"', raw).groups())
-    icon = raw[raw.index(">") + 1 : raw.rindex("</svg>")]
-    scale = 47 / max(w, h)
-    x = 50 + (48 - w * scale) / 2
-    return (
-        f'<g transform="translate({x:.2f} 43) scale({scale:.5f})">{icon}</g>'
-        + label(TITLE.get(code, code.capitalize()), 111, 76, 28, FORE, 680, -36)
-        + label(
-            "RESANA  /  " + TOURS[code]["group"].upper(),
-            1161,
-            59,
-            14,
-            "#acafb1",
-            560,
-            76,
-            True,
-            134,
-        )
     )
 
 
@@ -203,7 +160,7 @@ def station(device, parts, i, t, still=False):
     phase = t * STOP_COUNT - i
     hot = 0 <= phase < 1
     active = capsule(phase)
-    scale = 1.50 if i == 1 else 1.40
+    scale = 2.10 if i == 1 else 2.00
     out = [
         f'<g transform="translate({x} {y}) scale({scale})" stroke-linejoin="round" stroke-linecap="round">'
     ]
@@ -263,57 +220,37 @@ def route(t):
 
 
 @functools.cache
-def background(code):
-    title, actions = LINES[code]
-    scene = [
-        f'<svg xmlns="{NS}" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">',
-        f"<title>{escape(TITLE.get(code, code.capitalize()) + ' | ' + ' · '.join(actions))}</title>",
-        f'<rect width="100%" height="100%" fill="{BG}"/>',
-        '<defs><radialGradient id="field"><stop offset="0" stop-color="white" stop-opacity=".87"/>'
-        '<stop offset=".7" stop-color="white" stop-opacity=".54"/><stop offset="1" stop-color="white" stop-opacity="0"/>'
-        '</radialGradient><mask id="fade"><ellipse cx="878" cy="265" rx="463" ry="271" fill="url(#field)"/></mask></defs>',
-        '<g mask="url(#fade)" fill="none" stroke="#27292c" stroke-width="1">',
-    ]
-    for j in range(-9, 21):
-        scene.extend(f'<path d="M350 {j * 45}l1040 {572 * slope}"/>' for slope in (-1, 1))
-    scene += ["</g>", brand(code)]
-    size = min(55, *(414 * UNITS / shape_text(s, 700, -43)[1] for s in title))
-    for n, s in enumerate(title):
-        scene.append(label(s, 53, 165 + n * (size + 7), size, FORE, 700, -43))
-    return "".join(scene)
+def scene_root(code):
+    actions = LINES[code][1]
+    title = TITLE.get(code, code.capitalize()) + " | " + " · ".join(actions)
+    return (
+        f'<svg xmlns="{NS}" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">'
+        f"<title>{escape(title)}</title>"
+    )
 
 
 def frame(code, devices, n, still=False):
     t = n / FRAMES
     parts = TOURS[code]["art"]
-    out = [background(code), route(t)]
+    out = [scene_root(code), route(t)]
     # The rear platform is painted before the two closer platforms.
     out.extend(station(parts[i], devices[parts[i]], i, t, still) for i in (1, 0, 2))
-    for i, action in enumerate(LINES[code][1]):
+    for i in range(STOP_COUNT):
         x, y = STATIONS[i]
         phase = t * STOP_COUNT - i
         on = 0 <= phase < 1 or still
-        ink_color = FORE if on else DETAIL
         fill, stroke = (FORE, BG) if on else (BG, DETAIL)
-        y += 116
-        out.append(f'<path stroke="#73777c" d="M{x} {y - 35}v18"/>')
-        out.append(f'<circle cx="{x}" cy="{y}" r="16" fill="{fill}" stroke="{ink_color}"/>')
+        y += 147
+        out.append(f'<path stroke="#73777c" d="M{x} {y - 45}v24"/>')
+        out.append(
+            f'<circle cx="{x}" cy="{y}" r="20" fill="{fill}" stroke="#73777c" stroke-width="1.5"/>'
+        )
         if not still and phase >= 0.92:
             out.append(
                 f'<path d="M{x - 6} {y}l4 4 8-9" fill="none" stroke="{stroke}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
             )
         else:
-            out.append(label(str(i + 1), x, y + 5, 15, stroke, 650, center=True))
-        y = 300 + i * 53
-        out.append(label(f"0{i + 1}", 54, y, 15, ink_color, 550, 40))
-        out.append(label(action, 119, y, 20, ink_color, 570, -15, max_width=338))
-        width = 368
-        out.append(f'<path stroke="#33363a" d="M54 {y + 17}h{width}"/>')
-        run = 1 if still else max(0, min(1, phase * 1.18))
-        if run:
-            out.append(
-                f'<path d="M54 {y + 17}h{width * run:.1f}" stroke="#f3f3f3" stroke-width="2"/>'
-            )
+            out.append(label(str(i + 1), x, y + 6, 18, stroke, 650, center=True))
     out.append("</svg>")
     return "".join(out)
 
@@ -359,13 +296,22 @@ def save(code, output, devices, preview):
         with raw.open("wb") as f:
             for i in range(FRAMES):
                 with Image.open(io.BytesIO(raster(frame(code, devices, i)))) as pic:
-                    indexed = pic.convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE)
+                    # GIF has one fully transparent palette entry. Reserve it before
+                    # applying alpha so black ink in the artwork stays opaque.
+                    rgba = pic.convert("RGBA")
+                    indexed = rgba.convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE)
+                    indexed = indexed.point([1, *range(1, 256)])
+                    indexed.paste(0, mask=rgba.getchannel("A").point([255] * 108 + [0] * 148))
+                    indexed.info["transparency"] = 0
                 if i == 0:
-                    for h in GifImagePlugin.getheader(indexed, info={"loop": 0, "optimize": False})[
-                        0
-                    ]:
+                    for h in GifImagePlugin.getheader(
+                        indexed,
+                        info={"loop": 0, "background": 0, "transparency": 0, "optimize": False},
+                    )[0]:
                         f.write(h)
-                for block in GifImagePlugin.getdata(indexed, duration=PERIOD, disposal=1):
+                for block in GifImagePlugin.getdata(
+                    indexed, duration=PERIOD, disposal=2, transparency=0
+                ):
                     f.write(block)
             f.write(b";")
         dest = output / "journey.gif"

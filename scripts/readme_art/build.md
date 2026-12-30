@@ -32,7 +32,7 @@ gifsicle --version
 
 ## Draw a workflow
 
-Choose three devices from [the native set](../iso/devices.ts). Keep the device order, the three chapter IDs and the short labels in [journeys.json](journeys.json) consistent. The renderer moves the solids and connecting paths independently. The captions use the bundled Sora typeface under its [font license](../../src/resana_core/web/static/fonts/OFL-Sora.txt).
+Choose three devices from [the native set](../iso/devices.ts). Keep the device order, the three chapter IDs and the short labels in [journeys.json](journeys.json) consistent. The renderer moves the solids and connecting paths independently. The numbered markers use the bundled Sora typeface. Product names and captions stay in the README so readers can select them or follow a link to the right feature.
 
 ```bash
 python scripts/readme_art/journey.py "$build/art" core --preview
@@ -40,7 +40,7 @@ python scripts/readme_art/journey.py "$build/art" core
 python scripts/readme_art/prepare.py "$build/art" core
 ```
 
-Open the still and the three preview frames at the final reading width. Check the logo, line breaks, contrast and all three steps. Inspect the full six-second loop too. Each of the 75 frames lasts 80 ms. The static PNG shows all steps together. The README uses a `picture` source for reduced motion and includes a direct still-image link.
+Open the still and the three preview frames at the final reading width. Check all three steps and their legibility against light and dark page colors. Every frame must leave the outer canvas transparent, clear the previous pose and keep the moving parts inside the frame. Inspect the full six-second loop too. Each of the 75 frames lasts 80 ms. The static PNG shows all steps together. The README uses a `picture` source for reduced motion.
 
 ## Refresh all products
 
@@ -54,7 +54,7 @@ python scripts/readme_art/prepare.py "$build/art"
 
 If a chart changed, inspect its diff, render it with Helm using the [deployment guide](../../docs/guide/en/deployment.md), then refresh the public projection with `python scripts/chart_profiles.py ..`. Review each controller's minimum, maximum, enabled state and per-replica requests against the rendered manifests. Keep the product-specific paths in [systems.json](systems.json) aligned with each service's real boundaries.
 
-For each product, the generator creates an isolated output directory under `$build/art`. After review, copy the image files to the product's `docs/images/` and the complete `architecture/` directory to `docs/architecture/`. Preserve the existing product screenshots. Rebuild the Markdown with `python scripts/repository_guides.py .. --suite`. Use `--check` alongside `--suite` to check for drift.
+For each product, the generator creates an isolated output directory under `$build/art`. After review, copy the image files to the product's `docs/images/` and the complete `architecture/` directory to `docs/architecture/`. Keep the six English screenshots separate from the generated art. Capture the home page, signed-in workspace, two more product views, assistant guide and manual. Keep their labels in sync with the examples in [reader-openings.json](../reader-openings.json). Rebuild the Markdown with `python scripts/repository_guides.py .. --suite`. Use `--check` alongside `--suite` to check for drift.
 
 ## Check the published result
 

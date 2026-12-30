@@ -1,6 +1,7 @@
 """Gate the published project introductions and both text versions of the reader."""
 
 import importlib
+import itertools
 import re
 from pathlib import Path
 from types import ModuleType
@@ -54,6 +55,25 @@ def test_readme_separates_maintenance_notes_and_illustrates_the_task(
     assert repository.START not in page
     assert repository.maintenance(code, seed).count("A deployment caveat.") == 1
     assert "DEVELOPMENT.md" in page
+    chips = re.findall(r'<a href="[^"]+"><img src="docs/guide/badges/([\w-]+)\.svg"', page)
+    assert len(chips) == len(set(chips)) == 20
+    assert {key + ".svg" for key in chips} == set(repository.badges(repository.describe(code)))
+    screenshots = [
+        "resana-dark",
+        "workspace",
+        "workflow",
+        "detail",
+        "assistant-guide",
+        "manual-dark",
+    ]
+    positions = [page.index(f"docs/images/{key}.png") for key in screenshots]
+    assert positions == sorted(positions)
+    assert min(b - a for a, b in itertools.pairwise(positions)) >= 125
+    opening = repository.OPENINGS[code]
+    assert opening["intro"] in page.split("<picture>")[0]
+    assert len(opening["intro"].split()) >= 27
+    assert opening["workflow"] in page
+    assert opening["detail"] in page
     for label in ("features", "interfaces", "agents", "kubernetes"):
         assert f"docs/guide/badges/{label}.svg" in page
     assert "docs/guide/figures/guide-" in page
@@ -277,3 +297,15 @@ def test_checkout_manual_deep_links_work_without_scripts(repository: ModuleType)
         published = guides.render("ahanroba", **opts)
         assert 'class="text-edition"' not in published
         assert 'href="guide/en/' not in published
+
+
+def test_badges_show_inventory_and_illustrations_have_no_canvas(repository: ModuleType) -> None:
+    data = repository.describe("vitrin")
+    assets = repository.badges(data)
+    assert len(assets) == 20
+    assert str(len(data["tools"])) in assets["tools.svg"]
+    assert (
+        len({re.search(r'fill="(#[0-9a-fA-F]{6})"', value)[1] for value in assets.values()}) == 20
+    )
+    for drawing in repository.render_guides([data])["vitrin"].values():
+        assert re.search(r'<rect\b[^>]*width="(?:704|100%)"', drawing) is None
