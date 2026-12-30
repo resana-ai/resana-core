@@ -552,6 +552,8 @@ def home(code: str, original: str) -> str:
     nm, ops, book, task = d["name"]["en"], d["ops"], d["book"], flow(d)
     result, detail = EXAMPLES[code][4:6]
     opening = OPENINGS[code]
+    slug = {"core": "resana-core", "pazira": "pazir"}.get(code, code)
+    github = f"https://github.com/resana-ai/{slug}"
     intro = prose(
         f'<p align="center"><img src="{logo(code)}" alt="{nm}" width="64" height="64"></p>',
         f'<h1 align="center">{nm}</h1>',
@@ -595,6 +597,11 @@ def home(code: str, original: str) -> str:
         notice("TIP", f"**{result}.** {detail}"),
         terms_view(code),
         page_view("detail", opening["detail"], "docs/guide/en/features.md"),
+        f"### {opening['heading']}" if "page" in opening else "",
+        opening.get("advice", ""),
+        page_view("page", opening["page"], "docs/guide/en/features.md")
+        if "page" in opening
+        else "",
         "## AI agents and human review",
         badge_row(d, "copilot", "permissions"),
         "Open Copilot in the relevant account. Try this request against a record you can inspect.",
@@ -618,6 +625,9 @@ def home(code: str, original: str) -> str:
         ),
         f"[![The {nm} AI guide and example request](docs/images/assistant-guide.png)](docs/guide/en/agents.md)",
         notice("CAUTION", SCENARIOS[code][1]),
+        page_view("context", opening["context"], "docs/guide/en/features.md")
+        if "context" in opening
+        else "",
         "## System design",
         d["data"][0] + " " + book["connect"][0],
         f"[![{nm} system architecture, components and data flow](docs/images/system-design.png)](docs/images/system-design.svg)",
@@ -717,6 +727,8 @@ def home(code: str, original: str) -> str:
         ),
         "### Verify a release from GitHub and GHCR",
         badge_row(d, "ghcr", "signatures"),
+        f"[Download the release package]({github}/releases) · "
+        "[Browse GitHub Packages](https://github.com/orgs/resana-ai/packages)",
         f"Before rolling out {nm}, match the signed container images to the Helm chart and Git commit. "
         "The [release guide](docs/releases.md) lists the image paths, checksums and verification commands.",
         "[Follow the release, VM and GitOps instructions](docs/guide/en/deployment.md) · "

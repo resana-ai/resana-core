@@ -66,6 +66,13 @@ def test_readme_separates_maintenance_notes_and_illustrates_the_task(
         "assistant-guide",
         "manual-dark",
     ]
+    if "page" in repository.OPENINGS[code]:
+        screenshots.insert(4, "page")
+        screenshots.insert(6, "context")
+        for field in ("heading", "advice", "page", "context"):
+            assert repository.OPENINGS[code][field] in page
+    assert "https://github.com/orgs/resana-ai/packages" in page
+    assert "Download the release package" in page
     positions = [page.index(f"docs/images/{key}.png") for key in screenshots]
     assert positions == sorted(positions)
     assert min(b - a for a, b in itertools.pairwise(positions)) >= 125

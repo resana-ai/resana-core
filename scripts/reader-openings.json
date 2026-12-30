@@ -3,25 +3,41 @@
     "title": "One workspace for the decisions behind a hire",
     "intro": "When an interviewer asks why a candidate moved forward, follow the role, the evidence and the approval in one place. Resana Core connects all 17 products, so your AI assistant works within the same account and permissions as your team.",
     "workflow": "Inspect the people applying for a product designer role and their current stages.",
-    "detail": "Arrange the stages for that role and choose who should handle each handoff."
+    "detail": "Arrange the stages for that role and choose who should handle each handoff.",
+    "heading": "What changed in the last 30 days?",
+    "advice": "Ask Copilot to break down the pipeline by stage. Open the tool history to see the time range and sources behind the figures, then compare them with the hiring board.",
+    "page": "Inspect a Copilot conversation and the two tools that supplied its results.",
+    "context": "Manage calendars, meeting rooms and notification channels from Integrations."
   },
   "kadr": {
     "title": "From the first application to the final offer",
     "intro": "Kadr is an applicant tracking system for teams that want to explain each decision. Draft a role with AI, collect applications and compare the evidence against agreed criteria. Every stage gives the next reviewer a clear starting point.",
-    "workflow": "Filter the applicant inbox to find the people waiting for your review.",
-    "detail": "Read the application and record the reason for the next step."
+    "workflow": "Follow ten applications across stages, with names hidden during screening.",
+    "detail": "Review an applicant’s résumé, skills and recent role before opening the application.",
+    "heading": "Find the person behind an application",
+    "advice": "Use the candidate directory to find someone who applied to more than one role. Open the relevant application before taking action. Each application has its own history and stage.",
+    "page": "Find candidates by skill, tag or city.",
+    "context": "Check the job funnel, screening criteria and hiring team before publishing a role."
   },
   "ahanroba": {
     "title": "Start your next search with people you already know",
     "intro": "Ahanroba gives sourcing teams a place to search profiles, keep promising candidates together and remember why someone looked right for a role. Ask AI to draft a personal introduction, then check the details and recipients before outreach.",
-    "workflow": "Compare the profiles that match your search and the evidence behind them.",
-    "detail": "Review the people in a talent pool before drafting a campaign."
+    "workflow": "Search the talent bank by name, skill or job title and check who can be contacted.",
+    "detail": "Review a designer’s skills, pool membership and résumé source.",
+    "heading": "Start from the right shortlist",
+    "advice": "A search finds people across the talent bank. Open a pool when you want a list you can return to with teammates. Check contact permission on each profile before drafting an introduction.",
+    "page": "Compare six talent pools and open a shortlist by role.",
+    "context": "Check who owns the next follow-up, which candidate it concerns and when it is due."
   },
   "niroo": {
     "title": "Know what a new role will cost before you post it",
     "intro": "Niroo helps a hiring manager turn a staffing request into a headcount plan. Compare monthly costs, check the assumptions with finance and use the approved brief to draft a job ad that explains the work.",
-    "workflow": "Check the team, role and assumptions behind a staffing request.",
-    "detail": "Compare the cost estimate with the hiring plan before passing the brief along."
+    "workflow": "Filter applicants by stage and match strength.",
+    "detail": "Compare the four shortlisted applicants and plan the next interviews.",
+    "heading": "Write one role for several channels",
+    "advice": "Check the proposed wording against the hours and requirements agreed with the hiring manager. Switch channels to see which details fit in each version. Resolve missing facts before sharing the opening.",
+    "page": "Compare channel drafts with confirmed hours, location, benefits and requirements.",
+    "context": "Review a barista’s shift preferences and keep team notes private."
   },
   "fori": {
     "title": "See the next staffing gap before the shift starts",
@@ -38,32 +54,52 @@
   "pazira": {
     "title": "Make day one someone’s responsibility",
     "intro": "Pazira turns an accepted offer into a practical onboarding plan. Assign a person and a due date to each handoff, review the paperwork and ask the assistant what still stands between a new colleague and a smooth first week.",
-    "workflow": "See which onboarding tasks have an owner and which are waiting.",
-    "detail": "Review the documents and upcoming milestones for one new hire."
+    "workflow": "Track fifteen onboarding tasks by person, owner and due date.",
+    "detail": "Review eight tasks assigned to one new hire and see which are required.",
+    "heading": "Move a start date without losing a handoff",
+    "advice": "Check the team calendar before changing a start date. Open the new hire’s record and preview which deadlines would move. Confirm the change only after reviewing the affected tasks.",
+    "page": "Plan a month around eight start dates and the tasks due around them.",
+    "context": "Check first-day readiness and preview a revised start date."
   },
   "vaght": {
     "title": "Book an interview that works in both time zones",
     "intro": "Vaght lets candidates choose an interview time from the hours your team can actually offer. Set buffers and notice periods, share a booking link and keep the meeting details together when someone needs to reschedule.",
     "workflow": "Set weekly working hours in the host’s time zone.",
-    "detail": "Preview available 45-minute portfolio reviews in London."
+    "detail": "Preview available 45-minute portfolio reviews in London.",
+    "heading": "Find a booked interview",
+    "advice": "Search by guest or meeting title. Switch between your calendar and team bookings to locate the right host before rescheduling. To change future availability, edit the event type instead.",
+    "page": "Find upcoming bookings by guest or meeting.",
+    "context": "Filter active event types by title and check the duration of each slot."
   },
   "shafaf": {
     "title": "See what changes between two pay offers",
     "intro": "A larger monthly figure can hide longer hours or a different mix of benefits. Shafaf lets you compare salary ranges, put offers on the same basis and inspect the assumptions behind a take-home pay estimate.",
     "workflow": "Follow a submitted interview review while it awaits moderation.",
-    "detail": "Choose take-home or gross pay, display units and the notifications you receive."
+    "detail": "Choose take-home or gross pay, display units and the notifications you receive.",
+    "heading": "Describe the process you went through",
+    "advice": "Choose the stages you actually completed, how long they took and the outcome. Leave out interviewer names and other identifying details. You can check progress in My contributions after submission.",
+    "page": "Record the interview stages, duration and outcome.",
+    "context": "Review a company and check how the form protects people on small teams."
   },
   "tik": {
     "title": "A clear record of what the candidate agreed to",
     "intro": "Tik lets hiring teams request specific checks and gives each candidate a chance to review the request, give consent or withdraw it. Reviewers can see which evidence arrived and which results still need clarification.",
     "workflow": "Follow up three pending requests by role, check status and deadline.",
-    "detail": "Prepare a private verification request with the candidate’s details and the role."
+    "detail": "Prepare a private verification request with the candidate’s details and the role.",
+    "heading": "Know when a check can begin",
+    "advice": "Each check needs the candidate’s consent. If a request is waiting, look at the delivery channel and deadline before sending a reminder. The timeline separates the invitation from the candidate’s response.",
+    "page": "Track consent and verification milestones for each requested check.",
+    "context": "Choose the default check package and decide who may read reports."
   },
   "tavan": {
     "title": "See how someone approaches the work",
     "intro": "Tavan helps you design assessments around a real task. Start with the job brief, use AI to draft questions and preview the exercise as a candidate. Review the scoring criteria with a subject expert before publishing.",
     "workflow": "Start an assessment from the job description for an operations analyst.",
-    "detail": "Check the 55-minute assessment and its two parts, Excel and English grammar."
+    "detail": "Check the 55-minute assessment and its two parts, Excel and English grammar.",
+    "heading": "Fit the assessment to the role",
+    "advice": "Compare the skills covered by each part with the role description. Use the time estimate to shorten the assessment before publishing a version and choosing an invitation window.",
+    "page": "Compare an assessment with the target role and a 60-minute time budget.",
+    "context": "Prepare a link-only invitation with a seven-day window."
   },
   "sohbat": {
     "title": "Ask a better question at the next interview",

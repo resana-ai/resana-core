@@ -73,6 +73,14 @@ Before approving a role change, check the workspace, member, old role, new role 
 
 ![Arrange the stages for that role and choose who should handle each handoff.](docs/images/detail.png)
 
+### What changed in the last 30 days?
+
+Ask Copilot to break down the pipeline by stage. Open the tool history to see the time range and sources behind the figures, then compare them with the hiring board.
+
+**[Inspect a Copilot conversation and the two tools that supplied its results.](docs/guide/en/features.md)**
+
+![Inspect a Copilot conversation and the two tools that supplied its results.](docs/images/page.png)
+
 ## AI agents and human review
 
 <p>
@@ -119,6 +127,10 @@ sequenceDiagram
 
 > [!CAUTION]
 > A role change can grant access across several products. Verify the member, current role, proposed role and authorized approver in the organization before confirming.
+
+**[Manage calendars, meeting rooms and notification channels from Integrations.](docs/guide/en/features.md)**
+
+![Manage calendars, meeting rooms and notification channels from Integrations.](docs/images/context.png)
 
 ## System design
 
@@ -269,6 +281,8 @@ The sample chart renders **18 Kubernetes objects** without test hooks. Open the 
 <a href="docs/releases.md"><img src="docs/guide/badges/ghcr.svg" alt="GHCR" height="28"></a>
 <a href=".github/workflows/release.yml"><img src="docs/guide/badges/signatures.svg" alt="Signatures" height="28"></a>
 </p>
+
+[Download the release package](https://github.com/resana-ai/resana-core/releases) · [Browse GitHub Packages](https://github.com/orgs/resana-ai/packages)
 
 Before rolling out Resana Core, match the signed container images to the Helm chart and Git commit. The [release guide](docs/releases.md) lists the image paths, checksums and verification commands.
 
