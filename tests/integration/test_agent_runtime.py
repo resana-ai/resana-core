@@ -1857,7 +1857,11 @@ async def test_read_only_report_budget_and_truncation(
 
     async def capture(request: ChatRequest, **_: Any) -> tuple[ChatResult, None]:
         asked.append(request)
-        message = {"role": "assistant", "content": "0 applications in this period."}
+        message = {
+            "role": "assistant",
+            "content": None,
+            **_calls("sort_priorities", {"priority": ["verify_intake", "opening_brief"]}),
+        }
         return ChatResult(message, "scripted", "test", None, finish, ModelUsage(0, 0), 1), None
 
     monkeypatch.setattr(core.rt.ai.gateway, "chat", capture)
@@ -1880,10 +1884,19 @@ async def test_read_only_report_budget_and_truncation(
     assert asked[0].route == "fast"
     assert asked[0].max_tokens is not None
     assert asked[0].max_tokens <= 1536
-    assert not asked[0].tools
+    # This schema chooses two existing suggestions without executing another tool.
+    assert [t["function"]["name"] for t in asked[0].tools or []] == ["sort_priorities"]
+    assert sum(s["kind"] == "tool_result" for s in run["step_list"]) == 2
     if finish == "length":
         assert run["output"] is None
-        assert sum(s["kind"] == "tool_result" for s in run["step_list"]) == 2
+    else:
+        [selection] = [
+            s["payload"]
+            for s in run["step_list"]
+            if s["kind"] == "assistant" and s["payload"].get("source") == "model"
+        ]
+        assert selection["priorities"] == ["verify_intake", "opening_brief"]
+        assert selection["tool_calls"] == []
 
 
 @pytest.mark.skipif(not os.getenv("CORE_TEST_CHROMIUM"), reason="requires Chromium")

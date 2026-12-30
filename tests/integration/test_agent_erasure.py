@@ -32,6 +32,7 @@ from test_agent_runtime import (
 from resana_core.agents import policy
 from resana_core.agents import service as agents
 from resana_core.agents.runtime import GONE, AgentWorker
+from resana_core.errors import ProblemError
 from resana_core.models import AgentRun, AgentToolCall, Approval, AuditEvent, PolicyGrant, User
 from resana_core.services import erasure
 
@@ -187,8 +188,19 @@ async def test_erasing_an_account_ends_every_run_and_approval_left_open_for_it(
         json={"content": "One more look, please"},
         headers=owner.auth(),
     )
-    assert nudge.status_code == 409, nudge.text
-    assert nudge.json()["detail"] == policy.PERSON_GONE
+    # Organization owners cannot continue someone else's conversation. Do not
+    # expose whether the user was erased while rejecting an unrelated author.
+    assert nudge.status_code == 403, nudge.text
+    assert nudge.json()["detail"] == "continue only your own conversation"
+    # An in-flight message from the original author still hits the erasure guard.
+    async with core.rt.sessionmaker() as db:
+        run = await db.get_one(AgentRun, finished["id"])
+        prior = run.status
+        with pytest.raises(ProblemError) as denied:
+            await agents.post_message(db, run, "Try again", author=member.user_id)
+        assert (denied.value.status, denied.value.detail) == (409, policy.PERSON_GONE)
+        assert run.status == prior
+        assert not db.new
     again = await _ask(core, testprod_api, member, offer)
     assert again.status_code == 422, again.text
     assert again.json()["detail"] == policy.PERSON_GONE

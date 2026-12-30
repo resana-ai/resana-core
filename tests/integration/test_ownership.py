@@ -739,6 +739,23 @@ async def _grants_and_marketplace(w: World, staff: Person) -> None:
         headers={**kadr, **_idem()},
     )
     job = await _created(published, "id")
+    applicant = await sign_up(
+        core,
+        "Walk Reviewed Application",
+        client_id="jooya-web",
+        scope="openid email profile core.me:read core.apply:write",
+    )
+    route = "/me/applications"
+    reviewed = {"job_id": job, "org_id": org1, "expected_resume_id": None, "note": "Reviewed"}
+    w.deny(
+        "POST",
+        route,
+        route,
+        applicant.auth(),
+        "Jooya submits to a different organization than the published job",
+        json={**reviewed, "org_id": w.org2},
+    )
+    w.allow("POST", route, route, applicant.auth(), 201, json=reviewed)
     w.against("PATCH", "/jobs/{job_id}", f"/jobs/{job}", other, kadr2, json={"status": "paused"})
     # a job off the board is its product's alone to read; an open one shows its public fields
     hidden = await core.http.post(

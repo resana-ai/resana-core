@@ -5,10 +5,12 @@ uninstalling refuses the same token on its very next call. People's own tokens a
 
 import asyncio
 import secrets
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 
 import pytest
+import yaml
 from harness import Core, Person, _csrf, accept_invitation, authorize, new_org, sign_up
 from sqlalchemy import select
 from stack import KADR_PLANS
@@ -245,7 +247,13 @@ async def test_malformed_replacement_retains_previous_kadr_catalogue(core: Core)
             )
 
     before = await snapshot()
-    assert before[1:] == (39000000, True, KADR_PLANS["plans"][0]["limits"], True)
+    # Product registration supplies a partial catalogue. Core keeps the published
+    # prices and the full default allowance, including the screening reservation cap.
+    file = Path(__file__).parents[2] / "deploy/products/kadr.yaml"
+    plans = yaml.safe_load(file.read_text())["plans"]
+    default = next(item for item in plans if item["id"] == "kadr-free")
+    assert default["limits"]["ai_screenings_month"] == 100
+    assert before[1:] == (39000000, True, default["limits"], True)
     for change in ({"price_month_irr": 1.25}, {"public": "false"}, {"limits": {"seats": True}}):
         rewritten = [row.copy() for row in KADR_PLANS["plans"]]
         rewritten[0]["limits"] = {"seats": 0}
