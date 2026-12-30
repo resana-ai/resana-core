@@ -16,6 +16,8 @@ FILLED = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{[^{}]*\}|\$\{[^}]*\}")
 # an address in a template (href, action, a data- attribute) or in a line of code
 TEMPLATE = re.compile(r"""(?:href|action|src|data-[\w-]*(?:url|href))=(["'])(/(?!/).*?)\1""")
 CODE = re.compile(
+    # A prefix in a path dispatch condition is not a navigation destination.
+    r"""(?<!\.startswith\()"""
     r"""(?:public_url(?:\.rstrip\(['"]/['"]\))?\}|["'`])"""
     r"""(/(?:account|orgs|copilot|calendar|jobs|products|signin|signup|invitations|share|guide)"""
     r"""(?:[/?#][^"'`\s]*)?)["'`]"""
