@@ -859,6 +859,11 @@ def features(d: dict, lang: str) -> str:
                 before,
                 "### مراحل انجام" if fa else "### Steps",
                 paragraph_list(steps),
+                *(
+                    [f"![{title}](../../images/preparation.png)"]
+                    if d["id"] == "sohbat" and row["id"] == "room-preparation"
+                    else []
+                ),
                 "### نمونهٔ عملی" if fa else "### Worked example",
                 row["case"]["example"][fa],
                 row["case"]["check"][fa],

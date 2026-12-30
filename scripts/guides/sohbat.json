@@ -163,5 +163,20 @@
       "گزارش را باز کنید و نرخ عبور را بر اساس شیوهٔ مصاحبه، زبان و وضعیت شبکه مقایسه کنید. پیش از تفسیر تفاوت‌ها اندازهٔ گروه را ببینید.",
       "حداقل ۲۰ نفر با تصمیم ثبت‌شده لازم است. برخی گروه‌های کوچک برای حفظ حریم خصوصی دیده نمی‌شوند. تفاوت‌ها را برای بررسی فرایند به کار ببرید و از آن‌ها دربارهٔ فرد خاصی نتیجه نگیرید."
     ]
+  },
+  {
+    "id": "room-preparation",
+    "en": [
+      "Check your connection and microphone before joining",
+      "On the device you will use for the interview, open the Sohbat room home page. Leave the private invitation in your inbox for now. You can run either check without signing in.",
+      "Choose Check connection and wait for the three requests to finish. If the result is slow, switch networks and choose Check again. For audio, choose Test the microphone and speak for three seconds. Watch the meter or choose Stop listening at any time.",
+      "Look for the round-trip time and a moving meter. If the meter stays flat, check the input device and mute switch. You can still type if you decline microphone access. When you are ready, open the invitation to see which other reply modes are available."
+    ],
+    "fa": [
+      "بررسی اینترنت و میکروفون پیش از مصاحبه",
+      "با همان دستگاهی که قرار است در مصاحبه به کار ببرید، صفحهٔ اصلی اتاق صحبت را باز کنید. فعلاً نیازی به باز کردن لینک خصوصی دعوت‌نامه نیست. هر دو بررسی را می‌توانید بدون ورود به حساب انجام دهید.",
+      "«بررسی اتصال» را بزنید و منتظر پاسخ سه درخواست بمانید. اگر اتصال کند بود، شبکه را عوض کنید و «بررسی دوباره» را بزنید. برای بررسی صدا، «آزمایش میکروفون» را انتخاب کنید و سه ثانیه صحبت کنید. نوار صدا را ببینید و هر وقت خواستید با «توقف آزمایش» آن را قطع کنید.",
+      "زمان رفت‌وبرگشت و تغییر نوار صدا را ببینید. اگر نوار حرکت نکرد، ورودی صدا و کلید قطع صدای میکروفون را بررسی کنید. حتی اگر اجازهٔ دسترسی به میکروفون ندهید، پاسخ متنی در دسترس است. وقتی آماده شدید، دعوت‌نامه را باز کنید تا روش‌های دیگر پاسخ را ببینید."
+    ]
   }
 ]

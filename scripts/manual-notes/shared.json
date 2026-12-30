@@ -89,6 +89,10 @@
     "fairness-review": [
       "If the report stays empty despite many invitations, count completed decisions in the selected round. Invitations alone don’t satisfy the minimum.",
       "اگر با وجود دعوت‌های زیاد گزارش خالی است، تعداد تصمیم‌های ثبت‌شده در دور انتخابی را ببینید. تعداد دعوت‌ها به‌تنهایی برای رسیدن به حداقل کافی نیست."
+    ],
+    "room-preparation": [
+      "The microphone check uses a local level meter. The camera stays off and no audio file is saved or uploaded. Neither check starts the interview timer.",
+      "در آزمایش میکروفون، بلندی صدا روی همان دستگاه سنجیده می‌شود. دوربین خاموش می‌ماند و فایل صوتی ذخیره یا ارسال نمی‌شود. هیچ‌کدام از این دو بررسی زمان مصاحبه را به جریان نمی‌اندازد."
     ]
   },
   "shafaf": {

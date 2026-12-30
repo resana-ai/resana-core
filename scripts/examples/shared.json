@@ -391,6 +391,20 @@
       "tools": [
         "get_fairness_report"
       ]
+    },
+    "room-preparation": {
+      "example": [
+        "At home, Leila measures 140, 720 and 185 ms. The page shows 185 ms, the middle value once the three times are sorted. She tries again from the room where she plans to speak.",
+        "لیلا در خانه زمان‌های ۱۴۰، ۷۲۰ و ۱۸۵ میلی‌ثانیه را اندازه می‌گیرد. صفحه عدد ۱۸۵ را نشان می‌دهد که پس از مرتب کردن زمان‌ها در میانه قرار می‌گیرد. او در اتاقی که برای مصاحبه در نظر گرفته یک بار دیگر اتصال را بررسی می‌کند."
+      ],
+      "check": [
+        "One slow request can disappear in the median. If the result varies between attempts, try a different connection or plan to answer in text. The reading only describes the connection at the time of the check.",
+        "یک درخواست کند ممکن است در عدد میانه به چشم نیاید. اگر نتیجه در هر بار بررسی تغییر زیادی کرد، با اینترنت دیگری امتحان کنید یا برای پاسخ متنی آماده شوید. این عدد فقط وضعیت اتصال را هنگام بررسی نشان می‌دهد."
+      ],
+      "api": [
+        "GET /v1/public/room-preparation"
+      ],
+      "tools": []
     }
   },
   "shafaf": {

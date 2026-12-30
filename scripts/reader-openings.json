@@ -42,14 +42,22 @@
   "fori": {
     "title": "See the next staffing gap before the shift starts",
     "intro": "Fori helps branch managers hire for the hours they actually need to cover. Track requests across locations, match interview slots to capacity and give reviewers the same record when they consider an offer or a trial day.",
-    "workflow": "Find open staffing requests across branches and shifts.",
-    "detail": "Review an applicant’s availability and the decisions still waiting for approval."
+    "workflow": "Compare six branches by code, city and operating status.",
+    "detail": "Check the poster link and weekly interview capacity at Garden Square.",
+    "heading": "Plan coverage before opening a shift",
+    "advice": "Start from the number of people each branch needs. Compare the pay range with the shift pattern and check that the branch has interview seats before publishing a vacancy.",
+    "page": "Review the proposed pay range, shifts and branch allocation for an open request.",
+    "context": "Draft a part-time inventory role and check the monthly pay range in words."
   },
   "moaref": {
     "title": "Give every referral a visible next step",
     "intro": "Moaref connects the employee who knows a great candidate with the team that needs to hire. Explain reward terms up front, share a personal referral link and follow progress from introduction to the reward decision.",
-    "workflow": "Check the reward rules and the openings available to employees.",
-    "detail": "Trace a referral from its source to the hiring decision."
+    "workflow": "Compare four draft jobs and their referral rewards.",
+    "detail": "Review the default reward and the rules for a department or job.",
+    "heading": "Explain the reward before you open referrals",
+    "advice": "Open a job to compare the reward with the rules for its program and department. Preview the terms employees will see. Check the amount, who qualifies and when the reward is due before you publish a version for acceptance.",
+    "page": "Check the Product designer reward beside the referral funnel.",
+    "context": "Preview a draft of the employee terms before publishing."
   },
   "pazira": {
     "title": "Make day one someone’s responsibility",
@@ -105,42 +113,70 @@
     "title": "Ask a better question at the next interview",
     "intro": "Sohbat gives interviewers a shared set of questions and criteria for each round. Use AI to prepare an interview kit, check the invitations and compare notes against the same evidence when the panel meets.",
     "workflow": "Filter interview rounds and select a published scorecard for a new round.",
-    "detail": "Check which candidates accepted an invitation to a web development interview."
+    "detail": "Check which candidates accepted an invitation to a web development interview.",
+    "heading": "Ask candidates comparable questions",
+    "advice": "Pick one competency, then add a question that asks for a specific example. Write down what would count as evidence before you invite anyone. Use the same starting questions for each person in the round.",
+    "page": "Draft interview questions by competency and keep the wording in the question bank.",
+    "context": "Prepare one invitation or review a CSV list for the whole round."
   },
   "jaryan": {
     "title": "Find the posting. Remember the follow-up.",
     "intro": "Jaryan keeps your job search connected to the original listing. Check the source, save promising opportunities and track what happened after you applied. A single report shows which applications are turning into interviews.",
     "workflow": "Review eight applications by stage and pick a follow-up.",
-    "detail": "See how five applications led to two interviews and one offer in this example."
+    "detail": "See how five applications led to two interviews and one offer in this example.",
+    "heading": "Give every application a next step",
+    "advice": "Arrange the columns in the order you actually use, from saved roles to signed offers. Open a card after an interview, record the contact and add a follow-up date. You can return to the original posting without searching your inbox.",
+    "page": "Name and reorder the stages of your job search.",
+    "context": "Keep the employer, résumé, interview and next steps on one application card."
   },
   "jooya": {
     "title": "Write an application that sounds like you",
     "intro": "Jooya helps you judge whether an opening fits and draft a letter from your experience. Check each claim against the facts, edit the wording and decide whether to approve the draft or send it back for another pass.",
     "workflow": "Compare openings by fit and required skills.",
-    "detail": "Review a letter and its supporting facts before sending it yourself."
+    "detail": "Review a letter and its supporting facts before sending it yourself.",
+    "heading": "Decide where the assistant should look",
+    "advice": "Set separate schedules and daily limits for different kinds of work. Block employers you want to leave out of the search. Before approving a letter, open the posting and check how the draft describes your experience.",
+    "page": "Compare schedules and daily limits across saved searches.",
+    "context": "Review the employer list before you change who is eligible for outreach."
   },
   "masir": {
     "title": "Make progress toward a role, one week at a time",
     "intro": "Tell Masir which role you want and how many hours you have this week. The assistant helps identify a skill to practice, break it into tasks and adjust the plan as you record what you can now do.",
     "workflow": "Track your readiness for a data analyst role.",
-    "detail": "Rate the skills behind the goal and use the gaps to choose the next exercise."
+    "detail": "Rate the skills behind the goal and use the gaps to choose the next exercise.",
+    "heading": "Turn a saved lesson into a question you can answer",
+    "advice": "Add a book or course you already use. Save a question in your own words and return to it when a review is due. Reveal the answer, compare it with what you remembered and reopen the original notes for context.",
+    "page": "Track progress and notes across your own books and courses.",
+    "context": "Reveal a review card’s answer and return to the original notes."
   },
   "vitrin": {
     "title": "One work history. A résumé for each opportunity.",
     "intro": "Vitrin helps you tailor a résumé without losing the original. Start with your own experience, ask AI to refine a bullet and check every claim against the source. Preview the recipient’s copy and choose whether to share contact details or allow PDF downloads.",
     "workflow": "Edit a résumé beside its live preview and keep other versions intact.",
-    "detail": "Compare each suggested rewrite with its source. Accept or reject edits one at a time."
+    "detail": "Compare each suggested rewrite with its source. Accept or reject edits one at a time.",
+    "heading": "Keep the evidence behind each edit",
+    "advice": "Confirm a role, a project or a skill once and reuse it across résumés. Before restoring a version, open its preview and check what changed. You can revisit the earlier wording without losing sight of the source.",
+    "page": "Review work history and project details before using them in a résumé.",
+    "context": "Compare two revisions and preview the earlier résumé before restoring it."
   },
   "separ": {
     "title": "Read the fine print before you say yes",
     "intro": "A higher salary might come with longer hours or a shorter notice period. Use Separ to compare up to four offers, flag contract language worth discussing and turn the differences into specific questions for your next conversation.",
     "workflow": "Select two offers and choose the terms that matter most to you.",
-    "detail": "Set reminders for renewal dates, notice periods and other deadlines you want to revisit."
+    "detail": "Set reminders for renewal dates, notice periods and other deadlines you want to revisit.",
+    "heading": "Turn an offer into a specific request",
+    "advice": "Enter the hours, gross pay, annual extras and contract length for each offer. Compare them on the same basis, then write down what would change your decision. A draft lets you check the wording before you choose a recipient.",
+    "page": "Check gross pay, annual extras, working hours and term length in one offer.",
+    "context": "Draft a request for two remote days a week before choosing a recipient."
   },
   "tajrobe": {
     "title": "Bring one career question to the right mentor",
     "intro": "Use Tajrobe to find a mentor with relevant experience, choose a time and share what you want to learn. Prepare questions before the session so you can spend your time together on concrete feedback and next steps.",
     "workflow": "Compare mentors by experience, language and budget.",
-    "detail": "Prepare a focused agenda for an interview practice session and save the questions for your mentor."
+    "detail": "Prepare a focused agenda for an interview practice session and save the questions for your mentor.",
+    "heading": "Show people what an hour with you can cover",
+    "advice": "Choose the days and hours that fit your week. Give each session a clear outcome, then tell the person booking it what to prepare. A portfolio review can start with one question about a specific project.",
+    "page": "Plan weekly mentoring hours across four working days.",
+    "context": "Draft a 60-minute portfolio review and its preparation questions."
   }
 }
