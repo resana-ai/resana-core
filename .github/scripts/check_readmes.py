@@ -119,9 +119,9 @@ def check_front_page(root: Path) -> list[str]:
     if -1 in positions or any(b - a < 125 for a, b in itertools.pairwise(positions)):
         issues.append("Include eight English screenshots alongside their explanations")
     screens = [root / "docs/images" / f"{key}.png" for key in frames]
-    if len({hashlib.sha256(f.read_bytes()).digest() for f in screens if f.is_file()}) != len(
-        frames
-    ):
+    present = (path for path in screens if path.is_file())
+    digests = {hashlib.sha256(path.read_bytes()).digest() for path in present}
+    if len(digests) != len(frames):
         issues.append("Each screenshot must show a distinct product view")
     for target in re.findall(r"\]\(([^)\s]+)\)|\bhref=[\"']([^\"']+)[\"']", page):
         link = urlparse(html.unescape(target[0] or target[1]))
