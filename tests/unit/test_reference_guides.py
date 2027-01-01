@@ -233,7 +233,7 @@ def _old_guide(workspace: Path, key: str) -> tuple[Path, Path, Path]:
     return core, copy, menu
 
 
-@pytest.mark.parametrize("key", ["kadr", "fori", "sohbat"])
+@pytest.mark.parametrize("key", ["kadr", "fori", "shafaf", "sohbat", "tavan", "tik", "vaght"])
 def test_refresh_updates_only_the_handbook_and_its_menu(
     publisher: ModuleType, tmp_path: Path, key: str
 ) -> None:
@@ -250,7 +250,15 @@ def test_refresh_updates_only_the_handbook_and_its_menu(
     assert result == expected
     source = menu.read_text()
     assert source.startswith("export const") == (key == "kadr")
-    assert json.loads(source.split("export const chapters = ")[1].removesuffix(" as const;\n")) == [
+    literal = source.split("export const chapters = ")[1].removesuffix(" as const;\n")
+    if key not in {"kadr", "fori"}:
+        # Check each line before parsing the quoted values, including Persian text.
+        assert literal.count("  },\n") == len(guides)
+        for field in ("id", "en", "fa"):
+            assert literal.count(f"\n    {field}: ") == len(guides)
+        literal = re.sub(r"(?m)^    (id|en|fa): ", r'    "\1": ', literal)
+        literal = re.sub(r",\n( *[}\]])", r"\n\1", literal)
+    assert json.loads(literal) == [
         {"id": guide["id"], "en": guide["en"][0], "fa": guide["fa"][0]} for guide in guides
     ]
     snapshot = {entry: entry.read_bytes() for entry in (core, copy, menu)}
