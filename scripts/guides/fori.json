@@ -32,14 +32,14 @@
   {
     "id": "multi-branch-hiring",
     "en": [
-      "Create a requisition for several branches",
-      "As an HQ recruiter, open Requisitions and choose New requisition. Set up the receiving branches first.",
+      "Create a staffing request for several branches",
+      "As an HQ recruiter, open Staffing requests and choose New staffing request. Set up the receiving branches first.",
       "Enter a job title, employment type, description and pay range in toman. Choose the pay period, shift times and headcount per branch. Select required documents and available channels, then create the draft.",
       "The draft stays private. Check each branch’s allocation and resolve blocking wording before Open and publish. For a future hiring round, use Copy for the next peak when available."
     ],
     "fa": [
-      "ثبت نیازمندی چند شعبه",
-      "به‌عنوان کارشناس جذب ستاد، در «نیازمندی‌ها» گزینهٔ ساخت نیازمندی تازه را بزنید. شعب مقصد باید از قبل ثبت شده باشند.",
+      "درخواست نیرو برای چند شعبه",
+      "به‌عنوان کارشناس جذب ستاد، در «درخواست‌های نیرو» گزینهٔ «درخواست نیروی جدید» را بزنید. شعب مقصد باید از قبل ثبت شده باشند.",
       "عنوان شغل، نوع همکاری، شرح و بازهٔ دستمزد به تومان را وارد کنید. دورهٔ پرداخت، ساعت شیفت و سهم هر شعبه را مشخص کنید. مدارک مورد نیاز و کانال‌های در دسترس را انتخاب کنید و پیش‌نویس بسازید.",
       "پیش‌نویس خصوصی می‌ماند. پیش از «باز کردن و انتشار»، سهم هر شعبه را ببینید و عبارت‌های مانع انتشار را اصلاح کنید. برای دورهٔ بعدی جذب، در صورت نمایش «کپی برای فصل بعد» از آن استفاده کنید."
     ]
@@ -48,9 +48,9 @@
     "id": "branch-ad-preview",
     "en": [
       "Preview a branch ad",
-      "Open a requisition with at least one branch opening. HQ users can generate the original copy. An optional edit requires a working AI connection.",
+      "Open a staffing request with at least one branch opening. HQ users can generate the original copy. An optional edit requires a working AI connection.",
       "In Branch ad preview, select the branch and choose Generate preview. For an alternative, enable Send this ad to AI for an optional edit and generate again. Compare the versions before copying the text.",
-      "Only an edit that passes the factual checks appears. Otherwise use the original. Generating or copying a preview leaves the requisition and live channels unchanged."
+      "Only an edit that passes the factual checks appears. Otherwise use the original. Generating or copying a preview leaves the staffing request and live channels unchanged."
     ],
     "fa": [
       "پیش‌نمایش آگهی شعبه",
@@ -63,9 +63,9 @@
     "id": "posting-tasks",
     "en": [
       "Track publication and manual tasks",
-      "Open an active requisition as an HQ recruiter. The available publishing methods depend on company accounts, channel configuration and browser companion support.",
+      "Open an active staffing request as an HQ recruiter. The available publishing methods depend on company accounts, channel configuration and browser companion support.",
       "Review Where it’s posted for each branch. For guided posting, open My tasks, follow the instructions on the external board and mark the task Done after posting. Use Tomorrow to defer an unfinished task.",
-      "Automatic board work requires a compatible paired browser and may pause for sign-in or review. Closing a requisition stops new applications and creates removal tasks for manual ads."
+      "Automatic board work requires a compatible paired browser and may pause for sign-in or review. Closing a staffing request stops new applications and creates removal tasks for manual ads."
     ],
     "fa": [
       "پیگیری انتشار و کارهای دستی",

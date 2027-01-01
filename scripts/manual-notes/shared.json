@@ -4,6 +4,10 @@
       "If requests keep asking for the wrong kind of referee, check the package’s manager requirement and minimum count before reusing it.",
       "اگر درخواست‌ها نوع معرف را اشتباه نشان می‌دهند، پیش از استفادهٔ دوباره از بسته، شرط مدیر بودن و حداقل تعداد معرف‌ها را بررسی کنید."
     ],
+    "employer-settings": [
+      "An API update needs the current version in If-Match. Read the settings again before changing who can see reports.",
+      "برای تغییر تنظیمات با API نسخهٔ فعلی را در سربرگ If-Match بفرستید. پیش از تغییر دسترسی به گزارش‌ها یک بار دیگر تنظیمات را بخوانید."
+    ],
     "create-request": [
       "If a selected check hasn’t started, open that check’s consent status. An answer to another check doesn’t cover it.",
       "اگر یک استعلام شروع نشده، وضعیت رضایت را برای همان مورد باز کنید. پاسخ به استعلامی دیگر شامل این مورد نمی‌شود."
@@ -66,6 +70,10 @@
       "If a published question hasn’t changed, check the version attached to the interview round. A revised kit applies to a new round.",
       "اگر سؤال منتشرشده تغییر نکرده، نسخهٔ بستهٔ متصل به دور مصاحبه را ببینید. بستهٔ اصلاح‌شده برای دور تازه کاربرد دارد."
     ],
+    "question-bank": [
+      "Write follow-ups that ask for observable actions. Read the card in each interview language before preparing the kit.",
+      "در پرسش تکمیلی از داوطلب بخواهید اقدام مشخصی را شرح دهد. پیش از آماده‌سازی الگو، کارت را به هر زبان مصاحبه بخوانید."
+    ],
     "interview-round": [
       "If candidates can’t find the human alternative, check the contact number or email in the round settings before inviting more people.",
       "اگر داوطلبان راه ارتباط با مصاحبه‌گر انسانی را پیدا نمی‌کنند، پیش از دعوت بعدی شماره یا ایمیل ثبت‌شده برای آن دور را بررسی کنید."
@@ -116,6 +124,10 @@
       "If a past comparison looks backwards, check which month is the starting point and which month is the target.",
       "اگر نتیجهٔ مقایسهٔ گذشته برعکس به‌نظر می‌رسد، ببینید کدام ماه را برای شروع و کدام را برای پایان انتخاب کرده‌اید."
     ],
+    "account-preferences": [
+      "If a figure is ten times what you expected, check whether the amount is in rial and the comparison is in toman. Match the units before comparing net and gross pay.",
+      "اگر مبلغ ده برابر انتظار شماست، ببینید یکی از دو رقم به ریال و دیگری به تومان نوشته شده است یا نه. پیش از مقایسهٔ حقوق خالص و ناخالص، واحدها را یکسان کنید."
+    ],
     "remote-pay": [
       "If two conversions give different totals, compare the dates and choose the same rate source for both amounts.",
       "اگر حاصل دو تبدیل متفاوت است، تاریخ‌ها را مقایسه کنید و برای هر دو مبلغ منبع نرخ یکسانی برگزینید."
@@ -127,6 +139,10 @@
     "anonymous-review": [
       "If a privacy warning remains after removing a name, look for a unique team, date or incident that could identify someone. Edit the preview manually.",
       "اگر پس از حذف نام هنوز هشدار حریم خصوصی می‌بینید، مشخصات تیم، تاریخ یا رویدادی را که ممکن است کسی را معرفی کند پیدا کنید و پیش‌نمایش را دستی اصلاح کنید."
+    ],
+    "interview-review": [
+      "If Submit stays disabled after a correction, reopen the preview and check for blocking privacy warnings. Going back to edit clears both consent boxes, so review them again.",
+      "اگر پس از اصلاح متن هنوز «ثبت» غیرفعال است، پیش‌نمایش را دوباره باز کنید و هشدارهای حریم خصوصی را بررسی کنید. بازگشت برای ویرایش، علامت هر دو گزینهٔ رضایت را برمی‌دارد. پیش از ثبت آن‌ها را دوباره بخوانید."
     ],
     "company-claim": [
       "If you verified your work email but can’t manage the page, check the organization you selected and whether the claim still needs review.",
@@ -223,6 +239,10 @@
     "private-links": [
       "If an invitee can’t reuse a link, check its expiry and whether it has been consumed. Create a replacement for that person only.",
       "اگر مهمان نمی‌تواند دوباره از پیوند استفاده کند، زمان انقضا و وضعیت مصرف پیوند را ببینید. فقط برای همان شخص پیوند تازه بسازید."
+    ],
+    "host-bookings": [
+      "Switching tabs keeps your filters. If a 45-minute meeting disappears, select Clear all to remove any shorter time limit, then check the selected tab and team scope.",
+      "با عوض کردن زبانه، فیلترها باقی می‌مانند. اگر جلسهٔ ۴۵ دقیقه‌ای را پیدا نمی‌کنید، «پاک کردن همه» را بزنید تا محدودیت زمانی کوتاه‌تر برداشته شود. بعد زبانه و محدودهٔ رزروهای تیم را بررسی کنید."
     ],
     "guest-changes": [
       "If the public page asks you to book again, use the management link in your original confirmation to change the existing booking.",

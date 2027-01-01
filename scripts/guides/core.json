@@ -15,6 +15,21 @@
     ]
   },
   {
+    "id": "hiring-overview",
+    "en": [
+      "Check hiring across the organization",
+      "As an owner, admin or recruiter, open the organization’s Overview and scroll to Hiring activity.",
+      "Choose 7, 30 or 90 days. Select a stage with applications to see which jobs have people at that stage. Choose Download counts to save the visible jobs as a CSV.",
+      "The chart shows the current stages of applications submitted during that period. The open role count reflects today’s vacancies."
+    ],
+    "fa": [
+      "مرور وضعیت استخدام در سازمان",
+      "اگر مالک، مدیر یا کارشناس جذب هستید، «نمای کلی» سازمان را باز کنید و به بخش «وضعیت استخدام» بروید.",
+      "بازهٔ ۷، ۳۰ یا ۹۰ روزه را انتخاب کنید. روی مرحله‌ای که درخواست دارد بزنید تا شغل‌های مربوط به آن مرحله را ببینید. با «دریافت آمار» فهرست شغل‌های روی صفحه را در فایل CSV ذخیره کنید.",
+      "ملاک بازهٔ زمانی، تاریخ ارسال درخواست است. نمودار مرحلهٔ فعلی هر درخواست را نشان می‌دهد. عدد «فرصت‌های باز» مربوط به شغل‌هایی است که امروز بازند."
+    ]
+  },
+  {
     "id": "publish",
     "en": [
       "Publish a job",

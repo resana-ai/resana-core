@@ -18,6 +18,20 @@
         "list_approvals"
       ]
     },
+    "hiring-overview": {
+      "example": [
+        "Northlight Studio received 12 applications in 30 days. Two for Product Designer and one for Researcher are now at Interview. Mina selects Interview before downloading the counts.",
+        "استودیوی نورث‌لایت در ۳۰ روز گذشته ۱۲ درخواست دریافت کرده است. سه درخواست در مرحلهٔ مصاحبه‌اند، دو مورد برای طراح محصول و یکی برای پژوهشگر. مینا پیش از دریافت آمار «مصاحبه» را انتخاب می‌کند."
+      ],
+      "check": [
+        "The CSV should have two job rows. The interview counts add up to three. Each row still includes the counts for the other stages, without applicant names.",
+        "فایل باید دو ردیف شغلی داشته باشد و جمع ستون مصاحبه به سه برسد. در هر ردیف آمار مرحله‌های دیگر هم دیده می‌شود و نام متقاضیان در فایل نمی‌آید."
+      ],
+      "api": [],
+      "tools": [
+        "hiring_overview"
+      ]
+    },
     "publish": {
       "example": [
         "A design team has one hybrid opening in Shiraz. Give the vacancy a clear title, add the two on-site days to the description and enter the agreed salary band in the unit shown on the form.",

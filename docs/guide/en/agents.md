@@ -8,7 +8,7 @@ A support team has one opening, applicants from two channels and an offer waitin
 
 ## Try this request
 
-> Compare the hiring channels I can access. Identify any source that did not respond and give me a 30-minute follow-up plan. Leave all applications unchanged.
+> Compare the open roles, jobs accepting referrals and visible talent pools for a support role. Flag any source that did not respond. Make no changes.
 
 Open Copilot and check the active account, product and workspace. Choose a record you can inspect yourself. If several records match, identify the intended one before continuing.
 

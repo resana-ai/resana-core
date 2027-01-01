@@ -263,6 +263,7 @@ function guideDrawing(input) {
   const tasks={
     core: {
       "waiting": [bell, checklist, verified],
+      "hiring-overview": [calendar, graph, board],
       "publish": [bag, board, mail],
       "screening": [resume, search, checklist],
       "pipeline": [people, board, graph],
@@ -300,6 +301,8 @@ function guideDrawing(input) {
       "application-form": [resume, checklist, ledger],
       "publish-jobs": [notebook, bag, pin],
       "applicant-inbox": [mail, resume, people],
+      "candidate-directory": [people, resume, board],
+      "automation-rules": [clock, bell, mail],
       "application-pipeline": [people, board, bag],
       "screening-review": [resume, search, graph],
       "import-candidates": [sheet, database, resume],
@@ -312,6 +315,7 @@ function guideDrawing(input) {
     niroo: {
       "project-review": [pin, board, graph],
       "new-hire": [people, bag, roadmap],
+      "hires-list": [bag, search, roadmap],
       "work-plan": [bag, roadmap, checklist],
       "vacancy-budget": [bag, coins, ledger],
       "staffing": [pin, people, graph],
@@ -349,6 +353,7 @@ function guideDrawing(input) {
       "sourcing-review": [radar, agent, graph],
       "profile-capture": [search, resume, database],
       "resume-import": [sheet, database, people],
+      "talent-bank": [database, resume, shield],
       "search-and-save": [resume, search, bag],
       "agent-mission": [roadmap, agent, radar],
       "talent-pools": [people, database, search],
@@ -375,6 +380,8 @@ function guideDrawing(input) {
     pazira: {
       "hire-intake": [contract, resume, checklist],
       "manual-hire": [notebook, people, verified],
+      "onboarding-calendar": [calendar, people, checklist],
+      "change-first-day": [calendar, clock, contract],
       "first-week-assistant": [calendar, agent, roadmap],
       "week-one": [calendar, roadmap, people],
       "task-follow-up": [checklist, bell, people],
@@ -388,6 +395,7 @@ function guideDrawing(input) {
     },
     tik: {
       "check-packages": [packageBox, shield, ledger],
+      "employer-settings": [shield, clock, ledger],
       "create-request": [resume, notebook, mail],
       "track-request": [clock, board, bell],
       "read-report": [sheet, search, shield],
@@ -405,6 +413,7 @@ function guideDrawing(input) {
       "feedback-retry": [talk, ledger, roadmap],
       "practice-plan": [graph, roadmap, clock],
       "structured-kit": [bag, checklist, talk],
+      "question-bank": [book, notebook, checklist],
       "interview-round": [people, calendar, video],
       "interview-invitations": [calendar, mail, people],
       "human-alternative": [agent, talk, people],
@@ -418,9 +427,11 @@ function guideDrawing(input) {
       "offer-comparison": [contract, compare, coins],
       "pay-calculator": [coins, ledger, graph],
       "real-value": [clock, coins, graph],
+      "account-preferences": [coins, bell, mail],
       "remote-pay": [pin, coins, bag],
       "share-pay": [coins, lock, graph],
       "anonymous-review": [shield, talk, lock],
+      "interview-review": [talk, sheet, shield],
       "company-claim": [bag, shield, key],
       "company-reply": [board, talk, verified],
       "benchmark-coverage": [people, graph, radar],
@@ -448,6 +459,7 @@ function guideDrawing(input) {
       "jitsi-meet": [link, video, people],
       "existing-video-links": [video, link, checklist],
       "private-links": [key, link, lock],
+      "host-bookings": [calendar, search, clock],
       "guest-changes": [calendar, people, bell],
     },
     vitrin: {

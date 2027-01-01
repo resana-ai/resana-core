@@ -4,6 +4,10 @@
       "Two applicants can have the same name. Check the organization and record link before approving. Ask for a new proposal if the target changed.",
       "اگر دو متقاضی هم‌نام‌اند، سازمان و پیوند پرونده را پیش از تأیید بررسی کنید. اگر پرونده عوض شده، پیشنهاد تازه بخواهید."
     ],
+    "hiring-overview": [
+      "If someone applied eight days ago and reached Interview today, choose 30 days to include that application. A seven-day view starts too late.",
+      "اگر کسی هشت روز پیش درخواست داده و امروز به مصاحبه رسیده، بازهٔ ۳۰ روزه را انتخاب کنید. تاریخ ارسال درخواستش بیرون از بازهٔ هفت‌روزه است."
+    ],
     "publish": [
       "Read the published pay range as an applicant. If the upper figure is ten times the budget, compare the currency unit on the form with the original brief.",
       "بازهٔ حقوق را از دید متقاضی بخوانید. اگر سقف ده برابر بودجه است، واحد پول فرم را با واحد درج‌شده در درخواست مقایسه کنید."

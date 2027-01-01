@@ -44,7 +44,7 @@ fori:
   art: [campus, booking, broadcast]
   path: [branch-capacity, multi-branch-hiring, shift-follow-up]
   headline: [Hire for the next shift, برای شیفت بعد نیرو بگیرید]
-  records: [requisitions, نیازمندی‌ها]
+  records: [staffing requests, درخواست‌های نیرو]
   store: [Branch capacity, ظرفیت شعبه]
   data: ["A branch owns its shifts, openings and interview slots. The API checks capacity when a booking is saved. Reload a full slot before offering another time.", "شیفت‌ها، نیازمندی‌ها و وقت‌های مصاحبه به شعبه وصل‌اند. هنگام ثبت رزرو، ظرفیت دوباره بررسی می‌شود. اگر وقتی پر شده، پیش از پیشنهاد بعدی صفحه را تازه کنید."]
   run: make dev

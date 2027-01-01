@@ -20,6 +20,14 @@
       "A copied count covers the current page. For a whole-role handoff, give the next recruiter the job and filter as well so they can review later pages.",
       "عدد کپی‌شده مربوط به صفحهٔ فعلی است. موقعیت و فیلتر را هم به همکار بعدی بدهید تا صفحه‌های دیگر را بررسی کند."
     ],
+    "candidate-directory": [
+      "During anonymous screening, a card can appear in the job’s pipeline while the name stays hidden in Candidates. Check the job before adding a new profile.",
+      "در غربالگری ناشناس ممکن است کارت درخواست در فرایند جذب آگهی دیده شود ولی نام فرد در «کاندیدها» نیاید. پیش از ساخت پروندهٔ تازه، همان آگهی را بررسی کنید."
+    ],
+    "automation-rules": [
+      "After changing any condition or recipient, run the trial again. Keep real applicant details out of example messages.",
+      "پس از تغییر شرط یا گیرنده، آزمایش را تکرار کنید. در پیام نمونه از اطلاعات واقعی متقاضی استفاده نکنید."
+    ],
     "application-pipeline": [
       "If two people are moving the same card, refresh the column before trying again. Open the application to verify its last recorded stage.",
       "وقتی دو همکار روی یک کارت کار می‌کنند، پیش از تلاش دوباره ستون را تازه کنید و آخرین مرحله را در پرونده ببینید."
@@ -61,6 +69,10 @@
     "new-hire": [
       "If you need two people on different shifts, give each shift its own hours. Recheck the total headcount in the summary before reviewing the ad.",
       "اگر دو نفر برای نوبت‌های متفاوت می‌خواهید، ساعت هر نوبت را جدا بنویسید. پیش از مرور آگهی، تعداد کل را در خلاصه بررسی کنید."
+    ],
+    "hires-list": [
+      "Clear all resets the filters within the current view. If an earlier project is still missing from Active, switch to Closed or All.",
+      "«پاک کردن همه» فیلترهای نمای فعلی را پاک می‌کند. اگر پروژهٔ قبلی را در «فعال» پیدا نکردید، به «بسته‌شده» یا «همه» بروید."
     ],
     "work-plan": [
       "An item marked reviewed can return after a reload. Open the linked decision and check its state before assuming a teammate needs to act again.",
@@ -198,6 +210,10 @@
       "Separate files with different collection dates or contact permissions into distinct imports. That keeps each record tied to the right source.",
       "فایل‌هایی را که تاریخ گردآوری یا مجوز تماس متفاوت دارند جدا وارد کنید تا هر پرونده به منبع درست وصل بماند."
     ],
+    "talent-bank": [
+      "If a familiar name is missing, set Status to Archived before importing the CV again. The default list hides archived records.",
+      "اگر نام آشنایی را پیدا نمی‌کنید، پیش از وارد کردن دوبارهٔ رزومه، «وضعیت» را روی «بایگانی» بگذارید. فهرست پیش‌فرض پرونده‌های بایگانی را نشان نمی‌دهد."
+    ],
     "search-and-save": [
       "A role may have both Persian and English titles. Try each spelling separately and compare source coverage before saving the search.",
       "ممکن است نقش با عنوان فارسی و انگلیسی ثبت شده باشد. پیش از ذخیرهٔ جست‌وجو، هر نگارش را جدا امتحان و پوشش منابع را مقایسه کنید."
@@ -289,6 +305,14 @@
     "manual-hire": [
       "Look in incoming hires before adding a person manually. A delayed handoff from Kadr can otherwise leave two records for one start.",
       "پیش از ثبت دستی، ورودی‌ها را ببینید. انتقال دیرهنگام از کادر ممکن است برای یک شروع همکاری دو پرونده بسازد."
+    ],
+    "onboarding-calendar": [
+      "Refresh the export after a date change. Importing the same file twice may create duplicate events in your calendar application.",
+      "پس از تغییر تاریخ دوباره خروجی بگیرید. ورود یک فایل برای بار دوم ممکن است در برنامهٔ تقویم رویداد تکراری بسازد."
+    ],
+    "change-first-day": [
+      "An API client first requests a preview. Its confirmation must use the preview digest and the matching record version in If-Match. Review again if either changes.",
+      "در API ابتدا پیش‌نمایش را بگیرید. برای تأیید، شناسهٔ محتوای پیش‌نمایش و نسخهٔ همان پرونده را در درخواست بعدی بفرستید. نسخه در سربرگ If-Match قرار می‌گیرد. با تغییر هر یک دوباره بازبینی کنید."
     ],
     "first-week-assistant": [
       "A template for an office hire can include a desk handover. For a remote hire, check equipment delivery and account access before confirming the plan.",

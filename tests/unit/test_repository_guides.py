@@ -66,17 +66,38 @@ def test_readme_separates_maintenance_notes_and_illustrates_the_task(
         "assistant-guide",
         "manual-dark",
     ]
-    if "page" in repository.OPENINGS[code]:
+    opening = repository.OPENINGS[code]
+    if "page" in opening:
         screenshots.insert(4, "page")
         screenshots.insert(6, "context")
         for field in ("heading", "advice", "page", "context"):
-            assert repository.OPENINGS[code][field] in page
+            assert opening[field] in page
+    if opening.get("workspace_position") == "before_page":
+        screenshots.remove("workspace")
+        screenshots.insert(screenshots.index("page"), "workspace")
+        assert page.index(f"### {opening['heading']}") < page.index("docs/images/workspace.png")
+    if code == "kadr":
+        screenshots.insert(screenshots.index("detail") + 1, "spreadsheet")
+        screenshots.insert(screenshots.index("page") + 1, "interview-guide")
+        screenshots.insert(screenshots.index("assistant-guide") + 1, "automation")
+    assert "Interactive manual (open from checkout)" in page
+    assert set(opening["shot_topics"]) == set(screenshots) - {
+        "resana-dark",
+        "assistant-guide",
+        "manual-dark",
+    }
+    chapters = {row["id"] for row in repository.describe(code)["chapters"]}
+    for shot, topic in opening["shot_topics"].items():
+        assert shot in screenshots
+        assert topic in chapters
+        text = opening[shot]
+        caption = f"**[{text}](docs/guide/en/features.md#topic-{topic})**"
+        assert f"{caption}\n\n![{text}](docs/images/{shot}.png)" in page
     assert "https://github.com/orgs/resana-ai/packages" in page
     assert "Download the release package" in page
     positions = [page.index(f"docs/images/{key}.png") for key in screenshots]
     assert positions == sorted(positions)
     assert min(b - a for a, b in itertools.pairwise(positions)) >= 125
-    opening = repository.OPENINGS[code]
     assert opening["intro"] in page.split("<picture>")[0]
     assert len(opening["intro"].split()) >= 27
     assert opening["workflow"] in page

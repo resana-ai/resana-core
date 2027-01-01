@@ -43,7 +43,7 @@
 
 پیش از شروع شیفت بعدی، کمبود هر شعبه را ببینید. ظرفیت جذب را کنار پروژه‌های نیرو ببینید. متقاضی با رضایت انتقال را به موقعیت مشخصی در کادر معرفی کنید. پیش از تکرار، رسید مقصد را ببینید.
 
-[بررسی ظرفیت مصاحبه](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#guide/branch-capacity) · [ثبت نیازمندی چند شعبه](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#guide/multi-branch-hiring) · [برنامهٔ پیگیری شیفت](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#guide/shift-follow-up)
+[بررسی ظرفیت مصاحبه](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#guide/branch-capacity) · [درخواست نیرو برای چند شعبه](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#guide/multi-branch-hiring) · [برنامهٔ پیگیری شیفت](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#guide/shift-follow-up)
 
 [همهٔ امکانات](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#features) · [دستیار](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#ai) · [داکر](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#docker) · [کوبرنتیز](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#kubernetes) · [انسیبل](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#ansible) · [اوپن‌توفو و ترافورم](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#infrastructure) · [وگرنت](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#vagrant) · [فلاکس](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#flux) · [رابط‌ها](../../../src/resana_core/web/static/reference/guide-fori.html?lang=fa#connections)
 

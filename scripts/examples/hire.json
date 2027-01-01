@@ -88,6 +88,45 @@
         "get_application"
       ]
     },
+    "candidate-directory": {
+      "example": [
+        "Sara finds one profile for Neda in Shiraz. Neda’s Product Designer application is at Phone screen and her Design Systems Lead application is still New. Sara needs to review the second one.",
+        "سارا با فیلتر شهر شیراز یک پرونده برای ندا پیدا می‌کند. درخواست ندا برای شغل طراح محصول به مصاحبهٔ تلفنی رسیده و درخواستش برای سرپرست سیستم طراحی هنوز در مرحلهٔ «جدید» است. سارا می‌خواهد درخواست دوم را بررسی کند."
+      ],
+      "check": [
+        "Open the Design Systems Lead row. Check that the pipeline shows that job and Neda’s new application. Her Product Designer application should still be at Phone screen.",
+        "ردیف سرپرست سیستم طراحی را باز کنید. عنوان شغل و درخواست جدید ندا باید در فرایند جذب همان شغل دیده شوند. درخواست طراح محصول همچنان در مرحلهٔ مصاحبهٔ تلفنی می‌ماند."
+      ],
+      "api": [
+        "GET /v1/candidates",
+        "GET /v1/candidates/{candidate_id}"
+      ],
+      "tools": [
+        "search_candidates",
+        "get_candidate"
+      ]
+    },
+    "automation-rules": {
+      "example": [
+        "The support team wants each owner to read a new application by the next shift. Mina previews the reminder for Support Analyst before applying it to any other job.",
+        "تیم پشتیبانی می‌خواهد مسئول هر درخواست تا نوبت کاری بعدی آن را بخواند. مینا یادآوری را ابتدا برای آگهی کارشناس پشتیبانی امتحان می‌کند."
+      ],
+      "check": [
+        "If eight of eight applications match, check that all eight belong to the intended role. Compare the number of matches with the separate message count. A match alone does not prove delivery.",
+        "اگر هر هشت درخواست منطبق بود، مطمئن شوید هر هشت مورد مربوط به همان آگهی است. تعداد موارد منطبق را با تعداد پیام‌ها مقایسه کنید. انطباق به معنی ارسال نیست."
+      ],
+      "api": [
+        "GET /v1/automation-rules",
+        "POST /v1/automation-rules/try",
+        "POST /v1/automation-rules",
+        "GET /v1/automation-runs"
+      ],
+      "tools": [
+        "list_automations",
+        "try_automation",
+        "create_automation"
+      ]
+    },
     "application-pipeline": {
       "example": [
         "After a phone screen, Nima focuses Tara’s card for the Accountant role, presses M and selects the interview stage.",
@@ -265,6 +304,24 @@
         "GET /v1/hires/{hire_id}"
       ],
       "tools": [
+        "get_hire"
+      ]
+    },
+    "hires-list": {
+      "example": [
+        "Juniper Coffee has three active projects. Roya sets City to Seattle to find the pastry chef opening. The cafe supervisor is also based in Seattle and the barista role is in Portland.",
+        "کافهٔ جونیپر سه پروژهٔ فعال دارد. رؤیا برای یافتن آگهی قناد، در فیلد «شهر» سیاتل را انتخاب می‌کند. سرپرست کافه هم برای سیاتل است و باریستا را برای پورتلند می‌خواهند."
+      ],
+      "check": [
+        "The list should show two projects. Roya opens Pastry Chef and checks that the project heading shows Seattle before reviewing the ad.",
+        "باید دو پروژه در فهرست بماند. رؤیا کارت «قناد» را باز می‌کند و پیش از بررسی آگهی مطمئن می‌شود بالای صفحهٔ پروژه نام سیاتل آمده است."
+      ],
+      "api": [
+        "GET /v1/hires",
+        "GET /v1/hires/{hire_id}"
+      ],
+      "tools": [
+        "list_hires",
         "get_hire"
       ]
     },
@@ -789,7 +846,7 @@
     },
     "action-review": {
       "example": [
-        "Kian edited a requisition and asked the assistant to publish it. Two other eligible administrators, Shadi and Amin, review the exact request.",
+        "Kian edited a staffing request and asked the assistant to publish it. Two other eligible administrators, Shadi and Amin, review the exact request.",
         "کیان درخواست جذب را ویرایش کرده و از دستیار خواسته آن را منتشر کند. شادی و امین، دو مدیر دیگر با اختیار لازم، همان درخواست را بررسی می‌کنند."
       ],
       "check": [
@@ -859,6 +916,25 @@
         "GET /v1/imports/{batch_id}/errors"
       ],
       "tools": []
+    },
+    "talent-bank": {
+      "example": [
+        "Leila filters the bank by Uploaded CV and opens Ava Carter’s profile. Ava belongs to the Product design pool, but her profile says Not contactable.",
+        "لیلا در بانک استعداد منبع «رزومه‌ی بارگذاری‌شده» را انتخاب می‌کند و پروندهٔ آوا کارتر را باز می‌کند. آوا عضو گروه طراحی محصول است، اما در پرونده‌اش «غیرقابل تماس» دیده می‌شود."
+      ],
+      "check": [
+        "Leila checks the uploaded CV entry under Provenance and leaves Ava off the campaign. Pool membership alone gives no permission to send a message.",
+        "لیلا در بخش «منشأ داده» می‌بیند که اطلاعات از رزومهٔ بارگذاری‌شده آمده است. آوا را به کمپین اضافه نمی‌کند، چون عضویت در گروه به‌تنهایی مجوز ارسال پیام نیست."
+      ],
+      "api": [
+        "GET /v1/talent",
+        "GET /v1/talent/{talent_id}",
+        "GET /v1/talent/{talent_id}/contactability"
+      ],
+      "tools": [
+        "list_records",
+        "get_talent"
+      ]
     },
     "search-and-save": {
       "example": [
@@ -1270,6 +1346,41 @@
       "tools": [
         "list_new_hires",
         "get_new_hire_team"
+      ]
+    },
+    "onboarding-calendar": {
+      "example": [
+        "Ava joins on Saturday. Her manager filters the month to first days and due tasks, then checks whether Friday’s equipment handoff leaves someone available to receive the laptop.",
+        "آوا شنبه شروع می‌کند. مدیرش فقط روزهای شروع و کارهای سررسیددار را در تقویم ماه می‌بیند تا مطمئن شود برای تحویل لپ‌تاپ در روز جمعه کسی حاضر است."
+      ],
+      "check": [
+        "Compare the date on Ava’s record with the first-day entry. In the downloaded file, verify the day and the event type before importing it into the team calendar.",
+        "تاریخ شروع پروندهٔ آوا را با روز اول در تقویم تطبیق دهید. پیش از ورود فایل به تقویم تیم، روز و نوع رویداد را بررسی کنید."
+      ],
+      "api": [
+        "GET /v1/calendar",
+        "GET /v1/calendar.ics"
+      ],
+      "tools": [
+        "get_calendar"
+      ]
+    },
+    "change-first-day": {
+      "example": [
+        "A designer will arrive one week later. Review which equipment deadlines move with the start date and which induction appointments still fall in the original week.",
+        "طراح تیم یک هفته دیرتر به جمع همکاران می‌پیوندد. بررسی کنید کدام مهلت تحویل تجهیزات جابه‌جا می‌شود و کدام جلسهٔ معارفه هنوز در هفتهٔ قبلی مانده است."
+      ],
+      "check": [
+        "Compare the preview with the saved Overview and Calendar. Completed tasks should stay complete. Follow up on each fixed appointment separately.",
+        "پیش‌نمایش را با نمای کلی ذخیره‌شده و تقویم مقایسه کنید. کارهای انجام‌شده باید همچنان پایان‌یافته باشند. هر قرار ثابت را جداگانه پیگیری کنید."
+      ],
+      "api": [
+        "GET /v1/new-hires/{new_hire_id}",
+        "POST /v1/new-hires/{new_hire_id}/start-date"
+      ],
+      "tools": [
+        "get_first_week_plan",
+        "get_calendar"
       ]
     },
     "first-week-assistant": {

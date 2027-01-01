@@ -514,9 +514,22 @@ def counters(data: dict, prefix: str = "") -> str:
     )
 
 
-def page_view(shot: str, text: str, target: str) -> str:
+def page_view(shot: str, opening: dict) -> str:
     """Keep each full-size view tied to its task in the English manual."""
+    text = opening[shot]
+    topic = opening.get("shot_topics", {}).get(shot)
+    target = "docs/guide/en/features.md" + (f"#topic-{topic}" if topic else "")
     return prose(f"**[{text}]({target})**", f"![{text}](docs/images/{shot}.png)")
+
+
+def extra_view(after: str, opening: dict) -> str:
+    entry = opening.get("extra_views", {}).get(after)
+    if entry is None:
+        return ""
+    shot = entry["shot"]
+    if shot not in opening["shot_topics"]:
+        raise ValueError(f"Missing feature link for {shot}")
+    return prose(f"### {entry['heading']}", entry["body"], page_view(shot, opening))
 
 
 def illustration(key: str, title: str, *, main: bool = False) -> str:
@@ -552,6 +565,21 @@ def home(code: str, original: str) -> str:
     nm, ops, book, task = d["name"]["en"], d["ops"], d["book"], flow(d)
     result, detail = EXAMPLES[code][4:6]
     opening = OPENINGS[code]
+    chapters = {row["id"] for row in d["chapters"]}
+    for shot, topic in opening.get("shot_topics", {}).items():
+        if shot not in opening or topic not in chapters:
+            raise ValueError(f"Unknown screenshot or chapter for {code}: {shot} → {topic}")
+    position = opening.get("workspace_position", "start")
+    if position not in {"start", "before_page"} or (
+        position == "before_page" and "page" not in opening
+    ):
+        raise ValueError(f"Invalid workspace position for {code}: {position}")
+    workspace = (
+        page_view("workspace", opening)
+        if "workspace" in opening
+        else f"![{nm} workspace in English](docs/images/workspace.png)"
+    )
+    manual = escape(opening.get("manual_label", "Interactive manual"))
     slug = {"core": "resana-core", "pazira": "pazir"}.get(code, code)
     github = f"https://github.com/resana-ai/{slug}"
     intro = prose(
@@ -568,7 +596,7 @@ def home(code: str, original: str) -> str:
         '<a href="docs/guide/en/deployment.md#deploy-kubernetes">Kubernetes</a> · '
         '<a href="docs/guide/en/deployment.md#deploy-infrastructure">OpenTofu &amp; Terraform</a> · '
         '<a href="docs/guide/en/interfaces.md">API and MCP</a> · '
-        '<a href="docs/explore.html">Interactive manual</a>\n</p>',
+        f'<a href="docs/explore.html">{manual}</a>\n</p>',
         journey(
             f"{nm} workflow. " + " → ".join(row["en"][0] for row in d["tour"]),
             "docs/guide/en/features.md",
@@ -583,7 +611,7 @@ def home(code: str, original: str) -> str:
         "## Start with a real task",
         f"### {SCENARIOS[code][0]}",
         book["example"][0],
-        f"![{nm} workspace in English](docs/images/workspace.png)",
+        workspace if position == "start" else "",
         "### Follow the workflow",
         illustration("guide/" + d["tour"][0]["id"], d["tour"][0]["en"][0], main=True),
         table(
@@ -593,15 +621,16 @@ def home(code: str, original: str) -> str:
                 for i, r in enumerate(d["tour"], 1)
             ],
         ),
-        page_view("workflow", opening["workflow"], "docs/guide/en/features.md"),
+        page_view("workflow", opening),
         notice("TIP", f"**{result}.** {detail}"),
         terms_view(code),
-        page_view("detail", opening["detail"], "docs/guide/en/features.md"),
+        page_view("detail", opening),
+        extra_view("detail", opening),
         f"### {opening['heading']}" if "page" in opening else "",
         opening.get("advice", ""),
-        page_view("page", opening["page"], "docs/guide/en/features.md")
-        if "page" in opening
-        else "",
+        workspace if position == "before_page" else "",
+        page_view("page", opening) if "page" in opening else "",
+        extra_view("page", opening),
         "## AI agents and human review",
         badge_row(d, "copilot", "permissions"),
         "Open Copilot in the relevant account. Try this request against a record you can inspect.",
@@ -625,9 +654,8 @@ def home(code: str, original: str) -> str:
         ),
         f"[![The {nm} AI guide and example request](docs/images/assistant-guide.png)](docs/guide/en/agents.md)",
         notice("CAUTION", SCENARIOS[code][1]),
-        page_view("context", opening["context"], "docs/guide/en/features.md")
-        if "context" in opening
-        else "",
+        extra_view("assistant", opening),
+        page_view("context", opening) if "context" in opening else "",
         "## System design",
         d["data"][0] + " " + book["connect"][0],
         f"[![{nm} system architecture, components and data flow](docs/images/system-design.png)](docs/images/system-design.svg)",

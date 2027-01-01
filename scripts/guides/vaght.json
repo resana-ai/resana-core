@@ -135,6 +135,21 @@
     ]
   },
   {
+    "id": "host-bookings",
+    "en": [
+      "Find a meeting you host",
+      "Sign in as a host and open Bookings. If you can coordinate team bookings, choose Mine or Whole team.",
+      "Choose Upcoming, Past or Closed. Search by guest, event or reference. Narrow the list by meeting location, calendar conflict or maximum duration in minutes. Sort by start time or duration and open a booking.",
+      "Check the guest, host, time and status on the booking. Closed includes cancelled, rescheduled and expired bookings. A future meeting can still be waiting for approval or payment."
+    ],
+    "fa": [
+      "پیدا کردن جلسه‌ای که میزبان آن هستید",
+      "با حساب میزبان وارد شوید و «رزروها» را باز کنید. اگر به هماهنگی رزروهای تیم دسترسی دارید، «رزروهای من» یا «همهٔ تیم» را انتخاب کنید.",
+      "یکی از بخش‌های «پیش‌رو»، «گذشته» یا «بسته‌شده» را باز کنید. نام مهمان، عنوان رویداد یا شناسه را جست‌وجو کنید. با انتخاب محل برگزاری، وضعیت تداخل تقویم یا حداکثر مدت به دقیقه، فهرست را محدود کنید. نتیجه‌ها را بر اساس زمان شروع یا مدت مرتب کنید و یک رزرو را باز کنید.",
+      "نام مهمان و میزبان، زمان و وضعیت رزرو را بررسی کنید. «بسته‌شده» شامل رزروهای لغوشده، جابه‌جاشده و منقضی‌شده است. جلسهٔ پیش‌رو ممکن است هنوز در انتظار تأیید یا پرداخت باشد."
+    ]
+  },
+  {
     "id": "guest-changes",
     "en": [
       "Manage a reservation",

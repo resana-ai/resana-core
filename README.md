@@ -7,7 +7,7 @@
 When an interviewer asks why a candidate moved forward, follow the role, the evidence and the approval in one place. Resana Core connects all 17 products, so your AI assistant works within the same account and permissions as your team.
 
 <p align="center">
-<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="31 Guides" height="28"></a>
+<a href="docs/guide/en/features.md"><img src="docs/guide/badges/features.svg" alt="32 Guides" height="28"></a>
 <a href="docs/guide/en/interfaces.md#http-operations"><img src="docs/guide/badges/interfaces.svg" alt="252 API" height="28"></a>
 <a href="docs/guide/en/agents.md#registered-workflows"><img src="docs/guide/badges/agents.svg" alt="38 Workflows" height="28"></a>
 <a href="docs/guide/en/interfaces.md#mcp-tools"><img src="docs/guide/badges/tools.svg" alt="67 MCP tools" height="28"></a>
@@ -22,7 +22,7 @@ When an interviewer asks why a candidate moved forward, follow the role, the evi
 </p>
 
 <p align="center">
-<a href="docs/guide/en/index.md">Start here</a> · <a href="docs/guide/en/features.md">Features</a> · <a href="docs/guide/en/agents.md">AI agents</a> · <a href="docs/guide/en/deployment.md#deploy-kubernetes">Kubernetes</a> · <a href="docs/guide/en/deployment.md#deploy-infrastructure">OpenTofu &amp; Terraform</a> · <a href="docs/guide/en/interfaces.md">API and MCP</a> · <a href="docs/explore.html">Interactive manual</a>
+<a href="docs/guide/en/index.md">Start here</a> · <a href="docs/guide/en/features.md">Features</a> · <a href="docs/guide/en/agents.md">AI agents</a> · <a href="docs/guide/en/deployment.md#deploy-kubernetes">Kubernetes</a> · <a href="docs/guide/en/deployment.md#deploy-infrastructure">OpenTofu &amp; Terraform</a> · <a href="docs/guide/en/interfaces.md">API and MCP</a> · <a href="docs/explore.html">Interactive manual (open from checkout)</a>
 </p>
 
 <p align="center">
@@ -48,7 +48,9 @@ Give every hiring decision a trail your team can follow. Manage accounts, organi
 
 A support team has one opening, applicants from two channels and an offer waiting for review. Open the organization, confirm which hiring products are connected and compare the channel report with the original applications before assigning the next step.
 
-![Resana Core workspace in English](docs/images/workspace.png)
+**[Check how the 12 applications received in the last 30 days are distributed across hiring stages.](docs/guide/en/features.md#topic-hiring-overview)**
+
+![Check how the 12 applications received in the last 30 days are distributed across hiring stages.](docs/images/workspace.png)
 
 ### Follow the workflow
 
@@ -60,26 +62,26 @@ A support team has one opening, applicants from two channels and an offer waitin
 | 2 | [Questions for applicants](docs/guide/en/features.md#topic-screening) | Leave a required answer blank, then complete it. Check the answer on the application. |
 | 3 | [Review an assistant's request](docs/guide/en/features.md#topic-waiting) | Compare the proposed change with the saved record. A different person must decide your request. |
 
-**[Inspect the people applying for a product designer role and their current stages.](docs/guide/en/features.md)**
+**[See five submissions and the applicant filters for the published Product Designer role.](docs/guide/en/features.md#topic-applicant-views)**
 
-![Inspect the people applying for a product designer role and their current stages.](docs/images/workflow.png)
+![See five submissions and the applicant filters for the published Product Designer role.](docs/images/workflow.png)
 
 > [!TIP]
 > **The member's role and audit entry agree.** Open the member in the correct organization. Compare their current role, the requested role and the person who can authorize the change. Decline a proposal if the member has changed roles in the meantime.
 
 Before approving a role change, check the workspace, member, old role, new role and authorized decision maker. The assistant can propose the change. The server checks authority again when the decision is made.
 
-**[Arrange the stages for that role and choose who should handle each handoff.](docs/guide/en/features.md)**
+**[Choose the first review step for the Product Designer hiring plan.](docs/guide/en/features.md#topic-pipeline)**
 
-![Arrange the stages for that role and choose who should handle each handoff.](docs/images/detail.png)
+![Choose the first review step for the Product Designer hiring plan.](docs/images/detail.png)
 
-### What changed in the last 30 days?
+### Where do recent applications stand now?
 
-Ask Copilot to break down the pipeline by stage. Open the tool history to see the time range and sources behind the figures, then compare them with the hiring board.
+Choose 30 days in Hiring activity to see the current stages of applications received in that period. Open the Copilot conversation and check the time range and the two tools behind the results.
 
-**[Inspect a Copilot conversation and the two tools that supplied its results.](docs/guide/en/features.md)**
+**[Inspect the hiring overview and product directory in a Copilot run that used two tools and made no AI requests.](docs/guide/en/features.md#topic-execution-history)**
 
-![Inspect a Copilot conversation and the two tools that supplied its results.](docs/images/page.png)
+![Inspect the hiring overview and product directory in a Copilot run that used two tools and made no AI requests.](docs/images/page.png)
 
 ## AI agents and human review
 
@@ -93,7 +95,7 @@ Open Copilot in the relevant account. Try this request against a record you can 
 <p align="center"><img src="docs/guide/figures/ai.svg" alt="Request, assistant and review in Resana Core" width="624"></p>
 
 > [!NOTE]
-> Compare the hiring channels I can access. Identify any source that did not respond and give me a 30-minute follow-up plan. Leave all applications unchanged.
+> Compare the open roles, jobs accepting referrals and visible talent pools for a support role. Flag any source that did not respond. Make no changes.
 
 Choose **Check job and referral channels** in the workflow guide. The registered agent is `resana.hire_copilot`. This sequence uses registered tools. Open a source row before trusting a total. A disconnected app produces a coverage gap. Reconnect it and run the report again before treating an empty result as zero.
 
@@ -128,9 +130,9 @@ sequenceDiagram
 > [!CAUTION]
 > A role change can grant access across several products. Verify the member, current role, proposed role and authorized approver in the organization before confirming.
 
-**[Manage calendars, meeting rooms and notification channels from Integrations.](docs/guide/en/features.md)**
+**[Open Vaght from Integrations to manage Google Calendar and interview meeting links.](docs/guide/en/features.md#topic-meetings)**
 
-![Manage calendars, meeting rooms and notification channels from Integrations.](docs/images/context.png)
+![Open Vaght from Integrations to manage Google Calendar and interview meeting links.](docs/images/context.png)
 
 ## System design
 
@@ -166,7 +168,7 @@ flowchart LR
 
 </details>
 
-**252 documented HTTP operations** · **67 MCP tools** · **38 guided workflows** · **31 feature guides**
+**252 documented HTTP operations** · **67 MCP tools** · **38 guided workflows** · **32 feature guides**
 
 Use the [interface inventory](docs/guide/en/interfaces.md) to identify the operation and its product. The [interactive reference](src/resana_core/web/static/reference/index.html) includes the exported request and response definitions. A registered tool still needs the relevant user's access and an enabled product.
 

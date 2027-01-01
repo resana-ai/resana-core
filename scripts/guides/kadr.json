@@ -75,6 +75,36 @@
     ]
   },
   {
+    "id": "candidate-directory",
+    "en": [
+      "Find one person across jobs",
+      "Open Candidates to look up a person across the jobs you can see. The directory includes only people whose names you have permission to view.",
+      "Enter a name or skill, narrow the results by tag or city and choose Search. Open a profile and check the job title, stage and date under Applications.",
+      "The profile brings the person’s skills and work history together. Each application has its own stage. Choose Open in pipeline beside the job you want to review."
+    ],
+    "fa": [
+      "یافتن درخواست‌های یک نفر برای چند شغل",
+      "برای پیدا کردن یک نفر در میان آگهی‌های در دسترستان، «کاندیدها» را باز کنید. فقط افرادی در این فهرست می‌آیند که مجاز به دیدن نامشان هستید.",
+      "نام یا مهارتی را وارد کنید، با برچسب یا شهر نتایج را محدود کنید و «جست‌وجو» را بزنید. پروندهٔ فرد را باز کنید و در بخش «درخواست‌ها» عنوان شغل، مرحله و تاریخ ارسال را بخوانید.",
+      "مهارت‌ها و سوابق کاری فرد در یک پرونده جمع می‌شوند. هر درخواست مرحلهٔ خودش را دارد. کنار شغل موردنظر «باز کردن در فرایند جذب» را بزنید."
+    ]
+  },
+  {
+    "id": "automation-rules",
+    "en": [
+      "Try a rule on past applications",
+      "Open Settings → Automation to manage rules across the organization. For one role, open the job’s Automation page. Confirm which jobs the rule covers before you edit it.",
+      "Choose An application arrives, add a team notification and select The owner of the application. Write the reminder on two lines. Choose Try on past applications to see which applications from the past 90 days would have matched. Inspect a skipped case as well as a match.",
+      "The trial does not send anything. For outbound messages, choose Wait for a person to hold them in Approvals. Save only after checking the recipient, scope and trigger. Reopen the saved rule to check its state."
+    ],
+    "fa": [
+      "قانون را روی درخواست‌های گذشته امتحان کنید",
+      "برای تعریف قانون در کل سازمان، از تنظیمات وارد بخش خودکارسازی شوید. برای یک موقعیت، بخش خودکارسازی همان آگهی را باز کنید. پیش از ویرایش، محدودهٔ اثر قانون را ببینید.",
+      "گزینهٔ «درخواستی می‌رسد» را انتخاب کنید. یک اعلان برای تیم اضافه کنید و مسئول درخواست را گیرنده بگذارید. یادآوری را در دو سطر بنویسید. با «امتحان روی درخواست‌های گذشته» ببینید کدام درخواست‌های ۹۰ روز گذشته شرایط را داشته‌اند. یک نمونهٔ ردشده و یک نمونهٔ منطبق را بررسی کنید.",
+      "در اجرای آزمایشی چیزی ارسال نمی‌شود. برای پیام‌های خروجی، گزینهٔ «منتظر تأیید همکار بماند» را روشن کنید تا پیام در بخش تأییدها بماند. گیرنده، محدوده و رویداد آغازگر را بررسی کنید، سپس قانون را ذخیره کنید و وضعیتش را دوباره ببینید."
+    ]
+  },
+  {
     "id": "application-pipeline",
     "en": [
       "Move an application",

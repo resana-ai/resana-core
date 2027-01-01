@@ -30,6 +30,36 @@
     ]
   },
   {
+    "id": "onboarding-calendar",
+    "en": [
+      "Plan around first days and deadlines",
+      "Open Calendar with access to the new hires you coordinate. Use the month arrows to find the first working week of a new group.",
+      "Select First day to find incoming colleagues. Compare those dates with Tasks due, then check Signing deadline, Check-in and End of probation. Open the relevant record to see which task or agreement is still outstanding.",
+      "Use Add to my calendar to export the selected events as an iCalendar file. Check the month and event types first. Importing the file creates a snapshot in your calendar application."
+    ],
+    "fa": [
+      "روزهای شروع و مهلت‌ها را کنار هم ببینید",
+      "با دسترسی به پروندهٔ همکاران تازه‌وارد، تقویم را باز کنید. با پیکان‌های ماه به نخستین هفتهٔ کاری گروه بروید.",
+      "«روز اول» را انتخاب کنید تا همکاران تازه‌وارد را ببینید. روزهای شروع را با سررسید کارها مقایسه کنید. سپس مهلت امضا، پیگیری و پایان دورهٔ آزمایشی را جداگانه ببینید. با باز کردن پرونده مشخص کنید کدام کار یا توافق هنوز باقی مانده است.",
+      "برای گرفتن فایل تقویم، ابتدا ماه و نوع رویدادها را بررسی کنید و سپس «افزودن به تقویم من» را بزنید. فایل واردشده در برنامهٔ تقویم، وضعیت زمان خروجی گرفتن را نشان می‌دهد."
+    ]
+  },
+  {
+    "id": "change-first-day",
+    "en": [
+      "Review a change to the first day",
+      "In New hires, open an active record you can edit. On Overview, compare the current start date with the one agreed with the new hire.",
+      "Under Move the first day, choose the proposed date or Postpone seven days. Select Review first week. Inspect changes to relative deadlines and reminders, then review fixed appointments, completed tasks and signed terms.",
+      "Confirm date change only after resolving any conflicts. A signed contract keeps its own date. If someone updated the record after your preview, refresh the record and review the new schedule again."
+    ],
+    "fa": [
+      "تغییر روز شروع را پیش از ثبت بررسی کنید",
+      "در بخش همکاران جدید، پروندهٔ فعالی را که مجاز به ویرایش آن هستید باز کنید. در نمای کلی، تاریخ فعلی را با روز توافق‌شده با همکار تطبیق دهید.",
+      "در بخش جابه‌جایی روز اول، تاریخ پیشنهادشده را انتخاب کنید یا شروع را یک هفته عقب ببرید. بازبینی هفتهٔ اول را بزنید. مهلت‌های وابسته به شروع و یادآوری‌های جابه‌جا شده را ببینید و بعد قرارهای ثابت، کارهای تمام‌شده و قراردادهای امضاشده را بررسی کنید.",
+      "پس از رفع تداخل‌ها «تأیید تغییر تاریخ» را بزنید. تاریخ قرارداد امضاشده تغییر نمی‌کند. اگر پس از پیش‌نمایش کسی پرونده را تغییر داده است، آن را تازه کنید و برنامهٔ جدید را دوباره بررسی کنید."
+    ]
+  },
+  {
     "id": "first-week-assistant",
     "en": [
       "Preview onboarding with Copilot",

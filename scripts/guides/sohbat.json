@@ -75,6 +75,21 @@
     ]
   },
   {
+    "id": "question-bank",
+    "en": [
+      "Build an interview question bank",
+      "Open Hiring → Question bank in the organization that owns the interview. Decide which competency a good answer should demonstrate.",
+      "Name the competency and enter the required Persian question. Add an English version if needed. Choose behavioral, technical or situational. Enter up to four follow-up prompts, one per line, with at most 400 characters each.",
+      "Choose Add to bank. Locate the new question by its competency, read its wording in the interview language and inspect the status badge. Review any warning before using the question in an interview."
+    ],
+    "fa": [
+      "بانک پرسش مصاحبه بسازید",
+      "در سازمان برگزارکنندهٔ مصاحبه، از بخش استخدام وارد بانک سؤال شوید. پیش از نوشتن سؤال مشخص کنید پاسخ خوب باید کدام شایستگی را نشان دهد.",
+      "نام شایستگی و متن فارسی سؤال را وارد کنید. اگر لازم است متن انگلیسی را هم بنویسید. نوع رفتاری، فنی یا موقعیتی را برگزینید. حداکثر چهار پرسش تکمیلی، هر کدام در یک سطر و تا ۴۰۰ نویسه، وارد کنید.",
+      "افزودن به بانک را بزنید. پرسش را از روی شایستگی پیدا کنید، متن را به زبان مصاحبه بخوانید و وضعیت کنار آن را ببینید. پیش از استفاده در مصاحبه، دلیل هشدارها را بررسی کنید."
+    ]
+  },
+  {
     "id": "interview-round",
     "en": [
       "Set up an interview round",

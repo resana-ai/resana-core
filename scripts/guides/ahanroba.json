@@ -45,6 +45,21 @@
     ]
   },
   {
+    "id": "talent-bank",
+    "en": [
+      "Check a saved talent record",
+      "Recruiters open Talent bank to review people already on file with the organization. Use Search separately to look for new prospects.",
+      "Enter a name, headline or skill. Open Filters and choose a source or contactability status. Select a person and compare Provenance with Contactability on the profile.",
+      "Provenance tells you where the information came from. Check which channels the profile allows before planning outreach. Leave anyone marked Not contactable out of the campaign."
+    ],
+    "fa": [
+      "بررسی پروندهٔ ذخیره‌شده در بانک استعداد",
+      "کارشناس جذب برای مرور پرونده‌های موجود در سازمان، «بانک استعداد» را باز می‌کند. برای پیدا کردن افراد تازه به بخش «جست‌وجو» بروید.",
+      "نام، عنوان شغلی یا مهارت را بنویسید. در «فیلترها» منبع یا وضعیت قابلیت تماس را انتخاب کنید. پروندهٔ فرد را باز کنید و «منشأ داده» و «قابلیت تماس» را کنار هم بررسی کنید.",
+      "منشأ داده نشان می‌دهد اطلاعات از کجا آمده است. پیش از برنامه‌ریزی برای تماس ببینید کدام راه ارتباطی مجاز است. فردی را که «غیرقابل تماس» است وارد کمپین نکنید."
+    ]
+  },
+  {
     "id": "search-and-save",
     "en": [
       "Find qualified profiles",

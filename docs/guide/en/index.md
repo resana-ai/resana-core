@@ -22,7 +22,7 @@ Open a source row before trusting a total. A disconnected app produces a coverag
 
 ## Ask the assistant
 
-> Compare the hiring channels I can access. Identify any source that did not respond and give me a 30-minute follow-up plan. Leave all applications unchanged.
+> Compare the open roles, jobs accepting referrals and visible talent pools for a support role. Flag any source that did not respond. Make no changes.
 
 [Trace the workflow](agents.md) and compare the evidence with the original record. Use the account with the required authority to decide a pending request.
 

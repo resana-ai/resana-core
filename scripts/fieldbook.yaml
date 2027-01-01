@@ -8,8 +8,8 @@ core:
     - A support team has one opening, applicants from two channels and an offer waiting for review. Open the organization, confirm which hiring products are connected and compare the channel report with the original applications before assigning the next step.
     - تیم پشتیبانی یک موقعیت باز دارد. متقاضیان از دو مسیر آمده‌اند و یک پیشنهاد منتظر تأیید است. در فضای سازمان، محصولات متصل را ببینید، گزارش کانال‌ها را با پرونده‌ها تطبیق دهید و اقدام بعدی را به همکارتان بسپارید.
   prompt:
-    - Compare the hiring channels I can access. Identify any source that did not respond and give me a 30-minute follow-up plan. Leave all applications unchanged.
-    - مسیرهای جذب در دسترس من را مقایسه کن. نام منبع‌هایی را که پاسخ ندادند بیاور و برای نیم ساعت آینده برنامه بده. هیچ پرونده‌ای را تغییر نده.
+    - Compare the open roles, jobs accepting referrals and visible talent pools for a support role. Flag any source that did not respond. Make no changes.
+    - برای موقعیت پشتیبانی، آگهی‌های باز، فرصت‌های قابل معرفی و فهرست‌های استعداد در دسترس را مقایسه کن. اگر منبعی پاسخ نداد، نامش را بگو. چیزی را تغییر نده.
   checkpoint:
     - Open a source row before trusting a total. A disconnected app produces a coverage gap. Reconnect it and run the report again before treating an empty result as zero.
     - پیش از اتکا به جمع کل، سطر منبع را باز کنید. اگر برنامه‌ای قطع است، گزارش ناقص است. اتصال را برقرار و گزارش را تکرار کنید تا نتیجهٔ خالی را با عدد صفر اشتباه نگیرید.
@@ -26,8 +26,8 @@ kadr:
     - Hire two support engineers. Draft the opening, add one essential screening question and inspect the form as a candidate. After the first application arrives, compare the evidence with the same criteria used for the next person.
     - دو کارشناس پشتیبانی جذب کنید. آگهی را بنویسید، یک سؤال ضروری بگذارید و فرم را از نگاه متقاضی ببینید. برای اولین پرونده و پرونده‌های بعدی، شواهد را با معیارهای یکسان بسنجید.
   prompt:
-    - Show the open roles in Kadr. Which applications need my review? Give the source for each number and leave the pipeline where it is.
-    - موقعیت‌های باز کادر را نشان بده. کدام درخواست‌ها منتظر بررسی من هستند؟ منبع هر عدد را بیاور و مرحلهٔ پرونده‌ها را تغییر نده.
+    - For each open role in Kadr, show the total number of applications, how many are new and how many need review. Leave the pipeline unchanged.
+    - برای هر موقعیت باز در کادر، تعداد کل درخواست‌ها، تعداد درخواست‌های تازه و تعداد موارد نیازمند بررسی را نشان بده. مرحلهٔ هیچ درخواستی را تغییر نده.
   checkpoint:
     - Check the résumé excerpt against the original file. A missing date is a question to resolve with the applicant. A screening suggestion never substitutes for an accountable decision.
     - بخش استخراج‌شده را با اصل رزومه تطبیق دهید. تاریخ نامشخص را از متقاضی بپرسید. پیشنهاد غربالگری به بررسی و تصمیم مسئول پرونده نیاز دارد.
@@ -44,8 +44,8 @@ niroo:
     - A café needs a morning supervisor in three weeks. Enter the hours and headcount, compare the project budget with the available allowance, then review the advertisement before choosing a channel.
     - یک کافه سه هفتهٔ دیگر سرپرست شیفت صبح می‌خواهد. ساعت و تعداد نیرو را وارد کنید، هزینهٔ پروژه را با سهمیه بسنجید و پیش از انتخاب کانال متن آگهی را بخوانید.
   prompt:
-    - List my active hiring projects in Niroo. Which projects have a deadline or budget decision coming up? Flag anything the records do not show.
-    - پروژه‌های فعال جذب من در نیرو را فهرست کن. کدام پروژه به مهلت یا تصمیم بودجه نزدیک است؟ مواردی را که در پرونده مشخص نیست جدا بنویس.
+    - List my active hiring projects in Niroo. Show the expiry date, pending approval count and suggested next step for each. Flag any missing dates.
+    - پروژه‌های فعال جذب من در نیرو را فهرست کن. برای هر پروژه تاریخ پایان، تعداد تأییدهای در انتظار و گام پیشنهادی بعدی را نشان بده. اگر تاریخی ثبت نشده، مشخص کن.
   checkpoint:
     - Treat a prepared post and a delivered post separately. Check the channel receipt. If no delivery is recorded, check authorization and the remaining project allowance before trying again.
     - آماده‌شدن پیام و انتشار آن دو مرحله‌اند. رسید کانال را ببینید. اگر تحویل ثبت نشده، پیش از تلاش دوباره دسترسی و سهمیهٔ باقی‌مانده را بررسی کنید.
@@ -62,8 +62,8 @@ fori:
     - Two branches share a weekend shift. Enter the required headcount for each branch, compare booked interviews with open slots and record attendance before making an offer or referring someone to Kadr.
     - دو شعبه برای آخر هفته نیرو می‌خواهند. نیاز هر شعبه را ثبت کنید، وقت‌های مصاحبه را با ظرفیت مقایسه کنید و پیش از پیشنهاد همکاری یا معرفی به کادر، حضور فرد را ثبت کنید.
   prompt:
-    - Review my branches in Fori. Show staffing gaps by branch and separate a scheduled interview from a confirmed start. Do not contact anyone.
-    - شعبه‌های من در فوری را مرور کن. کمبود نیرو را برای هر شعبه نشان بده و مصاحبهٔ رزروشده را از شروع کار قطعی جدا کن. به کسی پیام نده.
+    - List my active branches in Fori by code, city and district. Flag missing locations. Do not contact anyone.
+    - شعبه‌های فعال من در فوری را با کد، شهر و منطقه فهرست کن. جاهایی را که اطلاعات مکان ناقص است مشخص کن. با کسی تماس نگیر.
   checkpoint:
     - Check the branch, shift and recipient on the approval card. Two independent eligible reviewers must agree on a high-impact local action. A first approval alone leaves it pending.
     - شعبه، شیفت و گیرندهٔ کارت تأیید را ببینید. اقدام حساس دستیار محلی به نظر دو مدیر مجاز و مستقل نیاز دارد. با تأیید نفر اول درخواست در انتظار می‌ماند.
@@ -98,8 +98,8 @@ moaref:
     - Open referrals for one role. Set eligibility and the reward milestone, then preview the invitation an employee will share. Follow the first referral from receipt through review to a recorded reward decision.
     - برای یک موقعیت برنامهٔ معرفی باز کنید. شرایط و زمان استحقاق پاداش را بنویسید و دعوت‌نامهٔ همکار را پیش‌نمایش کنید. نخستین معرفی را تا بررسی و تصمیم پاداش دنبال کنید.
   prompt:
-    - List roles accepting referrals in Moaref. Highlight deadlines and tell me which reward terms need a human check. Do not share a link.
-    - موقعیت‌های قابل معرفی در معرف را فهرست کن. مهلت‌ها و شرط‌های پاداش نیازمند بررسی را مشخص کن. لینکی ارسال نکن.
+    - List the roles accepting referrals in Moaref. Show today’s reward and the end date of any active campaign for each role. Do not share a link.
+    - موقعیت‌های قابل معرفی در معرف را فهرست کن. برای هر موقعیت پاداش امروز و اگر کمپینی فعال است، تاریخ پایان آن را نشان بده. پیوندی نفرست.
   checkpoint:
     - Match the referral to the correct job and program version. A hire and an approved reward have separate evidence. Resolve duplicates and appeals before preparing a payroll batch.
     - معرفی را با موقعیت و نسخهٔ درست برنامه تطبیق دهید. استخدام و تأیید پاداش هرکدام مدرک خود را دارند. پیش از ساخت فهرست پرداخت، موارد تکراری و اعتراض‌ها را رسیدگی کنید.
@@ -226,8 +226,8 @@ jaryan:
     - Search for remote support roles. Compare the posting date, employer and original source before saving one opening. Set a reminder and check its position on the board when the employer replies.
     - موقعیت‌های پشتیبانی دورکار را جست‌وجو کنید. پیش از ذخیرهٔ یک موقعیت، تاریخ، کارفرما و منبع اصلی را ببینید. یادآوری بگذارید و بعد از پاسخ کارفرما، وضعیت را روی تابلو بررسی کنید.
   prompt:
-    - Check my saved jobs in Jaryan. Which postings have a deadline in the next seven days? Separate unknown deadlines and keep all cards unchanged.
-    - شغل‌های ذخیره‌شدهٔ من در جریان را بررسی کن. مهلت کدام آگهی‌ها تا هفت روز آینده است؟ آگهی‌های بدون تاریخ را جدا کن و وضعیت کارت‌ها را تغییر نده.
+    - List my open saved jobs in Jaryan by title and employer. For each matching tracker card, show the next action date if one is set. Leave all cards unchanged.
+    - آگهی‌های ذخیره‌شدهٔ من در جریان را که هنوز باز هستند با عنوان شغل و نام کارفرما فهرست کن. اگر برای کارت پیگیری همان آگهی تاریخ اقدام بعدی تعیین شده، آن را نشان بده. هیچ کارتی را تغییر نده.
   checkpoint:
     - Reopen the source before applying. A saved card can outlive a posting. If a source needs a separate account, check its connection and search the other authorized sources in the meantime.
     - پیش از ارسال درخواست، منبع را دوباره باز کنید. ممکن است کارت بماند ولی مهلت آگهی گذشته باشد. اگر منبع به حساب جداگانه نیاز دارد، اتصال آن را بررسی و فعلاً منابع مجاز دیگر را جست‌وجو کنید.

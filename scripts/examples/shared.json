@@ -18,6 +18,25 @@
         "get_verification_package"
       ]
     },
+    "employer-settings": {
+      "example": [
+        "Cedar Works uses the Engineering package for most requests. An administrator selects Requester and admins for report access and checks the email channel before saving.",
+        "تیم معمولاً از بستهٔ مهندسی استفاده می‌کند. مدیر برای دسترسی به گزارش‌ها «درخواست‌کننده و مدیران» را انتخاب کرده و پیش از ذخیره کانال ایمیل را بررسی می‌کند."
+      ],
+      "check": [
+        "Reopen the settings and compare the two deadlines. A seven-day invitation and a seven-working-day response period serve different purposes. No request needs to be sent for this check.",
+        "تنظیمات را دوباره باز کنید و دو مهلت را مقایسه کنید. اعتبار هفت‌روزهٔ دعوت‌نامه با هفت روز کاری فرصت پاسخ متفاوت است. برای این بررسی به ارسال درخواست نیازی نیست."
+      ],
+      "api": [
+        "GET /v1/org/usage",
+        "GET /v1/org/settings",
+        "PATCH /v1/org/settings"
+      ],
+      "tools": [
+        "get_company_settings",
+        "update_company_settings"
+      ]
+    },
     "create-request": {
       "example": [
         "A logistics team needs employment history for a warehouse lead. Roya selects that check, adds the hiring reference WH-18 and reviews the invitation.",
@@ -285,6 +304,24 @@
         "preview_kit"
       ]
     },
+    "question-bank": {
+      "example": [
+        "For incident handling, ask a support lead to describe a recent outage. Add two follow-ups asking what they checked first and how they told customers about the recovery.",
+        "برای سنجش مدیریت رخداد، از سرپرست پشتیبانی بخواهید یک قطعی اخیر را توصیف کند. در دو سطر جدا بپرسید اول چه چیزی را بررسی کرد و چگونه رفع مشکل را به مشتریان خبر داد."
+      ],
+      "check": [
+        "Find one question card with the intended competency and two separate follow-ups. A question in the bank does not by itself start a round or invite a candidate.",
+        "یک کارت با نام شایستگی مورد نظر و دو پرسش تکمیلی جدا پیدا کنید. ثبت سؤال در بانک به‌خودی‌خود دور مصاحبه را شروع نمی‌کند و دعوتی نمی‌فرستد."
+      ],
+      "api": [
+        "GET /v1/question-bank",
+        "POST /v1/question-bank"
+      ],
+      "tools": [
+        "list_question_bank",
+        "add_bank_question"
+      ]
+    },
     "interview-round": {
       "example": [
         "A recruiting team opens a second round for customer success. Elaheh selects the revised kit and enters the recruiting desk’s contact for a human interview.",
@@ -489,6 +526,24 @@
         "get_price_index"
       ]
     },
+    "account-preferences": {
+      "example": [
+        "Mina wants to compare take-home pay in toman at today’s prices. She chooses Today’s money, Net and toman. She keeps all three in-app alerts and adds E-mail only for employer replies.",
+        "مینا می‌خواهد دریافتی خالص را به ارزش امروز و به تومان مقایسه کند. «به پول امروز»، «خالص» و «تومان» را انتخاب می‌کند. هر سه اعلان درون برنامه را نگه می‌دارد و فقط برای پاسخ کارفرما «ایمیل» را هم انتخاب می‌کند."
+      ],
+      "check": [
+        "Open Settings again. The employer reply row should have both boxes checked. The contribution result row should have only In app checked.",
+        "تنظیمات را دوباره باز کنید. در ردیف پاسخ کارفرما باید هر دو گزینه علامت خورده باشند و در ردیف نتیجهٔ بررسی مشارکت فقط «درون برنامه» انتخاب شده باشد."
+      ],
+      "api": [
+        "GET /v1/me/settings",
+        "PATCH /v1/me/settings"
+      ],
+      "tools": [
+        "get_my_settings",
+        "update_my_settings"
+      ]
+    },
     "remote-pay": {
       "example": [
         "One remote contract offers 1,800 dollars a month and another offers 2,000. Bahar converts each amount using the same rate source and date.",
@@ -539,6 +594,25 @@
       ],
       "tools": [
         "check_review_text"
+      ]
+    },
+    "interview-review": {
+      "example": [
+        "After a phone screen and a technical interview at Silver Meadow, Sara received an offer in ten days. She selects both stages, 1 to 2 weeks and Offer, then adds the question about helping a new teammate through their first week.",
+        "سارا پس از مصاحبهٔ تلفنی و فنی در شرکت سیلور مدو، ظرف ده روز پیشنهاد کار گرفت. هر دو مرحله، بازهٔ یک تا دو هفته و نتیجهٔ «پیشنهاد کار» را انتخاب می‌کند. سپس سؤال مربوط به کمک به همکار تازه‌وارد در هفتهٔ اول را می‌نویسد."
+      ],
+      "check": [
+        "Check that the preview describes the first-week question without revealing a person’s name. After submitting, look for the entry under Interviews. If it says In review, follow that entry instead of submitting again.",
+        "در پیش‌نمایش ببینید سؤال هفتهٔ اول بدون اشاره به نام کسی آمده است. پس از ثبت، نوشته را در بخش «تجربه‌های مصاحبه» پیدا کنید. اگر «در صف بررسی» است، همان نوشته را پیگیری کنید و دوباره آن را نفرستید."
+      ],
+      "api": [
+        "POST /v1/reviews/preview",
+        "POST /v1/companies/{slug}/interviews",
+        "GET /v1/me/contributions"
+      ],
+      "tools": [
+        "share_interview_experience",
+        "list_my_contributions"
       ]
     },
     "company-claim": {
@@ -959,6 +1033,24 @@
       "tools": [
         "create_scheduling_link",
         "get_scheduling_link"
+      ]
+    },
+    "host-bookings": {
+      "example": [
+        "The host at Cedar Works has three upcoming bookings. To find Cameron Reed’s portfolio review, the host searches for Portfolio, sets Max minutes to 45 and keeps Next meeting first.",
+        "میزبان شرکت سیدر ورکس سه رزرو پیش‌رو دارد. برای پیدا کردن جلسهٔ بررسی نمونه‌کار کامرون رید، واژهٔ «Portfolio» را از عنوان انگلیسی رویداد جست‌وجو می‌کند، «حداکثر دقیقه» را روی ۴۵ می‌گذارد و ترتیب «نزدیک‌ترین قرار» را نگه می‌دارد."
+      ],
+      "check": [
+        "Open Cameron’s row and verify the 09:00 start, 45-minute duration and Confirmed status. If the status is still pending, check whether approval or payment is outstanding before counting the meeting as confirmed.",
+        "ردیف کامرون را باز کنید و ساعت شروع ۹، مدت ۴۵ دقیقه و وضعیت «قطعی» را بررسی کنید. اگر رزرو هنوز قطعی نیست، ببینید منتظر تأیید است یا پرداخت."
+      ],
+      "api": [
+        "GET /v1/bookings",
+        "GET /v1/bookings/{booking_id}"
+      ],
+      "tools": [
+        "list_team_bookings",
+        "get_booking"
       ]
     },
     "guest-changes": {

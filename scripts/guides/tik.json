@@ -15,6 +15,21 @@
     ]
   },
   {
+    "id": "employer-settings",
+    "en": [
+      "Set the team’s verification defaults",
+      "An organization administrator opens Employer → Settings. Check the organization name and monthly usage before changing the defaults for new requests.",
+      "Choose a default package. Select who can open reports and set reference retention between 1 and 12 months. Set the candidate response period to 5–30 working days and the invitation lifetime to 1–7 days. Choose at least one invitation channel.",
+      "Save and reopen Settings. Check the package on a new request before inviting a candidate. If someone else changed the settings, reload the latest version and review the differences before saving."
+    ],
+    "fa": [
+      "پیش‌فرض‌های استعلام تیم را تعیین کنید",
+      "مدیر سازمان در بخش کارفرما، تنظیمات را باز می‌کند. پیش از تغییر پیش‌فرض درخواست‌ها، نام سازمان و مصرف ماه جاری را بررسی کنید.",
+      "بستهٔ پیش‌فرض و افرادی را که می‌توانند گزارش‌ها را باز کنند انتخاب کنید. مدت نگهداری پاسخ معرف‌ها را بین ۱ تا ۱۲ ماه بگذارید. مهلت پاسخ متقاضی ۵ تا ۳۰ روز کاری و اعتبار دعوت‌نامه ۱ تا ۷ روز است. دست‌کم یک راه ارسال دعوت را برگزینید.",
+      "پس از ذخیره، تنظیمات را دوباره باز کنید. پیش از دعوت متقاضی، بستهٔ یک درخواست تازه را بررسی کنید. اگر همکار دیگری تنظیمات را تغییر داده، نسخهٔ تازه را بگیرید و تفاوت‌ها را پیش از ذخیره مرور کنید."
+    ]
+  },
+  {
     "id": "create-request",
     "en": [
       "Request checks with consent",

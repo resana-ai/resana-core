@@ -9,6 +9,7 @@ A support team has one opening, applicants from two channels and an offer waitin
 | Guide | Before you start |
 | --- | --- |
 | [Review an assistant's request](features.md#topic-waiting) | Choose the organization in Copilot and open Waiting for me. The badge counts requests you can still decide. |
+| [Check hiring across the organization](features.md#topic-hiring-overview) | As an owner, admin or recruiter, open the organization’s Overview and scroll to Hiring activity. |
 | [Publish a job](features.md#topic-publish) | Your company has to be verified. A recruiter, admin or owner opens Hiring. |
 | [Questions for applicants](features.md#topic-screening) | Open the job for editing and describe the actual work. |
 | [Set up the hiring stages](features.md#topic-pipeline) | An owner or admin does this for an open job. Switch on the products you plan to use first. |
@@ -80,6 +81,40 @@ Your own requests require someone else to decide. A private request can only be 
 - [`core.list_approvals`](../../../src/resana_core/web/static/reference/index.html?lang=en&product=core&section=tools&item=read+core.list_approvals)
 
 [Interactive chapter](../../explore.html?lang=en#guide/waiting) · [All features](features.md)
+
+<a id="topic-hiring-overview"></a>
+
+## Check hiring across the organization
+
+<p align="center"><img src="../figures/guide-hiring-overview.svg" alt="Check hiring across the organization" width="496"></p>
+
+As an owner, admin or recruiter, open the organization’s Overview and scroll to Hiring activity.
+
+### Steps
+
+1. Choose 7, 30 or 90 days.
+2. Select a stage with applications to see which jobs have people at that stage.
+3. Choose Download counts to save the visible jobs as a CSV.
+
+### Worked example
+
+Northlight Studio received 12 applications in 30 days. Two for Product Designer and one for Researcher are now at Interview. Mina selects Interview before downloading the counts.
+
+The CSV should have two job rows. The interview counts add up to three. Each row still includes the counts for the other stages, without applicant names.
+
+### Check the result
+
+The chart shows the current stages of applications submitted during that period. The open role count reflects today’s vacancies.
+
+> **Field note**
+>
+> If someone applied eight days ago and reached Interview today, choose 30 days to include that application. A seven-day view starts too late.
+
+### Related API operations and tools
+
+- [`core.hiring_overview`](../../../src/resana_core/web/static/reference/index.html?lang=en&product=core&section=tools&item=read+core.hiring_overview)
+
+[Interactive chapter](../../explore.html?lang=en#guide/hiring-overview) · [All features](features.md)
 
 <a id="topic-publish"></a>
 

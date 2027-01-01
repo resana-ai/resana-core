@@ -30,6 +30,21 @@
     ]
   },
   {
+    "id": "hires-list",
+    "en": [
+      "Find a hiring project",
+      "Open Hires for your business to browse its hiring projects, including closed ones. Home shows today’s work plan.",
+      "Choose Active, Closed or All. Search by role, place or manager, then narrow the list by city, hiring stage or capacity. Select Waiting for approval to see projects with a pending decision.",
+      "Each card shows the project’s stage, candidate counts and next step. Check the location and open the card to continue with that project."
+    ],
+    "fa": [
+      "پیدا کردن یک پروژهٔ استخدام",
+      "برای دیدن پروژه‌های استخدام کسب‌وکارتان، از جمله موارد بسته‌شده، «پروژه‌ها» را باز کنید. برنامهٔ کار امروز را در «خانه» می‌بینید.",
+      "«فعال»، «بسته‌شده» یا «همه» را انتخاب کنید. عنوان شغل، محل یا نام مدیر را جست‌وجو کنید و فهرست را با شهر، مرحلهٔ استخدام یا ظرفیت محدود کنید. با گزینهٔ «در انتظار تأیید» پروژه‌های منتظر تصمیم را ببینید.",
+      "هر کارت مرحلهٔ پروژه، تعداد کاندیدها و قدم بعدی را نشان می‌دهد. محل کار را بررسی کنید و برای ادامه کارت همان پروژه را باز کنید."
+    ]
+  },
+  {
     "id": "work-plan",
     "en": [
       "Plan today’s hiring work",

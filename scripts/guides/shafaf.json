@@ -75,6 +75,21 @@
     ]
   },
   {
+    "id": "account-preferences",
+    "en": [
+      "Set pay units and notifications",
+      "Sign in and open My account → Settings.",
+      "Choose Today’s money or As paid then. Select net or gross pay and choose toman or rial. Under Notifications, choose In app, E-mail or both for each type of alert. Select Save.",
+      "Wait for Saved, then reopen Settings. Check the pay basis, unit and delivery channels for contribution results, employer replies and the end of full access."
+    ],
+    "fa": [
+      "تنظیم واحد حقوق و اعلان‌ها",
+      "پس از ورود، در «حساب من» بخش «تنظیمات» را باز کنید.",
+      "در «نمایش اعداد» گزینهٔ «به پول امروز» یا «مبلغ همان زمان» را انتخاب کنید. حقوق خالص یا ناخالص و واحد تومان یا ریال را مشخص کنید. در «اعلان‌ها» برای هر ردیف «درون برنامه»، «ایمیل» یا هر دو را انتخاب کنید. «ذخیره» را بزنید.",
+      "پس از دیدن «ذخیره شد»، تنظیمات را دوباره باز کنید. مبنای نمایش حقوق، واحد پول و راه دریافت اعلان‌های نتیجهٔ بررسی مشارکت، پاسخ کارفرما و نزدیک شدن به پایان دسترسی کامل را بررسی کنید."
+    ]
+  },
+  {
     "id": "remote-pay",
     "en": [
       "Review a foreign-currency offer",
@@ -117,6 +132,21 @@
       "کارمند فعلی یا سابق پس از ورود، از مشارکت به ثبت نظر دربارهٔ شرکت می‌رود.",
       "شرکت، وضعیت همکاری و خانوادهٔ شغلی را انتخاب کنید. نکات مثبت، منفی و پیشنهادها را بنویسید. پیش‌نمایش را بخوانید و پیش از رضایت به انتشار، نام‌ها، راه‌های تماس و هر جزئیاتی را که فرد را لو می‌دهد حذف کنید.",
       "هشدارهای حریم خصوصی که مانع ثبت‌اند باید اصلاح شوند. ممکن است بازنویسی پیشنهادی در دسترس نباشد. وضعیت بررسی و ویرایش را در مشارکت‌های من دنبال کنید."
+    ]
+  },
+  {
+    "id": "interview-review",
+    "en": [
+      "Share an interview experience",
+      "Sign in and open Contribute → Interview experience. Have the company name and the stages you completed ready.",
+      "Select the company and at least one stage. Choose the duration, difficulty and outcome. Add any questions you remember without naming interviewers. Select See the preview and remove identifying details. If you agree to the content rules and anonymous publication, tick both boxes and submit.",
+      "When you see “Received”, open My contributions → Interviews. “In review” means the submission still awaits moderation. Follow its status here to see whether it is published or needs changes."
+    ],
+    "fa": [
+      "ثبت تجربهٔ مصاحبه",
+      "پس از ورود، از بخش «مشارکت» به «تجربهٔ مصاحبه» بروید. نام شرکت و مرحله‌هایی را که گذرانده‌اید به یاد بیاورید.",
+      "شرکت و دست‌کم یک مرحله را انتخاب کنید. مدت فرایند، میزان سختی و نتیجه را مشخص کنید. سؤال‌هایی را که به خاطر دارید بدون نام مصاحبه‌گر بنویسید. «دیدن پیش‌نمایش» را بزنید و نشانه‌های هویت افراد را حذف کنید. اگر با قوانین محتوا و انتشار ناشناس موافقید، هر دو گزینه را علامت بزنید و «ثبت» را بزنید.",
+      "پس از دیدن «دریافت شد»، در «مشارکت‌های من» بخش «تجربه‌های مصاحبه» را باز کنید. «در صف بررسی» یعنی ناظر هنوز باید نوشته را بررسی کند. همین‌جا می‌توانید ببینید نوشته منتشر شده یا نیاز به اصلاح دارد."
     ]
   },
   {
