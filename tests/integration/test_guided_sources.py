@@ -44,7 +44,8 @@ async def report(
     )
     assert response.status_code == 201
     key = response.json()["id"]
-    assert isinstance(key, str) and key
+    assert isinstance(key, str)
+    assert key
     async with core.rt.sessionmaker() as session, session.begin():
         run = await session.get_one(AgentRun, key)
         for index, (tool, values) in enumerate(SAVED if talent else CHANNEL):
