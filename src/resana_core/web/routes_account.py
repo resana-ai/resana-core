@@ -1,6 +1,6 @@
 import hashlib
 from datetime import UTC, datetime, timedelta
-from typing import Annotated
+from typing import Annotated, Any
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
@@ -10,6 +10,7 @@ from sqlalchemy import func, select
 
 from resana_core.errors import ProblemError, invalid, not_found
 from resana_core.kit.ids import is_id
+from resana_core.kit.text import to_ascii_digits
 from resana_core.models import (
     BrowserSession,
     DsrRequest,
@@ -39,6 +40,7 @@ from resana_core.services import (
     oauth,
     orgs,
     person_chats,
+    schedule,
 )
 from resana_core.services.comms import DEFAULT_EMAIL_KINDS
 from resana_core.web.core import Visit, Visitor, check_csrf, redirect, render
@@ -269,8 +271,19 @@ async def _notices_page(
     error: str | None = None,
     status: int = 200,
     link: dict[str, str] | None = None,
+    draft: dict[str, Any] | None = None,
 ) -> Response:
     pref = await v.session.get(NotificationPreference, v.me.id)
+    prefs = notices.view(pref)
+    if draft is not None:
+        prefs = {**draft, "chats": {**prefs["chats"], **draft["chats"]}}
+    # Native time inputs need ASCII digits, including on records saved before normalization.
+    prefs["digest_at"] = to_ascii_digits(prefs["digest_at"])
+    for side in ("from", "to"):
+        prefs["quiet_hours"][side] = to_ascii_digits(prefs["quiet_hours"][side])
+    if not error and problem in NOTICE_PROBLEMS:
+        message = NOTICE_PROBLEMS[problem]
+        error = message if v.t.locale == "en" else FA[message]
     enabled = set(pref.email_kinds) if pref else set(DEFAULT_EMAIL_KINDS)
     page = min(max(page, 1), 10000)
     limit = 10
@@ -314,7 +327,7 @@ async def _notices_page(
         section="notifications",
         kinds=EMAIL_KINDS,
         enabled=enabled,
-        prefs=notices.view(pref),
+        prefs=prefs,
         channels=notices.CHANNELS,
         inbox=items[:limit],
         thread_history=await notification_threads.prior(v.session, items[:limit]),
@@ -327,10 +340,8 @@ async def _notices_page(
         unread_only=unread,
         unread_count=unread_count or 0,
         notice=said.get(saved),
-        error=error
-        or (NOTICE_PROBLEMS[problem] if v.t.locale == "en" else FA[NOTICE_PROBLEMS[problem]])
-        if problem in NOTICE_PROBLEMS
-        else None,
+        error=error,
+        settings_issue=problem if draft is not None else "",
     )
 
 
@@ -416,13 +427,13 @@ async def save_notifications(v: Visit) -> Response:
     if gate := _gate(v):
         return gate
     if any(key.startswith("mode_") for key in form):
-        raw = {
+        raw: dict[str, Any] = {
             "modes": {k: str(form.get(f"mode_{k}") or "inbox") for k in EMAIL_KINDS},
             "chats": {
                 str(c): [str(k) for k in form.getlist(f"chat_{c}")] for c in form.getlist("chats")
             },
             "digest": str(form.get("digest") or "off"),
-            "digest_at": str(form.get("digest_at") or "08:00"),
+            "digest_at": str(form.get("digest_at") or ""),
             "quiet_hours": {
                 "from": str(form.get("quiet_from") or ""),
                 "to": str(form.get("quiet_to") or ""),
@@ -441,12 +452,26 @@ async def save_notifications(v: Visit) -> Response:
                 for k in EMAIL_KINDS
             },
         }
+    # An empty clock in the editor is a request for correction, not the API's
+    # default 08:00. With summaries off there is no scheduled time to require.
+    if raw["digest"] != "off" and not schedule.CLOCK.fullmatch(to_ascii_digits(raw["digest_at"])):
+        return await _notices_page(
+            v,
+            draft=raw,
+            problem="digest_at",
+            error="برای خلاصهٔ ایمیلی یک ساعت انتخاب کنید."
+            if v.t.locale == "fa"
+            else "Choose a time for the email summary.",
+            status=422,
+        )
     try:
         await notices.save(v.session, v.me, raw)
     except ProblemError as exc:
         await v.rollback()
         field = str(exc.extra.get("field") or "modes")
-        return redirect(v, f"/account/notifications?problem={field}#email-settings")
+        return await _notices_page(
+            v, draft=raw, problem=field, error=explain(v.t, exc), status=exc.status
+        )
     return redirect(v, "/account/notifications?saved=1#email-settings")
 
 

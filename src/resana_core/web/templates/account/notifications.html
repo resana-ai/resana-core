@@ -17,7 +17,7 @@
   ('cardfile', 'درخواست‌ها' if lang=='fa' else 'Applications', '/account/applications')
 ], t)}}
 </div>
-{{ alerts(error=error, notice=notice) }}
+{{ alerts(error=error if not settings_issue else none, notice=notice) }}
 <section class="card stack" aria-labelledby="inbox-title">
   <div class="row spread">
     <h2 id="inbox-title">{{ icon('inbox') }} {{ t('notify.inbox') }}</h2>
@@ -124,6 +124,7 @@
 {% set places = chats|selectattr('state','in',['linked','blocked'])|map(attribute='provider')|list + (['sms'] if texts else []) %}
 <form class="card ws-form" method="post" action="/account/notifications" id="email-settings">
   <h2 class="signed">{{sign('tune')}}{{ t('notify.email_settings') }}</h2>
+  {% if settings_issue and settings_issue not in ('digest', 'digest_at', 'quiet_hours') %}{{ alerts(error=error) }}{% endif %}
   {% for place in places %}<input type="hidden" name="chats" value="{{place}}">{% endfor %}
   <p class="section-sub">{{ t('account.notifications_lead') }}</p>
   {{ csrf_field(csrf) }}
@@ -140,18 +141,21 @@
   {% if texts %}<p class="faint">{{'پیامک حداکثر روزی '~t.num(texts)~' بار فرستاده می‌شود.' if fa else 'At most '~texts~' text messages a day.'}}</p>{% endif %}
   <fieldset><legend class="signed">{{sign('mail')}}{{'خلاصهٔ ایمیلی' if fa else 'E-mail summary'}}</legend>
     <p class="faint">{{'هر چه را روی «در خلاصه» گذاشته‌اید در یک ایمیل می‌فرستیم. اگر خبر جدیدی نباشد، ایمیلی نمی‌آید.' if fa else 'Everything set to “In the summary” arrives in one email. If there is nothing new, no email comes.'}}</p>
+    {% if settings_issue in ('digest', 'digest_at') %}<div id="settings-error">{{ alerts(error=error) }}</div>{% endif %}
     <div class="ws-pair">
-      <label>{{'زمان ارسال' if fa else 'Send it'}}<select class="input" name="digest">
+      <label>{{'زمان ارسال' if fa else 'Send it'}}<select class="input" name="digest"{% if settings_issue == 'digest' %} aria-invalid="true" aria-describedby="settings-error" autofocus{% endif %}>
         {% for value,en,local in [('off','Never','هیچ‌وقت'),('daily','Every day','هر روز'),('weekly','Every Saturday','هر شنبه')] %}<option value="{{value}}" {{'selected' if prefs.digest==value}}>{{local if fa else en}}</option>{% endfor %}
       </select></label>
-      <label>{{'ساعت' if fa else 'At'}}<input class="input" type="time" name="digest_at" value="{{prefs.digest_at}}"></label>
+      <label>{{'ساعت' if fa else 'At'}} (<bdi>{{user.timezone}}</bdi>)<input class="input" type="time" name="digest_at" value="{{prefs.digest_at}}"{% if settings_issue == 'digest_at' %} aria-invalid="true" aria-describedby="settings-error" autofocus{% endif %}></label>
     </div>
   </fieldset>
   <fieldset><legend class="signed">{{sign('moon')}}{{'ساعت‌های سکوت' if fa else 'Quiet hours'}}</legend>
-    <p class="faint">{{'در این ساعت‌ها پیامی نمی‌فرستیم و بعد از آن همه را می‌رسانیم. در خود رسانا همان لحظه می‌بینید.' if fa else 'We send nothing in these hours and deliver it afterwards. In Resana you see it at once.'}} {{'منطقهٔ زمانی:' if fa else 'Time zone:'}} <bdi>{{user.timezone}}</bdi></p>
+    <p class="faint">{{'ارسال از راه‌های انتخاب‌شده را تا پایان این بازه به تأخیر می‌اندازیم. پیام‌ها در رسانا همان لحظه دیده می‌شوند.' if fa else 'We delay the selected channels until quiet hours end. Messages still appear in Resana right away.'}} {{'منطقهٔ زمانی:' if fa else 'Time zone:'}} <bdi>{{user.timezone}}</bdi></p>
+    <p class="faint">{{'اگر ساعت پایان زودتر باشد، سکوت تا روز بعد ادامه دارد. برای حذف این بازه هر دو ساعت را خالی بگذارید.' if fa else 'An earlier end time means the next day. Clear both times to remove this schedule.'}}</p>
+    {% if settings_issue == 'quiet_hours' %}<div id="settings-error">{{ alerts(error=error) }}</div>{% endif %}
     <div class="ws-pair">
-      <label>{{'از' if fa else 'From'}}<input class="input" type="time" name="quiet_from" value="{{prefs.quiet_hours['from']}}"></label>
-      <label>{{'تا' if fa else 'To'}}<input class="input" type="time" name="quiet_to" value="{{prefs.quiet_hours.to}}"></label>
+      <label>{{'از' if fa else 'From'}}<input class="input" type="time" name="quiet_from" value="{{prefs.quiet_hours['from']}}"{% if settings_issue == 'quiet_hours' %} aria-invalid="true" aria-describedby="settings-error"{% if not prefs.quiet_hours['from'] %} autofocus{% endif %}{% endif %}></label>
+      <label>{{'تا' if fa else 'To'}}<input class="input" type="time" name="quiet_to" value="{{prefs.quiet_hours.to}}"{% if settings_issue == 'quiet_hours' %} aria-invalid="true" aria-describedby="settings-error"{% if prefs.quiet_hours['from'] %} autofocus{% endif %}{% endif %}></label>
     </div>
     <div class="ws-checks" role="group" aria-label="{{'چه چیزی ساکت باشد' if fa else 'What stays quiet'}}">
       {% for value,en,local in [('email','E-mail','ایمیل'),('sms','Text message','پیامک'),('messenger','Messengers','پیام‌رسان‌ها')] %}{% set mark={'email':'mail','sms':'phone','messenger':'chat'}[value] %}

@@ -681,8 +681,16 @@ async def test_notices_wait_for_quiet_hours_and_the_digest(core: Core) -> None:
     assert sum("About automation" in t for t in texts) == 1
     note = (await _notes(core, owner.user_id, "automation"))[0]
     assert note.in_digest is False
-    bad = await owner.browser.post("/account/notifications", data=form | {"digest": "off"})
-    assert "problem=digest" in bad.headers["location"]
+    bad = await owner.browser.post("/account/notifications?lang=en", data=form | {"digest": "off"})
+    assert bad.status_code == 422
+    assert "Choose when the summary is sent." in bad.text
+    assert 'name="digest" aria-invalid="true" aria-describedby="settings-error"' in bad.text
+    delivery = bad.text.split('name="mode_automation"', 1)[1].split("</select>", 1)[0]
+    assert 'value="digest" selected' in delivery
+    frequency = bad.text.split('name="digest"', 1)[1].split("</select>", 1)[0]
+    assert 'value="off" selected' in frequency
+    assert 'name="digest_at" value="08:00"' in bad.text
+    assert 'name="quiet_always" value="approval_requested" checked' in bad.text
 
 
 # ---- keys, webhooks, limits -----------------------------------------------------------------------
