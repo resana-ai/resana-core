@@ -1,6 +1,7 @@
 """Exercise the live projected SVG and its real controls in both reading directions."""
 
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -149,7 +150,7 @@ async def test_diagram_links_are_reachable_without_script(core: Core) -> None:
                     assert not await figure.locator(".art-zoom,.scene-expand").is_visible()
                     anchors = figure.locator("a[data-pin]")
                     await expect(anchors).to_have_count(count)
-                    seen = []
+                    seen: list[tuple[float, float, float, float]] = []
                     for anchor in await anchors.all():
                         await expect(anchor).to_be_visible()
                         assert (await anchor.inner_text()).strip().strip("+").strip()
@@ -159,19 +160,15 @@ async def test_diagram_links_are_reachable_without_script(core: Core) -> None:
                         assert box["x"] >= -1
                         assert box["x"] + box["width"] <= width + 1
                         assert box["height"] >= 44
-                        for old in seen:
-                            dx = min(box["x"] + box["width"], old["x"] + old["width"]) - max(
-                                box["x"], old["x"]
-                            )
-                            dy = min(box["y"] + box["height"], old["y"] + old["height"]) - max(
-                                box["y"], old["y"]
-                            )
+                        x, y = box["x"], box["y"]
+                        right, bottom = x + box["width"], y + box["height"]
+                        for x0, y0, x1, y1 in seen:
+                            dx = min(right, x1) - max(x, x0)
+                            dy = min(bottom, y1) - max(y, y0)
                             assert min(dx, dy) <= 1
-                        seen.append(box)
+                        seen.append((x, y, right, bottom))
                     href = await anchors.first.get_attribute("href")
                     await anchors.first.tap()
                     assert href
-                    await page.wait_for_url(
-                        lambda url, expected=href: expected in url, timeout=5000
-                    )
+                    await page.wait_for_url(re.compile(re.escape(href)), timeout=5000)
         await browser.close()
