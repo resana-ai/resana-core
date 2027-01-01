@@ -487,8 +487,46 @@ for(const atlas of document.querySelectorAll(".atlas")){
   });
   filter();
 })();
-for(const panel of document.querySelectorAll(".panel-menu")){
-  panel.addEventListener("click",()=>panel.setAttribute("aria-expanded",String(panel.getAttribute("aria-expanded")==="false")));
+for (const trigger of document.querySelectorAll(".panel-menu[aria-controls]")) {
+  const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+  if (!panel) continue;
+  const inside = target => trigger.contains(target) || panel.contains(target);
+  const shown = () => trigger.getAttribute("aria-expanded") === "true";
+  const show = open => trigger.setAttribute("aria-expanded", String(open));
+  trigger.addEventListener("click", () => show(!shown()));
+
+  function navigate(event) {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+        event.metaKey || !trigger.getClientRects().length) return;
+    if (event.key === "Escape" && shown()) {
+      event.preventDefault();
+      event.stopPropagation();
+      show(false);
+      trigger.focus();
+      return;
+    }
+    const {key, target} = event;
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+    if (target === trigger) {
+      if (key === "Home" || key === "End") return;
+      show(true);
+    } else if (!shown() || !target.closest("a[href]")) return;
+    const links = [...panel.querySelectorAll("a[href]")].filter(link => link.getClientRects().length);
+    if (!links.length) return;
+    event.preventDefault();
+    const current = links.indexOf(document.activeElement);
+    const end = links.length - 1;
+    const index = key === "Home" ? 0 : key === "End" ? end :
+      key === "ArrowDown" ? (current + 1) % links.length : current <= 0 ? end : current - 1;
+    links[index].focus();
+  }
+  trigger.addEventListener("keydown", navigate);
+  panel.addEventListener("keydown", navigate);
+  function dismiss(event) {
+    if (shown() && !inside(event.target)) show(false);
+  }
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("click", dismiss);
 }
 for(const menu of document.querySelectorAll(".features, .menu")){
   const trigger = menu.querySelector("summary");
