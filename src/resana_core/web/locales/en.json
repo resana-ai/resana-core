@@ -1075,6 +1075,14 @@
         "one": "{count} member",
         "other": "{count} members"
       },
+      "jobs": {
+        "one": "{count} job",
+        "other": "{count} jobs"
+      },
+      "stage_age": {
+        "one": "{count} day at this stage",
+        "other": "{count} days at this stage"
+      },
       "applications": {
         "one": "{count} application",
         "other": "{count} applications"
@@ -1111,7 +1119,6 @@
     "oldest": "Oldest first",
     "name": "Name",
     "action": "Needs you",
-    "age": "days at this stage",
     "timeline": "Applicant history",
     "snapshot": "Report without AI"
   },

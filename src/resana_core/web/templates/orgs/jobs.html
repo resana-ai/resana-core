@@ -3,7 +3,7 @@
 {% block title %}{{t('hire.inbox')}}{% endblock %}
 {% block panel %}
 <div class="with-art"><div>
-<div class="panel-head"><div><div class="org-eyebrow">{{icon("kanban")}} {{org.name}} · {{t.num(jobs|length)}} {{t("nav.jobs")}}</div><h1>{{t('hire.inbox')}}</h1></div><a class="btn secondary" href="/copilot?org={{org.id}}&amp;playbook=pipeline_insights&amp;days={{days or 30}}">{{icon("ai")}} {{t('guide.pipeline')}}</a></div>
+<div class="panel-head"><div><div class="org-eyebrow">{{icon("kanban")}} {{org.name}} · {{t.count('desk.counts.jobs', jobs|length)}}</div><h1>{{t('hire.inbox')}}</h1></div><a class="btn secondary" href="/copilot?org={{org.id}}&amp;playbook=pipeline_insights&amp;days={{days or 30}}">{{icon("ai")}} {{t('guide.pipeline')}}</a></div>
 </div>
 {% from "_section_art.html" import artwork %}
 {{artwork([
@@ -84,7 +84,7 @@
  data-letter="{{'yes' if a.cover_letter else 'no'}}" data-pending="{{'yes' if check.pending else 'no'}}"
  data-links="{% for invite in invitations.get(a.id,[]) %}{{invite.product}}/{{invite.reply or ('opened' if invite.opened_at else 'pending')}} {% endfor %}" id="record-{{a.id}}" data-index="{{loop.index0}}" data-age="{{age[a.id]}}" data-status="{{a.status}}" data-name="{{a.applicant.name}} {{a.applicant.emails|join(' ')}}">
 <summary><span class="avatar av-{{loop.index0%8}}">{{a.applicant.name|initial}}</span><strong dir="auto">{{a.applicant.name}}</strong>
-<small>{{icon("history")}} {{t.num(age[a.id])}} {{t('desk.age')}}</small>{{status_badge(a.status,t)}}<span class="plus"></span></summary>
+<small>{{icon("history")}} {{t.count('desk.counts.stage_age', age[a.id])}}</small>{{status_badge(a.status,t)}}<span class="plus"></span></summary>
 <div class="stack">
 <div class="record-body"><div class="record-context">
 <div class="row"><bdi>{{a.applicant.emails|join(', ')}}</bdi><bdi>{{a.applicant.phones|join(', ')}}</bdi>{% if url %}<a class="resume" href="{{url}}">{{icon("page")}} {{t("account.resume")}}</a>{% endif %}</div>

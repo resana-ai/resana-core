@@ -1075,6 +1075,14 @@
         "one": "{count} عضو",
         "other": "{count} عضو"
       },
+      "jobs": {
+        "one": "{count} فرصت شغلی",
+        "other": "{count} فرصت شغلی"
+      },
+      "stage_age": {
+        "one": "{count} روز در این مرحله",
+        "other": "{count} روز در این مرحله"
+      },
       "applications": {
         "one": "{count} درخواست",
         "other": "{count} درخواست"
@@ -1111,7 +1119,6 @@
     "oldest": "قدیمی‌ترین",
     "name": "نام متقاضی",
     "action": "نیاز به پیگیری",
-    "age": "روز در این مرحله",
     "timeline": "سابقهٔ متقاضی",
     "snapshot": "گزارش بدون هوش مصنوعی"
   },
