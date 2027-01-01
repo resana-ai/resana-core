@@ -215,3 +215,102 @@ def test_published_operations_are_public(product: str, publisher: ModuleType) ->
     assert isinstance(doc, dict)
     publisher.check_public_paths(product, doc)
     publisher.check_public_paths(product, {"paths": {"/v1/internal-candidates": {"get": {}}}})
+
+
+def _old_guide(workspace: Path, key: str) -> tuple[Path, Path, Path]:
+    core = workspace / "resana-core-temp/src/resana_core/web/static/reference" / f"{key}.js"
+    app = "manager" if key == "fori" else "web"
+    root = workspace / f"{key}-temp/apps" / app
+    copy = root / "public/reference/catalog.js"
+    menu = root / "src/components/feature-chapters.ts"
+    original = _catalogue(key)
+    meta = original["meta"]
+    assert isinstance(meta, dict)
+    meta["handbook"] = []
+    for dest in (core, copy, menu):
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        dest.write_text("window.ResanaReference(" + json.dumps(original) + ");\n")
+    return core, copy, menu
+
+
+@pytest.mark.parametrize("key", ["kadr", "fori", "sohbat"])
+def test_refresh_updates_only_the_handbook_and_its_menu(
+    publisher: ModuleType, tmp_path: Path, key: str
+) -> None:
+    core, copy, menu = _old_guide(tmp_path, key)
+    publisher.refresh_guides(tmp_path, [key])
+    assert core.read_bytes() == copy.read_bytes()
+    body = core.read_text().removeprefix("window.ResanaReference(").removesuffix(");\n")
+    result = json.loads(body)
+    expected = _catalogue(key)
+    meta = expected["meta"]
+    assert isinstance(meta, dict)
+    guides = json.loads((ROOT / f"scripts/guides/{key}.json").read_text())
+    meta["handbook"] = guides
+    assert result == expected
+    source = menu.read_text()
+    assert source.startswith("export const") == (key == "kadr")
+    assert json.loads(source.split("export const chapters = ")[1].removesuffix(" as const;\n")) == [
+        {"id": guide["id"], "en": guide["en"][0], "fa": guide["fa"][0]} for guide in guides
+    ]
+    snapshot = {entry: entry.read_bytes() for entry in (core, copy, menu)}
+    publisher.refresh_guides(tmp_path, [key])
+    assert all(entry.read_bytes() == contents for entry, contents in snapshot.items())
+
+
+@pytest.mark.parametrize("problem", ["drift", "wrong product", "internal operation", "wrapper"])
+def test_refresh_rejects_drift_before_changing_any_files(
+    publisher: ModuleType, tmp_path: Path, problem: str
+) -> None:
+    earlier = _old_guide(tmp_path, "fori")
+    core, copy, menu = _old_guide(tmp_path, "kadr")
+    if problem == "drift":
+        copy.write_text(copy.read_text() + " ")
+    elif problem == "wrong product":
+        core.write_bytes(earlier[0].read_bytes())
+        copy.write_bytes(core.read_bytes())
+    elif problem == "wrapper":
+        core.write_text("alert(1);" + core.read_text())
+        copy.write_bytes(core.read_bytes())
+    else:
+        raw = _catalogue("kadr")
+        raw["doc"] = {"paths": {"/internal/jobs": {}}}
+        core.write_text("window.ResanaReference(" + json.dumps(raw) + ");\n")
+        copy.write_bytes(core.read_bytes())
+    snapshot = {entry: entry.read_bytes() for entry in (*earlier, core, copy, menu)}
+    with pytest.raises(ValueError, match=re.escape(problem)):
+        publisher.refresh_guides(tmp_path, ["fori", "kadr"])
+    assert all(entry.read_bytes() == contents for entry, contents in snapshot.items())
+
+
+def test_core_refresh_needs_no_standalone_checkout(publisher: ModuleType, tmp_path: Path) -> None:
+    ref = tmp_path / "resana-core-temp/src/resana_core/web/static/reference"
+    ref.mkdir(parents=True)
+    core = ref / "core.js"
+    value = _catalogue("core")
+    meta = value["meta"]
+    assert isinstance(meta, dict)
+    meta["handbook"] = []
+    core.write_text(publisher.reference_script(value))
+    publisher.refresh_guides(tmp_path, ["core"])
+    meta["handbook"] = json.loads((ROOT / "scripts/guides/core.json").read_text())
+    assert core.read_text() == publisher.reference_script(value)
+    assert not (tmp_path / "core-temp").exists()
+
+
+@pytest.mark.parametrize("missing", ["en", "fa"])
+def test_handbook_requires_complete_translations(
+    publisher: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, missing: str
+) -> None:
+    guides = tmp_path / "scripts/guides"
+    guides.mkdir(parents=True)
+    item = {
+        "id": "jobs",
+        "en": ["Jobs", "Find", "Open", "Read"],
+        "fa": ["شغل", "ببین", "باز کن", "بخوان"],
+    }
+    del item[missing]
+    (guides / "core.json").write_text(json.dumps([item]))
+    monkeypatch.setattr(publisher, "ROOT", tmp_path)
+    with pytest.raises(ValueError, match=f"Incomplete guide core/jobs/{missing}"):
+        publisher.handbook("core")
