@@ -637,8 +637,19 @@ function guideIllustration(input) {
     }
     buttons[i].onfocus=()=>{focused=true;paint();};
     buttons[i].onblur=()=>{focused=false;paint();};
+    // A dense cluster has several painted targets. Preserve the one under
+    // the finger until the browser confirms a tap, even if hover changes.
+    let pressed=null;
+    part.addEventListener("pointerdown",event=>{
+      pressed=null;
+      if(!event.isPrimary || event.button!==0 || id!=="kubernetes" || i!==2)return;
+      const hit=document.elementFromPoint(event.clientX,event.clientY)?.closest("[data-workload]");
+      if(hit && part.contains(hit))pressed=hit;
+    });
+    part.addEventListener("pointercancel",()=>{pressed=null;});
     part.addEventListener("click",event=>{
-      const box=event.target.closest("[data-workload]");
+      const box=(event.detail && pressed) || event.target.closest("[data-workload]");
+      pressed=null;
       if(box) document.querySelectorAll("#section-resources .unit-pick button")[Number(box.dataset.workload)]?.click();
       buttons[i].click();
     });

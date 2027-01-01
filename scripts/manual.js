@@ -175,11 +175,12 @@ function renderManual(api) {
   const noTopics=node("p","empty-topic",t("No matching chapters. Try a role, tool or product action.","فصلی پیدا نشد. نام نقش، ابزار یا اقدام را امتحان کنید."));
   noTopics.hidden=true;
   bar.append(noTopics);
-  function setDrawer(open, focus=false) {
+  function setDrawer(open, focus=false, opener=document.activeElement) {
     const shown=open&&compact.matches;
-    if(shown && !drawer.classList.contains("visible")) savedOpener=document.activeElement;
+    if(shown && !drawer.classList.contains("visible")) savedOpener=opener;
     drawer.classList.toggle("visible",shown);
     toggle.setAttribute("aria-expanded",String(shown));
+    $("mobile-find").setAttribute("aria-expanded",String(shown));
     veil.hidden=!shown;
     document.querySelector("header").inert=shown;
     $("content").inert=shown;
@@ -190,7 +191,9 @@ function renderManual(api) {
     }
     if(focus) (open ? find : savedOpener || toggle).focus({preventScroll:true});
   }
-  toggle.onclick=$("mobile-find").onclick=()=>setDrawer(true,true);
+  $("mobile-find").setAttribute("aria-controls",drawer.id);
+  $("mobile-find").setAttribute("aria-expanded","false");
+  toggle.onclick=$("mobile-find").onclick=event=>setDrawer(true,true,event.currentTarget);
   close.onclick=veil.onclick=()=>setDrawer(false,true);
   compact.addEventListener("change",()=>setDrawer(false));
   find.addEventListener("input",()=>{
