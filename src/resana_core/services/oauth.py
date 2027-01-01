@@ -384,6 +384,13 @@ async def _tokens(
         "auth_time": int(auth_time.timestamp()),
         "jti": new_id("rt"),
     }
+    if (
+        client.first_party
+        and client.kind == "web"
+        and "phone" in client.allowed_scopes
+        and "phone" in scopes
+    ):
+        claims["phone_number_verified"] = bool(user.phone and user.phone_verified_at is not None)
     if session_id:
         claims["sid"] = session_id
     if agent:
