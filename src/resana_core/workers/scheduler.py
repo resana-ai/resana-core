@@ -64,6 +64,7 @@ LEADER_LOCK = int.from_bytes(
 )
 
 APPLICATION_NAME = "resana-core-scheduler"  # shows the lock holder in pg_stat_activity
+_DRAIN_SECONDS = 5.0
 
 LEADER = Gauge("core_scheduler_leader", "1 while this replica leads the scheduler")
 JOB_RUNS = Counter("core_scheduler_job_runs_total", "Scheduler job runs", ["task", "outcome"])
@@ -178,8 +179,10 @@ def jobs(rt: Runtime) -> list[Job]:
     ]
 
 
-def _counted(job: Job, rt: Runtime) -> Callable[[], Awaitable[int]]:
+def _counted(job: Job, rt: Runtime, stop: asyncio.Event) -> Callable[[], Awaitable[int]]:
     async def run() -> int:
+        if stop.is_set():
+            return 0  # a busy loop can ask for another batch before the stop waiter wakes
         try:
             done = await job.run(rt)
         except Exception:
@@ -192,32 +195,62 @@ def _counted(job: Job, rt: Runtime) -> Callable[[], Awaitable[int]]:
 
 
 async def _lead(rt: Runtime, connection: Any, stop: asyncio.Event) -> None:
-    """Run every job until ``stop`` or until the lock's connection fails."""
-    lost = asyncio.Event()
+    """Drain current jobs under the lock on shutdown. Cancel immediately on session loss."""
+    if stop.is_set() or connection.is_closed():
+        return
+    interval = rt.settings.scheduler_standby_seconds
+    stopping = asyncio.Event()
+    finished = asyncio.Event()
     tasks = [
-        asyncio.create_task(repeat(job.name, _counted(job, rt), lost, None, job.every))
+        asyncio.create_task(repeat(job.name, _counted(job, rt, stop), stopping, None, job.every))
         for job in jobs(rt)
     ]
     if rt.settings.ai_catalog_refresh_hours > 0:
-        tasks.append(asyncio.create_task(rt.ai.catalog_loop(lost)))
-    try:
-        while not stop.is_set():
-            with contextlib.suppress(TimeoutError):
-                await asyncio.wait_for(stop.wait(), timeout=rt.settings.scheduler_standby_seconds)
-            if stop.is_set():
-                break
-            try:
-                await asyncio.wait_for(
-                    connection.fetchval("SELECT 1"), timeout=rt.settings.scheduler_standby_seconds
-                )
-            except OSError, TimeoutError, asyncpg.PostgresError, asyncpg.InterfaceError:
-                log.warning("core.scheduler_lock_lost")
-                break
-    finally:
-        lost.set()
+        tasks.append(asyncio.create_task(rt.ai.catalog_loop(stopping)))
+
+    def finish(disconnected: Any = None) -> None:
+        if finished.is_set():
+            return  # don't interrupt a rollback with a second cancellation
+        if disconnected is not None:
+            log.warning("core.scheduler_lock_lost")
+        stopping.set()
+        finished.set()
         for task in tasks:
             task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def drain() -> None:
+        await stop.wait()
+        stopping.set()
+        if tasks:
+            await asyncio.wait(tasks, timeout=_DRAIN_SECONDS)
+        finish()
+
+    # Keep monitoring the advisory session even while jobs finish their transactions.
+    shutdown = asyncio.create_task(drain())
+    try:
+        connection.add_termination_listener(finish)
+        while not finished.is_set():
+            with contextlib.suppress(TimeoutError):
+                await asyncio.wait_for(finished.wait(), timeout=interval)
+            if finished.is_set():
+                break
+            try:
+                await asyncio.wait_for(connection.fetchval("SELECT 1"), timeout=interval)
+            except OSError, TimeoutError, asyncpg.PostgresError, asyncpg.InterfaceError:
+                finish(connection)
+    finally:
+        finish()
+        shutdown.cancel()
+        cleanup = asyncio.gather(shutdown, *tasks, return_exceptions=True)
+        try:
+            await asyncio.shield(cleanup)
+        except asyncio.CancelledError:
+            # The embedding process may cancel us while a job is already rolling back.
+            await cleanup
+            raise
+        finally:
+            if not connection.is_closed():
+                connection.remove_termination_listener(finish)
 
 
 async def elect(rt: Runtime, stop: asyncio.Event, state: dict[str, Any]) -> None:
@@ -227,14 +260,14 @@ async def elect(rt: Runtime, stop: asyncio.Event, state: dict[str, Any]) -> None
     while not stop.is_set():
         connection: Any = None
         try:
-            connection = await asyncpg.connect(
-                dsn, server_settings={"application_name": APPLICATION_NAME}
-            )
-            leading = await connection.fetchval("SELECT pg_try_advisory_lock($1)", LEADER_LOCK)
-        except OSError, asyncpg.PostgresError, asyncpg.InterfaceError:
-            log.warning("core.scheduler_db_unavailable")
-            leading = False
-        try:
+            try:
+                connection = await asyncpg.connect(
+                    dsn, server_settings={"application_name": APPLICATION_NAME}
+                )
+                leading = await connection.fetchval("SELECT pg_try_advisory_lock($1)", LEADER_LOCK)
+            except OSError, asyncpg.PostgresError, asyncpg.InterfaceError:
+                log.warning("core.scheduler_db_unavailable")
+                leading = False
             state["info"] = {"role": "leader" if leading else "standby"}
             state["ready"] = connection is not None
             if leading:
