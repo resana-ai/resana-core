@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from resana_core.errors import invalid
 from resana_core.i18n import Translator
+from resana_core.kit.text import to_ascii_digits
 from resana_core.models import Notification, NotificationPreference, User
 from resana_core.services.schedule import CLOCK, next_after
 
@@ -153,20 +154,29 @@ async def save(session: AsyncSession, user: User, raw: dict[str, Any]) -> Notifi
     if set(modes) - set(KINDS) or set(modes.values()) - set(MODES):
         raise invalid("unknown notice kind or mode", field="modes")
     digest = str(raw.get("digest") or "off")
-    at = str(raw.get("digest_at") or "08:00")
-    if digest not in ("off", *DIGESTS) or not CLOCK.match(at):
+    at = to_ascii_digits(str(raw.get("digest_at") or "08:00"))
+    if digest not in ("off", *DIGESTS) or not CLOCK.fullmatch(at):
         raise invalid("choose off, daily or weekly and a time", field="digest")
     waiting = [k for k in KINDS if modes.get(k) == "digest"]
     if waiting and digest == "off":
         raise invalid("choose when the summary is sent", field="digest")
     quiet_raw = raw.get("quiet_hours") or {}
     quiet: dict[str, Any] = {}
+    if not isinstance(quiet_raw, dict):
+        raise invalid("quiet hours need a start and an end", field="quiet_hours")
     if quiet_raw.get("from") or quiet_raw.get("to"):
-        start, end = str(quiet_raw.get("from") or ""), str(quiet_raw.get("to") or "")
-        if not CLOCK.match(start) or not CLOCK.match(end) or start == end:
+        start = to_ascii_digits(str(quiet_raw.get("from") or ""))
+        end = to_ascii_digits(str(quiet_raw.get("to") or ""))
+        if not CLOCK.fullmatch(start) or not CLOCK.fullmatch(end) or start == end:
             raise invalid("quiet hours need a start and a different end", field="quiet_hours")
-        channels = [c for c in CHANNELS if c in (quiet_raw.get("channels") or [])]
-        always = [k for k in KINDS if k in (quiet_raw.get("always") or [])]
+        selected = quiet_raw.get("channels", list(CHANNELS))
+        excepted = quiet_raw.get("always", [])
+        if not isinstance(selected, list) or not isinstance(excepted, list):
+            raise invalid(
+                "choose quiet channels and exceptions from the lists", field="quiet_hours"
+            )
+        channels = [c for c in CHANNELS if c in selected]
+        always = [k for k in KINDS if k in excepted]
         quiet = {"from": start, "to": end, "channels": channels, "always": always}
     now = datetime.now(UTC)
     pref = await _row(session, user.id)

@@ -6,6 +6,7 @@ import asyncio
 import secrets
 import smtplib
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
 from typing import Any
 
@@ -48,13 +49,21 @@ async def _sequence(
     headers: dict[str, str],
     enrollments: list[dict[str, Any]],
     steps: list[dict[str, Any]],
+    *,
+    sender_address: str | None = None,
+    daily_cap: int = 100,
 ) -> dict[str, Any]:
+    sender: dict[str, Any] = {"display_name": "Ahanroba Talent", "daily_cap": daily_cap}
+    if sender_address:
+        sender["address"] = sender_address
+    # The closing minute is exclusive. Keep delivery tests away from 23:59 local time.
+    zone = "Asia/Tehran" if datetime.now(UTC).hour >= 22 else "UTC"
     made = await core.http.post(
         f"{V1}/sequences",
         json={
             "ref": f"campaign-{secrets.token_hex(3)}",
-            "sender": {"display_name": "Ahanroba Talent", "daily_cap": 100},
-            "send_window": ALWAYS,
+            "sender": sender,
+            "send_window": {**ALWAYS, "time_zone": zone},
             "steps": steps,
             "enrollments": enrollments,
         },
@@ -69,6 +78,113 @@ async def _send_due(core: Core) -> None:
     await core.deliver_mail()
 
 
+async def test_interleaved_sequences_use_one_sender_cap(core: Core) -> None:
+    """The two oldest due recipients share a sender, but belong to different sequences."""
+    owner = await sign_up(core, "Campaign Lead")
+    org = await new_org(core, owner, f"Campaigns {secrets.token_hex(3)}")
+    headers = await service(core, "ahanroba-api", org)
+    tag = secrets.token_hex(5)
+    sender = f"recruiting.{tag}@resana.test"
+    now = datetime.now(UTC)
+
+    def recipient(ref: str, minutes_ago: int) -> dict[str, Any]:
+        return {
+            "ref": ref,
+            "to": {"email": f"{ref}.{tag}@resana.test"},
+            "not_before": (now - timedelta(minutes=minutes_ago)).isoformat(),
+            "variables": {"label": ref},
+        }
+
+    steps: list[dict[str, Any]] = [
+        {"channel": "email", "subject": "Opening {{ label }}", "body": "Are you available?"}
+    ]
+    first = await _sequence(
+        core,
+        headers,
+        [recipient("a1", 4), recipient("a2", 2)],
+        steps,
+        sender_address=sender,
+        daily_cap=2,
+    )
+    second = await _sequence(
+        core, headers, [recipient("b1", 3)], steps, sender_address=sender, daily_cap=2
+    )
+    other = await _sequence(
+        core,
+        headers,
+        [recipient("c1", 1)],
+        steps,
+        sender_address=f"engineering.{tag}@resana.test",
+        daily_cap=2,
+    )
+    await _send_due(core)
+    view = await core.http.get(f"{V1}/sequences/{first['id']}", headers=headers)
+    assert view.status_code == 200
+    states = {row["ref"]: row for row in view.json()["enrollments"]}
+    assert states["a1"]["status"] == "completed"
+    assert states["a2"]["status"] == "active"
+    assert states["a2"]["next_step"] == 1
+    assert datetime.fromisoformat(states["a2"]["due_at"]) > now
+
+    # A later tick must also see the two sends in storage. Put only the deferred
+    # enrollment back on the due list using the public resume operation.
+    resumed = await core.http.post(
+        f"{V1}/sequences/{first['id']}/enrollments/{states['a2']['id']}/resume",
+        json={"not_before": now.isoformat()},
+        headers=headers,
+    )
+    assert resumed.status_code == 200
+    await _send_due(core)
+    async with core.rt.sessionmaker() as session:
+        rows = await session.scalars(
+            select(Message.enrollment_ref)
+            .where(
+                Message.sequence_id.in_([first["id"], second["id"], other["id"]]),
+                Message.direction == "outbound",
+            )
+            .order_by(Message.enrollment_ref)
+        )
+        assert rows.all() == ["a1", "b1", "c1"]
+    for ref in ("a1", "b1", "c1"):
+        caught = await core.mailpit.texts_to(f"{ref}.{tag}@resana.test")
+        assert [message["Subject"] for message in caught] == [f"Opening {ref}"]
+    assert not await core.mailpit.texts_to(f"a2.{tag}@resana.test", wait=False)
+
+
+async def test_skipped_channel_leaves_sender_capacity_for_the_next_person(core: Core) -> None:
+    owner = await sign_up(core, "Placement Lead")
+    org = await new_org(core, owner, f"Placements {secrets.token_hex(3)}")
+    headers = await service(core, "ahanroba-api", org)
+    skipped = f"skip.{secrets.token_hex(5)}@resana.test"
+    intended = f"next.{secrets.token_hex(5)}@resana.test"
+    sequence = await _sequence(
+        core,
+        headers,
+        [
+            {
+                "ref": "no-email",
+                "to": {"email": skipped},
+                "channels": ["sms"],
+                "not_before": (datetime.now(UTC) - timedelta(minutes=1)).isoformat(),
+            },
+            {"ref": "by-email", "to": {"email": intended}},
+        ],
+        [{"channel": "email", "subject": "Available?", "body": "A new role."}],
+        daily_cap=1,
+    )
+    await _send_due(core)
+    view = await core.http.get(f"{V1}/sequences/{sequence['id']}", headers=headers)
+    assert view.status_code == 200
+    assert view.json()["status"] == "completed"
+    assert {row["ref"]: row["status"] for row in view.json()["enrollments"]} == {
+        "no-email": "completed",
+        "by-email": "completed",
+    }
+    caught = await core.mailpit.texts_to(intended)
+    assert [message["Subject"] for message in caught] == ["Available?"]
+    assert not await core.mailpit.texts_to(skipped, wait=False)
+
+
 async def test_sequence_email_reply_stops_the_enrollment(
     core: Core, inbound_smtp: tuple[str, int]
 ) -> None:
@@ -76,6 +192,7 @@ async def test_sequence_email_reply_stops_the_enrollment(
     org = await new_org(core, owner, "Ahanroba Agency")
     ahanroba = await service(core, "ahanroba-api", org)
     candidate = f"candidate.{secrets.token_hex(3)}@resana.test"
+    sender = f"talent.{secrets.token_hex(5)}@resana.test"
     sequence = await _sequence(
         core,
         ahanroba,
@@ -89,6 +206,8 @@ async def test_sequence_email_reply_stops_the_enrollment(
                 "delay_days": 2,
             },
         ],
+        sender_address=sender,
+        daily_cap=2,
     )
     enrollment_id = sequence["enrollments"][0]["enrollment_id"]
     await _send_due(core)
@@ -122,6 +241,26 @@ async def test_sequence_email_reply_stops_the_enrollment(
     detail = (await core.http.get(f"{V1}/messages/{reply.id}", headers=ahanroba)).json()
     assert detail["text"] == "Yes, I am interested."
     assert detail["direction"] == "inbound"
+
+    # The reply is stored with the original sequence. It must not use the sender's
+    # second outbound slot, and the replied enrollment must stay paused.
+    another = f"candidate.{secrets.token_hex(5)}@resana.test"
+    other = await _sequence(
+        core,
+        ahanroba,
+        [{"ref": "cand-2", "to": {"email": another}}],
+        [{"channel": "email", "subject": "Second invitation", "body": "A different role."}],
+        sender_address=sender,
+        daily_cap=2,
+    )
+    await _send_due(core)
+    sent = await core.mailpit.texts_to(another)
+    assert [message["Subject"] for message in sent] == ["Second invitation"]
+    second = await core.http.get(f"{V1}/sequences/{other['id']}", headers=ahanroba)
+    assert second.json()["status"] == "completed"
+    original = await core.http.get(f"{V1}/sequences/{sequence['id']}", headers=ahanroba)
+    assert original.json()["enrollments"][0]["status"] == "replied"
+    assert len(await core.mailpit.texts_to(candidate)) == 1
 
     resumed = await core.http.post(
         f"{V1}/sequences/{sequence['sequence_id']}/enrollments/{enrollment_id}/resume",

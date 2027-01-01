@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from resana_core.errors import ProblemError, invalid
 from resana_core.i18n import Translator
 from resana_core.kit.ids import new_id
+from resana_core.kit.text import to_ascii_digits
 from resana_core.models import Notification, NotificationPreference, Product, User
 from resana_core.runtime import Runtime
 from resana_core.services import bot_replies, comms, notices, person_chats
@@ -104,7 +105,7 @@ def render_text(
 def quiet_until(now: datetime, window: str, tz: str) -> datetime | None:
     """The end of the quiet window (``"22:00-08:00"``) in ``tz`` when ``now`` falls inside it."""
     try:
-        start_raw, end_raw = window.split("-", 1)
+        start_raw, end_raw = to_ascii_digits(window).split("-", 1)
         start, end = time.fromisoformat(start_raw.strip()), time.fromisoformat(end_raw.strip())
         zone = ZoneInfo(tz)
     except ValueError, KeyError:
@@ -115,7 +116,9 @@ def quiet_until(now: datetime, window: str, tz: str) -> datetime | None:
     if not inside:
         return None
     day = local.date() if clock < end else local.date() + timedelta(days=1)
-    return datetime.combine(day, end, tzinfo=zone).astimezone(UTC)
+    # In the second occurrence of a repeated hour, the first end has already passed.
+    fold = local.fold if day == local.date() else 0
+    return datetime.combine(day, end, tzinfo=zone).replace(fold=fold).astimezone(UTC)
 
 
 async def _template(session: AsyncSession, product: str, name: str | None) -> dict[str, Any]:

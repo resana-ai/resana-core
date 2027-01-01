@@ -34,7 +34,7 @@ class Window:
             day = local.date()
             if day.weekday() not in self.closed_weekdays and day not in self.holidays:
                 if local.time() < self.start:
-                    return datetime.combine(day, self.start, self.tz)
+                    return datetime.combine(day, self.start, self.tz).replace(fold=local.fold)
                 if local.time() < self.end:
                     return local
             local = datetime.combine(day + timedelta(days=1), self.start, self.tz)
@@ -63,8 +63,13 @@ def validate(payload: dict[str, Any], default_tz: str) -> dict[str, Any]:
     except (ZoneInfoNotFoundError, ValueError) as exc:
         raise invalid(f"unknown time zone {zone}", field="send_window.time_zone") from exc
     closed = payload.get("closed_weekdays")
-    if closed is not None and not all(isinstance(d, int) and 0 <= d <= 6 for d in closed):
+    if closed is not None and (
+        not isinstance(closed, list)
+        or not all(isinstance(d, int) and not isinstance(d, bool) and 0 <= d <= 6 for d in closed)
+    ):
         raise invalid("closed_weekdays are 0 (Monday) to 6", field="send_window.closed_weekdays")
+    if closed and len(set(closed)) == 7:
+        raise invalid("leave at least one weekday open", field="send_window.closed_weekdays")
     return dict(payload)
 
 

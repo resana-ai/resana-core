@@ -8,7 +8,7 @@ are sealed at rest.
 
 import json
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 import structlog
@@ -41,34 +41,69 @@ def _when(value: Any) -> datetime:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
 
+def _number(raw: Any, field: str, minimum: int = 1) -> int:
+    if (isinstance(raw, int) and not isinstance(raw, bool)) or (
+        isinstance(raw, str) and raw.isdecimal() and len(raw) <= 10
+    ):
+        value = int(raw)
+        if minimum <= value <= 2_147_483_647:
+            return value
+    raise invalid(f"{field} must be an integer of at least {minimum}", field=field)
+
+
 def _steps(payload: dict[str, Any], default_delay: int) -> list[dict[str, Any]]:
-    steps: list[dict[str, Any]] = []
-    for index, raw in enumerate(payload.get("steps") or [], start=1):
-        step = dict(raw)
-        step["order"] = int(step.get("order") or index)
-        if step.get("channel") not in comms.CHANNELS:
-            raise invalid(f"step {step['order']} has no supported channel", field="steps")
-        if not str(step.get("body") or "").strip():
-            raise invalid(f"step {step['order']} has no body", field="steps")
-        step["delay_days"] = max(0, int(step.get("delay_days", 0 if index == 1 else default_delay)))
-        steps.append(step)
-    if not steps:
+    raw_steps = payload.get("steps")
+    if not isinstance(raw_steps, list) or not raw_steps:
         raise invalid("a sequence needs at least one step", field="steps")
-    return sorted(steps, key=lambda s: int(s["order"]))
+    steps: list[dict[str, Any]] = []
+    orders: set[int] = set()
+    for index, raw in enumerate(raw_steps, start=1):
+        if not isinstance(raw, dict):
+            raise invalid("each step needs a channel and body", field="steps")
+        step = dict(raw)
+        order = _number(step.get("order", index), "steps.order")
+        if order in orders:
+            raise invalid(f"step {order} appears twice", field="steps.order")
+        step["order"] = order
+        orders.add(order)
+        if not isinstance(step.get("channel"), str) or step["channel"] not in comms.CHANNELS:
+            raise invalid(f"step {order} has no supported channel", field="steps")
+        if not isinstance(step.get("body"), str) or not step["body"].strip():
+            raise invalid(f"step {order} has no body", field="steps")
+        steps.append(step)
+    # Defaults follow delivery order, even when a client edited the steps out of order.
+    steps.sort(key=lambda s: s["order"])
+    for index, step in enumerate(steps):
+        delay = _number(
+            step.get("delay_days", default_delay if index else 0), "steps.delay_days", 0
+        )
+        if delay >= (date.max - datetime.now(UTC).date()).days:
+            raise invalid("the step delay exceeds the calendar", field="steps.delay_days")
+        step["delay_days"] = delay
+    return steps
 
 
 async def create(
     session: AsyncSession, rt: Runtime, *, org_id: str, product: str, payload: dict[str, Any]
 ) -> Sequence:
     steps = _steps(payload, rt.settings.sequence_step_delay_days)
-    window = sendwindow.validate(dict(payload.get("send_window") or {}), rt.settings.time_zone)
+    raw_window = payload.get("send_window")
+    raw_sender = payload.get("sender")
+    if raw_window is not None and not isinstance(raw_window, dict):
+        raise invalid("provide a send window object", field="send_window")
+    if raw_sender is not None and not isinstance(raw_sender, dict):
+        raise invalid("provide a sender object", field="sender")
+    window = sendwindow.validate(raw_window or {}, rt.settings.time_zone)
+    sender = dict(raw_sender or {})
+    if sender.get("daily_cap") is not None:
+        sender["daily_cap"] = _number(sender["daily_cap"], "sender.daily_cap")
     sequence = Sequence(
         id=new_id("seq"),
         org_id=org_id,
         product=product,
         ref=(str(payload["ref"])[:120] if payload.get("ref") else None),
         status="active",
-        sender=dict(payload.get("sender") or {}),
+        sender=sender,
         steps=steps,
         send_window=window,
         stop_on_reply=bool(payload.get("stop_on_reply", True)),
@@ -92,6 +127,10 @@ async def enroll(
         raise invalid("each enrollment needs an email, phone or chat_id", field="enrollments")
     first = sequence.steps[0]
     due = _when(raw["not_before"]) if raw.get("not_before") else now
+    try:
+        due_at = due + timedelta(days=int(first.get("delay_days") or 0))
+    except OverflowError as exc:
+        raise invalid("the first step falls outside the calendar", field="not_before") from exc
     enrollment = Enrollment(
         id=new_id("enr"),
         sequence_id=sequence.id,
@@ -104,7 +143,7 @@ async def enroll(
         ),
         channels=[str(c) for c in raw["channels"]] if raw.get("channels") else None,
         next_step=int(first["order"]),
-        due_at=due + timedelta(days=int(first.get("delay_days") or 0)),
+        due_at=due_at,
         status="active",
     )
     session.add(enrollment)
@@ -213,7 +252,11 @@ async def _sent_today(session: AsyncSession, sequence: Sequence) -> int:
     count = await session.scalar(
         select(func.count())
         .select_from(Message)
-        .where(Message.sequence_id.in_(peers), Message.created_at > since)
+        .where(
+            Message.sequence_id.in_(peers),
+            Message.direction == "outbound",
+            Message.created_at > since,
+        )
     )
     return int(count or 0)
 
@@ -304,7 +347,7 @@ async def tick(rt: Runtime) -> int:
         if not rows:
             return 0
         official = await sendwindow.holiday_set(session, now.date())
-        sent: dict[str, int] = {}
+        sent: dict[tuple[str, str, str], int] = {}
         for enrollment, sequence in rows:
             window = sendwindow.from_payload(
                 sequence.send_window or {}, rt.settings.time_zone, official
@@ -313,23 +356,31 @@ async def tick(rt: Runtime) -> int:
                 enrollment.due_at = window.next_open(now)
                 continue
             cap = int((sequence.sender or {}).get("daily_cap") or rt.settings.sequence_daily_cap)
-            if sequence.id not in sent:
-                sent[sequence.id] = await _sent_today(session, sequence)
-            if sent[sequence.id] >= cap:
+            # Use the same tenant and sender grouping as the rolling database count.
+            address = (sequence.sender or {}).get("address")
+            bucket = (
+                sequence.org_id,
+                "address" if address else "sequence",
+                str(address) if address else sequence.id,
+            )
+            if bucket not in sent:
+                sent[bucket] = await _sent_today(session, sequence)
+            if sent[bucket] >= cap:
                 enrollment.due_at = window.next_open(
                     now + timedelta(hours=rt.settings.sequence_retry_hours)
                 )
                 continue
             try:
                 async with session.begin_nested():
-                    await send_step(session, rt, sequence, enrollment)
+                    outcome = await send_step(session, rt, sequence, enrollment)
             except ProblemError as exc:
                 log.warning("outreach.step_deferred", enrollment_id=enrollment.id, problem=exc.code)
                 enrollment.due_at = window.next_open(
                     now + timedelta(hours=rt.settings.sequence_retry_hours)
                 )
                 continue
-            sent[sequence.id] += 1
+            if outcome not in {"completed", "skipped", "refused"}:
+                sent[bucket] += 1
             processed += 1
         for sequence in {s.id: s for _, s in rows}.values():
             remaining = await session.scalar(
