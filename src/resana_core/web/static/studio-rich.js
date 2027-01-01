@@ -120,6 +120,7 @@
   // ---- a tool's result as a table or a list of facts ------------------------------------------
 
   const NAMES = { kind: "نوع سابقه", path: "مسیر", title: "عنوان", name: "نام", status: "وضعیت", city: "شهر", company: "شرکت", stage: "مرحله", date: "تاریخ", starts_at: "شروع", created_at: "ثبت", updated_at: "به‌روزرسانی", due_at: "مهلت", salary: "حقوق", score: "امتیاز", product: "محصول", note: "یادداشت", url: "لینک", link: "لینک", skills: "مهارت‌ها", role: "نقش", source: "منبع", count: "تعداد", total: "کل", remote: "دورکاری", job_title: "شغل", candidate: "متقاضی", summary: "خلاصه", type: "نوع", price: "قیمت", duration: "مدت" };
+  const TRACKER = ["title", "company_name", "stage", "next_action_at", "applied_at"];
   const FIRST = ["title", "name", "job_title", "candidate", "company", "kind", "status", "stage", "city", "starts_at", "date", "salary", "score", "url", "link"];
   const HIDDEN = /(^|_)(ids?|uuid|refs?|tokens?|keys?|cursor|hash|secrets?|credentials?|password|signature|authorization|cookies?|bearer|apikey|accesstoken|refreshtoken|privatekey|clientsecret)($|_)/i;
   function hidden(key) {
@@ -128,6 +129,9 @@
     return HIDDEN.test(parts) || ["__proto__","constructor","prototype"].includes(key);
   }
   const nameOf = (key) => {
+    if (key === "company_name") return copy("Company", "شرکت");
+    if (key === "next_action_at") return copy("Next action", "اقدام بعدی");
+    if (key === "applied_at") return copy("Applied", "زمان درخواست");
     const name = key.replaceAll("_", " ");
     const english = key === "kind" ? "Record type" : name
       .replace(/^[a-z]/, c => c.toUpperCase())
@@ -157,7 +161,11 @@
   function put(host, value, key) {
     const address = typeof value === "string" && /^(https?:\/\/|\/(?!\/))\S+$/.test(value) && link(value, copy("Open", "باز کردن"));
     if (address) host.replaceChildren(address);
-    else host.textContent = shown(value, key).slice(0, 300);
+    else if (typeof value === "string" && DATE.test(value) && Number.isFinite(Date.parse(value))) {
+      const time = el("time", shown(value, key));
+      time.dateTime = value;
+      host.replaceChildren(time);
+    } else host.textContent = shown(value, key).slice(0, 300);
   }
 
   // the longest list of records in the result, wherever the product put it
@@ -169,7 +177,9 @@
   function columns(rows) {
     const usable = (key) => !hidden(key) && rows.some((r) => r[key] != null && r[key] !== "" && (plain(r[key]) || (Array.isArray(r[key]) && r[key].length && r[key].every(plain))));
     const keys = [...new Set(rows.flatMap(Object.keys))].filter(usable);
-    const rank = (key) => (FIRST.includes(key) ? FIRST.indexOf(key) : FIRST.length);
+    // Keep the follow-up visible even when the posting has several other dates.
+    const priority = keys.includes("next_action_at") ? [...TRACKER, ...FIRST] : FIRST;
+    const rank = (key) => (priority.includes(key) ? priority.indexOf(key) : priority.length);
     return keys.sort((a, b) => rank(a) - rank(b)).slice(0, 5);
   }
   // A cell that starts like a formula would run in a spreadsheet; a quote makes it text.
@@ -277,8 +287,12 @@
           (k === "kind" && typeof row[k] === "string" && normalized(row[k]).includes(q)))));
       if (order) filtered.sort((a,b) => {
         const x=a[order], y=b[order];
-        if (x == null || y == null) return Number(x==null)-Number(y==null);
-        const delta=typeof x==="number" && typeof y==="number" ? x-y : collator.compare(
+        const emptyX = x == null || x === "", emptyY = y == null || y === "";
+        if (emptyX || emptyY) return Number(emptyX) - Number(emptyY);
+        const instants = typeof x === "string" && typeof y === "string" && DATE.test(x) && DATE.test(y)
+          ? Date.parse(x) - Date.parse(y) : NaN;
+        const delta = Number.isFinite(instants) ? instants
+          : typeof x==="number" && typeof y==="number" ? x-y : collator.compare(
           order === "kind" ? shown(x,order) : String(x), order === "kind" ? shown(y,order) : String(y));
         return descending ? -delta : delta;
       });
